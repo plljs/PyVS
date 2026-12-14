@@ -1,6 +1,6 @@
 <div align="center">
 
-# Poem · PoemAI
+# OpenPoemAI · Poem
 
 **手机、电脑、智能体，一句话连成一个整体。**
 
