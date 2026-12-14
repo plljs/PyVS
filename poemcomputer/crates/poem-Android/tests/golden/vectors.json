@@ -1,0 +1,32 @@
+{
+  "aes": {
+    "key": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+    "nonce": "CQkJCQkJCQkJCQkJ",
+    "plain": {
+      "content": {
+        "n": 1,
+        "text": "你好 hello"
+      },
+      "role": "session"
+    },
+    "bundle": "AAkJCQkJCQkJCQkJCVyn5/vQhKQP1EDxQ8SEgeXlnEGHUZaD4lWMoht1kaTH842Cr449CG1Tkdd5KFHB7l4n++dh/cEgRxJvvdSOE20ukQH9NIPTQkhO"
+  },
+  "box": {
+    "recvSecret": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM=",
+    "recvPublic": "Xf7dO2vUf2+ijuFdlp1bsOpTd01Ii9r53xxuASSz7yI=",
+    "sessionKey": "KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=",
+    "wrapped": "AFCmFAmx3dAyXpsWtwDnGel3LAcACxvXeG6QfGU9IEldBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGkW1yvndSYMoiZTA2twJ79cYLwHFTsCqcdE1K6YPVX4dnw5iQWdq2e/DZ/3LnR+8x",
+    "ephSecret": "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU=",
+    "nonce": "BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYG"
+  },
+  "pairing": {
+    "bundle": "c7LYt2qptTZgAyvI9di+46OuTjs6f9Sa3oH3NHo0qmgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzzNV6RC6udBpW/3fJeyUxa02JIS8f5E+TVRo6XDsS4XmqOLwP4Lg/6fvWTNuONhHNw",
+    "contentPub": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg="
+  },
+  "sign": {
+    "seed": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+    "publicKey": "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=",
+    "msg": "Y2hhbGxlbmdlLWJ5dGVz",
+    "sig": "SuitwGSq6esURFgOOyZXO9B+UVWwY75WaE0SVi86gtJzlJm0BwHMlDR22ulJodrZcDb0ee6YevBC740mWENmCg=="
+  }
+}

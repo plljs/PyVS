@@ -1,0 +1,59 @@
+{
+  "productName": "PoemAI",
+  "identifier": "com.poemai.desktop",
+  "version": "0.9.1",
+  "build": {
+    "frontendDist": "ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "PoemAI",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "useHttpsScheme": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: https://asset.localhost; media-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost; frame-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$RESOURCE/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "resources": [
+      "resources/data",
+      "resources/icons",
+      "resources/language"
+    ],
+    "publisher": "JensenLi",
+    "copyright": "Copyright (c) 2024-2026 JensenLi. All rights reserved.",
+    "icon": [
+      "icons/icon64x64.ico",
+      "icons/icon128x128.ico",
+      "icons/icon256x256.ico",
+      "icons/icon.ico"
+    ],
+    "windows": {}
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU0QjJFMzMxMjhFRUIxOEEKUldTS3NlNG9NZU95NVBkdXhUTU95eFNwQ21RRDJTRTBmSzZ4aWF0NVRyRnZZT2ZKZ0dweGRyOWcK",
+      "endpoints": ["https://www.poemai.top:27197/api/site/updates/tauri/{{arch}}/{{current_version}}?channel=stable"],
+      "dangerousInsecureTransportProtocol": true,
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

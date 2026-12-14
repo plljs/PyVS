@@ -1,0 +1,5 @@
+started:session-test
+assistant_delta:PoemAI mock core received: 你好
+message:assistant:1
+finished:session-test
+

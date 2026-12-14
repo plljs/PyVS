@@ -1,0 +1,40 @@
+{
+  "en": {
+    "cli.runtime.pluginToolRequestCancelled": "Plugin tool request cancelled",
+    "cli.runtime.toolNotAuthorized": "Tool execution was not authorized",
+    "cli.runtime.pluginToolCancelledBeforeExecution": "Plugin tool request cancelled before execution",
+    "cli.runtime.mcpControllerLockPoisoned": "MCP runtime controller lock poisoned",
+    "cli.runtime.portableExportToolLost": "portable export tool registry lost tool: {name}",
+    "cli.runtime.portableExportNoSystemPrompt": "portable export did not produce an effective system prompt",
+    "cli.runtime.teammateModeTmuxUnsupported": "teammateMode=tmux requires a pane teammate backend, but this Rust build only provides the in-process backend; use teammateMode=auto or teammateMode=in-process",
+    "cli.runtime.reviewHandoffUnavailable": "Review handoff state unavailable",
+    "cli.runtime.boundCommandMetaInputs": "Bound plugin command cannot include meta or extra content inputs",
+    "cli.runtime.boundCommandNeedsDirectQuery": "Bound plugin command requires a direct command query",
+    "cli.runtime.queryCancelledBeforeDispatch": "Query cancelled before command dispatch",
+    "cli.runtime.queryTimedOutBeforeDispatch": "Query timed out before command dispatch",
+    "cli.runtime.ambiguousPluginCommand": "Ambiguous plugin command: /{name}; use its full plugin-qualified name",
+    "cli.runtime.unknownPluginCommand": "Unknown, disabled or ambiguous plugin command: /{name}",
+    "cli.runtime.pluginCommandNeedsMenuSelection": "Plugin command needs a current menu selection; refresh the command menu",
+    "cli.runtime.compactSummarizeProviderMissing": "compact summarize provider is not configured",
+    "cli.runtime.memoryLogPersistenceFailed": "Answer generated, but memory log persistence failed: {error}"
+  },
+  "zh": {
+    "cli.runtime.pluginToolRequestCancelled": "插件工具请求已取消",
+    "cli.runtime.toolNotAuthorized": "工具执行未获授权",
+    "cli.runtime.pluginToolCancelledBeforeExecution": "插件工具请求在执行前已取消",
+    "cli.runtime.mcpControllerLockPoisoned": "MCP 运行时控制器锁已损坏",
+    "cli.runtime.portableExportToolLost": "可移植导出的工具注册表丢失工具：{name}",
+    "cli.runtime.portableExportNoSystemPrompt": "可移植导出未生成有效的系统提示词",
+    "cli.runtime.teammateModeTmuxUnsupported": "teammateMode=tmux 需要窗格式队友后端，但当前 Rust 构建只提供进程内后端；请改用 teammateMode=auto 或 teammateMode=in-process",
+    "cli.runtime.reviewHandoffUnavailable": "审查交接状态不可用",
+    "cli.runtime.boundCommandMetaInputs": "已绑定的插件命令不能包含元信息或额外内容输入",
+    "cli.runtime.boundCommandNeedsDirectQuery": "已绑定的插件命令需要直接的命令查询",
+    "cli.runtime.queryCancelledBeforeDispatch": "命令分发前查询已取消",
+    "cli.runtime.queryTimedOutBeforeDispatch": "命令分发前查询已超时",
+    "cli.runtime.ambiguousPluginCommand": "插件命令有歧义：/{name}；请使用带插件限定名的完整名称",
+    "cli.runtime.unknownPluginCommand": "插件命令未知、已禁用或有歧义：/{name}",
+    "cli.runtime.pluginCommandNeedsMenuSelection": "插件命令需要当前菜单中的选择；请刷新命令菜单",
+    "cli.runtime.compactSummarizeProviderMissing": "未配置压缩摘要的提供方",
+    "cli.runtime.memoryLogPersistenceFailed": "回答已生成，但记忆日志持久化失败：{error}"
+  }
+}

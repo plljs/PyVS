@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">컴퓨터 설정</string>
+    <string name="cs_entry_sub">컴퓨터의 작업 디렉터리, 권한, MCP 및 플러그인</string>
+    <string name="cs_lead">이 설정은 컴퓨터에 저장됩니다. 변경 사항은 컴퓨터에 즉시 적용됩니다.</string>
+    <string name="cs_loading">컴퓨터에서 불러오는 중…</string>
+    <string name="cs_offline">컴퓨터에 연결할 수 없습니다. 컴퓨터에서 Poem을 열고 로그인하세요.</string>
+    <string name="cs_retry">다시 시도</string>
+    <string name="cs_group_basic">기본 설정</string>
+    <string name="cs_workdir">작업 디렉터리</string>
+    <string name="cs_workdir_sub">마지막으로 연 컴퓨터 대화의 디렉터리</string>
+    <string name="cs_model">모델</string>
+    <string name="cs_memory">메모리 모드</string>
+    <string name="cs_group_perm">권한 모드</string>
+    <string name="cs_perm_full">전체 접근</string>
+    <string name="cs_perm_full_sub">확인 없이 도구 실행</string>
+    <string name="cs_perm_ask">작업 공간 외부 접근 시 확인</string>
+    <string name="cs_perm_ask_sub">작업 공간 밖에 접근하기 전에 확인</string>
+    <string name="cs_perm_risk">위험한 작업 시 확인</string>
+    <string name="cs_perm_risk_sub">위험한 작업만 확인</string>
+    <string name="cs_perm_unset">컴퓨터 기본값</string>
+    <string name="cs_group_mcp">MCP 서버</string>
+    <string name="cs_mcp_none">컴퓨터에 설정된 MCP 서버가 없습니다.</string>
+    <string name="cs_group_plugins">플러그인</string>
+    <string name="cs_plugins_none">컴퓨터에 플러그인이 없습니다.</string>
+    <string name="cs_on">켜짐</string>
+    <string name="cs_off">꺼짐</string>
+    <string name="cs_workdir_title">작업 디렉터리</string>
+    <string name="cs_workdir_hint">컴퓨터의 절대 경로</string>
+    <string name="cs_save">저장</string>
+    <string name="cs_cancel">취소</string>
+    <string name="cs_pick_chat">먼저 컴퓨터 대화를 여세요</string>
+    <string name="cs_done">컴퓨터에 적용됨</string>
+    <string name="cs_failed">실패: %1$s</string>
+</resources>

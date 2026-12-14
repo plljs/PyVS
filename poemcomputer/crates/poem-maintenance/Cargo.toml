@@ -1,0 +1,14 @@
+[package]
+name = "poem-maintenance"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "poem_maintenance"
+path = "src/lib.rs"
+
+[dependencies]
+poem-config = { path = "../poem-config" }
+poem-i18n = { path = "../poem-i18n" }

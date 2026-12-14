@@ -1,0 +1,8 @@
+{
+  "type": "permission_request",
+  "session_id": "session-1",
+  "tool_use_id": "tool-1",
+  "tool_name": "Read",
+  "reason": "只读文件访问"
+}
+

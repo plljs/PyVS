@@ -1,0 +1,18 @@
+
+You are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.
+
+Task: ${task}
+
+Memory cards (with metadata):
+${detailed_memory_list}
+
+Please perform:
+1. Clustering by theme (topic/concept/fact)
+2. Identify useful chains or connections
+3. Return a curated list of memory card IDs with reasons.
+
+Output in JSON:
+{
+  "selected_ids": [...],
+  "explanation": "..."
+}

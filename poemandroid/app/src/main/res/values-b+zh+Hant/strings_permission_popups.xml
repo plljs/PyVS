@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">之後還有 %1$d 個在等</string>
+    <string name="perm_allow_once">僅本次允許</string>
+    <string name="perm_allow_session">本工作階段內允許</string>
+    <string name="perm_allow_global_session">所有工作階段內允許</string>
+    <string name="perm_apply_suggestions">套用建議的規則</string>
+    <string name="perm_always_allow">總是允許</string>
+    <string name="perm_title">權限設定</string>
+    <string name="perm_loading">正在從電腦讀取…</string>
+    <string name="perm_offline">連不上電腦。</string>
+    <string name="perm_ask_external">外部操作需確認</string>
+    <string name="perm_ask_external_sub">碰到工作區以外的內容或連網前先詢問</string>
+    <string name="perm_risk_only">僅高風險需確認</string>
+    <string name="perm_risk_only_sub">只在高風險操作時詢問</string>
+    <string name="perm_full_access">完全存取</string>
+    <string name="perm_full_access_sub">所有操作直接執行,不再詢問,請謹慎使用</string>
+    <string name="perm_unset">電腦預設</string>
+    <string name="perm_changed">已在電腦上修改權限</string>
+    <string name="perm_confirm_full">切換到完全存取?電腦執行工具前將不再詢問。</string>
+    <string name="perm_confirm">切換</string>
+    <string name="perm_cancel">取消</string>
+    <string name="perm_btn">權限</string>
+    <string name="model_btn">模型</string>
+    <string name="computer_refresh">重新整理對話列表</string>
+</resources>

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Text to CAE Plate With Circular Hole Modal Analysis",
+    "prompt": "Compute constrained natural frequencies and mode shapes for a steel plate with a central circular hole.",
+    "solver": "Abaqus/CAE",
+    "model": "3D modal solid mechanics",
+    "source": "models/text-to-cae-hole-plate-modal/hole_plate_modal_abaqus.py"
+  },
+  "connection": {
+    "status": "connected",
+    "message": "Abaqus solved the modal model and extracted ODB results."
+  },
+  "inputs": {
+    "summary": [
+      {
+        "label": {
+          "en": "Geometry",
+          "zh": "\u51e0\u4f55"
+        },
+        "value": {
+          "en": "120 x 60 x 1 mm plate, 22.8 mm radius center hole",
+          "zh": "120 x 60 x 1 mm \u5e73\u677f\uff0c\u4e2d\u5fc3\u5706\u5b54\u534a\u5f84 22.8 mm"
+        }
+      },
+      {
+        "label": {
+          "en": "Material",
+          "zh": "\u6750\u6599"
+        },
+        "value": {
+          "en": "Steel, E = 210000 MPa, nu = 0.3",
+          "zh": "\u94a2\uff0cE = 210000 MPa\uff0c\u6cca\u677e\u6bd4 0.3"
+        }
+      },
+      {
+        "label": {
+          "en": "Boundary and load",
+          "zh": "\u8fb9\u754c\u4e0e\u8f7d\u8377"
+        },
+        "value": {
+          "en": "Left face fixed for constrained natural frequency extraction",
+          "zh": "\u5de6\u7aef\u9762\u56fa\u5b9a\uff0c\u63d0\u53d6\u53d7\u7ea6\u675f\u56fa\u6709\u9891\u7387"
+        }
+      },
+      {
+        "label": {
+          "en": "Mesh",
+          "zh": "\u7f51\u683c"
+        },
+        "value": {
+          "en": "C3D4 tetrahedral solid elements, 3 mm seed",
+          "zh": "C3D4 \u56db\u9762\u4f53\u5b9e\u4f53\u5355\u5143\uff0c3 mm \u79cd\u5b50"
+        }
+      }
+    ],
+    "geometry": {
+      "length_mm": 120.0,
+      "width_mm": 60.0,
+      "thickness_mm": 1.0,
+      "hole_radius_mm": 22.8
+    },
+    "material": {
+      "name": "Steel",
+      "youngs_modulus_mpa": 210000.0,
+      "poissons_ratio": 0.3
+    },
+    "loads": {
+      "description": "Left face fixed; no external load; frequency extraction for the first 6 modes",
+      "fixed_end": "x = 0 face",
+      "mode_count": 6,
+      "load_direction": "modal free vibration"
+    },
+    "mesh": {
+      "element_family": "C3D4",
+      "seed_size_mm": 3.0
+    }
+  },
+  "outputs": {
+    "status": "complete",
+    "job_name": "TextToCAE_HolePlate_Modal",
+    "odb": "models/text-to-cae-hole-plate-modal/TextToCAE_HolePlate_Modal.odb",
+    "metrics": [
+      {
+        "label": "Mode 1 frequency",
+        "value": 170.72,
+        "unit": "Hz",
+        "state": "complete"
+      },
+      {
+        "label": "Mode 2 frequency",
+        "value": 776.42,
+        "unit": "Hz",
+        "state": "complete"
+      },
+      {
+        "label": "Mode 3 frequency",
+        "value": 1189.0,
+        "unit": "Hz",
+        "state": "complete"
+      },
+      {
+        "label": "Mode 4 frequency",
+        "value": 2045.1,
+        "unit": "Hz",
+        "state": "complete"
+      }
+    ],
+    "modes": [
+      {
+        "mode": 1,
+        "frequency_hz": 170.72,
+        "max_raw_umag": 296.4818440780496
+      },
+      {
+        "mode": 2,
+        "frequency_hz": 776.42,
+        "max_raw_umag": 370.4220957949885
+      },
+      {
+        "mode": 3,
+        "frequency_hz": 1189.0,
+        "max_raw_umag": 304.28287853229455
+      },
+      {
+        "mode": 4,
+        "frequency_hz": 2045.1,
+        "max_raw_umag": 247.94429086434496
+      },
+      {
+        "mode": 5,
+        "frequency_hz": 2846.0,
+        "max_raw_umag": 390.91640322470636
+      },
+      {
+        "mode": 6,
+        "frequency_hz": 3067.8,
+        "max_raw_umag": 265.11569678942357
+      }
+    ]
+  },
+  "workflow": [
+    {
+      "step": "Parse prompt",
+      "status": "complete",
+      "detail": "The natural language request is mapped to a perforated plate, steel material with density, fixed edge, and a modal frequency extraction step."
+    },
+    {
+      "step": "Build Abaqus model",
+      "status": "complete",
+      "detail": "The Abaqus script creates the plate with a circular hole, material density, section, assembly, boundary condition, mesh, and modal job."
+    },
+    {
+      "step": "Solve",
+      "status": "complete",
+      "detail": "Abaqus/CAE noGUI runs a frequency extraction job and writes modal frames to the ODB."
+    },
+    {
+      "step": "Review results",
+      "status": "complete",
+      "detail": "The scripts extract natural frequencies and mode-shape displacement fields from the ODB."
+    }
+  ]
+}

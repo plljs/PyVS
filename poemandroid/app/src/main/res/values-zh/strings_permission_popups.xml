@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">之后还有 %1$d 个在等</string>
+    <string name="perm_allow_once">仅本次允许</string>
+    <string name="perm_allow_session">本会话内允许</string>
+    <string name="perm_allow_global_session">所有会话内允许</string>
+    <string name="perm_apply_suggestions">应用建议的规则</string>
+    <string name="perm_always_allow">总是允许</string>
+    <string name="perm_title">权限设置</string>
+    <string name="perm_loading">正在从电脑读取…</string>
+    <string name="perm_offline">连不上电脑。</string>
+    <string name="perm_ask_external">外部操作需确认</string>
+    <string name="perm_ask_external_sub">碰到工作区以外的内容或联网前先询问</string>
+    <string name="perm_risk_only">仅高风险需确认</string>
+    <string name="perm_risk_only_sub">只在高风险操作时询问</string>
+    <string name="perm_full_access">完全访问</string>
+    <string name="perm_full_access_sub">所有操作直接执行,不再询问,请谨慎使用</string>
+    <string name="perm_unset">电脑默认</string>
+    <string name="perm_changed">已在电脑上修改权限</string>
+    <string name="perm_confirm_full">切换到完全访问?电脑运行工具前将不再询问。</string>
+    <string name="perm_confirm">切换</string>
+    <string name="perm_cancel">取消</string>
+    <string name="perm_btn">权限</string>
+    <string name="model_btn">模型</string>
+    <string name="computer_refresh">刷新对话列表</string>
+</resources>

@@ -1,0 +1,64 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ts=require('../crates/poem-gui/ui/node_modules/typescript');
+const compile=p=>ts.transpileModule(fs.readFileSync(p,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
+const scopeModule={exports:{}};vm.runInNewContext(compile('crates/poem-gui/ui/src/utils/pluginWorkspaceScope.ts'),{exports:scopeModule.exports,module:scopeModule});
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return{promise,resolve,reject};};
+const tick=async()=>{await Promise.resolve();await Promise.resolve();await Promise.resolve();};
+async function fixture(){
+ let workspace='A',states=[],refs=[],effects=[],cursor=0;
+ const saved=deferred(),catalog=deferred(),toolResponse=deferred(),native=new Map();let savedResponse=saved.promise;
+ const react={useState(initial){const index=cursor++;if(!(index in states))states[index]=initial;return[states[index],value=>{states[index]=typeof value==='function'?value(states[index]):value;}];},useRef(initial){const index=cursor++;return refs[index]||(refs[index]={current:initial});},useCallback:fn=>fn,useEffect:fn=>effects.push(fn)};
+ const config=selector=>selector(config.getState());config.getState=()=>({config:{working_directory:workspace}});
+ const jsx=(type,props)=>({type,props:props||{}}),mod={exports:{}};
+ vm.runInNewContext(compile('crates/poem-gui/ui/src/components/plugins/PluginWorkbench.tsx'),{exports:mod.exports,module:mod,window:{addEventListener(){},removeEventListener(){}},JSON,require(name){
+  if(name==='react')return react;if(name==='react/jsx-runtime')return{jsx,jsxs:jsx};
+  if(name.includes('pluginWorkspaceScope'))return scopeModule.exports;
+  if(name==='../../i18n')return{useI18n(){},localizedLabels:v=>v,translateCurrent:k=>k};
+  if(name.includes('useConfigStore'))return{useConfigStore:config};
+  if(name==='@tauri-apps/api/event')return{listen:async(name,fn)=>{native.set(name,fn);return()=>native.delete(name);}};
+  if(name.includes('usePluginWorkspaceStore'))return{sameWorkspace:(a,b)=>a===b};
+  if(name==='@tauri-apps/api/core')return{invoke:()=>savedResponse};
+  if(name.includes('pluginCatalog'))return{loadPluginCatalog:()=>catalog.promise};
+  if(name.includes('pluginHost'))return{pluginHost:()=>({request:method=>{assert.equal(method,'tools.list');return toolResponse.promise;}})};
+  if(name.includes('errors'))return{formatInvokeError:String};
+  return {};
+ }});
+ const tree=mod.exports.PluginWorkbench({pluginId:'p',title:'P',children:null,onClose(){}});
+ const cleanup=effects.map(fn=>fn());
+ const flatten=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(flatten):[n,...flatten(n.props.children)];
+ const pages=flatten(tree).find(n=>n.props.onPages).props.onPages;
+ return{saved,catalog,toolResponse,states,pages,native,render:()=>{cursor=0;effects=[];return mod.exports.PluginWorkbench({pluginId:'p',title:'P',children:null,onClose(){}});},flatten,setSavedResponse:value=>{savedResponse=value.promise;},changeWorkspace:value=>{workspace=value;},cleanup:()=>cleanup.forEach(fn=>fn?.())};
+}
+(async()=>{
+ const removed=await fixture();removed.pages('pages.create',{id:'x'},{id:'x',title:'X',html:'new'});removed.pages('pages.remove',{id:'x'},null);
+ removed.saved.resolve([{id:'old',title:'Old',html:'stale'}]);await tick();assert.equal(removed.states[10].length,0,'late restore must not resurrect removed pages');removed.cleanup();
+ const switched=await fixture();switched.changeWorkspace('B');switched.saved.resolve([{id:'old',title:'Old',html:'stale'}]);switched.catalog.resolve({items:[{id:'old'}]});await tick();assert.equal(switched.states[10].length,0);assert.equal(switched.states[1].length,0,'live store change blocks old catalog before effect cleanup');switched.cleanup();
+ const failed=await fixture();failed.changeWorkspace('B');failed.saved.reject(Error('old restore'));failed.catalog.reject(Error('old catalog'));await tick();assert.equal(failed.states[2],'','stale errors must not contaminate new workspace');failed.cleanup();
+ const clearing=await fixture();clearing.pages('pages.create',{id:'x'},{id:'x',title:'X',html:'new'});
+ clearing.native.get('plugin-contributions-cleared')({payload:{pluginId:'other',workspace:'A',selectedKinds:['pages']}});assert.equal(clearing.states[10].length,1);
+ clearing.native.get('plugin-contributions-cleared')({payload:{pluginId:'p',workspace:'A',selectedKinds:['cards']}});assert.equal(clearing.states[10].length,1);
+ clearing.native.get('plugin-contributions-cleared')({payload:{pluginId:'p',workspace:'A',selectedKinds:['pages']}});assert.equal(clearing.states[10].length,0);
+ clearing.saved.resolve([{id:'old',title:'Old',html:'stale'}]);await tick();assert.equal(clearing.states[10].length,0);clearing.cleanup();
+ const revoked=await fixture();revoked.native.get('plugin-host-grants-changed')({payload:{pluginId:'p',revoked:true}});revoked.saved.resolve([{id:'old',title:'Old',html:'stale'}]);await tick();assert.equal(revoked.states[10].length,0);revoked.cleanup();
+ const remote=await fixture();remote.saved.resolve([]);await tick();remote.pages('pages.create',{id:'x'},{id:'x',title:'X',html:'new'});
+ const replacement=deferred();remote.setSavedResponse(replacement);
+ remote.native.get('plugin-pages-changed')({payload:{pluginId:'p',workspace:'B'}});replacement.resolve([]);await tick();assert.equal(remote.states[10].length,1,'other workspace page event is ignored');
+ remote.native.get('plugin-pages-changed')({payload:{pluginId:'p',workspace:'A'}});await tick();assert.equal(remote.states[10].length,0,'matching committed event reloads saved page snapshot');assert.equal(remote.pages('pages.remove',{id:'x'},null),null,'delete acknowledgement is idempotent after event refresh');remote.cleanup();
+ const full=await fixture();for(let i=0;i<16;i++)full.pages('pages.create',{id:'old'+i},{id:'old'+i,title:'Old',html:'old'});
+ const refreshed=deferred();full.setSavedResponse(refreshed);const pendingPage=full.pages('pages.create',{id:'new'},{id:'new',title:'New',html:'new'});
+ const snapshot=Array.from({length:15},(_,i)=>({id:'old'+(i+1),title:'Old',html:'old'}));snapshot.push({id:'new',title:'New',html:'new'});refreshed.resolve(snapshot);await pendingPage;
+ assert.equal(full.states[10].length,16);assert(full.states[10].some(page=>page.id==='new'));assert(!full.states[10].some(page=>page.id==='old0'));
+ full.pages('pages.open',{id:'old1'},{id:'old1',title:'Updated',html:'fresh HTML'});assert.equal(full.states[10].find(page=>page.id==='old1').html,'fresh HTML');
+ full.pages('pages.list',{},[]);assert.equal(full.states[11],'','list snapshot clears missing active page');full.cleanup();
+ const cancelledView=await fixture();for(let i=0;i<16;i++)cancelledView.pages('pages.create',{id:'p'+i},{id:'p'+i,title:'P',html:'old'});
+ const late=deferred();cancelledView.setSavedResponse(late);let allowed=true;const pendingRestore=cancelledView.pages('pages.open',{id:'new'},{id:'new',title:'N',html:'new'},()=>{if(!allowed)throw Error('cancelled view');});
+ allowed=false;late.resolve([{id:'new',title:'N',html:'new'}]);await assert.rejects(pendingRestore,/cancelled view/);assert.equal(cancelledView.states[10].length,16);cancelledView.cleanup();
+ const tools=await fixture();tools.saved.resolve([]);tools.catalog.resolve({items:[]});await tick();tools.states[0]='tools';let toolTree=tools.render();
+ const load=tools.flatten(toolTree).find(node=>node.type==='button'&&node.props.children==='ui.text.f02adf577104');load.props.onClick();
+ tools.toolResponse.resolve([{name:'mcp__docs__report',title:'Quarterly report',output_schema:{type:'object',required:['count']}}]);await tick();await tick();toolTree=tools.render();
+ const select=tools.flatten(toolTree).find(node=>node.props['aria-label']==='已发现工具');assert(select);assert(tools.flatten(select).some(node=>node.type==='option'&&node.props.children==='Quarterly report · mcp__docs__report'));
+ select.props.onChange({target:{value:'mcp__docs__report'}});toolTree=tools.render();assert.equal(tools.flatten(toolTree).find(node=>node.props['aria-label']==='已发现工具').props.value,'mcp__docs__report');assert(tools.flatten(toolTree).some(node=>node.type==='pre'&&node.props.children.includes('count')));tools.cleanup();
+ const staleTools=await fixture();staleTools.states[0]='tools';const staleTree=staleTools.render();staleTools.flatten(staleTree).find(node=>node.type==='button'&&node.props.children==='ui.text.f02adf577104').props.onClick();staleTools.changeWorkspace('B');staleTools.toolResponse.resolve([{name:'old',title:'Old workspace'}]);await tick();assert.equal(staleTools.states[12].length,0);staleTools.cleanup();
+ console.log('PASS: workbench page/workspace isolation, tool title/ID selection, output schema display and stale tool catalog suppression');
+})().catch(error=>{console.error(error);process.exitCode=1;});
+

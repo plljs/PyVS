@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Configurações do computador</string>
+    <string name="cs_entry_sub">Diretório de trabalho, permissões, MCP e plugins do computador</string>
+    <string name="cs_lead">Estas configurações ficam no computador. As alterações são aplicadas nele imediatamente.</string>
+    <string name="cs_loading">Lendo do computador…</string>
+    <string name="cs_offline">Não é possível acessar o computador. Abra o Poem nele e entre na conta.</string>
+    <string name="cs_retry">Tentar novamente</string>
+    <string name="cs_group_basic">Básico</string>
+    <string name="cs_workdir">Diretório de trabalho</string>
+    <string name="cs_workdir_sub">Da última conversa do computador que você abriu</string>
+    <string name="cs_model">Modelo</string>
+    <string name="cs_memory">Modo de memória</string>
+    <string name="cs_group_perm">Modo de permissões</string>
+    <string name="cs_perm_full">Acesso total</string>
+    <string name="cs_perm_full_sub">Executar ferramentas sem perguntar</string>
+    <string name="cs_perm_ask">Perguntar sobre acesso externo</string>
+    <string name="cs_perm_ask_sub">Perguntar antes de acessar algo fora do espaço de trabalho</string>
+    <string name="cs_perm_risk">Perguntar sobre riscos</string>
+    <string name="cs_perm_risk_sub">Perguntar somente sobre ações arriscadas</string>
+    <string name="cs_perm_unset">Padrão do computador</string>
+    <string name="cs_group_mcp">Servidores MCP</string>
+    <string name="cs_mcp_none">Nenhum servidor MCP configurado no computador.</string>
+    <string name="cs_group_plugins">Plugins</string>
+    <string name="cs_plugins_none">Nenhum plugin no computador.</string>
+    <string name="cs_on">Ativado</string>
+    <string name="cs_off">Desativado</string>
+    <string name="cs_workdir_title">Diretório de trabalho</string>
+    <string name="cs_workdir_hint">Caminho absoluto no computador</string>
+    <string name="cs_save">Salvar</string>
+    <string name="cs_cancel">Cancelar</string>
+    <string name="cs_pick_chat">Abra primeiro uma conversa do computador</string>
+    <string name="cs_done">Aplicado no computador</string>
+    <string name="cs_failed">Falha: %1$s</string>
+</resources>

@@ -1,0 +1,29 @@
+[package]
+name = "poem-hooks"
+version = "2.2.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+poem-i18n = { path = "../poem-i18n" }
+poem-protocol = { path = "../poem-protocol" }
+poem-shell = { path = "../poem-shell" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "charset", "http2", "system-proxy"], default-features = false }
+glob = "0.3"
+regex = "1"
+
+[target.'cfg(windows)'.dependencies]
+poem-sandbox = { path = "../poem-sandbox" }
+
+# Unix 上用进程组终止 hook 命令树，避免超时后留下孤儿进程。
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

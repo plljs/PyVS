@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Akun Poem</string>
+    <string name="poem_account_sign_in">Masuk ke Poem</string>
+    <string name="poem_account_sign_in_hint">Masuk atau daftar untuk menyinkronkan model dan percakapan komputer</string>
+    <string name="poem_account_mine">Akun Poem saya</string>
+    <string name="poem_account_signed_in_hint">Sudah masuk · Kelola akun dan perangkat</string>
+    <string name="poem_account_settings_subtitle">Masuk, profil, kata sandi, dan perangkat</string>
+    <string name="poem_account_subtitle">Masuk atau daftar ke Poem. Gunakan akun yang sama di ponsel dan komputer untuk mengakses model cloud dan percakapan komputer.</string>
+</resources>

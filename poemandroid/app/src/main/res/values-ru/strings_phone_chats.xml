@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">Чаты на телефоне</string>
+    <string name="phone_chats_open">Список чатов</string>
+    <string name="phone_chats_more">Дополнительные функции</string>
+    <string name="phone_chats_reload">Обновить чаты</string>
+    <string name="phone_chats_count">Чатов: %1$d</string>
+    <string name="phone_chats_loading">Загрузка чатов…</string>
+    <string name="phone_chats_empty">Чатов пока нет. Нажмите кнопку нового чата выше, чтобы начать.</string>
+    <string name="phone_chats_load_failed">Не удалось загрузить чаты. Нажмите, чтобы повторить.</string>
+    <string name="phone_chats_create_failed">Не удалось создать чат. Существующие чаты не изменились.</string>
+</resources>

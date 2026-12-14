@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">محادثات الهاتف</string>
+    <string name="phone_chats_open">قائمة المحادثات</string>
+    <string name="phone_chats_more">المزيد من الميزات</string>
+    <string name="phone_chats_reload">تحديث المحادثات</string>
+    <string name="phone_chats_count">%1$d محادثة</string>
+    <string name="phone_chats_loading">جارٍ تحميل المحادثات…</string>
+    <string name="phone_chats_empty">لا توجد محادثات بعد. اضغط على زر المحادثة الجديدة أعلاه للبدء.</string>
+    <string name="phone_chats_load_failed">تعذّر تحميل المحادثات. اضغط لإعادة المحاولة.</string>
+    <string name="phone_chats_create_failed">تعذّر إنشاء محادثة. لم تتغير محادثاتك الحالية.</string>
+</resources>

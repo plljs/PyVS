@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">重新生成</string>
+    <string name="chat_regenerate_failed">無法重新生成，請稍後重試</string>
+    <string name="chat_regenerate_reattach">請補充缺失的附件或截圖，再傳送已恢復的訊息</string>
+    <string name="chat_regenerate_not_sent">訊息已準備好，請檢查執行條件後重新傳送</string>
+    <string name="chat_action_failed">操作失敗：%1$s</string>
+    <string name="message_select_all">全選</string>
+    <string name="message_copy_selection">複製選取內容</string>
+    <string name="message_selection_close">關閉文字選取</string>
+    <string name="message_selection_hint">拖曳選取控點調整範圍，長文字可上下捲動。</string>
+</resources>

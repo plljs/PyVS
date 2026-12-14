@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">Unable to complete this action. Please try again.</string>
+    <string name="login_connection_options">Connection options</string>
+    <string name="security_disable_totp_hint">To turn off two-step verification, enter the current six-digit code from your authenticator.</string>
+    <string name="settings_group_models">Models and computer</string>
+    <string name="settings_group_devices">Devices and automation</string>
+    <string name="settings_group_voice">Voice and wake-up</string>
+    <string name="settings_group_appearance">Appearance and notifications</string>
+    <string name="settings_group_data">Conversations and data</string>
+    <string name="settings_group_privacy">Privacy and permissions</string>
+    <string name="settings_group_system">System and maintenance</string>
+    <string name="models_api_setup">API configuration</string>
+    <string name="models_official_login">Official account login</string>
+    <string name="models_connection_method">Model connection</string>
+    <string name="models_api_method_note">Configure a provider and API key. Supports importing computer API settings.</string>
+    <string name="models_official_local_note">Sign in with the provider account on this phone. Desktop account login and credential sync are currently unavailable.</string>
+    <string name="models_api_sync">Computer API settings</string>
+    <string name="models_api_sync_note">Refresh computer API settings, then import them to this phone when needed. Official account credentials are excluded.</string>
+    <string name="wake_group_activation">Activation</string>
+    <string name="wake_enable">Voice wake-up</string>
+    <string name="wake_local_privacy">Wake-word detection runs on this device. Microphone access is required; spoken commands use your configured speech service.</string>
+    <string name="wake_phrase_title">Wake phrase</string>
+    <string name="wake_phrase_hint">Use 2–12 Chinese characters. A phrase of 4–6 characters is recommended to reduce accidental activation. Save to apply it immediately.</string>
+    <string name="wake_phrase_invalid">This phrase is not supported by the bundled model. Please choose another Chinese phrase.</string>
+    <string name="wake_group_display">Floating status</string>
+    <string name="wake_show_waiting">Show waiting bubble</string>
+    <string name="wake_show_waiting_note">When off, hide only the idle indicator. Recording, task and error indicators still appear.</string>
+    <string name="wake_paused">Paused while screen is off</string>
+    <string name="wake_group_power">Battery saving</string>
+    <string name="wake_pause_screen_off">Pause when screen is off</string>
+    <string name="wake_pause_screen_off_note">Releases the microphone and stops listening while the screen is off, and resumes when it turns on. Saves the most battery, but voice wake does not work with the screen off.</string>
+    <string name="wake_group_speed">Wake speed</string>
+    <string name="wake_speed_fast">Fast (100 ms)</string>
+    <string name="wake_speed_medium">Medium (200 ms)</string>
+    <string name="wake_speed_slow">Slow (300 ms)</string>
+    <string name="wake_speed_note">The microphone is processed in chunks of this length. Fast responds soonest but wakes the CPU most often; slow uses the least battery and may react up to 0.2 s later.</string>
+</resources>

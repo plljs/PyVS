@@ -1,0 +1,40 @@
+{
+  "en": {
+    "cli.computer.notFound": "not found",
+    "cli.computer.busy": "busy (controller in use)",
+    "cli.copy.stdinUnavailable": "clipboard process stdin unavailable",
+    "cli.copy.processFailed": "clipboard process failed",
+    "cli.theme.hint": "Use `/theme <name>` to change theme.",
+    "cli.passes.note": "values are the current cached referral state; unavailable means no account snapshot was provided",
+    "cli.pluginTools.nameTooLong": "exposed plugin tool name exceeds 128 bytes: {name}",
+    "cli.pluginTools.permissionDenied": "plugin tool permission denied: {tool_name}",
+    "cli.keybindings.noConfigHome": "keybindings requires a TS config home path; set POEM_CONFIG_DIR / CLAUDE_CONFIG_DIR or load user settings so Rust can create keybindings.json without guessing a real home directory",
+    "cli.memory.descProject": "Saved in ./POEMAI.md",
+    "cli.memory.descLocal": "local memory",
+    "cli.memory.descRule": "project rule memory",
+    "cli.memory.descUser": "Saved in ~/.poem/POEMAI.md",
+    "cli.memory.descDynamic": "dynamically loaded",
+    "cli.ide.openHint": "Use /ide open <port> to choose an IDE.",
+    "cli.remoteEnv.noneAvailable": "No remote environments available.",
+    "cli.agents.notFound": "agent not found: {agent_id}"
+  },
+  "zh": {
+    "cli.computer.notFound": "未找到",
+    "cli.computer.busy": "忙碌（控制器使用中）",
+    "cli.copy.stdinUnavailable": "剪贴板进程的标准输入不可用",
+    "cli.copy.processFailed": "剪贴板进程失败",
+    "cli.theme.hint": "使用 `/theme <name>` 切换主题。",
+    "cli.passes.note": "数值为当前缓存的推荐状态；unavailable 表示未提供账户快照",
+    "cli.pluginTools.nameTooLong": "暴露的插件工具名称超过 128 字节：{name}",
+    "cli.pluginTools.permissionDenied": "插件工具权限被拒绝：{tool_name}",
+    "cli.keybindings.noConfigHome": "键绑定需要 TS 配置主目录路径；请设置 POEM_CONFIG_DIR / CLAUDE_CONFIG_DIR 或加载用户设置，以便 Rust 无需猜测真实主目录即可创建 keybindings.json",
+    "cli.memory.descProject": "保存在 ./POEMAI.md",
+    "cli.memory.descLocal": "本地内存",
+    "cli.memory.descRule": "项目规则内存",
+    "cli.memory.descUser": "保存在 ~/.poem/POEMAI.md",
+    "cli.memory.descDynamic": "动态加载",
+    "cli.ide.openHint": "使用 /ide open <port> 选择 IDE。",
+    "cli.remoteEnv.noneAvailable": "没有可用的远程环境。",
+    "cli.agents.notFound": "未找到代理：{agent_id}"
+  }
+}

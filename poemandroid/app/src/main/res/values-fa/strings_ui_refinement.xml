@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">انجام عملیات ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="login_connection_options">گزینه‌های اتصال</string>
+    <string name="security_disable_totp_hint">برای خاموش کردن تأیید دومرحله‌ای، کد شش‌رقمی فعلی برنامه احراز هویت را وارد کنید.</string>
+    <string name="settings_group_models">مدل‌ها و رایانه</string>
+    <string name="settings_group_devices">دستگاه‌ها و خودکارسازی</string>
+    <string name="settings_group_voice">صدا و بیدارباش</string>
+    <string name="settings_group_appearance">ظاهر و اعلان‌ها</string>
+    <string name="settings_group_data">گفتگوها و داده‌ها</string>
+    <string name="settings_group_privacy">حریم خصوصی و مجوزها</string>
+    <string name="settings_group_system">سیستم و نگهداری</string>
+    <string name="models_api_setup">پیکربندی API</string>
+    <string name="models_official_login">ورود با حساب رسمی</string>
+    <string name="models_connection_method">اتصال مدل</string>
+    <string name="models_api_method_note">ارائه‌دهنده و کلید API را تنظیم کنید. وارد کردن تنظیمات API رایانه پشتیبانی می‌شود.</string>
+    <string name="models_official_local_note">ورود با حساب رسمی فقط در این تلفن استفاده می‌شود. ورود در رایانه و همگام‌سازی این اطلاعات ورود فعلاً پشتیبانی نمی‌شود.</string>
+    <string name="models_api_sync">API رایانه</string>
+    <string name="models_api_sync_note">تنظیمات API رایانه را تازه‌سازی و در صورت نیاز به تلفن وارد کنید. اطلاعات ورود حساب رسمی همگام نمی‌شود.</string>
+    <string name="wake_group_activation">فعال‌سازی</string>
+    <string name="wake_enable">بیدارباش صوتی</string>
+    <string name="wake_local_privacy">عبارت بیدارباش در دستگاه شناسایی می‌شود. مجوز میکروفون لازم است؛ فرمان‌ها از سرویس گفتار تنظیم‌شده استفاده می‌کنند.</string>
+    <string name="wake_phrase_title">عبارت بیدارباش</string>
+    <string name="wake_phrase_hint">از ۲ تا ۱۲ نویسه چینی استفاده کنید. برای کاهش فعال‌سازی ناخواسته، ۴ تا ۶ نویسه پیشنهاد می‌شود. پس از ذخیره اعمال می‌شود.</string>
+    <string name="wake_phrase_invalid">مدل داخلی از این عبارت پشتیبانی نمی‌کند. عبارت چینی دیگری انتخاب کنید.</string>
+    <string name="wake_group_display">وضعیت شناور</string>
+    <string name="wake_show_waiting">نمایش همیشگی حباب انتظار</string>
+    <string name="wake_show_waiting_note">با خاموش کردن، فقط نشانگر انتظار پنهان می‌شود. ضبط، وظایف و خطاها همچنان نمایش داده می‌شوند.</string>
+    <string name="wake_paused">هنگام خاموش بودن صفحه متوقف است</string>
+    <string name="wake_group_power">صرفه‌جویی در باتری</string>
+    <string name="wake_pause_screen_off">مکث هنگام خاموش شدن صفحه</string>
+    <string name="wake_pause_screen_off_note">با خاموش شدن صفحه میکروفون را آزاد و شنیدن را متوقف می‌کند و با روشن شدن ادامه می‌دهد. بیشترین صرفه‌جویی را دارد، اما بیدارباش صوتی با صفحهٔ خاموش کار نمی‌کند.</string>
+    <string name="wake_group_speed">سرعت بیدارباش</string>
+    <string name="wake_speed_fast">سریع (۱۰۰ میلی‌ثانیه)</string>
+    <string name="wake_speed_medium">متوسط (۲۰۰ میلی‌ثانیه)</string>
+    <string name="wake_speed_slow">آهسته (۳۰۰ میلی‌ثانیه)</string>
+    <string name="wake_speed_note">صدای میکروفون در قطعه‌هایی به این طول پردازش می‌شود. سریع زودتر پاسخ می‌دهد اما پردازنده را بیشتر بیدار می‌کند؛ آهسته کمترین باتری را مصرف می‌کند و ممکن است تا ۰٫۲ ثانیه دیرتر پاسخ دهد.</string>
+</resources>

@@ -1,0 +1,14 @@
+[
+  {"platform":"windows","version":"0.9.0","channel":"stable","arch":"x64",
+   "url":"https://github.com/jensenli-cn/PoemInstall/releases/download/1.0/PoemAI-Setup.exe",
+   "sha256":"16953827b47b04c371e1b2c4259010ac274b06705e67e0d8f5230265fad623cc",
+   "published":true,"autoUpdate":false},
+  {"platform":"android","version":"0.1.43","versionCode":44,"channel":"stable","arch":"universal",
+   "url":"https://github.com/jensenli-cn/PoemInstall/releases/download/1.0/app-universal-release.apk",
+   "sha256":"03536d71e272fa976f18b2950dd8d3b592fcdcc27e50005ff4a92bd663ecccf1",
+   "published":true,"autoUpdate":true},
+  {"platform":"android","version":"0.1.43","versionCode":44,"channel":"stable","arch":"arm64",
+   "url":"https://github.com/jensenli-cn/PoemInstall/releases/download/1.0/app-arm64-v8a-release.apk",
+   "sha256":"4ed8a7d0694e721bb25b07d1ca0a5b78c3277354da2dc653a513b03654e8c17d",
+   "published":true,"autoUpdate":true}
+]

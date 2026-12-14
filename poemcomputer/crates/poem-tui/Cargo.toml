@@ -1,0 +1,31 @@
+[package]
+name = "poem-tui"
+version = "1.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+poem-i18n = { path = "../poem-i18n" }
+poem-protocol = { path = "../poem-protocol" }
+poem-session = { path = "../poem-session" }
+poem-utils = { path = "../poem-utils" }
+poem-vim = { path = "../poem-vim" }
+poem-highlight = { path = "../poem-highlight" }
+chrono = { version = "0.4", features = ["clock"] }
+crossterm = "0.28"
+unicode-width = "0.2"
+unicode-segmentation = "1.11"
+unicode-normalization = "0.1"
+pulldown-cmark = { version = "0.12", default-features = false }
+ratatui = "0.28"
+arboard = "3.6"
+tokio = { version = "1", features = ["full"] }
+crossbeam-channel = "0.5"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+poem-testkit = { path = "../poem-testkit" }

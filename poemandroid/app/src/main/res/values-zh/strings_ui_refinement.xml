@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">操作未完成，请稍后重试。</string>
+    <string name="login_connection_options">连接选项</string>
+    <string name="security_disable_totp_hint">如需关闭二次验证，请填写身份验证器当前显示的六位验证码，再点击关闭。</string>
+    <string name="settings_group_models">模型与电脑</string>
+    <string name="settings_group_devices">设备与自动化</string>
+    <string name="settings_group_voice">语音与唤醒</string>
+    <string name="settings_group_appearance">外观与通知</string>
+    <string name="settings_group_data">对话与数据</string>
+    <string name="settings_group_privacy">隐私与权限</string>
+    <string name="settings_group_system">系统与维护</string>
+    <string name="models_api_setup">API 配置</string>
+    <string name="models_official_login">官方账号登录</string>
+    <string name="models_connection_method">模型接入方式</string>
+    <string name="models_api_method_note">配置服务商和 API Key，支持从电脑导入 API 设置。</string>
+    <string name="models_official_local_note">使用服务商官方账号登录，仅用于本机。电脑端暂不支持官方账号登录，不同步此类凭据。</string>
+    <string name="models_api_sync">电脑 API 配置</string>
+    <string name="models_api_sync_note">刷新电脑 API 配置，按需导入到手机；官方账号登录凭据不参与同步。</string>
+    <string name="wake_group_activation">唤醒开关</string>
+    <string name="wake_enable">启用语音唤醒</string>
+    <string name="wake_local_privacy">唤醒词在本机识别，需要麦克风权限；唤醒后的指令使用已配置的语音识别服务。</string>
+    <string name="wake_phrase_title">唤醒词</string>
+    <string name="wake_phrase_hint">支持 2–12 个汉字，建议使用 4–6 个字以减少误唤醒。保存后立即应用。</string>
+    <string name="wake_phrase_invalid">当前模型无法识别该唤醒词，请使用其他中文词语。</string>
+    <string name="wake_group_display">悬浮状态显示</string>
+    <string name="wake_show_waiting">始终显示等待悬浮球</string>
+    <string name="wake_show_waiting_note">关闭后仅隐藏等待唤醒状态；录音、任务执行和异常状态仍会显示。</string>
+    <string name="wake_paused">熄屏中，唤醒已暂停</string>
+    <string name="wake_group_power">省电</string>
+    <string name="wake_pause_screen_off">熄屏时暂停唤醒</string>
+    <string name="wake_pause_screen_off_note">熄屏后释放麦克风并停止监听，亮屏后自动恢复。最省电，但熄屏时无法语音唤醒。</string>
+    <string name="wake_group_speed">唤醒速度</string>
+    <string name="wake_speed_fast">快（100 毫秒）</string>
+    <string name="wake_speed_medium">中（200 毫秒）</string>
+    <string name="wake_speed_slow">慢（300 毫秒）</string>
+    <string name="wake_speed_note">麦克风音频按此时长分段处理。快：响应最及时，但 CPU 唤醒最频繁；慢：最省电，唤醒可能最多延迟约 0.2 秒。</string>
+</resources>

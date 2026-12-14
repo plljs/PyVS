@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_adaptive">Leer primero los elementos, imágenes si hacen falta</string>
+    <string name="dev_adaptive_sub">No envía imágenes cuando basta con el árbol de la interfaz; añade una cuando no basta</string>
+    <string name="dev_inline">Devolver los cambios de pantalla tras cada acción</string>
+    <string name="dev_inline_sub">Echa un vistazo a la pantalla después de cada acción y se ahorra una lectura aparte</string>
+    <string name="dev_batch">Hacer varios pasos seguidos cuando está seguro</string>
+    <string name="dev_batch_sub">Hace de una vez los pasos seguros sin parar a consultar al modelo</string>
+    <string name="dev_deep_links">Abrir directamente la página de destino</string>
+    <string name="dev_deep_links_sub">Usa enlaces para ir directo a páginas dentro de las apps en vez de ir tocando paso a paso</string>
+    <string name="dev_light">Los pasos fáciles van al modelo ligero</string>
+    <string name="dev_light_sub">El modelo ligero, más rápido, hace los pasos fáciles; el principal se queda con los difíciles</string>
+    <string name="dev_replay">Repetir lo que funcionó la última vez</string>
+    <string name="dev_replay_sub">Reproduce rutas guardadas de cosas que ya hizo; si no coinciden, vuelve a dárselo al modelo</string>
+    <string name="dev_parallel">Ejecutar chats en paralelo</string>
+    <string name="dev_parallel_sub">Las tareas de chats distintos tienen cada una su pantalla virtual y se ejecutan a la vez</string>
+    <string name="dev_compaction">Resúmenes estructurados en tareas largas</string>
+    <string name="dev_compaction_sub">Cuando hay que comprimir muchos pasos, anota objetivo, hechos, progreso y siguiente paso</string>
+    <string name="dev_group">Cómo trabaja Poem</string>
+    <string name="dev_autonomy">Modo autónomo</string>
+    <string name="dev_autonomy_sub">Activado, Poem no pregunta ni siquiera antes de pagar y simplemente termina; desactivado, pregunta solo antes de pagar</string>
+    <string name="dev_note">Estos interruptores afectan a cómo y a qué velocidad trabaja Poem. Normalmente es mejor dejarlos como vienen.</string>
+    <string name="dev_grounding">Localización visual verificada</string>
+    <string name="dev_grounding_sub">Actívalo cuando el modelo de visión %1$s se haya probado y localice las cosas con precisión; desactivado, las posiciones que marca necesitan otra comprobación antes de que Poem toque.</string>
+    <string name="dev_speed">Velocidad</string>
+    <string name="dev_experiments">Experimentos</string>
+    <string name="dev_run_log">Registros de ejecución</string>
+    <string name="dev_screen_tables">Compactar elementos de pantallas nuevas</string>
+    <string name="dev_screen_tables_sub">Al leer una pantalla por primera vez, envía los campos repetidos como columnas. Conserva las referencias y el árbol completo.</string>
+    <string name="dev_device_files">Importar archivos del dispositivo</string>
+    <string name="dev_device_files_sub">Permite que Poem copie archivos del almacenamiento compartido del dispositivo al espacio de trabajo. Los cambios se aplican a las tareas nuevas.</string>
+    <string name="dev_group_capsule">Cápsula</string>
+    <string name="dev_fullscreen_fallback">Comprobar de nuevo la pantalla completa</string>
+    <string name="dev_fullscreen_fallback_sub">Normalmente se detecta la pantalla completa por los cambios de ventana. Esta opción también la comprueba periódicamente por si una app entra en ella sin avisar. Desactivarla ahorra algo de batería, pero puede omitir algunas apps.</string>
+    <string name="dev_fullscreen_fallback_interval">Intervalo de comprobación</string>
+    <string name="dev_fullscreen_fallback_interval_sub">Un intervalo mayor ahorra batería, pero tarda más en detectar la pantalla completa. Predeterminado: 3 segundos.</string>
+    <string name="dev_fullscreen_fallback_value">%1$d s</string>
+    <string name="dev_fullscreen_fallback_range">Segundos (1–60)</string>
+</resources>

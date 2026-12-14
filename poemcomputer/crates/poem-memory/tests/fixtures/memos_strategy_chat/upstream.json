@@ -1,0 +1,360 @@
+{
+  "upstream_sha256": "08c19f8ee022af551dd0325a0e7d7bcd50478c446c0cb32204f55deef76bf43f",
+  "cases": [
+    {
+      "config": {
+        "chunk_type": "content_length",
+        "chunk_length": 5
+      },
+      "scenes": [
+        [
+          {
+            "role": "user",
+            "content": "中😀"
+          },
+          {
+            "role": "user",
+            "content": "ab"
+          },
+          {
+            "role": "user",
+            "content": "cd"
+          },
+          {
+            "role": "user",
+            "content": "oversizedmessage"
+          },
+          {
+            "role": "user",
+            "content": "x"
+          }
+        ]
+      ],
+      "groups": [
+        [
+          {
+            "role": "user",
+            "content": "中😀"
+          },
+          {
+            "role": "user",
+            "content": "ab"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "ab"
+          },
+          {
+            "role": "user",
+            "content": "cd"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "cd"
+          },
+          {
+            "role": "user",
+            "content": "oversizedmessage"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "oversizedmessage"
+          },
+          {
+            "role": "user",
+            "content": "x"
+          }
+        ]
+      ]
+    },
+    {
+      "config": {
+        "chunk_type": "content_length",
+        "chunk_length": 0
+      },
+      "scenes": [
+        [],
+        [
+          {
+            "role": "system",
+            "content": "a"
+          },
+          {
+            "role": "user",
+            "content": "b"
+          },
+          {
+            "role": "assistant",
+            "content": "c"
+          }
+        ]
+      ],
+      "groups": [
+        [
+          {
+            "role": "system",
+            "content": "a"
+          }
+        ],
+        [
+          {
+            "role": "system",
+            "content": "a"
+          },
+          {
+            "role": "user",
+            "content": "b"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "b"
+          },
+          {
+            "role": "assistant",
+            "content": "c"
+          }
+        ]
+      ]
+    },
+    {
+      "config": {
+        "chunk_type": "default",
+        "chunk_session": 4,
+        "chunk_overlap": 2
+      },
+      "scenes": [
+        [
+          {
+            "role": "user",
+            "content": "0"
+          },
+          {
+            "role": "user",
+            "content": "1"
+          },
+          {
+            "role": "user",
+            "content": "2"
+          },
+          {
+            "role": "user",
+            "content": "3"
+          },
+          {
+            "role": "user",
+            "content": "4"
+          },
+          {
+            "role": "user",
+            "content": "5"
+          },
+          {
+            "role": "user",
+            "content": "6"
+          },
+          {
+            "role": "user",
+            "content": "7"
+          },
+          {
+            "role": "user",
+            "content": "8"
+          },
+          {
+            "role": "user",
+            "content": "9"
+          },
+          {
+            "role": "user",
+            "content": "10"
+          }
+        ],
+        [],
+        [
+          {
+            "role": "assistant",
+            "content": "one"
+          }
+        ]
+      ],
+      "groups": [
+        [
+          {
+            "role": "user",
+            "content": "0"
+          },
+          {
+            "role": "user",
+            "content": "1"
+          },
+          {
+            "role": "user",
+            "content": "2"
+          },
+          {
+            "role": "user",
+            "content": "3"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "2"
+          },
+          {
+            "role": "user",
+            "content": "3"
+          },
+          {
+            "role": "user",
+            "content": "4"
+          },
+          {
+            "role": "user",
+            "content": "5"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "4"
+          },
+          {
+            "role": "user",
+            "content": "5"
+          },
+          {
+            "role": "user",
+            "content": "6"
+          },
+          {
+            "role": "user",
+            "content": "7"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "6"
+          },
+          {
+            "role": "user",
+            "content": "7"
+          },
+          {
+            "role": "user",
+            "content": "8"
+          },
+          {
+            "role": "user",
+            "content": "9"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "8"
+          },
+          {
+            "role": "user",
+            "content": "9"
+          },
+          {
+            "role": "user",
+            "content": "10"
+          }
+        ],
+        [],
+        [
+          {
+            "role": "assistant",
+            "content": "one"
+          }
+        ]
+      ]
+    },
+    {
+      "config": {
+        "chunk_type": "another",
+        "chunk_session": 3,
+        "chunk_overlap": 0
+      },
+      "scenes": [
+        [
+          {
+            "role": "user",
+            "content": "0"
+          },
+          {
+            "role": "user",
+            "content": "1"
+          },
+          {
+            "role": "user",
+            "content": "2"
+          },
+          {
+            "role": "user",
+            "content": "3"
+          },
+          {
+            "role": "user",
+            "content": "4"
+          },
+          {
+            "role": "user",
+            "content": "5"
+          },
+          {
+            "role": "user",
+            "content": "6"
+          }
+        ]
+      ],
+      "groups": [
+        [
+          {
+            "role": "user",
+            "content": "0"
+          },
+          {
+            "role": "user",
+            "content": "1"
+          },
+          {
+            "role": "user",
+            "content": "2"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "3"
+          },
+          {
+            "role": "user",
+            "content": "4"
+          },
+          {
+            "role": "user",
+            "content": "5"
+          }
+        ],
+        [
+          {
+            "role": "user",
+            "content": "6"
+          }
+        ]
+      ]
+    }
+  ]
+}

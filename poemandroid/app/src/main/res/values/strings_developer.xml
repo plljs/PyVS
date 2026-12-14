@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_adaptive">Read elements first, images when needed</string>
+    <string name="dev_adaptive_sub">Skips sending images when the UI tree is enough; adds one when it isn’t</string>
+    <string name="dev_inline">Return screen changes after actions</string>
+    <string name="dev_inline_sub">Glances at the screen after each action, saving a separate read</string>
+    <string name="dev_batch">Do several steps when sure</string>
+    <string name="dev_batch_sub">Does certain steps in one go without stopping to ask the model</string>
+    <string name="dev_deep_links">Open the target page directly</string>
+    <string name="dev_deep_links_sub">Uses links to jump straight to pages inside apps instead of tapping through</string>
+    <string name="dev_light">Easy steps go to the light model</string>
+    <string name="dev_light_sub">The faster light model does easy steps; the main model keeps the hard ones</string>
+    <string name="dev_replay">Repeat what worked last time</string>
+    <string name="dev_replay_sub">Replays saved routes for things done before; hands back to the model if they don’t match</string>
+    <string name="dev_parallel">Run chats in parallel</string>
+    <string name="dev_parallel_sub">Tasks from different chats each get a virtual screen and run together</string>
+    <string name="dev_compaction">Structured summaries for long tasks</string>
+    <string name="dev_compaction_sub">When many steps need compressing, notes goal, facts, progress and next step</string>
+    <string name="dev_group">How Poem works</string>
+    <string name="dev_autonomy">Autonomous mode</string>
+    <string name="dev_autonomy_sub">When on, Poem doesn’t ask even before paying and just finishes; when off, it asks only before paying</string>
+    <string name="dev_note">These switches affect how and how fast Poem works. Usually leave them at the defaults.</string>
+    <string name="dev_grounding">Vision grounding verified</string>
+    <string name="dev_grounding_sub">Turn on once vision model %1$s has been tested to locate things accurately; when off, the positions it marks need other evidence before Poem taps them.</string>
+    <string name="dev_speed">Speed</string>
+    <string name="dev_experiments">Experiments</string>
+    <string name="dev_run_log">Run records</string>
+    <string name="dev_screen_tables">Compact new screen elements</string>
+    <string name="dev_screen_tables_sub">Send repeated fields as table columns the first time a screen is read. Element refs and the full tree are kept.</string>
+    <string name="dev_device_files">Import device files</string>
+    <string name="dev_device_files_sub">Let Poem copy files from shared device storage into the workspace. Changes apply to new tasks.</string>
+    <string name="dev_group_capsule">Capsule</string>
+    <string name="dev_fullscreen_fallback">Fullscreen re-check</string>
+    <string name="dev_fullscreen_fallback_sub">Fullscreen is normally detected from window changes. This also re-checks on a timer in case an app goes fullscreen without one. Turning it off saves a little battery but may miss some apps.</string>
+    <string name="dev_fullscreen_fallback_interval">Re-check interval</string>
+    <string name="dev_fullscreen_fallback_interval_sub">A longer interval saves more battery but notices fullscreen later. Default 3 seconds.</string>
+    <string name="dev_fullscreen_fallback_value">%1$d s</string>
+    <string name="dev_fullscreen_fallback_range">Seconds (1–60)</string>
+</resources>

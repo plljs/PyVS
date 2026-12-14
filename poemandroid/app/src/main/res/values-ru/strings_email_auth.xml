@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">Код подтверждения из письма</string>
+    <string name="email_auth_old_code">Код подтверждения для текущей почты</string>
+    <string name="email_auth_send">Отправить код подтверждения</string>
+    <string name="email_auth_sending">Отправка…</string>
+    <string name="email_auth_resend">Повторная отправка через %1$d с</string>
+    <string name="email_auth_forgot">Забыли пароль?</string>
+    <string name="email_auth_reset">Сбросить пароль</string>
+    <string name="email_auth_reset_hint">Используйте подтверждённую почту, чтобы сбросить пароль. Ваши беседы и настройки сохранятся. Пароль должен содержать от 8 до 64 символов, включая буквы и цифры.</string>
+    <string name="email_auth_reset_done">Пароль сброшен. Войдите с новым паролем.</string>
+    <string name="email_auth_bind">Подтвердить и привязать почту</string>
+    <string name="email_auth_verified">Подтверждено</string>
+    <string name="email_auth_unverified">Подтвердите почту, прежде чем менять настройки безопасности.</string>
+    <string name="email_auth_hint">Проверьте папки «Входящие» и «Спам». Никому не сообщайте код.</string>
+    <string name="email_auth_password_rules">Используйте от 8 до 64 символов, включая буквы и цифры, без пробелов.</string>
+    <string name="email_auth_sent">Если адрес подходит, придёт код. Проверьте папки «Входящие» и «Спам».</string>
+    <string name="email_auth_expired">Срок действия кода истёк. Запросите новый.</string>
+    <string name="email_auth_invalid_email">Введите действительный адрес электронной почты.</string>
+    <string name="email_auth_invalid_code">Код из письма неверен или устарел. Запросите новый.</string>
+    <string name="email_auth_email_taken">Эта почта привязана к другому аккаунту. Используйте другой адрес.</string>
+    <string name="email_auth_unavailable">Почтовая служба не настроена. Обратитесь к администратору.</string>
+    <string name="email_auth_send_failed">Не удалось отправить код. Повторите попытку позже.</string>
+    <string name="email_auth_rate_limited">Слишком много запросов кода. Повторите попытку позже.</string>
+</resources>

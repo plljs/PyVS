@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">컴퓨터 채팅</string>
+    <string name="computer_chats_online">온라인</string>
+    <string name="computer_chats_refreshing">새로 고치는 중…</string>
+    <string name="computer_chats_loaded_count">채팅 %1$d개 불러옴</string>
+</resources>

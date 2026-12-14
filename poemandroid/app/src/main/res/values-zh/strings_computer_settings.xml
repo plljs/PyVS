@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">电脑设置</string>
+    <string name="cs_entry_sub">电脑上的工作目录、权限模式、MCP 和插件</string>
+    <string name="cs_lead">这些设置在电脑上生效,在这里修改会立即应用到电脑。</string>
+    <string name="cs_loading">正在从电脑读取…</string>
+    <string name="cs_offline">连不上电脑。请在电脑上打开 Poem 并登录。</string>
+    <string name="cs_retry">重试</string>
+    <string name="cs_group_basic">基本信息</string>
+    <string name="cs_workdir">工作目录</string>
+    <string name="cs_workdir_sub">最近打开的电脑对话</string>
+    <string name="cs_model">模型</string>
+    <string name="cs_memory">记忆模式</string>
+    <string name="cs_group_perm">权限模式</string>
+    <string name="cs_perm_full">完全访问</string>
+    <string name="cs_perm_full_sub">工具直接执行,不再询问</string>
+    <string name="cs_perm_ask">外部操作需确认</string>
+    <string name="cs_perm_ask_sub">碰到工作区以外的内容先询问</string>
+    <string name="cs_perm_risk">仅高风险需确认</string>
+    <string name="cs_perm_risk_sub">只在高风险操作时询问</string>
+    <string name="cs_perm_unset">电脑默认</string>
+    <string name="cs_group_mcp">MCP 服务</string>
+    <string name="cs_mcp_none">电脑上还没有配置 MCP 服务。</string>
+    <string name="cs_group_plugins">插件</string>
+    <string name="cs_plugins_none">电脑上没有插件。</string>
+    <string name="cs_on">已开启</string>
+    <string name="cs_off">已关闭</string>
+    <string name="cs_workdir_title">工作目录</string>
+    <string name="cs_workdir_hint">电脑上的绝对路径</string>
+    <string name="cs_save">保存</string>
+    <string name="cs_cancel">取消</string>
+    <string name="cs_pick_chat">请先打开一个电脑对话</string>
+    <string name="cs_done">已在电脑上生效</string>
+    <string name="cs_failed">失败:%1$s</string>
+</resources>

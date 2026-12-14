@@ -1,0 +1,14 @@
+{
+  "happy-link/build/test-results/test": {
+    "tests": 127,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "app/build/test-results/testDebugUnitTest": {
+    "tests": 815,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

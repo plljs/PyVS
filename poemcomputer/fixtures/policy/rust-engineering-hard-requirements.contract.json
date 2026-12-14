@@ -1,0 +1,67 @@
+{
+  "contract": "rust_engineering_hard_requirements",
+  "source_plan": "D:/Desktop/PoemAI/poemcli/plan/Rust全量复刻总计划书.md",
+  "plan_sections": ["1.4", "1.5"],
+  "machine_audited_by": "cargo run -p xtask -- audit",
+  "rules": [
+    {
+      "id": "rust_internal_identifier_forbidden_claude",
+      "severity": "error",
+      "scope": "Rust code tokens after removing comments, string literals, byte strings, raw strings and char literals",
+      "forbidden_pattern": "claude, any ASCII case",
+      "applies_to": [
+        "function names",
+        "method names",
+        "variable names",
+        "parameter names",
+        "field names",
+        "module names",
+        "trait names",
+        "enum variant names",
+        "struct names",
+        "enum names",
+        "type aliases"
+      ],
+      "allowed_contexts": [
+        "documentation text",
+        "user-visible compatibility text",
+        "legacy JSON field names inside serde rename attributes",
+        "legacy environment variable names inside string literals",
+        "historical model IDs inside string literals",
+        "legacy fixture content"
+      ]
+    },
+    {
+      "id": "rust_core_logic_forbidden_placeholder_macros",
+      "severity": "error",
+      "scope": "Rust code tokens after removing comments, string literals, byte strings, raw strings and char literals",
+      "forbidden_tokens": ["todo!", "unimplemented!"],
+      "allowed_contexts": [
+        "documentation examples",
+        "legacy fixture text",
+        "plain text compatibility explanation"
+      ]
+    },
+    {
+      "id": "rust_core_logic_forbidden_placeholder_panic",
+      "severity": "error",
+      "scope": "Rust source text",
+      "forbidden_patterns": [
+        "panic!(\"TODO...\")",
+        "panic!(\"todo...\")",
+        "panic!(\"unimplemented...\")",
+        "panic!(\"not implemented...\")",
+        "panic!(\"未实现...\")"
+      ],
+      "allowed_contexts": [
+        "tests that explicitly verify placeholder scanners",
+        "documentation examples"
+      ]
+    }
+  ],
+  "fail_closed": true,
+  "notes": [
+    "This contract intentionally does not ban historical strings. The Rust internal naming rule is token-based to avoid false positives from legacy compatibility fields.",
+    "A passing audit only proves these machine-checkable hard requirements. It does not prove final 1:1 migration by itself."
+  ]
+}

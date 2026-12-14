@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# poem — talk to Poem from inside the sandbox.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Poem authors
+#
+# Usage:
+#   poem progress <text>        show a progress line on the task card (at most once per second)
+#   poem share <path> [name]    save a file from /workspace to the phone's Download/Poem
+#   poem info                   Poem version, whether the network is on, the workspace path
+#   poem phone <op> [json]      call a phone tool on this task's virtual screen
+# Prints Poem's JSON reply. Exit code 0 when the reply says ok, 1 otherwise.
+import json
+import os
+import socket
+import sys
+
+USAGE = "usage: poem progress <text> | poem share <path> [name] | poem info | poem phone <op> [json-args]"
+
+
+def request(argv):
+    if len(argv) >= 3 and argv[1] == "progress":
+        return "progress", {"text": " ".join(argv[2:])}
+    if len(argv) in (3, 4) and argv[1] == "share":
+        params = {"path": os.path.abspath(argv[2])}
+        if len(argv) == 4:
+            params["name"] = argv[3]
+        return "share", params
+    if len(argv) == 2 and argv[1] == "info":
+        return "info", {}
+    if len(argv) in (3, 4) and argv[1] == "phone":
+        args = json.loads(argv[3]) if len(argv) == 4 else {}
+        if argv[2] == "run" and isinstance(args, list):
+            args = {"commands": args}
+        if not isinstance(args, dict):
+            raise ValueError("phone arguments must be a JSON object")
+        return "phone", {"tool": argv[2], "args": args}
+    return None, None
+
+
+def main(argv):
+    try:
+        method, params = request(argv)
+    except ValueError as e:
+        print("poem: %s" % e, file=sys.stderr)
+        return 1
+    if method is None:
+        print(USAGE, file=sys.stderr)
+        return 1
+    name = os.environ.get("POEM_BRIDGE")
+    token = os.environ.get("POEM_TOKEN")
+    if not name or not token:
+        print("poem: not running inside a Poem sandbox command", file=sys.stderr)
+        return 1
+    line = json.dumps({"token": token, "method": method, "params": params}, ensure_ascii=False) + "\n"
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.settimeout(610)
+            s.connect("\0" + name)
+            s.sendall(line.encode("utf-8"))
+            reply = b""
+            while not reply.endswith(b"\n"):
+                chunk = s.recv(65536)
+                if not chunk:
+                    break
+                reply += chunk
+    except OSError as e:
+        print("poem: cannot reach Poem: %s" % e, file=sys.stderr)
+        return 1
+    text = reply.decode("utf-8", "replace").strip()
+    print(text)
+    try:
+        return 0 if json.loads(text).get("ok") else 1
+    except ValueError:
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

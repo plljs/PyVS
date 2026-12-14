@@ -1,0 +1,183 @@
+{
+  "source": "original coerce_sources function executed with SourceMessage defaults adapter; valid inputs only",
+  "cases": [
+    {
+      "input": null,
+      "expected": null
+    },
+    {
+      "input": "  locator  ",
+      "expected": [
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "  locator  ",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        }
+      ]
+    },
+    {
+      "input": "[a, b]",
+      "expected": [
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "a",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "b",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        }
+      ]
+    },
+    {
+      "input": "[]",
+      "expected": []
+    },
+    {
+      "input": "[\"a\", \"b\"]",
+      "expected": [
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "\"a\"",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "\"b\"",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "role": "user",
+          "content": "tea"
+        },
+        {
+          "role": "tool",
+          "content": "result"
+        },
+        "{\"role\":\"assistant\",\"content\":\"answer\",\"page\":3}",
+        "plain",
+        7,
+        false,
+        null
+      ],
+      "expected": [
+        {
+          "type": "chat",
+          "role": "user",
+          "chat_time": null,
+          "message_id": null,
+          "content": "tea",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "doc",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": null,
+          "content": "result",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "chat",
+          "role": "assistant",
+          "chat_time": null,
+          "message_id": null,
+          "content": "answer",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null,
+          "page": 3
+        },
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "plain",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "7",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "False",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        },
+        {
+          "type": "doc",
+          "role": null,
+          "chat_time": null,
+          "message_id": null,
+          "content": "None",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        }
+      ]
+    },
+    {
+      "input": "{\"role\":\"user\",\"content\":\"tea\"}",
+      "expected": [
+        {
+          "type": "chat",
+          "role": "user",
+          "chat_time": null,
+          "message_id": null,
+          "content": "tea",
+          "doc_path": null,
+          "file_info": null,
+          "image_info": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">تولید دوباره</string>
+    <string name="chat_regenerate_failed">تولید دوباره ممکن نشد. لطفاً دوباره امتحان کنید.</string>
+    <string name="chat_regenerate_reattach">پیوست‌ها یا تصویر صفحهٔ ازدست‌رفته را دوباره اضافه کنید و سپس پیام بازیابی‌شده را ارسال کنید.</string>
+    <string name="chat_regenerate_not_sent">پیام آماده است. الزامات را بررسی کنید و دوباره ارسال کنید.</string>
+    <string name="chat_action_failed">عملیات ناموفق بود: %1$s</string>
+    <string name="message_select_all">انتخاب همه</string>
+    <string name="message_copy_selection">کپی انتخاب‌شده</string>
+    <string name="message_selection_close">بستن انتخاب متن</string>
+    <string name="message_selection_hint">دستگیره‌های انتخاب را بکشید تا متن را انتخاب کنید. پیام‌های طولانی قابل پیمایش‌اند.</string>
+</resources>

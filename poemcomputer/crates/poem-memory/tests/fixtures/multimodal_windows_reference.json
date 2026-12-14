@@ -1,0 +1,1389 @@
+{
+  "source_sha256": "f2f5db77e9787418b7d4f6ac9752204f77aefdba036cc377740e7f7402259b65",
+  "cases": [
+    {
+      "name": "empty",
+      "items": [],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [],
+      "calls": []
+    },
+    {
+      "name": "single_preserves",
+      "items": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ],
+            "file_ids": [
+              "f"
+            ],
+            "internal_info": {
+              "batch": "kept"
+            }
+          }
+        }
+      ],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": null,
+            "tags": [
+              "original"
+            ],
+            "key": "original",
+            "embedding": [
+              1.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ],
+            "background": null,
+            "confidence": null,
+            "type": null,
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": [
+              "f"
+            ],
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": {
+              "batch": "kept"
+            }
+          }
+        }
+      ],
+      "calls": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "name": "mixed_roles_files_scope",
+      "items": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ],
+            "file_ids": [
+              "f",
+              "f"
+            ],
+            "manager_user_id": "m",
+            "project_id": "p"
+          }
+        },
+        {
+          "memory": "b",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "assistant",
+                "content": "b"
+              }
+            ],
+            "file_ids": [
+              "g",
+              "f"
+            ],
+            "manager_user_id": "other",
+            "internal_info": {
+              "ingest_batch_id": "one"
+            }
+          }
+        }
+      ],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "ab",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "ab",
+            "embedding": [
+              2.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              },
+              {
+                "type": "chat",
+                "role": "assistant",
+                "content": "b"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": [
+              "f",
+              "g"
+            ],
+            "manager_user_id": "m",
+            "project_id": "p",
+            "internal_info": {
+              "ingest_batch_id": "one"
+            }
+          }
+        }
+      ],
+      "calls": [
+        [
+          "ab"
+        ]
+      ]
+    },
+    {
+      "name": "whole_item_overlap",
+      "items": [
+        {
+          "memory": "abc",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abc"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "de",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "de"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "f",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "f"
+              }
+            ]
+          }
+        }
+      ],
+      "maximum": 6,
+      "overlap": 3,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "abcde",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "abcde",
+            "embedding": [
+              5.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abc"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "de"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        },
+        {
+          "memory": "def",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "def",
+            "embedding": [
+              3.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "de"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "f"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "abcde",
+          "def"
+        ]
+      ]
+    },
+    {
+      "name": "negative_overlap",
+      "items": [
+        {
+          "memory": "ab",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "ab"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "cd",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "cd"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "ef",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "ef"
+              }
+            ]
+          }
+        }
+      ],
+      "maximum": 4,
+      "overlap": -1,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "ab",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "ab",
+            "embedding": [
+              2.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "ab"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        },
+        {
+          "memory": "cd",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "cd",
+            "embedding": [
+              2.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "cd"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        },
+        {
+          "memory": "ef",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "ef",
+            "embedding": [
+              2.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "ef"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "ab",
+          "cd",
+          "ef"
+        ]
+      ]
+    },
+    {
+      "name": "split_metadata",
+      "items": [
+        {
+          "memory": "abcdef",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              }
+            ],
+            "internal_info": {
+              "ingest_batch_id": "b1",
+              "retained": 1
+            },
+            "file_ids": [
+              "f"
+            ],
+            "manager_user_id": "m"
+          }
+        }
+      ],
+      "maximum": 3,
+      "chunks": [
+        "ab",
+        " ",
+        "cd",
+        "ef"
+      ],
+      "overlap": 200,
+      "expected": [
+        {
+          "memory": "ab",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "ab",
+            "embedding": [
+              2.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": {
+              "ingest_batch_id": "b1"
+            }
+          }
+        },
+        {
+          "memory": "abcd",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "abcd",
+            "embedding": [
+              4.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": {
+              "ingest_batch_id": "b1"
+            }
+          }
+        },
+        {
+          "memory": "abcdef",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "abcdef",
+            "embedding": [
+              6.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": {
+              "ingest_batch_id": "b1"
+            }
+          }
+        }
+      ],
+      "calls": [
+        [
+          "ab",
+          "abcd",
+          "abcdef"
+        ]
+      ]
+    },
+    {
+      "name": "chunk_failure_original",
+      "items": [
+        {
+          "memory": "abcdef",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              }
+            ]
+          }
+        }
+      ],
+      "maximum": 2,
+      "chunk_failure": true,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "abcdef",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": null,
+            "tags": [
+              "original"
+            ],
+            "key": "original",
+            "embedding": [
+              6.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "abcdef"
+              }
+            ],
+            "background": null,
+            "confidence": null,
+            "type": null,
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "abcdef"
+        ]
+      ]
+    },
+    {
+      "name": "blank_windows",
+      "items": [
+        {
+          "memory": " ",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": " "
+              }
+            ]
+          }
+        },
+        {
+          "memory": "",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": ""
+              }
+            ]
+          }
+        }
+      ],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [],
+      "calls": []
+    },
+    {
+      "name": "batch_fallback",
+      "items": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "b",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "b"
+              }
+            ]
+          }
+        }
+      ],
+      "embed_responses": [
+        {
+          "error": true
+        },
+        [
+          [
+            3.0,
+            4.0
+          ]
+        ]
+      ],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "ab",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "ab",
+            "embedding": [
+              3.0,
+              4.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "b"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "ab"
+        ],
+        [
+          "ab"
+        ]
+      ]
+    },
+    {
+      "name": "short_batch_partial_then_failure",
+      "items": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "b",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "b"
+              }
+            ]
+          }
+        }
+      ],
+      "maximum": 2,
+      "overlap": 0,
+      "embed_responses": [
+        [
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        {
+          "error": true
+        },
+        [
+          [
+            5.0,
+            6.0
+          ]
+        ]
+      ],
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "a",
+            "embedding": [
+              1.0,
+              2.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        },
+        {
+          "memory": "b",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "b",
+            "embedding": [
+              5.0,
+              6.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "b"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "extra_batch_falls_back",
+      "items": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ]
+          }
+        }
+      ],
+      "embed_responses": [
+        [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            9.0,
+            9.0
+          ]
+        ],
+        [
+          [
+            5.0,
+            6.0
+          ]
+        ]
+      ],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "a",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": null,
+            "tags": [
+              "original"
+            ],
+            "key": "original",
+            "embedding": [
+              5.0,
+              6.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "a"
+              }
+            ],
+            "background": null,
+            "confidence": null,
+            "type": null,
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "a"
+        ],
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "name": "unicode_key",
+      "items": [
+        {
+          "memory": "兰花。第二句",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "兰花。第二句"
+              }
+            ]
+          }
+        },
+        {
+          "memory": "\n问?",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "info": {
+              "origin": "first"
+            },
+            "memory_type": "UserMemory",
+            "key": "original",
+            "tags": [
+              "original"
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "\n问?"
+              }
+            ]
+          }
+        }
+      ],
+      "maximum": 1024,
+      "overlap": 200,
+      "chunks": [],
+      "expected": [
+        {
+          "memory": "兰花。第二句\n问?",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fast"
+            ],
+            "key": "兰花",
+            "embedding": [
+              9.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "兰花。第二句"
+              },
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "\n问?"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "first"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "internal_info": null
+          }
+        }
+      ],
+      "calls": [
+        [
+          "兰花。第二句\n问?"
+        ]
+      ]
+    }
+  ],
+  "expansions": [
+    {
+      "input": [
+        {
+          "role": "user",
+          "message_id": "id",
+          "content": [
+            {
+              "type": "text",
+              "text": "hi"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "https://x"
+              }
+            },
+            {
+              "type": "file",
+              "file": {
+                "file_data": "https://f"
+              }
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "input_audio"
+            },
+            true,
+            null
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://x"
+          }
+        },
+        {
+          "type": "file",
+          "file": {
+            "file_data": "https://f"
+          }
+        },
+        {
+          "role": "user",
+          "message_id": "id",
+          "content": "hi\n[input_audio]\nTrue\nNone"
+        }
+      ]
+    },
+    {
+      "input": [
+        "document",
+        7,
+        {
+          "role": "assistant",
+          "content": "plain"
+        },
+        {
+          "role": "user",
+          "content": []
+        }
+      ],
+      "expected": [
+        "document",
+        7,
+        {
+          "role": "assistant",
+          "content": "plain"
+        }
+      ]
+    }
+  ]
+}

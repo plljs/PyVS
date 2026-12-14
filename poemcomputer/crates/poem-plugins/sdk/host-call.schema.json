@@ -1,0 +1,1428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PoemHost.call method and parameter envelope",
+  "description": "Validates method identity and the call envelope only. Individual parameter/result schemas and native permission checks remain authoritative. No access is granted by validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "method"
+  ],
+  "properties": {
+    "method": {
+      "type": "string",
+      "enum": [
+        "agents.list",
+        "chat.append",
+        "chat.cancel",
+        "chat.cards.list",
+        "chat.cards.remove",
+        "chat.cards.upsert",
+        "chat.copy",
+        "chat.create",
+        "chat.delete",
+        "chat.exportMarkdown",
+        "chat.get",
+        "chat.list",
+        "chat.messages",
+        "chat.rename",
+        "chat.send",
+        "chat.update",
+        "commands.list",
+        "commands.register",
+        "commands.remove",
+        "documents.open",
+        "extensions.enable",
+        "extensions.install",
+        "extensions.list",
+        "extensions.remove",
+        "host.describe",
+        "mcp.connect",
+        "mcp.disconnect",
+        "mcp.enable",
+        "mcp.install",
+        "mcp.list",
+        "mcp.prompts.get",
+        "mcp.prompts.list",
+        "mcp.reconnect",
+        "mcp.remove",
+        "mcp.resources.list",
+        "mcp.resources.read",
+        "mcp.resources.templates",
+        "navigation.external",
+        "navigation.open",
+        "pages.create",
+        "pages.list",
+        "pages.open",
+        "pages.remove",
+        "pluginSettings.read",
+        "pluginSettings.write",
+        "settings.describe",
+        "settings.patch",
+        "settings.read",
+        "skills.enable",
+        "skills.install",
+        "skills.list",
+        "skills.load",
+        "skills.remove",
+        "storage.compareAndSet",
+        "storage.get",
+        "storage.migrations.commit",
+        "storage.migrations.preview",
+        "storage.migrations.recover",
+        "storage.migrations.releaseBackup",
+        "storage.migrations.restoreBackup",
+        "storage.migrations.snapshot",
+        "storage.migrations.status",
+        "storage.readVersioned",
+        "storage.remove",
+        "storage.set",
+        "tasks.cancel",
+        "tasks.status",
+        "tools.call",
+        "tools.describe",
+        "tools.list",
+        "ui.settings",
+        "workspace.actions.list",
+        "workspace.actions.register",
+        "workspace.actions.remove",
+        "workspace.actions.resolve",
+        "workspace.current",
+        "workspace.open",
+        "workspace.panels.create",
+        "workspace.panels.list",
+        "workspace.panels.open",
+        "workspace.panels.remove",
+        "workspace.panels.rename"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "description": "Method-specific parameters. This envelope schema does not validate their contents."
+    }
+  },
+  "$defs": {
+    "taskRequestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "not": {
+        "pattern": "[\\u0000-\\u001F\\u007F-\\u009F]"
+      },
+      "x-poem-maxUtf8Bytes": 160,
+      "description": "Native validation also rejects whitespace-only identifiers and enforces the UTF-8 byte limit."
+    },
+    "taskOriginalRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "commands.register",
+            "commands.list",
+            "commands.remove",
+            "chat.delete",
+            "documents.open",
+            "navigation.open",
+            "navigation.external",
+            "workspace.panels.create",
+            "workspace.panels.list",
+            "workspace.panels.open",
+            "workspace.panels.rename",
+            "workspace.panels.remove",
+            "workspace.actions.register",
+            "workspace.actions.list",
+            "workspace.actions.remove",
+            "workspace.actions.resolve",
+            "storage.migrations.status",
+            "storage.migrations.preview",
+            "storage.migrations.snapshot",
+            "storage.migrations.commit",
+            "storage.migrations.recover",
+            "storage.migrations.restoreBackup",
+            "storage.migrations.releaseBackup",
+            "storage.get",
+            "storage.readVersioned",
+            "storage.compareAndSet",
+            "storage.set",
+            "storage.remove",
+            "settings.read",
+            "settings.describe",
+            "ui.settings",
+            "pluginSettings.read",
+            "pluginSettings.write",
+            "settings.patch",
+            "extensions.list",
+            "skills.list",
+            "skills.load",
+            "mcp.list",
+            "extensions.install",
+            "extensions.remove",
+            "extensions.enable",
+            "mcp.connect",
+            "mcp.disconnect",
+            "mcp.reconnect",
+            "agents.list",
+            "chat.create",
+            "chat.list",
+            "chat.messages",
+            "chat.send",
+            "chat.append",
+            "chat.update",
+            "chat.cards.upsert",
+            "chat.cards.list",
+            "chat.cards.remove",
+            "chat.exportMarkdown",
+            "chat.copy",
+            "chat.cancel",
+            "chat.get",
+            "chat.rename",
+            "workspace.current",
+            "workspace.open",
+            "mcp.resources.list",
+            "mcp.resources.read",
+            "mcp.resources.templates",
+            "mcp.prompts.list",
+            "mcp.prompts.get",
+            "tools.describe",
+            "tools.list",
+            "tools.call",
+            "pages.create",
+            "pages.list",
+            "pages.open",
+            "pages.remove",
+            "skills.install",
+            "skills.remove",
+            "skills.enable",
+            "mcp.install",
+            "mcp.remove",
+            "mcp.enable"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "taskStatusParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId"
+      ],
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/taskRequestId"
+        },
+        "originalRequest": {
+          "$ref": "#/$defs/taskOriginalRequest"
+        }
+      }
+    },
+    "taskCancelParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId"
+      ],
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/taskRequestId"
+        }
+      }
+    },
+    "hostError": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Poem host structured error",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "outcomeUnknown",
+        "requestId"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "plugin.permission_expired",
+            "plugin.permission_denied",
+            "plugin.permission_required",
+            "plugin.context_changed",
+            "plugin.timeout",
+            "plugin.cancelled",
+            "plugin.conflict",
+            "plugin.limit_exceeded",
+            "plugin.unavailable",
+            "plugin.invalid_request",
+            "plugin.internal",
+            "plugin.disposed"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "outcomeUnknown": {
+          "type": "boolean"
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 256,
+              "not": {
+                "pattern": "[^A-Za-z0-9:_-]"
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcomeUnknown": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "retryable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "taskStatusResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "method",
+        "status"
+      ],
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/taskRequestId"
+        },
+        "method": {
+          "enum": [
+            "agents.list",
+            "chat.append",
+            "chat.cancel",
+            "chat.cards.list",
+            "chat.cards.remove",
+            "chat.cards.upsert",
+            "chat.copy",
+            "chat.create",
+            "chat.delete",
+            "chat.exportMarkdown",
+            "chat.get",
+            "chat.list",
+            "chat.messages",
+            "chat.rename",
+            "chat.send",
+            "chat.update",
+            "commands.list",
+            "commands.register",
+            "commands.remove",
+            "documents.open",
+            "extensions.enable",
+            "extensions.install",
+            "extensions.list",
+            "extensions.remove",
+            "host.describe",
+            "mcp.connect",
+            "mcp.disconnect",
+            "mcp.enable",
+            "mcp.install",
+            "mcp.list",
+            "mcp.prompts.get",
+            "mcp.prompts.list",
+            "mcp.reconnect",
+            "mcp.remove",
+            "mcp.resources.list",
+            "mcp.resources.read",
+            "mcp.resources.templates",
+            "navigation.external",
+            "navigation.open",
+            "pages.create",
+            "pages.list",
+            "pages.open",
+            "pages.remove",
+            "pluginSettings.read",
+            "pluginSettings.write",
+            "settings.describe",
+            "settings.patch",
+            "settings.read",
+            "skills.enable",
+            "skills.install",
+            "skills.list",
+            "skills.load",
+            "skills.remove",
+            "storage.compareAndSet",
+            "storage.get",
+            "storage.migrations.commit",
+            "storage.migrations.preview",
+            "storage.migrations.recover",
+            "storage.migrations.releaseBackup",
+            "storage.migrations.restoreBackup",
+            "storage.migrations.snapshot",
+            "storage.migrations.status",
+            "storage.readVersioned",
+            "storage.remove",
+            "storage.set",
+            "tasks.cancel",
+            "tasks.status",
+            "tools.call",
+            "tools.describe",
+            "tools.list",
+            "ui.settings",
+            "workspace.actions.list",
+            "workspace.actions.register",
+            "workspace.actions.remove",
+            "workspace.actions.resolve",
+            "workspace.current",
+            "workspace.open",
+            "workspace.panels.create",
+            "workspace.panels.list",
+            "workspace.panels.open",
+            "workspace.panels.remove",
+            "workspace.panels.rename"
+          ]
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "cancellation_requested",
+            "completed",
+            "failed",
+            "cancelled_or_outcome_unknown",
+            "completed_result_unavailable",
+            "failed_result_unavailable",
+            "outcome_unknown"
+          ]
+        },
+        "persistent": {
+          "type": "boolean"
+        },
+        "resultAvailable": {
+          "type": "boolean"
+        },
+        "outcomeUnknown": {
+          "type": "boolean"
+        },
+        "sessionId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {},
+        "error": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hostError"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed_result_unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resultAvailable": {
+                "const": false
+              },
+              "outcomeUnknown": {
+                "const": false
+              },
+              "result": {
+                "type": "null"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "taskCancelResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "status"
+      ],
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/taskRequestId"
+        },
+        "status": {
+          "enum": [
+            "cancelled_before_start",
+            "cancellation_requested",
+            "completed",
+            "failed",
+            "cancelled_or_outcome_unknown",
+            "completed_result_unavailable"
+          ]
+        },
+        "persistent": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "tasks.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/taskStatusParams"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "tasks.cancel"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/taskCancelParams"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-mcp.schema.json#/$defs/list"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.connect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-mcp.schema.json#/$defs/connect"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.disconnect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-mcp.schema.json#/$defs/disconnect"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.reconnect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-mcp.schema.json#/$defs/reconnect"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "commands.register"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-commands.schema.json#/$defs/register"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "commands.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-commands.schema.json#/$defs/list"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "commands.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-commands.schema.json#/$defs/remove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/list"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.create"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/create"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.get"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/get"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.rename"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/rename"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.messages"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/messages"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.send"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/send"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.cancel"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/cancel"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.delete"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/delete"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.copy"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/copy"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.exportMarkdown"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/exportMarkdown"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.current"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/current"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-chat.schema.json#/$defs/open"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.panels.create"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/panelCreate"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.panels.list"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/panelList"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.panels.open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/panelOpen"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.panels.rename"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/panelRename"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.panels.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/panelRemove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.cards.upsert"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/cardUpsert"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.cards.list"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/cardList"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "chat.cards.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-contributions.schema.json#/$defs/cardRemove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.actions.register"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/actionRegister"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.actions.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/actionList"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.actions.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/actionRemove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "workspace.actions.resolve"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/actionResolve"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "documents.open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/documentOpen"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "navigation.open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/navigationOpen"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "navigation.external"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/navigationExternal"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "ui.settings"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-workspace-resources.schema.json#/$defs/settingsOpen"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "extensions.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/extensionList"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "skills.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/skillList"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "skills.load"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/skillLoad"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "agents.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/agentList"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "extensions.install"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/extensionInstall"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "skills.install"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/aliasInstall"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.install"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/aliasInstall"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "extensions.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/extensionRemove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "skills.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/aliasRemove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.remove"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/aliasRemove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "extensions.enable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/extensionEnable"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "skills.enable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/aliasEnable"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "mcp.enable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "host-extensions.schema.json#/$defs/aliasEnable"
+          }
+        }
+      }
+    }
+  ]
+}

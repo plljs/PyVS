@@ -1,0 +1,716 @@
+{"key":"sessionHistoryHttp","enValue":"[{label}] HTTP {status}"}
+{"key":"remoteSettingsUsingCached","enValue":"Remote settings: Using cached settings (304)"}
+{"key":"remoteSettingsNoSettingsFound","enValue":"Remote settings: No settings found ({status})"}
+{"key":"remoteSettingsFetchedSuccessfully","enValue":"Remote settings: Fetched successfully"}
+{"key":"remoteSettingsSavedTo","enValue":"Remote settings: Saved to {path}"}
+{"key":"remoteSettingsCacheValid","enValue":"Remote settings: Cache still valid (304 Not Modified)"}
+{"key":"remoteSettingsAppliedNewSettings","enValue":"Remote settings: Applied new settings successfully"}
+{"key":"remoteSettingsDeletedCachedFile","enValue":"Remote settings: Deleted cached file (404 response)"}
+{"key":"remoteSettingsUsingStaleCacheAfterError","enValue":"Remote settings: Using stale cache after error"}
+{"key":"remoteSettingsRefreshedAfterAuthChange","enValue":"Remote settings: Refreshed after auth change"}
+{"key":"downloadNpmViewVersion","enValue":"npm view {packageUrl}@{tag} version: {version}"}
+{"key":"downloadFetchingIntegrityHash","enValue":"Fetching integrity hash for {platformPackageName}@{version}"}
+{"key":"downloadGotIntegrityHash","enValue":"Got integrity hash for {platform}: {integrity}"}
+{"key":"downloadSuccessfullyDownloadedAndVerified","enValue":"Successfully downloaded and verified {packageUrl}@{version}"}
+{"key":"downloadStalledRetrying","enValue":"Download stalled on attempt {attempt}/{maxRetries}, retrying..."}
+{"key":"toolSearchInvalidEnableValue","enValue":"Invalid ENABLE_TOOL_SEARCH value: {value}"}
+{"key":"toolSearchOptimisticStandard","enValue":"Tool search optimistic check: mode={mode}, ENABLE_TOOL_SEARCH={enableToolSearch} → standard mode (disabled)"}
+{"key":"toolSearchOptimisticDisabledBaseUrl","enValue":"Tool search optimistic check: disabled for non-Anthropic base URL: {baseUrl}"}
+{"key":"toolSearchOptimisticEnabled","enValue":"Tool search optimistic check: mode={mode}, ENABLE_TOOL_SEARCH={enableToolSearch} → enabled"}
+{"key":"toolSearchDisabledModelUnsupported","enValue":"Tool search disabled: model {model} does not support tool_reference"}
+{"key":"toolSearchDisabledToolUnavailable","enValue":"Tool search disabled: ToolSearchTool not available (may be disallowed)"}
+{"key":"toolSearchAutoEnabled","enValue":"Tool search auto-enabled: {debugDescription} (source: {source})"}
+{"key":"toolSearchAutoDisabled","enValue":"Tool search auto-disabled: {debugDescription} (source: {source})"}
+{"key":"toolSearchDynamicToolLoadingFound","enValue":"Dynamic tool loading: found {count} tool(s) (carried from boundary: {carriedFromBoundary})"}
+{"key":"autoCompactTokens","enValue":"autocompact: tokens={tokenCount} threshold={threshold} effectiveWindow={effectiveWindow}{hasSnipFreed, select, true { snipFreed={snipFreed}} other {}}"}
+{"key":"autoCompactCircuitBreakerTripped","enValue":"autocompact: circuit breaker tripped after {nextFailures} consecutive failures — skipping future attempts this session"}
+{"key":"fileIndexSkippedRebuild","enValue":"[FileIndex] skipped index rebuild — merged paths unchanged"}
+{"key":"fileIndexRebuiltIndex","enValue":"[FileIndex] rebuilt index with {trackedCount} tracked + {untrackedCount} untracked files"}
+{"key":"fileIndexLoadedIgnorePatterns","enValue":"[FileIndex] loaded ignore patterns from {path}"}
+{"key":"fileIndexGetFilesUsingGitCalled","enValue":"[FileIndex] getFilesUsingGit called"}
+{"key":"fileIndexNotGitRepo","enValue":"[FileIndex] not a git repo, returning null"}
+{"key":"fileIndexGitLsFilesTrackedTook","enValue":"[FileIndex] git ls-files (tracked) took {duration}ms"}
+{"key":"fileIndexGitLsFilesFailed","enValue":"[FileIndex] git ls-files failed (code={code}, stderr={stderr}), falling back to ripgrep"}
+{"key":"fileIndexAppliedIgnorePatterns","enValue":"[FileIndex] applied ignore patterns: {beforeCount} -> {afterCount} files"}
+{"key":"fileIndexGitLsFilesResult","enValue":"[FileIndex] git ls-files: {count} tracked files in {duration}ms"}
+{"key":"fileIndexAppliedIgnorePatternsToUntracked","enValue":"[FileIndex] applied ignore patterns to untracked: {beforeCount} -> {afterCount} files"}
+{"key":"fileIndexBackgroundUntrackedFetch","enValue":"[FileIndex] background untracked fetch: {count} files"}
+{"key":"fileIndexBackgroundUntrackedFetchFailed","enValue":"[FileIndex] background untracked fetch failed: {error}"}
+{"key":"fileIndexGitLsFilesError","enValue":"[FileIndex] git ls-files error: {error}"}
+{"key":"fileIndexGetProjectFilesCalled","enValue":"[FileIndex] getProjectFiles called, respectGitignore={respectGitignore}"}
+{"key":"fileIndexUsingGitLsFilesResult","enValue":"[FileIndex] using git ls-files result ({count} files)"}
+{"key":"fileIndexFallingBackToRipgrep","enValue":"[FileIndex] git ls-files returned null, falling back to ripgrep"}
+{"key":"fileIndexRipgrepResult","enValue":"[FileIndex] ripgrep: {count} files in {duration}ms"}
+{"key":"fileIndexSkippedRebuildTrackedUnchanged","enValue":"[FileIndex] skipped index rebuild — tracked paths unchanged"}
+{"key":"fileIndexCacheRefreshCompleted","enValue":"[FileIndex] cache refresh completed in {duration}ms"}
+{"key":"fileIndexCacheRefreshFailed","enValue":"[FileIndex] Cache refresh failed: {error}"}
+{"key":"fileIndexGenerateFileSuggestions","enValue":"[FileIndex] generateFileSuggestions: {count} results in {duration}ms ({indexType} index)"}
+{"key":"memdirEnsureMemoryDirExistsFailed","enValue":"ensureMemoryDirExists failed for {memoryDir}: {error}"}
+{"key":"sessionMemoryCompactionError","enValue":"Session memory compaction error: {error}"}
+{"key":"printAutoResumingInterruptedTurn","enValue":"Auto-resuming interrupted turn: {kind}"}
+{"key":"printHeadlessMcpRefresh","enValue":"Headless MCP refresh: added {addedCount}, removed {removedCount}"}
+{"key":"printNoMoreActiveTeammates","enValue":"No more active teammates"}
+{"key":"printTeamLeadFoundUnreadMessages","enValue":"Team lead found {count} unread messages"}
+{"key":"printProcessingShutdownApproved","enValue":"Processing shutdown_approved for teammate: {teammate}"}
+{"key":"printRemovedTeammateFromTeamFile","enValue":"Removed teammate from team file: {teammate}"}
+{"key":"printInputClosedInjectingShutdownPrompt","enValue":"Input closed, injecting shutdown prompt"}
+{"key":"printEndSessionReceived","enValue":"end_session received: {reason}"}
+{"key":"printMcpOAuthFailed","enValue":"MCP OAuth failed for {serverName}: {error}"}
+{"key":"printPoemaiAuthenticateFlowEnded","enValue":"poemai_authenticate flow ended: {error}"}
+{"key":"printBridgeSdkStateChange","enValue":"[bridge:sdk] State change: {state}{detail}"}
+{"key":"printSkippingDuplicateUserMessage","enValue":"Skipping duplicate user message: {uuid}"}
+{"key":"printSendingAckForDuplicateUserMessage","enValue":"Sending acknowledgment for duplicate user message: {uuid}"}
+{"key":"printAttributionFailedToSaveSnapshot","enValue":"Attribution: Failed to save snapshot: {error}"}
+{"key":"poemExtraBodyMustBeJsonObject","enValue":"POEM_CODE_EXTRA_BODY env var must be a JSON object, but was given {extraBodyStr}"}
+{"key":"poemErrorParsingExtraBody","enValue":"Error parsing POEM_CODE_EXTRA_BODY: {error}"}
+{"key":"poemExtraMetadataMustBeJsonObject","enValue":"POEM_CODE_EXTRA_METADATA env var must be a JSON object, but was given {extraStr}"}
+{"key":"poemAdvisorSkippingBaseModelNotSupport","enValue":"[AdvisorTool] Skipping advisor - base model {model} does not support advisor"}
+{"key":"poemAdvisorSkippingNotValidModel","enValue":"[AdvisorTool] Skipping advisor - {advisorModel} is not a valid advisor model"}
+{"key":"poemAdvisorServerSideToolEnabled","enValue":"[AdvisorTool] Server-side tool enabled with {advisorModel} as the advisor model"}
+{"key":"poemToolSearchDisabledNoDeferredTools","enValue":"Tool search disabled: no deferred tools available to search"}
+{"key":"poemCachedMcGate","enValue":"Cached MC gate: enabled={enabled} modelSupported={modelSupported} model={model} supportedModels={supportedModels}"}
+{"key":"poemDynamicToolLoading","enValue":"Dynamic tool loading: {includedCount}/{totalCount} deferred tools included"}
+{"key":"poemCacheEditingBetaHeaderEnabled","enValue":"Cache editing beta header enabled for cached microcompact"}
+{"key":"poemStreamingIdleWarning","enValue":"Streaming idle warning: no chunks received for {seconds}s"}
+{"key":"poemStreamingIdleTimeout","enValue":"Streaming idle timeout: no chunks received for {seconds}s, aborting stream"}
+{"key":"poemStreamingStallDetected","enValue":"Streaming stall detected: {seconds}s gap between events (stall #{stallCount})"}
+{"key":"poemStreamStartedFirstChunk","enValue":"Stream started - received first chunk"}
+{"key":"poemAdvisorToolCalled","enValue":"[AdvisorTool] Advisor tool called"}
+{"key":"poemAdvisorToolResultReceived","enValue":"[AdvisorTool] Advisor tool result received"}
+{"key":"poemStreamCompletedNoMessageStart","enValue":"Stream completed without receiving message_start event - triggering non-streaming fallback"}
+{"key":"poemStreamCompletedNoContentBlocks","enValue":"Stream completed with message_start but no content blocks completed - triggering non-streaming fallback"}
+{"key":"poemStreamingCompletedWithStalls","enValue":"Streaming completed with {stallCount} stall(s), total stall time: {totalSeconds}s"}
+{"key":"poemStreamingAbortedByUser","enValue":"Streaming aborted by user: {error}"}
+{"key":"poemStreamingTimeoutSdkAbort","enValue":"Streaming timeout (SDK abort): {message}"}
+{"key":"poemErrorStreamingFallbackDisabled","enValue":"Error streaming (non-streaming fallback disabled): {error}"}
+{"key":"poemErrorStreamingFallingBackToNonStreaming","enValue":"Error streaming, falling back to non-streaming mode: {error}"}
+{"key":"poemStreamingEndpoint404FallingBack","enValue":"Streaming endpoint returned 404, falling back to non-streaming mode"}
+{"key":"poemNonStreamingFallbackAlsoFailed","enValue":"Non-streaming fallback also failed: {error}"}
+{"key":"poemErrorInApiRequest","enValue":"Error in API request: {error}"}
+{"key":"toolExecutionUnknownTool","enValue":"Unknown tool {toolName}: {toolUseId}"}
+{"key":"toolExecutionInputError","enValue":"{toolName} tool input error: {errorContent}"}
+{"key":"toolExecutionValidationError","enValue":"{toolName} tool validation error: {message}"}
+{"key":"toolExecutionSlowPreToolUseHooks","enValue":"Slow PreToolUse hooks: {duration}ms for {toolName} ({hookCount} hooks)"}
+{"key":"toolExecutionSlowPermissionDecision","enValue":"Slow permission decision: {duration}ms for {toolName} (mode={mode}, behavior={behavior})"}
+{"key":"toolExecutionPermissionDenied","enValue":"{toolName} tool permission denied"}
+{"key":"toolExecutionSlowPostToolUseHooks","enValue":"Slow PostToolUse hooks: {duration}ms for {toolName} ({hookCount} hooks)"}
+{"key":"toolExecutionToolError","enValue":"{toolName} tool error ({duration}ms): {error}"}
+{"key":"shellUsingShellOverride","enValue":"Using shell override: {shellOverride}"}
+{"key":"shellInvalidShellOverride","enValue":"POEM_CODE_SHELL=\"{shellOverride}\" is not a valid bash/zsh path, falling back to detection"}
+{"key":"shellCwdNoLongerExists","enValue":"Shell CWD \"{cwd}\" no longer exists, recovering to \"{fallback}\""}
+{"key":"shellFailedToCreateSandboxTmpDir","enValue":"Failed to create {sandboxTmpDir} directory: {error}"}
+{"key":"shellExecError","enValue":"Shell exec error: {error}"}
+{"key":"queryTokenBudgetContinuation","enValue":"Token budget continuation #{continuationCount}: {pct}% ({turnTokens} / {budget})"}
+{"key":"queryTokenBudgetEarlyStop","enValue":"Token budget early stop: diminishing returns at {pct}%"}
+{"key":"hooksSuccessfullyParsedValidated","enValue":"Successfully parsed and validated hook JSON output"}
+{"key":"hooksOutputNotJson","enValue":"Hook output does not start with {, treating as plain text"}
+{"key":"hooksFailedToParseJson","enValue":"Failed to parse hook output as JSON: {error}"}
+{"key":"hooksHttpEmptyBodyAsJson","enValue":"HTTP hook returned empty body, treating as empty JSON object"}
+{"key":"hooksCwdNotFoundFallback","enValue":"Hooks: cwd {hookCwd} not found, falling back to original cwd"}
+{"key":"hooksConfigBasedAsyncHook","enValue":"Hooks: Config-based async hook, backgrounding process {processId}"}
+{"key":"hooksDetectedPromptRequest","enValue":"Hooks: Detected prompt request from hook: {trimmed}"}
+{"key":"hooksPromptRequestFailed","enValue":"Hooks: Prompt request handling failed: {error}"}
+{"key":"hooksCheckingFirstLineForAsync","enValue":"Hooks: Checking first line for async: {firstLine}"}
+{"key":"hooksParsedInitialResponse","enValue":"Hooks: Parsed initial response: {parsed}"}
+{"key":"hooksDetectedAsyncHookBackgrounding","enValue":"Hooks: Detected async hook, backgrounding process {processId}"}
+{"key":"hooksAsyncButForceSyncExecution","enValue":"Hooks: Detected async hook but forceSyncExecution is true, waiting for completion"}
+{"key":"hooksInitialResponseNotAsync","enValue":"Hooks: Initial response is not async, continuing normal processing"}
+{"key":"hooksFailedToParseInitialResponse","enValue":"Hooks: Failed to parse initial response as JSON: {error}"}
+{"key":"hooksEpipeErrorWritingStdin","enValue":"EPIPE error while writing to hook stdin (hook command likely closed early)"}
+{"key":"hooksInvalidRegexPattern","enValue":"Invalid regex pattern in hook matcher: {matcher}"}
+{"key":"hooksGettingMatchingHookCommands","enValue":"Getting matching hook commands for {hookEvent} with query: {matchQuery}"}
+{"key":"hooksFoundHookMatchers","enValue":"Found {count} hook matchers in settings"}
+{"key":"hooksIfConditionCannotEvaluate","enValue":"Hook if condition \"{ifCondition}\" cannot be evaluated for non-tool event {hookEventName}"}
+{"key":"hooksSkippingHookIfCondition","enValue":"Skipping hook due to if condition \"{ifCondition}\" not matching"}
+{"key":"hooksSkippingHttpHook","enValue":"Skipping HTTP hook {url} — HTTP hooks are not supported for {hookEvent}"}
+{"key":"hooksMatchedUniqueHooks","enValue":"Matched {filteredCount} unique hooks for query \"{matchQuery}\" ({matchedCount} before deduplication)"}
+{"key":"hooksSkippingHookWorkspaceTrust","enValue":"Skipping {hookName} hook execution - workspace trust not accepted"}
+{"key":"hooksStdinErrorDuringPromptFlow","enValue":"Hooks: stdin error during prompt flow (likely process exited): {error}"}
+{"key":"hooksPreventContinuationRequested","enValue":"Hook {hookEvent} ({hookDisplay}) requested preventContinuation"}
+{"key":"hooksProvidedAdditionalContext","enValue":"Hook {hookEvent} ({hookDisplay}) provided additionalContext ({length} chars)"}
+{"key":"hooksProvidedInitialUserMessage","enValue":"Hook {hookEvent} ({hookDisplay}) provided initialUserMessage ({length} chars)"}
+{"key":"hooksProvidedWatchPaths","enValue":"Hook {hookEvent} ({hookDisplay}) provided {count} watchPaths"}
+{"key":"hooksReplacedMcpToolOutput","enValue":"Hook {hookEvent} ({hookDisplay}) replaced MCP tool output"}
+{"key":"hooksReturnedPermissionDecision","enValue":"Hook {hookEvent} ({hookDisplay}) returned permissionDecision: {permissionBehavior}{reason}"}
+{"key":"hooksModifiedToolInputKeys","enValue":"Hook {hookEvent} ({hookDisplay}) modified tool input keys: [{keys}]"}
+{"key":"hooksSkippingHooksDisableAllHooks","enValue":"Skipping hooks for {hookName} due to \\'disableAllHooks\\' managed setting"}
+{"key":"hooksCallbackReturnedAsyncResponse","enValue":"{hookName} [callback] returned async response, returning empty output"}
+{"key":"hooksCallbackCompletedSuccessfully","enValue":"{hookName} [callback] completed successfully"}
+{"key":"hooksCallbackFailedToRun","enValue":"{hookName} [callback] failed to run: {errorMessage}"}
+{"key":"hooksHttpCancelled","enValue":"{hookName} [{url}] cancelled"}
+{"key":"hooksHttpFailed","enValue":"{hookName} [{url}] failed: {errMsg}"}
+{"key":"hooksParsedJsonOutputFromHttpHook","enValue":"Parsed JSON output from HTTP hook: {json}"}
+{"key":"hooksHttpFailedToRun","enValue":"{hookName} [{url}] failed to run: {errorMessage}"}
+{"key":"hooksCommandCancelled","enValue":"{hookName} [{command}] cancelled"}
+{"key":"hooksCommandCompletedWithStatus","enValue":"{hookName} [{command}] completed with status {status}"}
+{"key":"hooksParsedJsonOutputFromHook","enValue":"Parsed JSON output from hook: {json}"}
+{"key":"hooksCommandFailedToRun","enValue":"{hookName} [{command}] failed to run: {errorMessage}"}
+{"key":"hooksExecutePreToolHooksCalled","enValue":"executePreToolHooks called for tool: {toolName}"}
+{"key":"hooksExecutePermissionRequestHooksCalled","enValue":"executePermissionRequestHooks called for tool: {toolName}"}
+{"key":"hooksSkippingStatusLineWorkspaceTrust","enValue":"Skipping StatusLine command execution - workspace trust not accepted"}
+{"key":"hooksStatusLineCompletedWithStatus","enValue":"StatusLine [{command}] completed with status {status}"}
+{"key":"hooksStatusHookFailed","enValue":"Status hook failed: {error}"}
+{"key":"hooksSkippingFileSuggestionWorkspaceTrust","enValue":"Skipping FileSuggestion command execution - workspace trust not accepted"}
+{"key":"hooksFileSuggestionHelperFailed","enValue":"File suggestion helper failed: {error}"}
+{"key":"hooksWorktreeRemoveHookFailed","enValue":"WorktreeRemove hook failed [{command}]: {output}"}
+{"key":"installStartingInstallation","enValue":"Install: Starting installation process (force={force}, target={target})"}
+{"key":"installCallingInstallLatest","enValue":"Install: Calling installLatest(channelOrVersion={channelOrVersion}, forceReinstall={force})"}
+{"key":"installLatestReturned","enValue":"Install: installLatest returned version={version}, wasUpdated={wasUpdated}, lockFailed={lockFailed}"}
+{"key":"installFailedToRetrieveVersion","enValue":"Install: Failed to retrieve version information during install"}
+{"key":"installAlreadyUpToDate","enValue":"Install: Already up to date"}
+{"key":"installSetupLauncherCompleted","enValue":"Install: Setup launcher completed with {count} messages"}
+{"key":"installSetupMessage","enValue":"Install: Setup message: {message}"}
+{"key":"installCleaningUpNpmInstallations","enValue":"Install: Cleaning up npm installations after successful install"}
+{"key":"installCleanedUpNpmInstallations","enValue":"Cleaned up {removed} npm installation(s)"}
+{"key":"installCleanupErrors","enValue":"Cleanup errors: {errors}"}
+{"key":"installShellAliasCleanup","enValue":"Shell alias cleanup: {messages}"}
+{"key":"installSavedAutoUpdatesChannel","enValue":"Install: Saved autoUpdatesChannel={target} to user settings"}
+{"key":"installShellPathAlreadyConfigured","enValue":"Install: Shell PATH already configured"}
+{"key":"installCommandFailed","enValue":"Install command failed: {error}"}
+{"key":"remoteSettingsChangedDuringPoll","enValue":"Remote settings: Changed during background poll"}
+{"key":"keybindingsInvalidJson","enValue":"[keybindings] Invalid keybindings.json: {error}"}
+{"key":"keybindingsNotWatching","enValue":"[keybindings] Not watching: {dir} does not exist"}
+{"key":"keybindingsWatchingForChanges","enValue":"[keybindings] Watching for changes to {path}"}
+{"key":"keybindingsDetectedChange","enValue":"[keybindings] Detected change to {path}"}
+{"key":"keybindingsErrorReloading","enValue":"[keybindings] Error reloading: {error}"}
+{"key":"keybindingsDetectedDeletion","enValue":"[keybindings] Detected deletion of {path}"}
+{"key":"keybindingsSetupInitialized","enValue":"[keybindings] KeybindingSetup initialized with {bindings} bindings, {warnings} warnings"}
+{"key":"keybindingsChordTimeout","enValue":"[keybindings] Chord timeout - cancelling"}
+{"key":"keybindingsReloaded","enValue":"[keybindings] Reloaded: {bindings} bindings, {warnings} warnings"}
+{"key":"errorLoadingPlugins","enValue":"Error loading plugins: {error}"}
+{"key":"speculationFailedToCopy","enValue":"[Speculation] Failed to copy {rel} to main"}
+{"key":"speculationEnabled","enValue":"[Speculation] enabled={enabled}"}
+{"key":"speculationFailedToCreateOverlay","enValue":"[Speculation] Failed to create overlay directory"}
+{"key":"speculationStarting","enValue":"[Speculation] Starting speculation {id}"}
+{"key":"speculationStoppingAtFileEdit","enValue":"[Speculation] Stopping at file edit: {tool}"}
+{"key":"speculationStoppingAtDeniedTool","enValue":"[Speculation] Stopping at denied tool: {tool}"}
+{"key":"speculationAborting","enValue":"[Speculation] Aborting {id}"}
+{"key":"lspPluginFoundMatch","enValue":"[useLspPluginRecommendation] Found match: {pluginName} for {filePath}"}
+{"key":"lspPluginUserResponse","enValue":"[useLspPluginRecommendation] User response: {response} for {pluginName}"}
+{"key":"lspPluginInstalling","enValue":"[useLspPluginRecommendation] Installing plugin: {pluginId}"}
+{"key":"lspPluginInstalled","enValue":"[useLspPluginRecommendation] Plugin installed: {pluginId}"}
+{"key":"lspPluginTimeoutDetected","enValue":"[useLspPluginRecommendation] Timeout detected ({elapsed}ms), incrementing ignored count"}
+{"key":"lspRegisteredDiagnosticsHandler","enValue":"Registered diagnostics handler for {serverName}"}
+{"key":"lspManagerInitCalled","enValue":"[LSP MANAGER] initializeLspServerManager() called"}
+{"key":"lspManagerCreatedInstance","enValue":"[LSP MANAGER] Created manager instance, state=pending"}
+{"key":"lspManagerInitializedSuccessfully","enValue":"LSP server manager initialized successfully"}
+{"key":"lspManagerReinitCalled","enValue":"[LSP MANAGER] reinitializeLspServerManager() called"}
+{"key":"lspManagerShutDownSuccessfully","enValue":"LSP server manager shut down successfully"}
+{"key":"preventSleepRestartingCaffeinate","enValue":"Restarting caffeinate to maintain sleep prevention"}
+{"key":"preventSleepCaffeinateSpawnError","enValue":"caffeinate spawn error: {message}"}
+{"key":"preventSleepStartedCaffeinate","enValue":"Started caffeinate to prevent sleep"}
+{"key":"preventSleepStoppedCaffeinate","enValue":"Stopped caffeinate, allowing sleep"}
+{"key":"binaryCheckEmptyCommand","enValue":"[binaryCheck] Empty command provided, returning false"}
+{"key":"sseTransportSseUrl","enValue":"SSETransport: SSE URL = {url}"}
+{"key":"sseTransportPostUrl","enValue":"SSETransport: POST URL = {url}"}
+{"key":"sseTransportOpening","enValue":"SSETransport: Opening {href}"}
+{"key":"sseTransportNoResponseBody","enValue":"SSETransport: No response body"}
+{"key":"sseTransportConnected","enValue":"SSETransport: Connected"}
+{"key":"sseTransportStreamEnded","enValue":"SSETransport: Stream ended, reconnecting"}
+{"key":"sseTransportRefreshedHeaders","enValue":"SSETransport: Refreshed headers for reconnect"}
+{"key":"sseTransportNoSessionToken","enValue":"SSETransport: No session token available for POST"}
+{"key":"sseTransportPostSuccess","enValue":"SSETransport: POST success type={type}"}
+{"key":"droppingMessageForTeammateTask","enValue":"Dropping message for teammate task {taskId}: task status is \"{status}\""}
+{"key":"hybridTransportPostUrl","enValue":"HybridTransport: POST URL = {postUrl}"}
+{"key":"hybridTransportNoSessionToken","enValue":"HybridTransport: No session token available for POST"}
+{"key":"hybridTransportPostError","enValue":"HybridTransport: POST error: {message}"}
+{"key":"hybridTransportPostSuccess","enValue":"HybridTransport: POST success count={count}"}
+{"key":"ccrClientInitialized","enValue":"CCRClient: initialized, epoch={epoch}"}
+{"key":"ccrClientFailed","enValue":"CCRClient: {label} failed: {error}"}
+{"key":"ccrClientEpochMismatch","enValue":"CCRClient: Epoch mismatch (409), shutting down"}
+{"key":"ultraplanArchiveFailed","enValue":"ultraplan archive failed: {error}"}
+{"key":"ultraplanFailedToArchiveOrphanedSession","enValue":"ultraplan: failed to archive orphaned session"}
+{"key":"lspDiagnosticsGetCalled","enValue":"LSP Diagnostics: getLSPDiagnosticAttachments called"}
+{"key":"swarmMailboxNoMessages","enValue":"[SwarmMailbox] No messages to deliver, returning empty"}
+{"key":"asciicastRenamed","enValue":"[asciicast] Renamed recording: {oldName} → {newName}"}
+{"key":"asciicastRecordingTo","enValue":"[asciicast] Recording to {path}"}
+{"key":"countTokensWithFallbackApiFailed","enValue":"countTokensWithFallback: API failed: {error}"}
+{"key":"agenticSearchUsingModel","enValue":"Agentic search using model: {model}"}
+{"key":"agenticSearchNoTextContent","enValue":"No text content in agentic search response"}
+{"key":"agenticSearchResponse","enValue":"Agentic search response: {text}"}
+{"key":"agenticSearchCouldNotFindJson","enValue":"Could not find JSON in agentic search response"}
+{"key":"agenticSearchError","enValue":"Agentic search error: {error}"}
+{"key":"upstreamproxyNoSessionToken","enValue":"[upstreamproxy] no session token file; proxy disabled"}
+{"key":"upstreamproxyEnabled","enValue":"[upstreamproxy] enabled on 127.0.0.1:{port}"}
+{"key":"upstreamproxyRelayListening","enValue":"[upstreamproxy] relay listening on 127.0.0.1:{port}"}
+{"key":"upstreamproxyClientSocketError","enValue":"[upstreamproxy] client socket error: {message}"}
+{"key":"upstreamproxyWsError","enValue":"[upstreamproxy] ws error: {message}"}
+{"key":"policyLimitsUsingCached","enValue":"Policy limits: Using cached restrictions (304)"}
+{"key":"policyLimitsNoRestrictionsFound","enValue":"Policy limits: No restrictions found (404)"}
+{"key":"policyLimitsFetchedSuccessfully","enValue":"Policy limits: Fetched successfully"}
+{"key":"policyLimitsSavedTo","enValue":"Policy limits: Saved to {path}"}
+{"key":"policyLimitsUsingStaleCacheAfterFetchFailure","enValue":"Policy limits: Using stale cache after fetch failure"}
+{"key":"policyLimitsCacheValid","enValue":"Policy limits: Cache still valid (304 Not Modified)"}
+{"key":"policyLimitsAppliedNewRestrictions","enValue":"Policy limits: Applied new restrictions successfully"}
+{"key":"policyLimitsDeletedCachedFile","enValue":"Policy limits: Deleted cached file (404 response)"}
+{"key":"policyLimitsUsingStaleCacheAfterError","enValue":"Policy limits: Using stale cache after error"}
+{"key":"policyLimitsRefreshedAfterAuthChange","enValue":"Policy limits: Refreshed after auth change"}
+{"key":"policyLimitsChangedDuringPoll","enValue":"Policy limits: Changed during background poll"}
+{"key":"performBackgroundPluginInstallationsCalled","enValue":"performBackgroundPluginInstallations called"}
+{"key":"shellSnapshotCreating","enValue":"Creating shell snapshot for {shellType} ({binShell})"}
+{"key":"shellSnapshotLookingForConfigFile","enValue":"Looking for shell config file: {configFile}"}
+{"key":"shellSnapshotSnapshotsDirectory","enValue":"Snapshots directory: {dir}"}
+{"key":"shellSnapshotCreatingAt","enValue":"Creating snapshot at: {path}"}
+{"key":"shellSnapshotExecutionTimeout","enValue":"Execution timeout: {timeout}ms"}
+{"key":"shellSnapshotCreationFailed","enValue":"Shell snapshot creation failed: {message}"}
+{"key":"shellSnapshotErrorDetails","enValue":"Error details:"}
+{"key":"shellSnapshotErrorCode","enValue":"  - Error code: {code}"}
+{"key":"teleportStashingChanges","enValue":"Stashing changes before teleport..."}
+{"key":"teleportSuccessfullyStashed","enValue":"Successfully stashed changes"}
+{"key":"growthbookMessage","enValue":"GrowthBook: {message} {context}"}
+{"key":"growthbookLightRefreshCompleted","enValue":"GrowthBook: Light refresh completed"}
+{"key":"qrCodeGenerationFailed","enValue":"QR code generation failed"}
+{"key":"firstPartyEventLoggingPreviousBatchRetrySucceeded","enValue":"1P event logging: previous batch retry succeeded"}
+{"key":"firstPartyEventLoggingBackoffRetrySucceeded","enValue":"1P event logging: backoff retry succeeded"}
+{"key":"firstPartyEventLoggingTrustNotAccepted","enValue":"1P event logging: Trust not accepted"}
+{"key":"pluginVersioningUsingManifestVersion","enValue":"Using manifest version for {pluginId}: {version}"}
+{"key":"pluginVersioningUsingProvidedVersion","enValue":"Using provided version for {pluginId}: {providedVersion}"}
+{"key":"pluginVersioningUsingGitSubdirVersion","enValue":"Using git-subdir SHA+path version for {pluginId}: {version} (path={path})"}
+{"key":"pluginVersioningUsingPreResolvedGitSha","enValue":"Using pre-resolved git SHA for {pluginId}: {shortSha}"}
+{"key":"pluginVersioningUsingGitSha","enValue":"Using git SHA for {pluginId}: {shortSha}"}
+{"key":"pluginVersioningNoVersionFound","enValue":"No version found for {pluginId}, using \\'unknown\\'"}
+{"key":"pluginLoaderAlreadyCachedZip","enValue":"Plugin {pluginId} version {version} already cached at {zipPath}"}
+{"key":"pluginLoaderAlreadyCachedDir","enValue":"Plugin {pluginId} version {version} already cached at {cachePath}"}
+{"key":"pluginLoaderRemovingEmptyCacheDir","enValue":"Removing empty cache directory for {pluginId} at {cachePath}"}
+{"key":"pluginLoaderUsingSeedCache","enValue":"Using seed cache for {pluginId}@{version} at {seedPath}"}
+{"key":"pluginLoaderCopyingSourceDir","enValue":"Copying source directory {source} for plugin {pluginId}"}
+{"key":"pluginLoaderCopyingPluginFallback","enValue":"Copying plugin {pluginId} to versioned cache (fallback to full copy)"}
+{"key":"pluginLoaderSuccessfullyCachedZip","enValue":"Successfully cached plugin {pluginId} as ZIP at {zipPath}"}
+{"key":"pluginLoaderSuccessfullyCachedDir","enValue":"Successfully cached plugin {pluginId} at {cachePath}"}
+{"key":"pluginLoaderInstallingNpmPackage","enValue":"Installing npm package {packageSpec} to cache"}
+{"key":"pluginLoaderCopiedNpmPackage","enValue":"Copied npm package {packageName} from cache to {targetPath}"}
+{"key":"pluginLoaderClonedRepository","enValue":"Cloned repository from {safeUrl}{refMessage} to {targetPath}"}
+{"key":"pluginLoaderShallowFetchFailed","enValue":"Shallow fetch of SHA {sha} failed for git-subdir, falling back to unshallow fetch"}
+{"key":"pluginLoaderExtractedSubdir","enValue":"Extracted subdir {subdirPath} from {gitUrl}{refMsg}{shaMsg} to {targetPath}"}
+{"key":"pluginLoaderCachingPluginFromSource","enValue":"Caching plugin from source: {source} to temporary path {tempPath}"}
+{"key":"pluginLoaderCleaningUpFailedInstallation","enValue":"Cleaning up failed installation at {tempPath}"}
+{"key":"pluginLoaderFailedToCleanUp","enValue":"Failed to clean up installation: {cleanupError}"}
+{"key":"pluginLoaderInvalidManifest","enValue":"Invalid manifest at {manifestPath}: {errors}"}
+{"key":"pluginLoaderFailedToParseManifest","enValue":"Failed to parse manifest at {manifestPath}: {errorMsg}"}
+{"key":"pluginLoaderInvalidLegacyManifest","enValue":"Invalid legacy manifest at {legacyManifestPath}: {errors}"}
+{"key":"pluginLoaderFailedToParseLegacyManifest","enValue":"Failed to parse legacy manifest at {legacyManifestPath}: {errorMsg}"}
+{"key":"pluginLoaderRemovingOldCachedVersion","enValue":"Removing old cached version at {finalPath}"}
+{"key":"pluginLoaderSuccessfullyCachedPlugin","enValue":"Successfully cached plugin {name} to {finalPath}"}
+{"key":"pluginLoaderInvalidManifestFile","enValue":"Plugin {pluginName} has an invalid manifest file at {manifestPath}. Validation errors: {errors}"}
+{"key":"pluginLoaderCorruptManifestFile","enValue":"Plugin {pluginName} has a corrupt manifest file at {manifestPath}. Parse error: {errorMsg}"}
+{"key":"pluginLoaderCommandPathNotFound","enValue":"Command {commandName} path {source} specified in manifest but not found at {fullPath} for {name}"}
+{"key":"pluginLoaderUnexpectedCommandFormat","enValue":"Unexpected command format in manifest for {name}"}
+{"key":"pluginLoaderCommandPathNotFoundInManifest","enValue":"Command path {cmdPath} specified in manifest but not found at {fullPath} for {name}"}
+{"key":"pluginLoaderLoadedHooksFromStandardLocation","enValue":"Loaded hooks from standard location for plugin {name}: {standardHooksPath}"}
+{"key":"pluginLoaderFailedToLoadHooks","enValue":"Failed to load hooks for {name}: {errorMsg}"}
+{"key":"pluginLoaderHooksFileNotFound","enValue":"Hooks file {hookSpec} specified in manifest but not found at {hookFilePath} for {name}"}
+{"key":"pluginLoaderSkippingDuplicateHooksFile","enValue":"Skipping duplicate hooks file for plugin {name}: {hookSpec} (resolves to already-loaded file: {normalizedPath})"}
+{"key":"pluginLoaderLoadedAndMergedHooks","enValue":"Loaded and merged hooks from manifest for plugin {name}: {hookSpec}"}
+{"key":"pluginLoaderFailedToMergeHooks","enValue":"Failed to merge hooks from {hookSpec} for {name}: {mergeErrorMsg}"}
+{"key":"pluginLoaderFailedToLoadHooksFromFile","enValue":"Failed to load hooks from {hookSpec} for {name}: {errorMsg}"}
+{"key":"pluginLoaderLoadedSettingsFromJson","enValue":"Loaded settings from settings.json for plugin {name}"}
+{"key":"pluginLoaderFailedToParseSettingsJson","enValue":"Failed to parse settings.json for plugin {name}: {error}"}
+{"key":"pluginLoaderLoadedSettingsFromManifest","enValue":"Loaded settings from manifest for plugin {name}"}
+{"key":"pluginLoaderFailedToExtractPluginZip","enValue":"Failed to extract plugin ZIP {pluginPath}: {error}"}
+{"key":"pluginLoaderLoadingPluginFromSource","enValue":"Loading plugin {name} from source: {source}"}
+{"key":"pluginLoaderPluginPathNotFound","enValue":"Plugin path not found: {sourcePluginPath}"}
+{"key":"pluginLoaderResolvedLocalPluginToVersionedCache","enValue":"Resolved local plugin {name} to versioned cache: {pluginPath}"}
+{"key":"pluginLoaderFailedToCopyPluginToVersionedCache","enValue":"Failed to copy plugin {name} to versioned cache: {errorMsg}. Using marketplace path."}
+{"key":"pluginLoaderUsingVersionedCachedPluginZip","enValue":"Using versioned cached plugin ZIP {name} from {zipPath}"}
+{"key":"pluginLoaderUsingVersionedCachedPlugin","enValue":"Using versioned cached plugin {name} from {versionedPath}"}
+{"key":"pluginLoaderUsingSeedCacheForExternalPlugin","enValue":"Using seed cache for external plugin {name} at {seedPath}"}
+{"key":"pluginLoaderExtractedPluginZipToSessionDir","enValue":"Extracted plugin ZIP to session dir: {extractDir}"}
+{"key":"pluginLoaderFailedToExtractPluginZipDeletingCorrupt","enValue":"Failed to extract plugin ZIP {pluginPath}, deleting corrupt file: {error}"}
+{"key":"pluginLoaderProcessingSkillPaths","enValue":"Processing {count} skill paths for plugin {name}"}
+{"key":"pluginLoaderCheckingSkillPath","enValue":"Checking skill path: {skillPath} -> {fullPath} (exists: {exists})"}
+{"key":"pluginLoaderSkillPathNotFound","enValue":"Skill path {skillPath} from marketplace entry not found at {fullPath} for {name}"}
+{"key":"pluginLoaderFoundValidSkillPaths","enValue":"Found {count} valid skill paths for plugin {name}, setting skillsPaths"}
+{"key":"pluginLoaderNoEntrySkillsDefined","enValue":"Plugin {name} has no entry.skills defined"}
+{"key":"pluginLoaderConflictingManifests","enValue":"Plugin {name} has both plugin.json and marketplace manifest entries for commands/agents/skills/hooks/outputStyles. This is a conflict."}
+{"key":"pluginLoaderCommandPathFromMarketplaceNotFound","enValue":"Command {commandName} path {source} from marketplace entry not found at {fullPath} for {name}"}
+{"key":"pluginLoaderUnexpectedCommandFormatInMarketplace","enValue":"Unexpected command format in marketplace entry for {name}"}
+{"key":"pluginLoaderCommandPathFromMarketplaceEntryNotFound","enValue":"Command path {cmdPath} from marketplace entry not found at {fullPath} for {name}"}
+{"key":"pluginLoaderLoadedInlinePluginFromPath","enValue":"Loaded inline plugin from path: {name}"}
+{"key":"pluginLoaderFailedToLoadSessionPlugin","enValue":"Failed to load session plugin from {pluginPath}: {errorMsg}"}
+{"key":"pluginLoaderLoadedSessionOnlyPlugins","enValue":"Loaded {count} session-only plugins from --plugin-dir"}
+{"key":"pluginLoaderPluginBlockedByManagedSettings","enValue":"Plugin \"{name}\" from --plugin-dir is blocked by managed settings"}
+{"key":"pluginLoaderPluginFromPluginDirOverrides","enValue":"Plugin \"{name}\" from --plugin-dir overrides installed version"}
+{"key":"pluginLoaderFoundPlugins","enValue":"Found {total} plugins ({enabled} enabled, {disabled} disabled)"}
+{"key":"pluginLoaderClearPluginCache","enValue":"clearPluginCache: invalidating loadAllPlugins cache ({reason})"}
+{"key":"pluginLoaderPluginOverridesSetting","enValue":"Plugin \"{pluginName}\" overrides setting \"{key}\" (previously set by another plugin)"}
+{"key":"nativeInstallerUnsupportedArchitecture","enValue":"Native installer does not support architecture: {arch}"}
+{"key":"nativeInstallerVersionLockCompromised","enValue":"NON-FATAL: Version lock was compromised during operation: {message}"}
+{"key":"nativeInstallerAtomicallyInstalledBinary","enValue":"Atomically installed binary to {installPath}"}
+{"key":"nativeInstallerForceReinstalling","enValue":"Force reinstalling native installer version {version}"}
+{"key":"nativeInstallerDownloading","enValue":"Downloading native installer version {version}"}
+{"key":"nativeInstallerVersionAlreadyInstalled","enValue":"Version {version} already installed, updating symlink"}
+{"key":"nativeInstallerCheckingForUpdate","enValue":"Checking for native installer update to version {version}"}
+{"key":"nativeInstallerMaxVersionSet","enValue":"Native installer: maxVersion {maxVersion} is set, capping update from {version} to {maxVersion}"}
+{"key":"nativeInstallerCurrentVersionAboveMax","enValue":"Native installer: current version {currentVersion} is already at or above maxVersion {maxVersion}, skipping update"}
+{"key":"nativeInstallerFoundVersionSkippingInstall","enValue":"Found {version} at {executablePath}, skipping install"}
+{"key":"nativeInstallerSuccessfullyUpdated","enValue":"Successfully updated to version {version}"}
+{"key":"nativeInstallerRemovedEmptyDirectory","enValue":"Removed empty directory at {path}"}
+{"key":"nativeInstallerCouldNotRemoveDirectory","enValue":"Could not remove directory at {path}: {error}"}
+{"key":"nativeInstallerCreatedDirectory","enValue":"Created directory {parentDir} for symlink"}
+{"key":"nativeInstallerAtomicallyUpdatedSymlink","enValue":"Atomically updated symlink {symlinkPath} -> {targetPath}"}
+{"key":"nativeInstallerJoiningInFlightCall","enValue":"installLatest: joining in-flight call"}
+{"key":"nativeInstallerSetInstallMethodToNative","enValue":"Native installer: Set installMethod to \"native\" and disabled legacy auto-updater for protection"}
+{"key":"nativeInstallerAcquiredPidLock","enValue":"Acquired PID lock on running version: {versionPath}"}
+{"key":"nativeInstallerLockOnRunningVersionCompromised","enValue":"NON-FATAL: Lock on running version was compromised: {message}"}
+{"key":"nativeInstallerAcquiredMtimeLock","enValue":"Acquired mtime-based lock on running version: {versionPath}"}
+{"key":"nativeInstallerCannotLockCurrentVersionFileNotExist","enValue":"Cannot lock current version - file does not exist: {versionPath}"}
+{"key":"nativeInstallerFailedToLockCurrentVersion","enValue":"NON-FATAL: Failed to lock current version during execution {error}"}
+{"key":"nativeInstallerForceRemovedLockFile","enValue":"Force-removed lock file at {lockfilePath}"}
+{"key":"nativeInstallerFailedToForceRemoveLockFile","enValue":"Failed to force-remove lock file: {error}"}
+{"key":"nativeInstallerCleanedUpOldWindowsExecutables","enValue":"Cleaned up {cleanedCount} old Windows executables on startup"}
+{"key":"nativeInstallerFailedToCleanUpOldWindowsExecutables","enValue":"Failed to clean up old Windows executables: {error}"}
+{"key":"nativeInstallerCleanedUpOldStagingDirectory","enValue":"Cleaned up old staging directory: {entry}"}
+{"key":"nativeInstallerCleanedUpOrphanedStagingDirectories","enValue":"Cleaned up {stagingCleanedCount} orphaned staging directories"}
+{"key":"nativeInstallerFailedToCleanUpStagingDirectories","enValue":"Failed to clean up staging directories: {error}"}
+{"key":"nativeInstallerCleanedUpStaleLocks","enValue":"Cleaned up {staleLocksCleaned} stale version locks"}
+{"key":"nativeInstallerFailedToReaddirVersionsDirectory","enValue":"Failed to readdir versions directory: {error}"}
+{"key":"nativeInstallerCleanedUpOrphanedTempInstallFile","enValue":"Cleaned up orphaned temp install file: {entry}"}
+{"key":"nativeInstallerCleanedUpOrphanedTempInstallFiles","enValue":"Cleaned up {tempFilesCleanedCount} orphaned temp install files"}
+{"key":"nativeInstallerProtectingLockedVersion","enValue":"Protecting locked version from cleanup: {name}"}
+{"key":"nativeInstallerSkippingDeletionLockedByAnotherProcess","enValue":"Skipping deletion of {name} - locked by another process"}
+{"key":"nativeInstallerSkippingRemovalNpmManaged","enValue":"Skipping removal of {executable} - appears to be npm-managed"}
+{"key":"nativeInstallerRemovedPoemSymlink","enValue":"Removed poem symlink at {executable}"}
+{"key":"nativeInstallerCleanedUpPoemAlias","enValue":"Cleaned up poem alias from {shellType} config"}
+{"key":"nativeInstallerManuallyRemoved","enValue":"Manually removed {description}: {filePath}"}
+{"key":"nativeInstallerSuccessfullyRemovedManually","enValue":"Successfully removed {packageName} manually"}
+{"key":"nativeInstallerManualRemovalFailed","enValue":"Manual removal failed: {manualError}"}
+{"key":"nativeInstallerRemovedGlobalNpmInstallation","enValue":"Removed global npm installation of {packageName}"}
+{"key":"nativeInstallerFailedToUninstallGlobalNpmPackage","enValue":"Failed to uninstall global npm package {packageName}: {stderr}"}
+{"key":"nativeInstallerAttemptingManualRemoval","enValue":"Attempting manual removal due to ENOTEMPTY error"}
+{"key":"firstPartyEventLoggingApiResponse","enValue":"API Response: {response}"}
+{"key":"firstPartyEventLoggingExporterShutdownComplete","enValue":"1P event logging exporter shutdown complete"}
+{"key":"firstPartyEventLoggingExporterFlushComplete","enValue":"1P event logging exporter flush complete"}
+{"key":"firstPartyEventLoggingFinalShutdownComplete","enValue":"1P event logging: final shutdown complete"}
+{"key":"firstPartyEventLoggingNotEnabled","enValue":"1P event logging not enabled"}
+{"key":"agentSummaryTimerFired","enValue":"[AgentSummary] Timer fired for agent {agentId}"}
+{"key":"agentSummaryStoppingSummarization","enValue":"[AgentSummary] Stopping summarization for {taskId}"}
+{"key":"teamsDialogFailedToKillPane","enValue":"[TeamsDialog] Failed to kill pane {paneId}: {error}"}
+{"key":"teamsDialogSkippingPaneKill","enValue":"[TeamsDialog] Skipping pane kill for {paneId}: no backendType recorded"}
+{"key":"teamsDialogRemovedFromTeamContext","enValue":"[TeamsDialog] Removed {teammateId} from teamContext"}
+{"key":"teamsDialogSentModeChange","enValue":"[TeamsDialog] Sent mode change to {teammateName}: {targetMode}"}
+{"key":"teamsDialogSentModeChangeToAll","enValue":"[TeamsDialog] Sent mode change to all {count} teammates: {targetMode}"}
+{"key":"installCleaningUpNpm","enValue":"Install: Cleaning up npm installations after successful install"}
+{"key":"installCleanedUp","enValue":"Cleaned up {count} npm installation(s)"}
+{"key":"generateSessionNameFailed","enValue":"generateSessionName failed: {error}"}
+{"key":"replMounted","enValue":"[REPL:mount] REPL mounted, disabled={disabled}"}
+{"key":"replUnmounting","enValue":"[REPL:unmount] REPL unmounting"}
+{"key":"useDeferredValueMessagesDeferred","enValue":"[useDeferredValue] Messages deferred by {behind} ({deferredLength}→{messagesLength})"}
+{"key":"onCancelFocusedInputDialog","enValue":"[onCancel] focusedInputDialog={focusedInputDialog} streamMode={streamMode}"}
+{"key":"attributionFailedToSaveSnapshotRepl","enValue":"Attribution: Failed to save snapshot: {error}"}
+{"key":"resumeAgentBackgroundFailed","enValue":"resumeAgentBackground failed: {error}"}
+{"key":"autoRunFailed","enValue":"Auto-run {command} failed: {error}"}
+{"key":"surveyFeedbackRequestFailed","enValue":"Survey feedback request failed: {error}"}
+{"key":"loadedPoemaiMdFiles","enValue":"Loaded {count} POEMAI.md/rules files:\\n{fileList}"}
+{"key":"noPoemaiMdFilesFound","enValue":"No POEMAI.md/rules files found"}
+{"key":"sessionsWebSocketAlreadyConnecting","enValue":"[SessionsWebSocket] Already connecting"}
+{"key":"sessionsWebSocketConnecting","enValue":"[SessionsWebSocket] Connecting to {url}"}
+{"key":"sessionsWebSocketPongReceived","enValue":"[SessionsWebSocket] Pong received"}
+{"key":"sessionsWebSocketNotReconnecting","enValue":"[SessionsWebSocket] Not reconnecting"}
+{"key":"sessionsWebSocketSendingControlResponse","enValue":"[SessionsWebSocket] Sending control response"}
+{"key":"sessionsWebSocketClosingConnection","enValue":"[SessionsWebSocket] Closing connection"}
+{"key":"sessionsWebSocketForceReconnecting","enValue":"[SessionsWebSocket] Force reconnecting"}
+{"key":"sdkMessageAdapterIgnoringAuthStatus","enValue":"[sdkMessageAdapter] Ignoring auth_status message"}
+{"key":"sdkMessageAdapterIgnoringToolUseSummary","enValue":"[sdkMessageAdapter] Ignoring tool_use_summary message"}
+{"key":"sdkMessageAdapterIgnoringRateLimitEvent","enValue":"[sdkMessageAdapter] Ignoring rate_limit_event message"}
+{"key":"remoteSessionManagerConnected","enValue":"[RemoteSessionManager] Connected"}
+{"key":"remoteSessionManagerDisconnected","enValue":"[RemoteSessionManager] Disconnected"}
+{"key":"remoteSessionManagerReconnecting","enValue":"[RemoteSessionManager] Reconnecting"}
+{"key":"remoteSessionManagerReceivedControlResponse","enValue":"[RemoteSessionManager] Received control response"}
+{"key":"remoteSessionManagerSendingInterruptSignal","enValue":"[RemoteSessionManager] Sending interrupt signal"}
+{"key":"remoteSessionManagerDisconnecting","enValue":"[RemoteSessionManager] Disconnecting"}
+{"key":"remoteSessionManagerReconnectingWebSocket","enValue":"[RemoteSessionManager] Reconnecting WebSocket"}
+{"key":"failedToFetchInstallCounts","enValue":"Failed to fetch install counts: {error}"}
+{"key":"persistedTokenToPath","enValue":"Persisted {tokenName} to {path} for subprocess access"}
+{"key":"readTokenFromWellKnownFile","enValue":"Read {tokenName} from well-known file {path}"}
+{"key":"successfullyReadFromFileDescriptor","enValue":"Successfully read {label} from file descriptor {fd}"}
+{"key":"languageNotSupportedFallingBackToMarkdown","enValue":"Language not supported while highlighting code, falling back to markdown: {language}"}
+{"key":"fetchingAwsCallerIdentity","enValue":"Fetching AWS caller identity for AWS auth refresh command"}
+{"key":"runningAwsAuthRefresh","enValue":"Running AWS auth refresh command"}
+{"key":"awsAuthRefreshOutput","enValue":"{output}"}
+{"key":"awsAuthRefreshError","enValue":"{error}"}
+{"key":"awsAuthRefreshCompletedSuccessfully","enValue":"AWS auth refresh completed successfully"}
+{"key":"runningAwsCredentialExport","enValue":"Running AWS credential export command"}
+{"key":"awsCredentialsRetrieved","enValue":"AWS credentials retrieved from awsCredentialExport"}
+{"key":"checkingGcpCredentialsValidity","enValue":"Checking GCP credentials validity for auth refresh"}
+{"key":"runningGcpAuthRefresh","enValue":"Running GCP auth refresh command"}
+{"key":"gcpAuthRefreshOutput","enValue":"{output}"}
+{"key":"gcpAuthRefreshError","enValue":"{error}"}
+{"key":"gcpAuthRefreshCompletedSuccessfully","enValue":"GCP auth refresh completed successfully"}
+{"key":"failedToLoadPostCommitAttribution","enValue":"Failed to load postCommitAttribution module: {error}"}
+{"key":"resumingExistingWorktree","enValue":"Resuming existing worktree at: {path}"}
+{"key":"removedHookBasedWorktree","enValue":"Removed hook-based worktree at: {path}"}
+{"key":"removedLinkedWorktree","enValue":"Removed linked worktree at: {path}"}
+{"key":"deletedWorktreeBranch","enValue":"Deleted worktree branch: {branch}"}
+{"key":"linkedWorktreeCleanedUp","enValue":"Linked worktree cleaned up completely"}
+{"key":"resumingExistingAgentWorktree","enValue":"Resuming existing agent worktree at: {path}"}
+{"key":"removedHookBasedAgentWorktree","enValue":"Removed hook-based agent worktree at: {path}"}
+{"key":"removedAgentWorktree","enValue":"Removed agent worktree at: {path}"}
+{"key":"failedToReadRawMarketplaceJson","enValue":"Failed to read raw marketplace.json: {error}"}
+{"key":"packageManagerAutoUpdaterMaxVersion","enValue":"PackageManagerAutoUpdater: maxVersion {maxVersion} is set, capping update from {latest} to {maxVersion}"}
+{"key":"packageManagerAutoUpdaterSkippingUpdate","enValue":"PackageManagerAutoUpdater: current version {currentVersion} is already at or above maxVersion {maxVersion}, skipping update"}
+{"key":"tasksTaskFailedSchemaValidation","enValue":"[Tasks] Task {taskId} failed schema validation: {error}"}
+{"key":"tasksFailedToReadTask","enValue":"[Tasks] Failed to read task {taskId}: {error}"}
+{"key":"tasksFailedToClaimTask","enValue":"[Tasks] Failed to claim task {taskId}: {error}"}
+{"key":"tasksFailedToClaimTaskWithBusyCheck","enValue":"[Tasks] Failed to claim task {taskId} with busy check: {error}"}
+{"key":"tasksFailedToReadTeamFile","enValue":"[Tasks] Failed to read team file for {teamName}: {error}"}
+{"key":"tasksUnassignedTasksFrom","enValue":"[Tasks] Unassigned {count} task(s) from {teammateName}"}
+{"key":"systemDirectoriesUnknownPlatform","enValue":"Unknown platform detected, using default paths"}
+{"key":"thinkbackCheckingForDataPath","enValue":"Checking for {dataPath}: {status}"}
+{"key":"taskOutputReadStdoutFromFileFailed","enValue":"TaskOutput.#readStdoutFromFile: failed to read {path} ({code}): {error}"}
+{"key":"feedbackSurveyCollectingTranscript","enValue":"Collecting transcript for sharing"}
+{"key":"feedbackSurveySkippingRawTranscriptRead","enValue":"Skipping raw transcript read: file too large ({size} bytes)"}
+{"key":"feedbackSurveyTranscriptSharedSuccessfully","enValue":"Transcript shared successfully"}
+{"key":"feedbackSurveyTranscriptShareError","enValue":"Transcript share error: {error}"}
+{"key":"teammateInitTeamFileNotFound","enValue":"[TeammateInit] Team file not found for team: {teamName}"}
+{"key":"teammateInitFoundTeamWidePaths","enValue":"[TeammateInit] Found {count} team-wide allowed path(s)"}
+{"key":"teammateInitApplyingTeamPermission","enValue":"[TeammateInit] Applying team permission: {toolName} allowed in {path} (rule: {ruleContent})"}
+{"key":"teammateInitThisAgentIsLeader","enValue":"[TeammateInit] This agent is the team leader - skipping idle notification hook"}
+{"key":"teammateInitRegisteringStopHook","enValue":"[TeammateInit] Registering Stop hook for teammate {agentName} to notify leader {leadAgentName}"}
+{"key":"teammateInitSentIdleNotification","enValue":"[TeammateInit] Sent idle notification to leader {leadAgentName}"}
+{"key":"teamHelpersFailedToReadTeamFile","enValue":"[TeammateTool] Failed to read team file for {teamName}: {error}"}
+{"key":"teamHelpersAddedHiddenPane","enValue":"[TeammateTool] Added {paneId} to hidden panes for team {teamName}"}
+{"key":"teamHelpersRemovedHiddenPane","enValue":"[TeammateTool] Removed {paneId} from hidden panes for team {teamName}"}
+{"key":"teamHelpersRemovedMemberWithPane","enValue":"[TeammateTool] Removed member with pane {tmuxPaneId} from team {teamName}"}
+{"key":"teamHelpersRemovedMemberById","enValue":"[TeammateTool] Removed member {agentId} from team {teamName}"}
+{"key":"teamHelpersCannotSetMemberMode","enValue":"[TeammateTool] Cannot set member mode: member {memberName} not found in team {teamName}"}
+{"key":"teamHelpersSetMemberMode","enValue":"[TeammateTool] Set member {memberName} in team {teamName} to mode: {mode}"}
+{"key":"teamHelpersSetMultipleMemberModes","enValue":"[TeammateTool] Set {count} member modes in team {teamName}"}
+{"key":"teamHelpersCannotSetMemberActive","enValue":"[TeammateTool] Cannot set member active: member {memberName} not found in team {teamName}"}
+{"key":"teamHelpersSetMemberActive","enValue":"[TeammateTool] Set member {memberName} in team {teamName} to {status}"}
+{"key":"teamHelpersRemovedWorktreeViaGit","enValue":"[TeammateTool] Removed worktree via git: {worktreePath}"}
+{"key":"teamHelpersWorktreeAlreadyRemoved","enValue":"[TeammateTool] Worktree already removed: {worktreePath}"}
+{"key":"teamHelpersGitWorktreeRemoveFailed","enValue":"[TeammateTool] git worktree remove failed, falling back to rm: {stderr}"}
+{"key":"teamHelpersRemovedWorktreeManually","enValue":"[TeammateTool] Removed worktree directory manually: {worktreePath}"}
+{"key":"teamHelpersFailedToRemoveWorktree","enValue":"[TeammateTool] Failed to remove worktree {worktreePath}: {error}"}
+{"key":"teamHelpersCleanupSessionTeams","enValue":"cleanupSessionTeams: removing {count} orphan team dir(s): {teams}"}
+{"key":"teamHelpersKillPane","enValue":"cleanupSessionTeams: killPane {name} ({backendType} {tmuxPaneId}) → {ok}"}
+{"key":"teamHelpersCleanedUpTeamDirectory","enValue":"[TeammateTool] Cleaned up team directory: {teamDir}"}
+{"key":"teamHelpersFailedToCleanupTeamDirectory","enValue":"[TeammateTool] Failed to clean up team directory {teamDir}: {error}"}
+{"key":"teamHelpersCleanedUpTasksDirectory","enValue":"[TeammateTool] Cleaned up tasks directory: {tasksDir}"}
+{"key":"teamHelpersFailedToCleanupTasksDirectory","enValue":"[TeammateTool] Failo clean up tasks directory {tasksDir}: {error}"}
+{"key":"teamHelpersRemoveTeammateNoIdentifier","enValue":"[TeammateTool] removeTeammateFromTeamFile called with no identifier"}
+{"key":"teamHelpersCannotRemoveTeammate","enValue":"[TeammateTool] Cannot remove teammate {identifier}: failed to read team file for \"{teamName}\""}
+{"key":"teamHelpersTeammateNotFoundInTeamFile","enValue":"[TeammateTool] Teammate {identifier} not found in team file for \"{teamName}\""}
+{"key":"teamHelpersRemovedTeammateFromTeamFile","enValue":"[TeammateTool] Removed teammate from team file: {identifier}"}
+{"key":"spawnInProcessSpawning","enValue":"[spawnInProcessTeammate] Spawning {agentId} (taskId: {taskId})"}
+{"key":"spawnInProcessCleanupCalled","enValue":"[spawnInProcessTeammate] Cleanup called for {agentId}"}
+{"key":"spawnInProcessRegistered","enValue":"[spawnInProcessTeammate] Registered {agentId} in AppState"}
+{"key":"spawnInProcessFailedToSpawn","enValue":"[spawnInProcessTeammate] Failed to spawn {agentId}: {error}"}
+{"key":"permissionSyncWrotePendingRequest","enValue":"[PermissionSync] Wrote pending request {id} from {workerName} for {toolName}"}
+{"key":"permissionSyncFailedToWriteRequest","enValue":"[PermissionSync] Failed to write permission request: {error}"}
+{"key":"permissionSyncNoTeamName","enValue":"[PermissionSync] No team name available"}
+{"key":"permissionSyncFailedToReadPendingRequests","enValue":"[PermissionSync] Failed to read pending requests: {error}"}
+{"key":"permissionSyncInvalidRequestFile","enValue":"[PermissionSync] Invalid request file {file}: {error}"}
+{"key":"permissionSyncFailedToReadRequestFile","enValue":"[PermissionSync] Failed to read request file {file}: {error}"}
+{"key":"permissionSyncInvalidResolvedRequest","enValue":"[PermissionSync] Invalid resolved request {requestId}: {error}"}
+{"key":"permissionSyncFailedToReadResolvedRequest","enValue":"[PermissionSync] Failed to read resolved request {requestId}: {error}"}
+{"key":"permissionSyncPendingRequestNotFound","enValue":"[PermissionSync] Pending request not found: {requestId}"}
+{"key":"permissionSyncInvalidPendingRequest","enValue":"[PermissionSync] Invalid pending request {requestId}: {error}"}
+{"key":"permissionSyncResolvedRequest","enValue":"[PermissionSync] Resolved request {requestId} with {decision}"}
+{"key":"permissionSyncFailedToResolveRequest","enValue":"[PermissionSync] Failed to resolve request: {error}"}
+{"key":"permissionSyncFailedToCleanupResolutions","enValue":"[PermissionSync] Failed to cleanup resolutions: {error}"}
+{"key":"permissionSyncCleanedUpOldResolution","enValue":"[PermissionSync] Cleaned up old resolution: {file}"}
+{"key":"permissionSyncCleanedUpResolutions","enValue":"[PermissionSync] Cleaned up {count} old resolutions"}
+{"key":"reconnectionComputeNoTeammateContext","enValue":"[Reconnection] computeInitialTeamContext: No teammate context set (not a teammate)"}
+{"key":"reconnectionComputedInitialTeamContext","enValue":"[Reconnection] Computed initial team context for {role} in team {teamName}"}
+{"key":"reconnectionMemberNotFoundInTeam","enValue":"[Reconnection] Member {agentName} not found in team {teamName} - may have been removed"}
+{"key":"reconnectionInitializedAgentContext","enValue":"[Reconnection] Initialized agent context from session for {agentName} in team {teamName}"}
+{"key":"remoteSettingsLoadingPromiseTimedOut","enValue":"Remote settings: Loading promise timed out, resolving anyway"}
+{"key":"remoteSettingsRetryAfterDelay","enValue":"Remote settings: Retry {attempt}/{maxRetries} after {delayMs}ms"}
+{"key":"remoteSettingsUsingCachedSettings","enValue":"Remote settings: Using cached settings (304)"}
+{"key":"remoteSettingsInvalidResponseFormat","enValue":"Remote settings: Invalid response format - {error}"}
+{"key":"remoteSettingsValidationFailed","enValue":"Remote settings: Settings validation failed - {error}"}
+{"key":"remoteSettingsSavedToPath","enValue":"Remote settings: Saved to {path}"}
+{"key":"remoteSettingsFailedToSave","enValue":"Remote settings: Failed to save - {error}"}
+{"key":"remoteSettingsUsingStaleCacheAfterFetchFailure","enValue":"Remote settings: Using stale cache after fetch failure"}
+{"key":"remoteSettingsCacheStillValid","enValue":"Remote settings: Cache still valid (304 Not Modified)"}
+{"key":"remoteSettingsUserRejectedNewSettings","enValue":"Remote settings: User rejected new settings, using cached settings"}
+{"key":"remoteSettingsFailedToDeleteCachedFile","enValue":"Remote settings: Failed to delete cached file - {error}"}
+{"key":"teamMemorySyncGivingUpAfterConflictRetries","enValue":"team-memory-sync: giving up after {maxRetries} conflict retries"}
+{"key":"teamMemorySyncConflictProbingServerHashes","enValue":"team-memory-sync: conflict (412), probing server hashes (attempt {attempt}/{maxRetries})"}
+{"key":"teamMemorySyncConflictResolutionHashesProbeFailed","enValue":"Conflict resolution hashes probe failed: {error}"}
+{"key":"sessionHistoryHttpError","enValue":"[{label}] HTTP {status}"}
+{"key":"wsTransportCannotConnect","enValue":"WebSocketTransport: Cannot connect, current state is {state}"}
+{"key":"wsTransportOpening","enValue":"WebSocketTransport: Opening {href}"}
+{"key":"wsTransportAddingLastRequestId","enValue":"WebSocketTransport: Adding X-Last-Request-Id header: {lastSentId}"}
+{"key":"wsTransportError","enValue":"WebSocketTransport: Error"}
+{"key":"wsTransportClosed","enValue":"WebSocketTransport: Closed: {code}"}
+{"key":"wsTransportErrorMessage","enValue":"WebSocketTransport: Error: {message}"}
+{"key":"wsTransportConnected","enValue":"WebSocketTransport: Connected"}
+{"key":"wsTransportNotConnected","enValue":"WebSocketTransport: Not connected"}
+{"key":"wsTransportFailedToSend","enValue":"WebSocketTransport: Failed to send: {error}"}
+{"key":"wsTransportDisconnected","enValue":"WebSocketTransport: Disconnected from {href}{closeCode}"}
+{"key":"wsTransport4003HeadersRefreshed","enValue":"WebSocketTransport: 4003 received but headers refreshed, scheduling reconnect"}
+{"key":"wsTransportPermanentCloseCode","enValue":"WebSocketTransport: Permanent close code {closeCode}, not reconnecting"}
+{"key":"wsTransportDetectedSystemSleep","enValue":"WebSocketTransport: Detected system sleep ({gapSeconds}s gap), resetting reconnection budget"}
+{"key":"wsTransportRefreshedHeaders","enValue":"WebSocketTransport: Refreshed headers for reconnect"}
+{"key":"wsTransportReconnecting","enValue":"WebSocketTransport: Reconnecting in {delay}ms (attempt {attempt}, {elapsedSeconds}s elapsed)"}
+{"key":"wsTransportReconnectBudgetExhausted","enValue":"WebSocketTransport: Reconnection time budget exhausted after {elapsedSeconds}s for {href}"}
+{"key":"wsTransportEvictedConfirmedMessages","enValue":"WebSocketTransport: Evicted {evicted} confirmed messages, {remaining} remaining"}
+{"key":"wsTransportNoMessagesToReplay","enValue":"WebSocketTransport: No new messages to replay"}
+{"key":"wsTransportReplayingMessages","enValue":"WebSocketTransport: Replaying {count} buffered messages"}
+{"key":"wsTransportSendingMessage","enValue":"WebSocketTransport: Sending message type={type}{sessionLabel}{detailLabel}"}
+{"key":"wsTransportTickGapDetected","enValue":"WebSocketTransport: {gapSeconds}s tick gap detected — process was suspended, forcing reconnect"}
+{"key":"wsTransportNoPongReceived","enValue":"WebSocketTransport: No pong received, connection appears dead"}
+{"key":"wsTransportPingFailed","enValue":"WebSocketTransport: Ping failed: {error}"}
+{"key":"wsTransportSentKeepalive","enValue":"WebSocketTransport: Sent periodic keep_alive data frame"}
+{"key":"wsTransportKeepaliveFailed","enValue":"WebSocketTransport: Periodic keep_alive failed: {error}"}
+{"key":"sseTransportCannotConnect","enValue":"SSETransport: Cannot connect, current state is {state}"}
+{"key":"sseTransportHttpError","enValue":"SSETransport: HTTP {status}{permanent}"}
+{"key":"sseTransportDuplicateFrame","enValue":"SSETransport: DUPLICATE frame seq={seqNum} (lastSequenceNum={lastSequenceNum}, seenCount={seenCount})"}
+{"key":"sseTransportFrameMissingEvent","enValue":"SSETransport: Frame has data: but no event: field — dropped"}
+{"key":"sseTransportUnexpectedEventType","enValue":"SSETransport: Unexpected SSE event type \\'{eventType}\\' on worker stream"}
+{"key":"sseTransportFailedToParse","enValue":"SSETransport: Failed to parse client_event data: {error}"}
+{"key":"sseTransportEvent","enValue":"SSETransport: Event seq={sequenceNum} event_id={eventId} event_type={eventType} payload_type={payloadType}{sessionLabel}"}
+{"key":"sseTransportIgnoringEvent","enValue":"SSETransport: Ignoring client_event with no type in payload: event_id={eventId}"}
+{"key":"sseTransportStreamReadError","enValue":"SSETransport: Stream read error: {error}"}
+{"key":"sseTransportConnectionError","enValue":"SSETransport: Connection error: {error}"}
+{"key":"sseTransportReconnecting","enValue":"SSETransport: Reconnecting in {delay}ms (attempt {attempt}, {elapsedSeconds}s elapsed)"}
+{"key":"sseTransportReconnectBudgetExhausted","enValue":"SSETransport: Reconnection time budget exhausted after {elapsedSeconds}s"}
+{"key":"sseTransportLivenessTimeout","enValue":"SSETransport: Liveness timeout, reconnecting"}
+{"key":"sseTransportPostBodyKeys","enValue":"SSETransport: POST body keys={keys}"}
+{"key":"sseTransportPostResponse","enValue":"SSETransport: POST {status} body={body}"}
+{"key":"sseTransportPostClientError","enValue":"SSETransport: POST returned {status} (client error), not retrying"}
+{"key":"sseTransportPostRetrying","enValue":"SSETransport: POST returned {status}, attempt {attempt}/{maxRetries}"}
+{"key":"sseTransportPostError","enValue":"SSETransport: POST error: {message}, attempt {attempt}/{maxRetries}"}
+{"key":"sseTransportPostRetriesExhausted","enValue":"SSETransport: POST failed after {maxRetries} attempts, continuing"}
+{"key":"hybridTransportPostPermanent","enValue":"HybridTransport: POST returned {status} (permanent), dropping"}
+{"key":"hybridTransportPostRetryable","enValue":"HybridTransport: POST returned {status} (retryable)"}
+{"key":"ccrClientTokenExpired","enValue":"CCRClient: session_token expired (exp={exp}) — no refresh was delivered, exiting"}
+{"key":"ccrClientAuthFailuresExhausted","enValue":"CCRClient: {failures} consecutive auth failures with a valid-looking token — server-side auth unrecoverable, exiting"}
+{"key":"ccrClientRequestReturned","enValue":"CCRClient: {label} returned {status}"}
+{"key":"ccrClientRequestFailed","enValue":"CCRClient: {label} failed: {error}"}
+{"key":"ccrClientReadInternalEvents","enValue":"CCRClient: Read {count} internal events from {path}{subagents}"}
+{"key":"ccrClientGetFailed","enValue":"CCRClient: GET {url} failed (attempt {attempt}/{maxAttempts}): {error}"}
+{"key":"ccrClientGetReturned","enValue":"CCRClient: GET {url} returned {status} (attempt {attempt}/{maxAttempts})"}
+{"key":"structuredIOAppliedEnvVars","enValue":"[structuredIO] applied update_environment_variables: {keys}"}
+{"key":"structuredIOIgnoringDuplicateResponse","enValue":"Ignoring duplicate control_response for already-resolved toolUseID={toolUseID} request_id={requestId}"}
+{"key":"structuredIOIgnoringUnknownMessageType","enValue":"Ignoring unknown message type: {type}"}
+{"key":"remoteIONoSessionToken","enValue":"[remote-io] No session ingress token available"}
+{"key":"remoteIOKeepAliveSent","enValue":"[remote-io] keep_alive sent"}
+{"key":"remoteIOKeepAliveFailed","enValue":"[remote-io] keep_alive write failed: {error}"}
+{"key":"autoUpdaterWrapperSkippingDetection","enValue":"AutoUpdaterWrapper: Skipping detection, auto-updates disabled"}
+{"key":"autoUpdaterWrapperInstallationType","enValue":"AutoUpdaterWrapper: Installation type: {installationType}"}
+{"key":"autoUpdaterSkippingUpdateCheck","enValue":"AutoUpdater: Skipping update check in test/dev environment"}
+{"key":"autoUpdaterMaxVersionCapping","enValue":"AutoUpdater: maxVersion {maxVersion} is set, capping update from {latestVersion} to {cappedVersion}"}
+{"key":"autoUpdaterCurrentVersionAboveMax","enValue":"AutoUpdater: current version {currentVersion} is already at or above maxVersion {maxVersion}, skipping update"}
+{"key":"autoUpdaterDetectedInstallationType","enValue":"AutoUpdater: Detected installation type: {installationType}"}
+{"key":"autoUpdaterCannotUpdateDevelopment","enValue":"AutoUpdater: Cannot auto-update development build"}
+{"key":"autoUpdaterUsingLocalUpdate","enValue":"AutoUpdater: Using local update method"}
+{"key":"autoUpdaterUsingGlobalUpdate","enValue":"AutoUpdater: Using global update method"}
+{"key":"autoUpdaterUnexpectedNative","enValue":"AutoUpdater: Unexpected native installation in non-native updater"}
+{"key":"autoUpdaterUnknownInstallationType","enValue":"AutoUpdater: Unknown installation type, falling back to config"}
+{"key":"printHandleOrphanedPermissionResponseReceived","enValue":"handleOrphanedPermissionResponse: received orphaned control_response for toolUseID={toolUseID} request_id={requestId}"}
+{"key":"printHandleOrphanedPermissionResponseSkippingDuplicate","enValue":"handleOrphanedPermissionResponse: skipping duplicate orphaned permission for toolUseID={toolUseID} (already handled)"}
+{"key":"printHandleOrphanedPermissionResponseNoUnresolved","enValue":"handleOrphanedPermissionResponse: no unresolved tool_use found for toolUseID={toolUseID} (already resolved in transcript)"}
+{"key":"printHandleOrphanedPermissionResponseEnqueuing","enValue":"handleOrphanedPermissionResponse: enqueuing orphaned permission for toolUseID={toolUseID} messageID={messageID}"}
+{"key":"microCompactCachedMcDeleting","enValue":"Cached MC deleting {count} tool(s): {tools}"}
+{"key":"microCompactTimeBasedCleared","enValue":"[TIME-BASED MC] gap {gapMinutes}min > {thresholdMinutes}min, cleared {clearedCount} tool results (~{tokensSaved} tokens), kept last {keptCount}"}
+{"key":"filesApiError","enValue":"[files-api] {message}"}
+{"key":"filesApiDebug","enValue":"[files-api] {message}"}
+{"key":"withRetryStaleConnectionDisablingKeepalive","enValue":"Stale connection (ECONNRESET/EPIPE) — disabling keep-alive for retry"}
+{"key":"withRetryApiError","enValue":"API error (attempt {attempt}/{maxAttempts}): {error}"}
+{"key":"extractMemoriesAutoMemDenied","enValue":"[autoMem] denied {toolName}: {reason}"}
+{"key":"extractMemoriesSkippingDirectWrite","enValue":"[extractMemories] skipping — conversation already wrote to memory files"}
+{"key":"extractMemoriesStarting","enValue":"[extractMemories] starting — {newMessageCount} new messages, memoryDir={memoryDir}"}
+{"key":"extractMemoriesFinished","enValue":"[extractMemories] finished — {filesWritten} files written, cache: read={cacheRead} create={cacheCreate} input={input} ({hitPct}% hit)"}
+{"key":"extractMemoriesMemoriesSaved","enValue":"[extractMemories] memories saved: {paths}"}
+{"key":"extractMemoriesNoMemoriesSaved","enValue":"[extractMemories] no memories saved this run"}
+{"key":"extractMemoriesWrittenPathsInfo","enValue":"[extractMemories] writtenPaths={writtenPathsCount} memoryPaths={memoryPathsCount} appendSystemMessage defined={appendSystemMessageDefined}"}
+{"key":"extractMemoriesError","enValue":"[extractMemories] error: {error}"}
+{"key":"extractMemoriesRunningTrailing","enValue":"[extractMemories] running trailing extraction for stashed context"}
+{"key":"extractMemoriesStashingForTrailing","enValue":"[extractMemories] extraction in progress — stashing for trailing run"}
+{"key":"authAwsRefreshOutput","enValue":"{output}"}
+{"key":"authAwsRefreshError","enValue":"{error}"}
+{"key":"authGcpRefreshOutput","enValue":"{output}"}
+{"key":"authGcpRefreshError","enValue":"{error}"}
+{"key":"apiBetasStripped","enValue":"[betas] Stripped from tool schemas: [{stripped}] (POEM_CODE_DISABLE_EXPERIMENTAL_BETAS=1)"}
+{"key":"attachmentsSendingSkills","enValue":"Sending {count} skills via attachment ({type}, {totalSent} total sent)"}
+{"key":"attachmentsLspDiagnosticsCalled","enValue":"LSP Diagnostics: getLSPDiagnosticAttachments called"}
+{"key":"attachmentsLspDiagnosticsFound","enValue":"LSP Diagnostics: Found {count} pending diagnostic set(s)"}
+{"key":"attachmentsLspDiagnosticsCleared","enValue":"LSP Diagnostics: Cleared {count} delivered diagnostic(s) from registry"}
+{"key":"attachmentsLspDiagnosticsReturning","enValue":"LSP Diagnostics: Returning {count} diagnostic attachment(s)"}
+{"key":"permissionsHookInterrupt","enValue":"Hook interrupt: tool={toolName} hookMessage={hookMessage}"}
+{"key":"permissionsSkippingClassifierRequiresPermission","enValue":"Skipping auto mode classifier for {toolName}: tool requires explicit user permission"}
+{"key":"permissionsSkippingClassifierAcceptEdits","enValue":"Skipping auto mode classifier for {toolName}: would be allowed in acceptEdits mode"}
+{"key":"permissionsSkippingClassifierAllowlist","enValue":"Skipping auto mode classifier for {toolName}: tool is on the safe allowlist"}
+{"key":"permissionsClassifierTranscriptTooLong","enValue":"Auto mode classifier transcript too long, falling back to normal permission handling"}
+{"key":"permissionsClassifierUnavailableFailClosed","enValue":"Auto mode classifier unavailable, denying with retry guidance (fail closed)"}
+{"key":"permissionsClassifierUnavailableFailOpen","enValue":"Auto mode classifier unavailable, falling back to normal permission handling (fail open)"}
+{"key":"permissionsClassifierBlockedAction","enValue":"Auto mode classifier blocked action: {reason}"}
+{"key":"permissionsDenialLimitExceeded","enValue":"Classifier denial limit exceeded, falling back to prompting: {warning}"}
+{"key":"permissionsSuggestionsForTool","enValue":"Permission suggestions for {toolName}: {suggestions}"}
+{"key":"mainMcpConfigValidationFailed","enValue":"--mcp-config validation failed ({errorCount} errors): {formattedErrors}"}
+{"key":"mainPoemInChromeError","enValue":"[Poem in Chrome] Error: {error}"}
+{"key":"mainPoemInChromeAutoEnableError","enValue":"[Poem in Chrome] Error (auto-enable): {error}"}
+{"key":"mainComputerUseMcpSetupFailed","enValue":"[Computer Use MCP] Setup failed: {error}"}
+{"key":"mainIgnoringOverlyBroadShellPermission","enValue":"Ignoring overly broad shell permission {ruleDisplay} from {sourceDisplay}"}
+{"key":"mainStartupLoadingMcpConfigs","enValue":"[STARTUP] Loading MCP configs..."}
+{"key":"mainStartupRunningSetup","enValue":"[STARTUP] Running setup()..."}
+{"key":"mainStartupSetupSkippedLocalRecovery","enValue":"[STARTUP] setup() skipped in local recovery mode"}
+{"key":"mainStartupSetupCompleted","enValue":"[STARTUP] setup() completed in {duration}ms"}
+{"key":"mainStartupLoadingCommandsAndAgents","enValue":"[STARTUP] Loading commands and agents..."}
+{"key":"mainStartupCommandsAndAgentsLoaded","enValue":"[STARTUP] Commands and agents loaded in {duration}ms"}
+{"key":"mainAgentNotFound","enValue":"Warning: agent \"{agentSetting}\" not found. Available agents: {availableAgents}. Using default behavior."}
+{"key":"mainAdvisorToolOption","enValue":"[AdvisorTool] --advisor {advisorOption}"}
+{"key":"mainAdvisorToolModel","enValue":"[AdvisorTool] Advisor model: {advisorModel}"}
+{"key":"mainTeammateBuiltInAgentSkippingPrompt","enValue":"[teammate] Built-in agent {agentType} - skipping custom prompt (not supported)"}
+{"key":"mainTeammateCustomAgentNotFound","enValue":"[teammate] Custom agent {agentType} not found in available agents"}
+{"key":"mainStartupRunningShowSetupScreens","enValue":"[STARTUP] Running showSetupScreens()..."}
+{"key":"mainStartupShowSetupScreensCompleted","enValue":"[STARTUP] showSetupScreens() completed in {duration}ms"}
+{"key":"mainGracefulShutdownSkippingInit","enValue":"Graceful shutdown initiated, skipping further initialization"}
+{"key":"mainStartingBackgroundPrefetches","enValue":"Starting background startup prefetches{lastPrefetchedInfo}"}
+{"key":"mainSkippingStartupPrefetches","enValue":"Skipping startup prefetches, last ran {secondsAgo}s ago"}
+{"key":"mainStartupMcpConfigsResolved","enValue":"[STARTUP] MCP configs resolved in {resolvedMs}ms (awaited at +{awaitedMs}ms)"}
+{"key":"mainMcpConnectError","enValue":"[MCP] {label} connect error: {error}"}
+{"key":"mainMcpLazyDedupSuppressing","enValue":"[MCP] Lazy dedup: suppressing {count} plugin server(s) that duplicate poem.ai connectors: {servers}"}
+{"key":"mainMcpPoemAiConnectorsNotReady","enValue":"[MCP] poem.ai connectors not ready after {timeoutMs}ms — proceeding; background connection continues"}
+{"key":"mainTeleportStartingFlow","enValue":"selectAndResumeTeleportTask: Starting teleport flow..."}
+{"key":"fastModeUnavailable","enValue":"Fast mode unavailable: {reason}"}
+{"key":"fastModeCooldownExpired","enValue":"Fast mode cooldown expired, re-enabling fast mode"}
+{"key":"fastModeCooldownTriggered","enValue":"Fast mode cooldown triggered ({reason}), duration {durationSeconds}s"}
+{"key":"fastModeOverageRejection","enValue":"Fast mode overage rejection: {reason} — {message}"}
+{"key":"fastModePrefetchInProgress","enValue":"Fast mode prefetch in progress, returning in-flight promise"}
+{"key":"fastModeSkippingPrefetchRecent","enValue":"Skipping fast mode prefetch, fetched recently"}
+{"key":"fastModeOrgStatus","enValue":"Org fast mode: {status}"}
+{"key":"fastModeOrgStatusFetchFailed","enValue":"Failed to fetch org fast mode status, defaulting to {status}: {error}"}
+{"key":"messagesFilteringToolReference","enValue":"Filtering out tool_reference for unavailable tool: {toolName}"}
+{"key":"messagesToolInputJsonParseFail","enValue":"tool input JSON parse fail: {input}"}
+{"key":"messagesMicrocompactSavedTokens","enValue":"[microcompact] saved ~{tokensSaved} tokens (cleared {toolResultsCleared} tool results)"}
+{"key":"agentToolHandoffClassifierUnavailable","enValue":"Handoff classifier unavailable, allowing sub-agent output with warning"}
+{"key":"agentToolHandoffClassifierFlagged","enValue":"Handoff classifier flagged sub-agent output: {reason}"}
+{"key":"updateStartingUpdateCheck","enValue":"update: Starting update check"}
+{"key":"updateDetectedNativeInstallation","enValue":"update: Detected native installation, using native updater"}
+{"key":"updateLatestVersionFromNpm","enValue":"update: Latest version from npm: {version}"}
+{"key":"updateFailedToGetLatestVersion","enValue":"update: Failed to get latest version from npm registry"}
+{"key":"updateUpdateMethodDetermined","enValue":"update: Update method determined: {updateMethodName}"}
+{"key":"updateCallingInstallOrUpdateClaudePackage","enValue":"update: Calling installOrUpdateClaudePackage() for local update"}
+{"key":"inkWarnShouldBeInteger","enValue":"{name} should be an integer, got {value}"}
+{"key":"inkRootFirstRender","enValue":"[render] first ink render: {uptime}ms since process start"}
+{"key":"inkRendererInvalidYogaDimensions","enValue":"Invalid yoga dimensions: width={width}, height={height}, childNodes={childNodes}, terminalWidth={terminalWidth}, terminalRows={terminalRows}"}
+{"key":"inkRendererAltScreenYogaHeightExceeds","enValue":"alt-screen: yoga height {yogaHeight} > terminalRows {terminalRows} — something is rendering outside <AlternateScreen>. Overflow clipped."}
+{"key":"inkRenderToScreenTiming","enValue":"renderToScreen: {calls} calls · reconcile={reconcile}ms yoga={yoga}ms paint={paint}ms scan={scan}ms · total={total}ms · avg {avg}ms/call"}
+{"key":"forShortcuts","enValue":"? for shortcuts"}
+{"key":"thinking","enValue":"Thinking"}
+{"key":"finagling","enValue":"Finagling"}
+{"key":"pleaseRunLogin","enValue":"Please run /login to sign in"}
+{"key":"apiError","enValue":"API error"}
+{"key":"tipUseMemory","enValue":"Tip: Use /memory to view and manage Poem memories"}
+{"key":"requestNotAllowed","enValue":"Request not allowed"}
+{"key":"forbidden","enValue":"Forbidden"}
+{"key":"pressAgainToExit","enValue":"Press {keyName} again to exit"}
+{"key":"to","enValue":"to"}
+{"key":"navigate","enValue":"navigate"}
+{"key":"select","enValue":"select"}
+{"key":"toggle","enValue":"toggle"}
+{"key":"confirm","enValue":"confirm"}
+{"key":"cancel","enValue":"cancel"}
+{"key":"goBack","enValue":"go back"}
+{"key":"close","enValue":"close"}
+{"key":"stop","enValue":"stop"}
+{"key":"expand","enValue":"expand"}
+{"key":"collapse","enValue":"collapse"}
+{"key":"foreground","enValue":"foreground"}
+{"key":"enterToConfirm","enValue":"Enter to confirm"}
+{"key":"escToCancel","enValue":"Esc to cancel"}
+{"key":"enterToSelect","enValue":"Enter to select"}

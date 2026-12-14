@@ -1,0 +1,17 @@
+[package]
+name = "compact-task-regression"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+poem-api = { path = "../../crates/poem-api" }
+poem-protocol = { path = "../../crates/poem-protocol" }
+poem-i18n = { path = "../../crates/poem-i18n" }
+serde_json = "1"
+tracing = "0.1"
+
+[patch.crates-io]
+sqlx-postgres = { path = "../../vendor/sqlx-postgres" }

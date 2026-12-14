@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem host structured error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "message",
+    "retryable",
+    "outcomeUnknown",
+    "requestId"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "plugin.permission_expired",
+        "plugin.permission_denied",
+        "plugin.permission_required",
+        "plugin.context_changed",
+        "plugin.timeout",
+        "plugin.cancelled",
+        "plugin.conflict",
+        "plugin.limit_exceeded",
+        "plugin.unavailable",
+        "plugin.invalid_request",
+        "plugin.internal",
+        "plugin.disposed"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "outcomeUnknown": {
+      "type": "boolean"
+    },
+    "requestId": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "maxLength": 256,
+          "not": {
+            "pattern": "[^A-Za-z0-9:_-]"
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcomeUnknown": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "retryable": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

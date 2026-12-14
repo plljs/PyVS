@@ -1,0 +1,31 @@
+#include "winres.h"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION     0,1,0,0
+ PRODUCTVERSION  0,1,0,0
+ FILEFLAGSMASK   0x3fL
+ FILEFLAGS       0
+ FILEOS          VOS_NT_WINDOWS32
+ FILETYPE        VFT_APP
+ FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080904b0"
+        BEGIN
+            VALUE "CompanyName", "JensenLi"
+            VALUE "FileDescription", "PoemAI - AI-powered command line interface"
+            VALUE "FileVersion", "0.1.0"
+            VALUE "InternalName", "poem-cli"
+            VALUE "LegalCopyright", "Copyright (c) 2024-2025 JensenLi. All rights reserved."
+            VALUE "LegalTrademarks", ""
+            VALUE "OriginalFilename", "poem.exe"
+            VALUE "ProductName", "PoemAI"
+            VALUE "ProductVersion", "0.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1200
+    END
+END

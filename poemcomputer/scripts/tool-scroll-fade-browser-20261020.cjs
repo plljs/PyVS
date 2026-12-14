@@ -1,0 +1,18 @@
+const {chromium}=require('C:/Users/ljs/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+try{const p=await b.newPage({viewport:{width:1100,height:850}});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:5173/tool-group-regression.html');
+const list=p.locator('.process-tool-group-list');await list.waitFor();
+const edge=async value=>p.waitForFunction(v=>document.querySelector('.process-tool-group-list')?.dataset.toolScrollFade===v,value);
+await edge('bottom');assert.match(await list.evaluate(e=>getComputedStyle(e).maskImage),/linear-gradient/);
+await list.hover();await p.mouse.wheel(0,180);await edge('both');
+await list.evaluate(e=>e.scrollTop=e.scrollHeight);await edge('top');
+await p.screenshot({path:'artifacts/tool-scroll-fade-bottom-20261020.png',fullPage:true});
+await list.evaluate(e=>e.scrollTop=0);await edge('bottom');
+await p.locator('.process-tool-heading').first().click();
+await p.waitForFunction(()=>[...document.querySelectorAll('.process-tool-row [data-tool-scroll-fade]')].some(e=>e.dataset.toolScrollFade==='bottom'));
+const input=p.locator('.process-tool-row > div').first();assert.equal(await input.getAttribute('data-tool-scroll-fade'),'none');
+await p.screenshot({path:'artifacts/tool-scroll-fade-top-20261020.png',fullPage:true});
+await list.evaluate(e=>e.style.maxHeight='none');await edge('none');assert.equal(await list.evaluate(e=>getComputedStyle(e).maskImage),'none');
+assert.deepEqual(errors,[]);console.log('PASS transparent masks: top/middle/bottom, real wheel, nested output, short input and overflow removal');
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});

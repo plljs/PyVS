@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_no_open_app">Bu dosyayı açabilecek uygulama yok</string>
+    <string name="viewer_no_share_app">Bu dosyayı paylaşabilecek uygulama yok</string>
+    <string name="viewer_open_elsewhere">Başka bir uygulamayla aç</string>
+    <string name="viewer_unsupported">Bu dosya Poem\'da görüntülenemiyor.</string>
+    <string name="viewer_read_error">Bu dosya okunurken bir şeyler ters gitti.</string>
+    <string name="viewer_page">Sayfa %1$d</string>
+    <string name="viewer_truncated">Bu dosya büyük; yalnızca başlangıcı gösteriliyor.</string>
+    <string name="viewer_find">Dosyada ara</string>
+    <string name="viewer_find_hint">Aramak için yazın</string>
+    <string name="viewer_find_prev">Önceki eşleşme</string>
+    <string name="viewer_find_next">Sonraki eşleşme</string>
+    <string name="viewer_find_close">Aramayı kapat</string>
+    <string name="viewer_find_no_matches">Eşleşme yok</string>
+    <string name="viewer_copy">Tümünü kopyala</string>
+    <string name="viewer_copied">Kopyalandı</string>
+    <string name="viewer_copied_part">Kopyalandı (yalnızca başlangıç)</string>
+    <string name="viewer_copy_failed">Kopyalamak için çok büyük</string>
+</resources>

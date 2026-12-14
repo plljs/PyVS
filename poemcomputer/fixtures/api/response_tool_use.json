@@ -1,0 +1,25 @@
+{
+  "id": "msg_test_002",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "我来读取 Cargo.toml 文件。"
+    },
+    {
+      "type": "tool_use",
+      "id": "tu_001",
+      "name": "file_read",
+      "input": {
+        "path": "Cargo.toml"
+      }
+    }
+  ],
+  "model": "claude-sonnet-4",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 128,
+    "output_tokens": 45
+  }
+}

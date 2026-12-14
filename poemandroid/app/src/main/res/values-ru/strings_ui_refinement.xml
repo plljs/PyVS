@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">Не удалось выполнить действие. Повторите попытку.</string>
+    <string name="login_connection_options">Параметры подключения</string>
+    <string name="security_disable_totp_hint">Чтобы отключить двухэтапную проверку, введите текущий шестизначный код из приложения аутентификации.</string>
+    <string name="settings_group_models">Модели и компьютер</string>
+    <string name="settings_group_devices">Устройства и автоматизация</string>
+    <string name="settings_group_voice">Голос и активация</string>
+    <string name="settings_group_appearance">Оформление и уведомления</string>
+    <string name="settings_group_data">Диалоги и данные</string>
+    <string name="settings_group_privacy">Конфиденциальность и разрешения</string>
+    <string name="settings_group_system">Система и обслуживание</string>
+    <string name="models_api_setup">Настройка API</string>
+    <string name="models_official_login">Вход через официальный аккаунт</string>
+    <string name="models_connection_method">Подключение модели</string>
+    <string name="models_api_method_note">Настройте провайдера и ключ API. Можно импортировать настройки API с компьютера.</string>
+    <string name="models_official_local_note">Официальный аккаунт используется только на этом телефоне. Вход на компьютере и синхронизация этих учётных данных пока не поддерживаются.</string>
+    <string name="models_api_sync">API компьютера</string>
+    <string name="models_api_sync_note">Обновите настройки API компьютера и при необходимости импортируйте их на телефон. Данные официальных аккаунтов исключены.</string>
+    <string name="wake_group_activation">Активация</string>
+    <string name="wake_enable">Голосовая активация</string>
+    <string name="wake_local_privacy">Ключевая фраза распознаётся на устройстве. Требуется доступ к микрофону; команды используют настроенный голосовой сервис.</string>
+    <string name="wake_phrase_title">Ключевая фраза</string>
+    <string name="wake_phrase_hint">Используйте от 2 до 12 китайских иероглифов. Рекомендуется 4–6 для уменьшения ложных срабатываний. Применяется после сохранения.</string>
+    <string name="wake_phrase_invalid">Встроенная модель не поддерживает эту фразу. Выберите другую фразу на китайском.</string>
+    <string name="wake_group_display">Плавающий индикатор</string>
+    <string name="wake_show_waiting">Всегда показывать ожидание</string>
+    <string name="wake_show_waiting_note">При отключении скрывается только ожидание. Запись, задачи и ошибки остаются видимыми.</string>
+    <string name="wake_paused">Приостановлено при выключенном экране</string>
+    <string name="wake_group_power">Экономия заряда</string>
+    <string name="wake_pause_screen_off">Приостанавливать при выключении экрана</string>
+    <string name="wake_pause_screen_off_note">Освобождает микрофон и прекращает прослушивание при выключении экрана, возобновляя его при включении. Максимально экономит заряд, но голосовое пробуждение при выключенном экране не работает.</string>
+    <string name="wake_group_speed">Скорость пробуждения</string>
+    <string name="wake_speed_fast">Быстро (100 мс)</string>
+    <string name="wake_speed_medium">Средне (200 мс)</string>
+    <string name="wake_speed_slow">Медленно (300 мс)</string>
+    <string name="wake_speed_note">Звук микрофона обрабатывается фрагментами этой длины. Быстрый режим реагирует раньше, но чаще будит процессор; медленный экономит больше заряда и может реагировать на 0,2 с позже.</string>
+</resources>

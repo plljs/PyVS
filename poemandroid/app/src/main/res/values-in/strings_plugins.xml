@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">Plugin</string>
+    <string name="plugins_install">Pasang plugin</string>
+    <string name="plugins_installing">Memasang…</string>
+    <string name="plugins_empty">Belum ada plugin</string>
+    <string name="plugins_empty_sub">Pasang zip plugin untuk menambah keterampilan yang bisa dibaca Poem. Plugin tidak dapat mengubah setelan aplikasi atau membaca data Anda yang lain.</string>
+    <string name="plugins_enabled">Aktif</string>
+    <string name="plugins_disabled">Nonaktif</string>
+    <string name="plugins_skills">Keterampilan</string>
+    <string name="plugins_no_skills">Tidak ada keterampilan</string>
+    <string name="plugins_permissions">Izin</string>
+    <string name="plugins_none">Tidak ada</string>
+    <string name="plugins_version">Versi %1$s</string>
+    <string name="plugins_uninstall">Copot pemasangan</string>
+    <string name="plugins_uninstall_body">Hapus plugin ini dan keterampilannya? Percakapan dan memori tidak terpengaruh.</string>
+    <string name="plugins_install_failed">Pemasangan gagal: %1$s</string>
+    <string name="plugins_unsupported_in_version">Versi ini hanya mendukung plugin yang berisi keterampilan.</string>
+    <string name="plugins_error_too_new">Plugin ini memerlukan versi Poem yang lebih baru.</string>
+    <string name="plugins_error_unsafe">Paket berisi jalur yang tidak aman dan ditolak.</string>
+    <string name="plugins_error_too_large">Paket terlalu besar.</string>
+    <string name="plugins_error_missing_manifest">Paket tidak memiliki manifest.json di akarnya.</string>
+    <string name="plugins_error_invalid">Paket ini bukan plugin yang valid.</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="other">%1$d keterampilan</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="other">%1$d plugin</item>
+    </plurals>
+    <string name="env_vars_title">Variabel lingkungan</string>
+    <string name="env_vars_add">Tambah variabel</string>
+    <string name="env_vars_name">Nama</string>
+    <string name="env_vars_value">Nilai</string>
+    <string name="env_vars_empty">Belum ada variabel lingkungan</string>
+    <string name="plugins_disclosure_title">Apa yang bisa dilakukan plugin ini</string>
+    <string name="plugins_disclosure_prompt">Menulis ulang prompt sistem</string>
+    <string name="plugins_disclosure_reads">Dapat membaca percakapan, memori, dan kunci model</string>
+    <string name="plugins_rules">Aturan prompt</string>
+    <string name="plugins_rules_view">Lihat</string>
+    <string name="plugins_rules_restore">Pulihkan default</string>
+</resources>

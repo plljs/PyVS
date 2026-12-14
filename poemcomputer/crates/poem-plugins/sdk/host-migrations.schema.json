@@ -1,0 +1,608 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem plugin storage migration contracts",
+  "description": "Explicit data-only migration. Native UTF-8/encoded byte budgets, unique change keys, current preview/revision comparison, manifest schema and permissions remain authoritative. Validation grants no access.",
+  "$defs": {
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "target_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "migration_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "current_version",
+        "target_version",
+        "revision",
+        "pending",
+        "backup_available",
+        "migration_required"
+      ]
+    },
+    "approvedPreview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "keys": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "not": {
+              "anyOf": [
+                {
+                  "pattern": "[^A-Za-z0-9_.-]"
+                },
+                {
+                  "pattern": "^__host_"
+                }
+              ]
+            }
+          }
+        },
+        "from_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "to_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "journal_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "revision",
+        "pending",
+        "backup_available",
+        "keys",
+        "from_version",
+        "to_version"
+      ]
+    },
+    "statusParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "previewParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "snapshotParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keys": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "not": {
+              "anyOf": [
+                {
+                  "pattern": "[^A-Za-z0-9_.-]"
+                },
+                {
+                  "pattern": "^__host_"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "keys"
+      ]
+    },
+    "commitParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Exact nonblank tool name or session ID; native UTF-8 limits and authorization remain authoritative."
+        },
+        "fromVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "toVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "changes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "not": {
+                      "anyOf": [
+                        {
+                          "pattern": "[^A-Za-z0-9_.-]"
+                        },
+                        {
+                          "pattern": "^__host_"
+                        }
+                      ]
+                    }
+                  },
+                  "value": {},
+                  "remove": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "not": {
+                      "anyOf": [
+                        {
+                          "pattern": "[^A-Za-z0-9_.-]"
+                        },
+                        {
+                          "pattern": "^__host_"
+                        }
+                      ]
+                    }
+                  },
+                  "remove": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "key",
+                  "remove"
+                ]
+              }
+            ]
+          },
+          "description": "Native admission additionally rejects repeated key values across different change objects."
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "fromVersion",
+        "toVersion",
+        "changes"
+      ]
+    },
+    "recoveryParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preview": {
+          "$ref": "#/$defs/approvedPreview"
+        },
+        "confirm": {
+          "const": true
+        }
+      },
+      "required": [
+        "preview",
+        "confirm"
+      ]
+    },
+    "statusResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "target_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "migration_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "current_version",
+        "target_version",
+        "revision",
+        "pending",
+        "backup_available",
+        "migration_required"
+      ]
+    },
+    "previewResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "keys": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "not": {
+              "anyOf": [
+                {
+                  "pattern": "[^A-Za-z0-9_.-]"
+                },
+                {
+                  "pattern": "^__host_"
+                }
+              ]
+            }
+          }
+        },
+        "from_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "to_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "journal_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "revision",
+        "pending",
+        "backup_available",
+        "keys",
+        "from_version",
+        "to_version",
+        "journal_id"
+      ]
+    },
+    "snapshotResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exists": {
+                "type": "boolean"
+              },
+              "value": {},
+              "revision": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "exists",
+              "value",
+              "revision"
+            ]
+          }
+        }
+      },
+      "required": [
+        "status",
+        "values"
+      ]
+    },
+    "commitResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "target_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "migration_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "current_version",
+        "target_version",
+        "revision",
+        "pending",
+        "backup_available",
+        "migration_required"
+      ]
+    },
+    "recoverResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "target_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "migration_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "current_version",
+        "target_version",
+        "revision",
+        "pending",
+        "backup_available",
+        "migration_required"
+      ]
+    },
+    "restoreBackupResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "target_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "revision": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "backup_available": {
+          "type": "boolean"
+        },
+        "migration_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "current_version",
+        "target_version",
+        "revision",
+        "pending",
+        "backup_available",
+        "migration_required"
+      ]
+    },
+    "releaseBackupResult": {
+      "type": "null"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.status"
+        },
+        "params": {
+          "$ref": "#/$defs/statusParams"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.preview"
+        },
+        "params": {
+          "$ref": "#/$defs/previewParams"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.snapshot"
+        },
+        "params": {
+          "$ref": "#/$defs/snapshotParams"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.commit"
+        },
+        "params": {
+          "$ref": "#/$defs/commitParams"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.recover"
+        },
+        "params": {
+          "$ref": "#/$defs/recoveryParams"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.restoreBackup"
+        },
+        "params": {
+          "$ref": "#/$defs/recoveryParams"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.migrations.releaseBackup"
+        },
+        "params": {
+          "$ref": "#/$defs/recoveryParams"
+        }
+      }
+    }
+  ]
+}

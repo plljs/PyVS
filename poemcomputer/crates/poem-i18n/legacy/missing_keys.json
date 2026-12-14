@@ -1,0 +1,2770 @@
+[
+  {
+    "key": "debug.sessionHistoryHttp",
+    "enValue": "[{label}] HTTP {status}"
+  },
+  {
+    "key": "debug.remoteSettingsUsingCached",
+    "enValue": "Remote settings: Using cached settings (304)"
+  },
+  {
+    "key": "debug.remoteSettingsNoSettingsFound",
+    "enValue": "Remote settings: No settings found ({status})"
+  },
+  {
+    "key": "debug.remoteSettingsFetchedSuccessfully",
+    "enValue": "Remote settings: Fetched successfully"
+  },
+  {
+    "key": "debug.remoteSettingsSavedTo",
+    "enValue": "Remote settings: Saved to {path}"
+  },
+  {
+    "key": "debug.remoteSettingsCacheValid",
+    "enValue": "Remote settings: Cache still valid (304 Not Modified)"
+  },
+  {
+    "key": "debug.remoteSettingsAppliedNewSettings",
+    "enValue": "Remote settings: Applied new settings successfully"
+  },
+  {
+    "key": "debug.remoteSettingsDeletedCachedFile",
+    "enValue": "Remote settings: Deleted cached file (404 response)"
+  },
+  {
+    "key": "debug.remoteSettingsUsingStaleCacheAfterError",
+    "enValue": "Remote settings: Using stale cache after error"
+  },
+  {
+    "key": "debug.remoteSettingsRefreshedAfterAuthChange",
+    "enValue": "Remote settings: Refreshed after auth change"
+  },
+  {
+    "key": "debug.downloadNpmViewVersion",
+    "enValue": "npm view {packageUrl}@{tag} version: {version}"
+  },
+  {
+    "key": "debug.downloadFetchingIntegrityHash",
+    "enValue": "Fetching integrity hash for {platformPackageName}@{version}"
+  },
+  {
+    "key": "debug.downloadGotIntegrityHash",
+    "enValue": "Got integrity hash for {platform}: {integrity}"
+  },
+  {
+    "key": "debug.downloadSuccessfullyDownloadedAndVerified",
+    "enValue": "Successfully downloaded and verified {packageUrl}@{version}"
+  },
+  {
+    "key": "debug.downloadStalledRetrying",
+    "enValue": "Download stalled on attempt {attempt}/{maxRetries}, retrying..."
+  },
+  {
+    "key": "debug.toolSearchInvalidEnableValue",
+    "enValue": "Invalid ENABLE_TOOL_SEARCH value: {value}"
+  },
+  {
+    "key": "debug.toolSearchOptimisticStandard",
+    "enValue": "Tool search optimistic check: mode={mode}, ENABLE_TOOL_SEARCH={enableToolSearch} → standard mode (disabled)"
+  },
+  {
+    "key": "debug.toolSearchOptimisticDisabledBaseUrl",
+    "enValue": "Tool search optimistic check: disabled for non-Anthropic base URL: {baseUrl}"
+  },
+  {
+    "key": "debug.toolSearchOptimisticEnabled",
+    "enValue": "Tool search optimistic check: mode={mode}, ENABLE_TOOL_SEARCH={enableToolSearch} → enabled"
+  },
+  {
+    "key": "debug.toolSearchDisabledModelUnsupported",
+    "enValue": "Tool search disabled: model {model} does not support tool_reference"
+  },
+  {
+    "key": "debug.toolSearchDisabledToolUnavailable",
+    "enValue": "Tool search disabled: ToolSearchTool not available (may be disallowed)"
+  },
+  {
+    "key": "debug.toolSearchAutoEnabled",
+    "enValue": "Tool search auto-enabled: {debugDescription} (source: {source})"
+  },
+  {
+    "key": "debug.toolSearchAutoDisabled",
+    "enValue": "Tool search auto-disabled: {debugDescription} (source: {source})"
+  },
+  {
+    "key": "debug.toolSearchDynamicToolLoadingFound",
+    "enValue": "Dynamic tool loading: found {count} tool(s) (carried from boundary: {carriedFromBoundary})"
+  },
+  {
+    "key": "debug.autoCompactTokens",
+    "enValue": "autocompact: tokens={tokenCount} threshold={threshold} effectiveWindow={effectiveWindow}{hasSnipFreed, select, true { snipFreed={snipFreed}} other {}}"
+  },
+  {
+    "key": "debug.autoCompactCircuitBreakerTripped",
+    "enValue": "autocompact: circuit breaker tripped after {nextFailures} consecutive failures — skipping future attempts this session"
+  },
+  {
+    "key": "debug.fileIndexSkippedRebuild",
+    "enValue": "[FileIndex] skipped index rebuild — merged paths unchanged"
+  },
+  {
+    "key": "debug.fileIndexRebuiltIndex",
+    "enValue": "[FileIndex] rebuilt index with {trackedCount} tracked + {untrackedCount} untracked files"
+  },
+  {
+    "key": "debug.fileIndexLoadedIgnorePatterns",
+    "enValue": "[FileIndex] loaded ignore patterns from {path}"
+  },
+  {
+    "key": "debug.fileIndexGetFilesUsingGitCalled",
+    "enValue": "[FileIndex] getFilesUsingGit called"
+  },
+  {
+    "key": "debug.fileIndexNotGitRepo",
+    "enValue": "[FileIndex] not a git repo, returning null"
+  },
+  {
+    "key": "debug.fileIndexGitLsFilesTrackedTook",
+    "enValue": "[FileIndex] git ls-files (tracked) took {duration}ms"
+  },
+  {
+    "key": "debug.fileIndexGitLsFilesFailed",
+    "enValue": "[FileIndex] git ls-files failed (code={code}, stderr={stderr}), falling back to ripgrep"
+  },
+  {
+    "key": "debug.fileIndexAppliedIgnorePatterns",
+    "enValue": "[FileIndex] applied ignore patterns: {beforeCount} -> {afterCount} files"
+  },
+  {
+    "key": "debug.fileIndexGitLsFilesResult",
+    "enValue": "[FileIndex] git ls-files: {count} tracked files in {duration}ms"
+  },
+  {
+    "key": "debug.fileIndexAppliedIgnorePatternsToUntracked",
+    "enValue": "[FileIndex] applied ignore patterns to untracked: {beforeCount} -> {afterCount} files"
+  },
+  {
+    "key": "debug.fileIndexBackgroundUntrackedFetch",
+    "enValue": "[FileIndex] background untracked fetch: {count} files"
+  },
+  {
+    "key": "debug.fileIndexBackgroundUntrackedFetchFailed",
+    "enValue": "[FileIndex] background untracked fetch failed: {error}"
+  },
+  {
+    "key": "debug.fileIndexGitLsFilesError",
+    "enValue": "[FileIndex] git ls-files error: {error}"
+  },
+  {
+    "key": "debug.fileIndexGetProjectFilesCalled",
+    "enValue": "[FileIndex] getProjectFiles called, respectGitignore={respectGitignore}"
+  },
+  {
+    "key": "debug.fileIndexUsingGitLsFilesResult",
+    "enValue": "[FileIndex] using git ls-files result ({count} files)"
+  },
+  {
+    "key": "debug.fileIndexFallingBackToRipgrep",
+    "enValue": "[FileIndex] git ls-files returned null, falling back to ripgrep"
+  },
+  {
+    "key": "debug.fileIndexRipgrepResult",
+    "enValue": "[FileIndex] ripgrep: {count} files in {duration}ms"
+  },
+  {
+    "key": "debug.fileIndexSkippedRebuildTrackedUnchanged",
+    "enValue": "[FileIndex] skipped index rebuild — tracked paths unchanged"
+  },
+  {
+    "key": "debug.fileIndexCacheRefreshCompleted",
+    "enValue": "[FileIndex] cache refresh completed in {duration}ms"
+  },
+  {
+    "key": "debug.fileIndexCacheRefreshFailed",
+    "enValue": "[FileIndex] Cache refresh failed: {error}"
+  },
+  {
+    "key": "debug.fileIndexGenerateFileSuggestions",
+    "enValue": "[FileIndex] generateFileSuggestions: {count} results in {duration}ms ({indexType} index)"
+  },
+  {
+    "key": "debug.memdirEnsureMemoryDirExistsFailed",
+    "enValue": "ensureMemoryDirExists failed for {memoryDir}: {error}"
+  },
+  {
+    "key": "debug.sessionMemoryCompactionError",
+    "enValue": "Session memory compaction error: {error}"
+  },
+  {
+    "key": "debug.printAutoResumingInterruptedTurn",
+    "enValue": "Auto-resuming interrupted turn: {kind}"
+  },
+  {
+    "key": "debug.printHeadlessMcpRefresh",
+    "enValue": "Headless MCP refresh: added {addedCount}, removed {removedCount}"
+  },
+  {
+    "key": "debug.printNoMoreActiveTeammates",
+    "enValue": "No more active teammates"
+  },
+  {
+    "key": "debug.printTeamLeadFoundUnreadMessages",
+    "enValue": "Team lead found {count} unread messages"
+  },
+  {
+    "key": "debug.printProcessingShutdownApproved",
+    "enValue": "Processing shutdown_approved for teammate: {teammate}"
+  },
+  {
+    "key": "debug.printRemovedTeammateFromTeamFile",
+    "enValue": "Removed teammate from team file: {teammate}"
+  },
+  {
+    "key": "debug.printInputClosedInjectingShutdownPrompt",
+    "enValue": "Input closed, injecting shutdown prompt"
+  },
+  {
+    "key": "debug.printEndSessionReceived",
+    "enValue": "end_session received: {reason}"
+  },
+  {
+    "key": "debug.printMcpOAuthFailed",
+    "enValue": "MCP OAuth failed for {serverName}: {error}"
+  },
+  {
+    "key": "debug.printPoemaiAuthenticateFlowEnded",
+    "enValue": "poemai_authenticate flow ended: {error}"
+  },
+  {
+    "key": "debug.printBridgeSdkStateChange",
+    "enValue": "[bridge:sdk] State change: {state}{detail}"
+  },
+  {
+    "key": "debug.printSkippingDuplicateUserMessage",
+    "enValue": "Skipping duplicate user message: {uuid}"
+  },
+  {
+    "key": "debug.printSendingAckForDuplicateUserMessage",
+    "enValue": "Sending acknowledgment for duplicate user message: {uuid}"
+  },
+  {
+    "key": "debug.printAttributionFailedToSaveSnapshot",
+    "enValue": "Attribution: Failed to save snapshot: {error}"
+  },
+  {
+    "key": "debug.poemExtraBodyMustBeJsonObject",
+    "enValue": "POEM_CODE_EXTRA_BODY env var must be a JSON object, but was given {extraBodyStr}"
+  },
+  {
+    "key": "debug.poemErrorParsingExtraBody",
+    "enValue": "Error parsing POEM_CODE_EXTRA_BODY: {error}"
+  },
+  {
+    "key": "debug.poemExtraMetadataMustBeJsonObject",
+    "enValue": "POEM_CODE_EXTRA_METADATA env var must be a JSON object, but was given {extraStr}"
+  },
+  {
+    "key": "debug.poemAdvisorSkippingBaseModelNotSupport",
+    "enValue": "[AdvisorTool] Skipping advisor - base model {model} does not support advisor"
+  },
+  {
+    "key": "debug.poemAdvisorSkippingNotValidModel",
+    "enValue": "[AdvisorTool] Skipping advisor - {advisorModel} is not a valid advisor model"
+  },
+  {
+    "key": "debug.poemAdvisorServerSideToolEnabled",
+    "enValue": "[AdvisorTool] Server-side tool enabled with {advisorModel} as the advisor model"
+  },
+  {
+    "key": "debug.poemToolSearchDisabledNoDeferredTools",
+    "enValue": "Tool search disabled: no deferred tools available to search"
+  },
+  {
+    "key": "debug.poemCachedMcGate",
+    "enValue": "Cached MC gate: enabled={enabled} modelSupported={modelSupported} model={model} supportedModels={supportedModels}"
+  },
+  {
+    "key": "debug.poemDynamicToolLoading",
+    "enValue": "Dynamic tool loading: {includedCount}/{totalCount} deferred tools included"
+  },
+  {
+    "key": "debug.poemCacheEditingBetaHeaderEnabled",
+    "enValue": "Cache editing beta header enabled for cached microcompact"
+  },
+  {
+    "key": "debug.poemStreamingIdleWarning",
+    "enValue": "Streaming idle warning: no chunks received for {seconds}s"
+  },
+  {
+    "key": "debug.poemStreamingIdleTimeout",
+    "enValue": "Streaming idle timeout: no chunks received for {seconds}s, aborting stream"
+  },
+  {
+    "key": "debug.poemStreamingStallDetected",
+    "enValue": "Streaming stall detected: {seconds}s gap between events (stall #{stallCount})"
+  },
+  {
+    "key": "debug.poemStreamStartedFirstChunk",
+    "enValue": "Stream started - received first chunk"
+  },
+  {
+    "key": "debug.poemAdvisorToolCalled",
+    "enValue": "[AdvisorTool] Advisor tool called"
+  },
+  {
+    "key": "debug.poemAdvisorToolResultReceived",
+    "enValue": "[AdvisorTool] Advisor tool result received"
+  },
+  {
+    "key": "debug.poemStreamCompletedNoMessageStart",
+    "enValue": "Stream completed without receiving message_start event - triggering non-streaming fallback"
+  },
+  {
+    "key": "debug.poemStreamCompletedNoContentBlocks",
+    "enValue": "Stream completed with message_start but no content blocks completed - triggering non-streaming fallback"
+  },
+  {
+    "key": "debug.poemStreamingCompletedWithStalls",
+    "enValue": "Streaming completed with {stallCount} stall(s), total stall time: {totalSeconds}s"
+  },
+  {
+    "key": "debug.poemStreamingAbortedByUser",
+    "enValue": "Streaming aborted by user: {error}"
+  },
+  {
+    "key": "debug.poemStreamingTimeoutSdkAbort",
+    "enValue": "Streaming timeout (SDK abort): {message}"
+  },
+  {
+    "key": "debug.poemErrorStreamingFallbackDisabled",
+    "enValue": "Error streaming (non-streaming fallback disabled): {error}"
+  },
+  {
+    "key": "debug.poemErrorStreamingFallingBackToNonStreaming",
+    "enValue": "Error streaming, falling back to non-streaming mode: {error}"
+  },
+  {
+    "key": "debug.poemStreamingEndpoint404FallingBack",
+    "enValue": "Streaming endpoint returned 404, falling back to non-streaming mode"
+  },
+  {
+    "key": "debug.poemNonStreamingFallbackAlsoFailed",
+    "enValue": "Non-streaming fallback also failed: {error}"
+  },
+  {
+    "key": "debug.poemErrorInApiRequest",
+    "enValue": "Error in API request: {error}"
+  },
+  {
+    "key": "debug.toolExecutionUnknownTool",
+    "enValue": "Unknown tool {toolName}: {toolUseId}"
+  },
+  {
+    "key": "debug.toolExecutionInputError",
+    "enValue": "{toolName} tool input error: {errorContent}"
+  },
+  {
+    "key": "debug.toolExecutionValidationError",
+    "enValue": "{toolName} tool validation error: {message}"
+  },
+  {
+    "key": "debug.toolExecutionSlowPreToolUseHooks",
+    "enValue": "Slow PreToolUse hooks: {duration}ms for {toolName} ({hookCount} hooks)"
+  },
+  {
+    "key": "debug.toolExecutionSlowPermissionDecision",
+    "enValue": "Slow permission decision: {duration}ms for {toolName} (mode={mode}, behavior={behavior})"
+  },
+  {
+    "key": "debug.toolExecutionPermissionDenied",
+    "enValue": "{toolName} tool permission denied"
+  },
+  {
+    "key": "debug.toolExecutionSlowPostToolUseHooks",
+    "enValue": "Slow PostToolUse hooks: {duration}ms for {toolName} ({hookCount} hooks)"
+  },
+  {
+    "key": "debug.toolExecutionToolError",
+    "enValue": "{toolName} tool error ({duration}ms): {error}"
+  },
+  {
+    "key": "debug.shellUsingShellOverride",
+    "enValue": "Using shell override: {shellOverride}"
+  },
+  {
+    "key": "debug.shellInvalidShellOverride",
+    "enValue": "POEM_CODE_SHELL=\"{shellOverride}\" is not a valid bash/zsh path, falling back to detection"
+  },
+  {
+    "key": "debug.shellCwdNoLongerExists",
+    "enValue": "Shell CWD \"{cwd}\" no longer exists, recovering to \"{fallback}\""
+  },
+  {
+    "key": "debug.shellFailedToCreateSandboxTmpDir",
+    "enValue": "Failed to create {sandboxTmpDir} directory: {error}"
+  },
+  {
+    "key": "debug.shellExecError",
+    "enValue": "Shell exec error: {error}"
+  },
+  {
+    "key": "debug.queryTokenBudgetContinuation",
+    "enValue": "Token budget continuation #{continuationCount}: {pct}% ({turnTokens} / {budget})"
+  },
+  {
+    "key": "debug.queryTokenBudgetEarlyStop",
+    "enValue": "Token budget early stop: diminishing returns at {pct}%"
+  },
+  {
+    "key": "debug.hooksSuccessfullyParsedValidated",
+    "enValue": "Successfully parsed and validated hook JSON output"
+  },
+  {
+    "key": "debug.hooksOutputNotJson",
+    "enValue": "Hook output does not start with {, treating as plain text"
+  },
+  {
+    "key": "debug.hooksFailedToParseJson",
+    "enValue": "Failed to parse hook output as JSON: {error}"
+  },
+  {
+    "key": "debug.hooksHttpEmptyBodyAsJson",
+    "enValue": "HTTP hook returned empty body, treating as empty JSON object"
+  },
+  {
+    "key": "debug.hooksCwdNotFoundFallback",
+    "enValue": "Hooks: cwd {hookCwd} not found, falling back to original cwd"
+  },
+  {
+    "key": "debug.hooksConfigBasedAsyncHook",
+    "enValue": "Hooks: Config-based async hook, backgrounding process {processId}"
+  },
+  {
+    "key": "debug.hooksDetectedPromptRequest",
+    "enValue": "Hooks: Detected prompt request from hook: {trimmed}"
+  },
+  {
+    "key": "debug.hooksPromptRequestFailed",
+    "enValue": "Hooks: Prompt request handling failed: {error}"
+  },
+  {
+    "key": "debug.hooksCheckingFirstLineForAsync",
+    "enValue": "Hooks: Checking first line for async: {firstLine}"
+  },
+  {
+    "key": "debug.hooksParsedInitialResponse",
+    "enValue": "Hooks: Parsed initial response: {parsed}"
+  },
+  {
+    "key": "debug.hooksDetectedAsyncHookBackgrounding",
+    "enValue": "Hooks: Detected async hook, backgrounding process {processId}"
+  },
+  {
+    "key": "debug.hooksAsyncButForceSyncExecution",
+    "enValue": "Hooks: Detected async hook but forceSyncExecution is true, waiting for completion"
+  },
+  {
+    "key": "debug.hooksInitialResponseNotAsync",
+    "enValue": "Hooks: Initial response is not async, continuing normal processing"
+  },
+  {
+    "key": "debug.hooksFailedToParseInitialResponse",
+    "enValue": "Hooks: Failed to parse initial response as JSON: {error}"
+  },
+  {
+    "key": "debug.hooksEpipeErrorWritingStdin",
+    "enValue": "EPIPE error while writing to hook stdin (hook command likely closed early)"
+  },
+  {
+    "key": "debug.hooksInvalidRegexPattern",
+    "enValue": "Invalid regex pattern in hook matcher: {matcher}"
+  },
+  {
+    "key": "debug.hooksGettingMatchingHookCommands",
+    "enValue": "Getting matching hook commands for {hookEvent} with query: {matchQuery}"
+  },
+  {
+    "key": "debug.hooksFoundHookMatchers",
+    "enValue": "Found {count} hook matchers in settings"
+  },
+  {
+    "key": "debug.hooksIfConditionCannotEvaluate",
+    "enValue": "Hook if condition \"{ifCondition}\" cannot be evaluated for non-tool event {hookEventName}"
+  },
+  {
+    "key": "debug.hooksSkippingHookIfCondition",
+    "enValue": "Skipping hook due to if condition \"{ifCondition}\" not matching"
+  },
+  {
+    "key": "debug.hooksSkippingHttpHook",
+    "enValue": "Skipping HTTP hook {url} — HTTP hooks are not supported for {hookEvent}"
+  },
+  {
+    "key": "debug.hooksMatchedUniqueHooks",
+    "enValue": "Matched {filteredCount} unique hooks for query \"{matchQuery}\" ({matchedCount} before deduplication)"
+  },
+  {
+    "key": "debug.hooksSkippingHookWorkspaceTrust",
+    "enValue": "Skipping {hookName} hook execution - workspace trust not accepted"
+  },
+  {
+    "key": "debug.hooksStdinErrorDuringPromptFlow",
+    "enValue": "Hooks: stdin error during prompt flow (likely process exited): {error}"
+  },
+  {
+    "key": "debug.hooksPreventContinuationRequested",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) requested preventContinuation"
+  },
+  {
+    "key": "debug.hooksProvidedAdditionalContext",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) provided additionalContext ({length} chars)"
+  },
+  {
+    "key": "debug.hooksProvidedInitialUserMessage",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) provided initialUserMessage ({length} chars)"
+  },
+  {
+    "key": "debug.hooksProvidedWatchPaths",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) provided {count} watchPaths"
+  },
+  {
+    "key": "debug.hooksReplacedMcpToolOutput",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) replaced MCP tool output"
+  },
+  {
+    "key": "debug.hooksReturnedPermissionDecision",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) returned permissionDecision: {permissionBehavior}{reason}"
+  },
+  {
+    "key": "debug.hooksModifiedToolInputKeys",
+    "enValue": "Hook {hookEvent} ({hookDisplay}) modified tool input keys: [{keys}]"
+  },
+  {
+    "key": "debug.hooksSkippingHooksDisableAllHooks",
+    "enValue": "Skipping hooks for {hookName} due to \\'disableAllHooks\\' managed setting"
+  },
+  {
+    "key": "debug.hooksCallbackReturnedAsyncResponse",
+    "enValue": "{hookName} [callback] returned async response, returning empty output"
+  },
+  {
+    "key": "debug.hooksCallbackCompletedSuccessfully",
+    "enValue": "{hookName} [callback] completed successfully"
+  },
+  {
+    "key": "debug.hooksCallbackFailedToRun",
+    "enValue": "{hookName} [callback] failed to run: {errorMessage}"
+  },
+  {
+    "key": "debug.hooksHttpCancelled",
+    "enValue": "{hookName} [{url}] cancelled"
+  },
+  {
+    "key": "debug.hooksHttpFailed",
+    "enValue": "{hookName} [{url}] failed: {errMsg}"
+  },
+  {
+    "key": "debug.hooksParsedJsonOutputFromHttpHook",
+    "enValue": "Parsed JSON output from HTTP hook: {json}"
+  },
+  {
+    "key": "debug.hooksHttpFailedToRun",
+    "enValue": "{hookName} [{url}] failed to run: {errorMessage}"
+  },
+  {
+    "key": "debug.hooksCommandCancelled",
+    "enValue": "{hookName} [{command}] cancelled"
+  },
+  {
+    "key": "debug.hooksCommandCompletedWithStatus",
+    "enValue": "{hookName} [{command}] completed with status {status}"
+  },
+  {
+    "key": "debug.hooksParsedJsonOutputFromHook",
+    "enValue": "Parsed JSON output from hook: {json}"
+  },
+  {
+    "key": "debug.hooksCommandFailedToRun",
+    "enValue": "{hookName} [{command}] failed to run: {errorMessage}"
+  },
+  {
+    "key": "debug.hooksExecutePreToolHooksCalled",
+    "enValue": "executePreToolHooks called for tool: {toolName}"
+  },
+  {
+    "key": "debug.hooksExecutePermissionRequestHooksCalled",
+    "enValue": "executePermissionRequestHooks called for tool: {toolName}"
+  },
+  {
+    "key": "debug.hooksSkippingStatusLineWorkspaceTrust",
+    "enValue": "Skipping StatusLine command execution - workspace trust not accepted"
+  },
+  {
+    "key": "debug.hooksStatusLineCompletedWithStatus",
+    "enValue": "StatusLine [{command}] completed with status {status}"
+  },
+  {
+    "key": "debug.hooksStatusHookFailed",
+    "enValue": "Status hook failed: {error}"
+  },
+  {
+    "key": "debug.hooksSkippingFileSuggestionWorkspaceTrust",
+    "enValue": "Skipping FileSuggestion command execution - workspace trust not accepted"
+  },
+  {
+    "key": "debug.hooksFileSuggestionHelperFailed",
+    "enValue": "File suggestion helper failed: {error}"
+  },
+  {
+    "key": "debug.hooksWorktreeRemoveHookFailed",
+    "enValue": "WorktreeRemove hook failed [{command}]: {output}"
+  },
+  {
+    "key": "debug.installStartingInstallation",
+    "enValue": "Install: Starting installation process (force={force}, target={target})"
+  },
+  {
+    "key": "debug.installCallingInstallLatest",
+    "enValue": "Install: Calling installLatest(channelOrVersion={channelOrVersion}, forceReinstall={force})"
+  },
+  {
+    "key": "debug.installLatestReturned",
+    "enValue": "Install: installLatest returned version={version}, wasUpdated={wasUpdated}, lockFailed={lockFailed}"
+  },
+  {
+    "key": "debug.installFailedToRetrieveVersion",
+    "enValue": "Install: Failed to retrieve version information during install"
+  },
+  {
+    "key": "debug.installAlreadyUpToDate",
+    "enValue": "Install: Already up to date"
+  },
+  {
+    "key": "debug.installSetupLauncherCompleted",
+    "enValue": "Install: Setup launcher completed with {count} messages"
+  },
+  {
+    "key": "debug.installSetupMessage",
+    "enValue": "Install: Setup message: {message}"
+  },
+  {
+    "key": "debug.installCleaningUpNpmInstallations",
+    "enValue": "Install: Cleaning up npm installations after successful install"
+  },
+  {
+    "key": "debug.installCleanedUpNpmInstallations",
+    "enValue": "Cleaned up {removed} npm installation(s)"
+  },
+  {
+    "key": "debug.installCleanupErrors",
+    "enValue": "Cleanup errors: {errors}"
+  },
+  {
+    "key": "debug.installShellAliasCleanup",
+    "enValue": "Shell alias cleanup: {messages}"
+  },
+  {
+    "key": "debug.installSavedAutoUpdatesChannel",
+    "enValue": "Install: Saved autoUpdatesChannel={target} to user settings"
+  },
+  {
+    "key": "debug.installShellPathAlreadyConfigured",
+    "enValue": "Install: Shell PATH already configured"
+  },
+  {
+    "key": "debug.installCommandFailed",
+    "enValue": "Install command failed: {error}"
+  },
+  {
+    "key": "debug.remoteSettingsChangedDuringPoll",
+    "enValue": "Remote settings: Changed during background poll"
+  },
+  {
+    "key": "debug.keybindingsInvalidJson",
+    "enValue": "[keybindings] Invalid keybindings.json: {error}"
+  },
+  {
+    "key": "debug.keybindingsNotWatching",
+    "enValue": "[keybindings] Not watching: {dir} does not exist"
+  },
+  {
+    "key": "debug.keybindingsWatchingForChanges",
+    "enValue": "[keybindings] Watching for changes to {path}"
+  },
+  {
+    "key": "debug.keybindingsDetectedChange",
+    "enValue": "[keybindings] Detected change to {path}"
+  },
+  {
+    "key": "debug.keybindingsErrorReloading",
+    "enValue": "[keybindings] Error reloading: {error}"
+  },
+  {
+    "key": "debug.keybindingsDetectedDeletion",
+    "enValue": "[keybindings] Detected deletion of {path}"
+  },
+  {
+    "key": "debug.keybindingsSetupInitialized",
+    "enValue": "[keybindings] KeybindingSetup initialized with {bindings} bindings, {warnings} warnings"
+  },
+  {
+    "key": "debug.keybindingsChordTimeout",
+    "enValue": "[keybindings] Chord timeout - cancelling"
+  },
+  {
+    "key": "debug.keybindingsReloaded",
+    "enValue": "[keybindings] Reloaded: {bindings} bindings, {warnings} warnings"
+  },
+  {
+    "key": "debug.errorLoadingPlugins",
+    "enValue": "Error loading plugins: {error}"
+  },
+  {
+    "key": "debug.speculationFailedToCopy",
+    "enValue": "[Speculation] Failed to copy {rel} to main"
+  },
+  {
+    "key": "debug.speculationEnabled",
+    "enValue": "[Speculation] enabled={enabled}"
+  },
+  {
+    "key": "debug.speculationFailedToCreateOverlay",
+    "enValue": "[Speculation] Failed to create overlay directory"
+  },
+  {
+    "key": "debug.speculationStarting",
+    "enValue": "[Speculation] Starting speculation {id}"
+  },
+  {
+    "key": "debug.speculationStoppingAtFileEdit",
+    "enValue": "[Speculation] Stopping at file edit: {tool}"
+  },
+  {
+    "key": "debug.speculationStoppingAtDeniedTool",
+    "enValue": "[Speculation] Stopping at denied tool: {tool}"
+  },
+  {
+    "key": "debug.speculationAborting",
+    "enValue": "[Speculation] Aborting {id}"
+  },
+  {
+    "key": "debug.lspPluginFoundMatch",
+    "enValue": "[useLspPluginRecommendation] Found match: {pluginName} for {filePath}"
+  },
+  {
+    "key": "debug.lspPluginUserResponse",
+    "enValue": "[useLspPluginRecommendation] User response: {response} for {pluginName}"
+  },
+  {
+    "key": "debug.lspPluginInstalling",
+    "enValue": "[useLspPluginRecommendation] Installing plugin: {pluginId}"
+  },
+  {
+    "key": "debug.lspPluginInstalled",
+    "enValue": "[useLspPluginRecommendation] Plugin installed: {pluginId}"
+  },
+  {
+    "key": "debug.lspPluginTimeoutDetected",
+    "enValue": "[useLspPluginRecommendation] Timeout detected ({elapsed}ms), incrementing ignored count"
+  },
+  {
+    "key": "debug.lspRegisteredDiagnosticsHandler",
+    "enValue": "Registered diagnostics handler for {serverName}"
+  },
+  {
+    "key": "debug.lspManagerInitCalled",
+    "enValue": "[LSP MANAGER] initializeLspServerManager() called"
+  },
+  {
+    "key": "debug.lspManagerCreatedInstance",
+    "enValue": "[LSP MANAGER] Created manager instance, state=pending"
+  },
+  {
+    "key": "debug.lspManagerInitializedSuccessfully",
+    "enValue": "LSP server manager initialized successfully"
+  },
+  {
+    "key": "debug.lspManagerReinitCalled",
+    "enValue": "[LSP MANAGER] reinitializeLspServerManager() called"
+  },
+  {
+    "key": "debug.lspManagerShutDownSuccessfully",
+    "enValue": "LSP server manager shut down successfully"
+  },
+  {
+    "key": "debug.preventSleepRestartingCaffeinate",
+    "enValue": "Restarting caffeinate to maintain sleep prevention"
+  },
+  {
+    "key": "debug.preventSleepCaffeinateSpawnError",
+    "enValue": "caffeinate spawn error: {message}"
+  },
+  {
+    "key": "debug.preventSleepStartedCaffeinate",
+    "enValue": "Started caffeinate to prevent sleep"
+  },
+  {
+    "key": "debug.preventSleepStoppedCaffeinate",
+    "enValue": "Stopped caffeinate, allowing sleep"
+  },
+  {
+    "key": "debug.binaryCheckEmptyCommand",
+    "enValue": "[binaryCheck] Empty command provided, returning false"
+  },
+  {
+    "key": "debug.sseTransportSseUrl",
+    "enValue": "SSETransport: SSE URL = {url}"
+  },
+  {
+    "key": "debug.sseTransportPostUrl",
+    "enValue": "SSETransport: POST URL = {url}"
+  },
+  {
+    "key": "debug.sseTransportOpening",
+    "enValue": "SSETransport: Opening {href}"
+  },
+  {
+    "key": "debug.sseTransportNoResponseBody",
+    "enValue": "SSETransport: No response body"
+  },
+  {
+    "key": "debug.sseTransportConnected",
+    "enValue": "SSETransport: Connected"
+  },
+  {
+    "key": "debug.sseTransportStreamEnded",
+    "enValue": "SSETransport: Stream ended, reconnecting"
+  },
+  {
+    "key": "debug.sseTransportRefreshedHeaders",
+    "enValue": "SSETransport: Refreshed headers for reconnect"
+  },
+  {
+    "key": "debug.sseTransportNoSessionToken",
+    "enValue": "SSETransport: No session token available for POST"
+  },
+  {
+    "key": "debug.sseTransportPostSuccess",
+    "enValue": "SSETransport: POST success type={type}"
+  },
+  {
+    "key": "debug.droppingMessageForTeammateTask",
+    "enValue": "Dropping message for teammate task {taskId}: task status is \"{status}\""
+  },
+  {
+    "key": "debug.hybridTransportPostUrl",
+    "enValue": "HybridTransport: POST URL = {postUrl}"
+  },
+  {
+    "key": "debug.hybridTransportNoSessionToken",
+    "enValue": "HybridTransport: No session token available for POST"
+  },
+  {
+    "key": "debug.hybridTransportPostError",
+    "enValue": "HybridTransport: POST error: {message}"
+  },
+  {
+    "key": "debug.hybridTransportPostSuccess",
+    "enValue": "HybridTransport: POST success count={count}"
+  },
+  {
+    "key": "debug.ccrClientInitialized",
+    "enValue": "CCRClient: initialized, epoch={epoch}"
+  },
+  {
+    "key": "debug.ccrClientFailed",
+    "enValue": "CCRClient: {label} failed: {error}"
+  },
+  {
+    "key": "debug.ccrClientEpochMismatch",
+    "enValue": "CCRClient: Epoch mismatch (409), shutting down"
+  },
+  {
+    "key": "debug.ultraplanArchiveFailed",
+    "enValue": "ultraplan archive failed: {error}"
+  },
+  {
+    "key": "debug.ultraplanFailedToArchiveOrphanedSession",
+    "enValue": "ultraplan: failed to archive orphaned session"
+  },
+  {
+    "key": "debug.lspDiagnosticsGetCalled",
+    "enValue": "LSP Diagnostics: getLSPDiagnosticAttachments called"
+  },
+  {
+    "key": "debug.swarmMailboxNoMessages",
+    "enValue": "[SwarmMailbox] No messages to deliver, returning empty"
+  },
+  {
+    "key": "debug.asciicastRenamed",
+    "enValue": "[asciicast] Renamed recording: {oldName} → {newName}"
+  },
+  {
+    "key": "debug.asciicastRecordingTo",
+    "enValue": "[asciicast] Recording to {path}"
+  },
+  {
+    "key": "debug.countTokensWithFallbackApiFailed",
+    "enValue": "countTokensWithFallback: API failed: {error}"
+  },
+  {
+    "key": "debug.agenticSearchUsingModel",
+    "enValue": "Agentic search using model: {model}"
+  },
+  {
+    "key": "debug.agenticSearchNoTextContent",
+    "enValue": "No text content in agentic search response"
+  },
+  {
+    "key": "debug.agenticSearchResponse",
+    "enValue": "Agentic search response: {text}"
+  },
+  {
+    "key": "debug.agenticSearchCouldNotFindJson",
+    "enValue": "Could not find JSON in agentic search response"
+  },
+  {
+    "key": "debug.agenticSearchError",
+    "enValue": "Agentic search error: {error}"
+  },
+  {
+    "key": "debug.upstreamproxyNoSessionToken",
+    "enValue": "[upstreamproxy] no session token file; proxy disabled"
+  },
+  {
+    "key": "debug.upstreamproxyEnabled",
+    "enValue": "[upstreamproxy] enabled on 127.0.0.1:{port}"
+  },
+  {
+    "key": "debug.upstreamproxyRelayListening",
+    "enValue": "[upstreamproxy] relay listening on 127.0.0.1:{port}"
+  },
+  {
+    "key": "debug.upstreamproxyClientSocketError",
+    "enValue": "[upstreamproxy] client socket error: {message}"
+  },
+  {
+    "key": "debug.upstreamproxyWsError",
+    "enValue": "[upstreamproxy] ws error: {message}"
+  },
+  {
+    "key": "debug.policyLimitsUsingCached",
+    "enValue": "Policy limits: Using cached restrictions (304)"
+  },
+  {
+    "key": "debug.policyLimitsNoRestrictionsFound",
+    "enValue": "Policy limits: No restrictions found (404)"
+  },
+  {
+    "key": "debug.policyLimitsFetchedSuccessfully",
+    "enValue": "Policy limits: Fetched successfully"
+  },
+  {
+    "key": "debug.policyLimitsSavedTo",
+    "enValue": "Policy limits: Saved to {path}"
+  },
+  {
+    "key": "debug.policyLimitsUsingStaleCacheAfterFetchFailure",
+    "enValue": "Policy limits: Using stale cache after fetch failure"
+  },
+  {
+    "key": "debug.policyLimitsCacheValid",
+    "enValue": "Policy limits: Cache still valid (304 Not Modified)"
+  },
+  {
+    "key": "debug.policyLimitsAppliedNewRestrictions",
+    "enValue": "Policy limits: Applied new restrictions successfully"
+  },
+  {
+    "key": "debug.policyLimitsDeletedCachedFile",
+    "enValue": "Policy limits: Deleted cached file (404 response)"
+  },
+  {
+    "key": "debug.policyLimitsUsingStaleCacheAfterError",
+    "enValue": "Policy limits: Using stale cache after error"
+  },
+  {
+    "key": "debug.policyLimitsRefreshedAfterAuthChange",
+    "enValue": "Policy limits: Refreshed after auth change"
+  },
+  {
+    "key": "debug.policyLimitsChangedDuringPoll",
+    "enValue": "Policy limits: Changed during background poll"
+  },
+  {
+    "key": "debug.performBackgroundPluginInstallationsCalled",
+    "enValue": "performBackgroundPluginInstallations called"
+  },
+  {
+    "key": "debug.shellSnapshotCreating",
+    "enValue": "Creating shell snapshot for {shellType} ({binShell})"
+  },
+  {
+    "key": "debug.shellSnapshotLookingForConfigFile",
+    "enValue": "Looking for shell config file: {configFile}"
+  },
+  {
+    "key": "debug.shellSnapshotSnapshotsDirectory",
+    "enValue": "Snapshots directory: {dir}"
+  },
+  {
+    "key": "debug.shellSnapshotCreatingAt",
+    "enValue": "Creating snapshot at: {path}"
+  },
+  {
+    "key": "debug.shellSnapshotExecutionTimeout",
+    "enValue": "Execution timeout: {timeout}ms"
+  },
+  {
+    "key": "debug.shellSnapshotCreationFailed",
+    "enValue": "Shell snapshot creation failed: {message}"
+  },
+  {
+    "key": "debug.shellSnapshotErrorDetails",
+    "enValue": "Error details:"
+  },
+  {
+    "key": "debug.shellSnapshotErrorCode",
+    "enValue": "  - Error code: {code}"
+  },
+  {
+    "key": "debug.teleportStashingChanges",
+    "enValue": "Stashing changes before teleport..."
+  },
+  {
+    "key": "debug.teleportSuccessfullyStashed",
+    "enValue": "Successfully stashed changes"
+  },
+  {
+    "key": "debug.growthbookMessage",
+    "enValue": "GrowthBook: {message} {context}"
+  },
+  {
+    "key": "debug.growthbookLightRefreshCompleted",
+    "enValue": "GrowthBook: Light refresh completed"
+  },
+  {
+    "key": "debug.qrCodeGenerationFailed",
+    "enValue": "QR code generation failed"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingPreviousBatchRetrySucceeded",
+    "enValue": "1P event logging: previous batch retry succeeded"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingBackoffRetrySucceeded",
+    "enValue": "1P event logging: backoff retry succeeded"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingTrustNotAccepted",
+    "enValue": "1P event logging: Trust not accepted"
+  },
+  {
+    "key": "debug.pluginVersioningUsingManifestVersion",
+    "enValue": "Using manifest version for {pluginId}: {version}"
+  },
+  {
+    "key": "debug.pluginVersioningUsingProvidedVersion",
+    "enValue": "Using provided version for {pluginId}: {providedVersion}"
+  },
+  {
+    "key": "debug.pluginVersioningUsingGitSubdirVersion",
+    "enValue": "Using git-subdir SHA+path version for {pluginId}: {version} (path={path})"
+  },
+  {
+    "key": "debug.pluginVersioningUsingPreResolvedGitSha",
+    "enValue": "Using pre-resolved git SHA for {pluginId}: {shortSha}"
+  },
+  {
+    "key": "debug.pluginVersioningUsingGitSha",
+    "enValue": "Using git SHA for {pluginId}: {shortSha}"
+  },
+  {
+    "key": "debug.pluginVersioningNoVersionFound",
+    "enValue": "No version found for {pluginId}, using \\'unknown\\'"
+  },
+  {
+    "key": "debug.pluginLoaderAlreadyCachedZip",
+    "enValue": "Plugin {pluginId} version {version} already cached at {zipPath}"
+  },
+  {
+    "key": "debug.pluginLoaderAlreadyCachedDir",
+    "enValue": "Plugin {pluginId} version {version} already cached at {cachePath}"
+  },
+  {
+    "key": "debug.pluginLoaderRemovingEmptyCacheDir",
+    "enValue": "Removing empty cache directory for {pluginId} at {cachePath}"
+  },
+  {
+    "key": "debug.pluginLoaderUsingSeedCache",
+    "enValue": "Using seed cache for {pluginId}@{version} at {seedPath}"
+  },
+  {
+    "key": "debug.pluginLoaderCopyingSourceDir",
+    "enValue": "Copying source directory {source} for plugin {pluginId}"
+  },
+  {
+    "key": "debug.pluginLoaderCopyingPluginFallback",
+    "enValue": "Copying plugin {pluginId} to versioned cache (fallback to full copy)"
+  },
+  {
+    "key": "debug.pluginLoaderSuccessfullyCachedZip",
+    "enValue": "Successfully cached plugin {pluginId} as ZIP at {zipPath}"
+  },
+  {
+    "key": "debug.pluginLoaderSuccessfullyCachedDir",
+    "enValue": "Successfully cached plugin {pluginId} at {cachePath}"
+  },
+  {
+    "key": "debug.pluginLoaderInstallingNpmPackage",
+    "enValue": "Installing npm package {packageSpec} to cache"
+  },
+  {
+    "key": "debug.pluginLoaderCopiedNpmPackage",
+    "enValue": "Copied npm package {packageName} from cache to {targetPath}"
+  },
+  {
+    "key": "debug.pluginLoaderClonedRepository",
+    "enValue": "Cloned repository from {safeUrl}{refMessage} to {targetPath}"
+  },
+  {
+    "key": "debug.pluginLoaderShallowFetchFailed",
+    "enValue": "Shallow fetch of SHA {sha} failed for git-subdir, falling back to unshallow fetch"
+  },
+  {
+    "key": "debug.pluginLoaderExtractedSubdir",
+    "enValue": "Extracted subdir {subdirPath} from {gitUrl}{refMsg}{shaMsg} to {targetPath}"
+  },
+  {
+    "key": "debug.pluginLoaderCachingPluginFromSource",
+    "enValue": "Caching plugin from source: {source} to temporary path {tempPath}"
+  },
+  {
+    "key": "debug.pluginLoaderCleaningUpFailedInstallation",
+    "enValue": "Cleaning up failed installation at {tempPath}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToCleanUp",
+    "enValue": "Failed to clean up installation: {cleanupError}"
+  },
+  {
+    "key": "debug.pluginLoaderInvalidManifest",
+    "enValue": "Invalid manifest at {manifestPath}: {errors}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToParseManifest",
+    "enValue": "Failed to parse manifest at {manifestPath}: {errorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderInvalidLegacyManifest",
+    "enValue": "Invalid legacy manifest at {legacyManifestPath}: {errors}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToParseLegacyManifest",
+    "enValue": "Failed to parse legacy manifest at {legacyManifestPath}: {errorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderRemovingOldCachedVersion",
+    "enValue": "Removing old cached version at {finalPath}"
+  },
+  {
+    "key": "debug.pluginLoaderSuccessfullyCachedPlugin",
+    "enValue": "Successfully cached plugin {name} to {finalPath}"
+  },
+  {
+    "key": "debug.pluginLoaderInvalidManifestFile",
+    "enValue": "Plugin {pluginName} has an invalid manifest file at {manifestPath}. Validation errors: {errors}"
+  },
+  {
+    "key": "debug.pluginLoaderCorruptManifestFile",
+    "enValue": "Plugin {pluginName} has a corrupt manifest file at {manifestPath}. Parse error: {errorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderCommandPathNotFound",
+    "enValue": "Command {commandName} path {source} specified in manifest but not found at {fullPath} for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderUnexpectedCommandFormat",
+    "enValue": "Unexpected command format in manifest for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderCommandPathNotFoundInManifest",
+    "enValue": "Command path {cmdPath} specified in manifest but not found at {fullPath} for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderLoadedHooksFromStandardLocation",
+    "enValue": "Loaded hooks from standard location for plugin {name}: {standardHooksPath}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToLoadHooks",
+    "enValue": "Failed to load hooks for {name}: {errorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderHooksFileNotFound",
+    "enValue": "Hooks file {hookSpec} specified in manifest but not found at {hookFilePath} for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderSkippingDuplicateHooksFile",
+    "enValue": "Skipping duplicate hooks file for plugin {name}: {hookSpec} (resolves to already-loaded file: {normalizedPath})"
+  },
+  {
+    "key": "debug.pluginLoaderLoadedAndMergedHooks",
+    "enValue": "Loaded and merged hooks from manifest for plugin {name}: {hookSpec}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToMergeHooks",
+    "enValue": "Failed to merge hooks from {hookSpec} for {name}: {mergeErrorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToLoadHooksFromFile",
+    "enValue": "Failed to load hooks from {hookSpec} for {name}: {errorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderLoadedSettingsFromJson",
+    "enValue": "Loaded settings from settings.json for plugin {name}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToParseSettingsJson",
+    "enValue": "Failed to parse settings.json for plugin {name}: {error}"
+  },
+  {
+    "key": "debug.pluginLoaderLoadedSettingsFromManifest",
+    "enValue": "Loaded settings from manifest for plugin {name}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToExtractPluginZip",
+    "enValue": "Failed to extract plugin ZIP {pluginPath}: {error}"
+  },
+  {
+    "key": "debug.pluginLoaderLoadingPluginFromSource",
+    "enValue": "Loading plugin {name} from source: {source}"
+  },
+  {
+    "key": "debug.pluginLoaderPluginPathNotFound",
+    "enValue": "Plugin path not found: {sourcePluginPath}"
+  },
+  {
+    "key": "debug.pluginLoaderResolvedLocalPluginToVersionedCache",
+    "enValue": "Resolved local plugin {name} to versioned cache: {pluginPath}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToCopyPluginToVersionedCache",
+    "enValue": "Failed to copy plugin {name} to versioned cache: {errorMsg}. Using marketplace path."
+  },
+  {
+    "key": "debug.pluginLoaderUsingVersionedCachedPluginZip",
+    "enValue": "Using versioned cached plugin ZIP {name} from {zipPath}"
+  },
+  {
+    "key": "debug.pluginLoaderUsingVersionedCachedPlugin",
+    "enValue": "Using versioned cached plugin {name} from {versionedPath}"
+  },
+  {
+    "key": "debug.pluginLoaderUsingSeedCacheForExternalPlugin",
+    "enValue": "Using seed cache for external plugin {name} at {seedPath}"
+  },
+  {
+    "key": "debug.pluginLoaderExtractedPluginZipToSessionDir",
+    "enValue": "Extracted plugin ZIP to session dir: {extractDir}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToExtractPluginZipDeletingCorrupt",
+    "enValue": "Failed to extract plugin ZIP {pluginPath}, deleting corrupt file: {error}"
+  },
+  {
+    "key": "debug.pluginLoaderProcessingSkillPaths",
+    "enValue": "Processing {count} skill paths for plugin {name}"
+  },
+  {
+    "key": "debug.pluginLoaderCheckingSkillPath",
+    "enValue": "Checking skill path: {skillPath} -> {fullPath} (exists: {exists})"
+  },
+  {
+    "key": "debug.pluginLoaderSkillPathNotFound",
+    "enValue": "Skill path {skillPath} from marketplace entry not found at {fullPath} for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderFoundValidSkillPaths",
+    "enValue": "Found {count} valid skill paths for plugin {name}, setting skillsPaths"
+  },
+  {
+    "key": "debug.pluginLoaderNoEntrySkillsDefined",
+    "enValue": "Plugin {name} has no entry.skills defined"
+  },
+  {
+    "key": "debug.pluginLoaderConflictingManifests",
+    "enValue": "Plugin {name} has both plugin.json and marketplace manifest entries for commands/agents/skills/hooks/outputStyles. This is a conflict."
+  },
+  {
+    "key": "debug.pluginLoaderCommandPathFromMarketplaceNotFound",
+    "enValue": "Command {commandName} path {source} from marketplace entry not found at {fullPath} for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderUnexpectedCommandFormatInMarketplace",
+    "enValue": "Unexpected command format in marketplace entry for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderCommandPathFromMarketplaceEntryNotFound",
+    "enValue": "Command path {cmdPath} from marketplace entry not found at {fullPath} for {name}"
+  },
+  {
+    "key": "debug.pluginLoaderLoadedInlinePluginFromPath",
+    "enValue": "Loaded inline plugin from path: {name}"
+  },
+  {
+    "key": "debug.pluginLoaderFailedToLoadSessionPlugin",
+    "enValue": "Failed to load session plugin from {pluginPath}: {errorMsg}"
+  },
+  {
+    "key": "debug.pluginLoaderLoadedSessionOnlyPlugins",
+    "enValue": "Loaded {count} session-only plugins from --plugin-dir"
+  },
+  {
+    "key": "debug.pluginLoaderPluginBlockedByManagedSettings",
+    "enValue": "Plugin \"{name}\" from --plugin-dir is blocked by managed settings"
+  },
+  {
+    "key": "debug.pluginLoaderPluginFromPluginDirOverrides",
+    "enValue": "Plugin \"{name}\" from --plugin-dir overrides installed version"
+  },
+  {
+    "key": "debug.pluginLoaderFoundPlugins",
+    "enValue": "Found {total} plugins ({enabled} enabled, {disabled} disabled)"
+  },
+  {
+    "key": "debug.pluginLoaderClearPluginCache",
+    "enValue": "clearPluginCache: invalidating loadAllPlugins cache ({reason})"
+  },
+  {
+    "key": "debug.pluginLoaderPluginOverridesSetting",
+    "enValue": "Plugin \"{pluginName}\" overrides setting \"{key}\" (previously set by another plugin)"
+  },
+  {
+    "key": "debug.nativeInstallerUnsupportedArchitecture",
+    "enValue": "Native installer does not support architecture: {arch}"
+  },
+  {
+    "key": "debug.nativeInstallerVersionLockCompromised",
+    "enValue": "NON-FATAL: Version lock was compromised during operation: {message}"
+  },
+  {
+    "key": "debug.nativeInstallerAtomicallyInstalledBinary",
+    "enValue": "Atomically installed binary to {installPath}"
+  },
+  {
+    "key": "debug.nativeInstallerForceReinstalling",
+    "enValue": "Force reinstalling native installer version {version}"
+  },
+  {
+    "key": "debug.nativeInstallerDownloading",
+    "enValue": "Downloading native installer version {version}"
+  },
+  {
+    "key": "debug.nativeInstallerVersionAlreadyInstalled",
+    "enValue": "Version {version} already installed, updating symlink"
+  },
+  {
+    "key": "debug.nativeInstallerCheckingForUpdate",
+    "enValue": "Checking for native installer update to version {version}"
+  },
+  {
+    "key": "debug.nativeInstallerMaxVersionSet",
+    "enValue": "Native installer: maxVersion {maxVersion} is set, capping update from {version} to {maxVersion}"
+  },
+  {
+    "key": "debug.nativeInstallerCurrentVersionAboveMax",
+    "enValue": "Native installer: current version {currentVersion} is already at or above maxVersion {maxVersion}, skipping update"
+  },
+  {
+    "key": "debug.nativeInstallerFoundVersionSkippingInstall",
+    "enValue": "Found {version} at {executablePath}, skipping install"
+  },
+  {
+    "key": "debug.nativeInstallerSuccessfullyUpdated",
+    "enValue": "Successfully updated to version {version}"
+  },
+  {
+    "key": "debug.nativeInstallerRemovedEmptyDirectory",
+    "enValue": "Removed empty directory at {path}"
+  },
+  {
+    "key": "debug.nativeInstallerCouldNotRemoveDirectory",
+    "enValue": "Could not remove directory at {path}: {error}"
+  },
+  {
+    "key": "debug.nativeInstallerCreatedDirectory",
+    "enValue": "Created directory {parentDir} for symlink"
+  },
+  {
+    "key": "debug.nativeInstallerAtomicallyUpdatedSymlink",
+    "enValue": "Atomically updated symlink {symlinkPath} -> {targetPath}"
+  },
+  {
+    "key": "debug.nativeInstallerJoiningInFlightCall",
+    "enValue": "installLatest: joining in-flight call"
+  },
+  {
+    "key": "debug.nativeInstallerSetInstallMethodToNative",
+    "enValue": "Native installer: Set installMethod to \"native\" and disabled legacy auto-updater for protection"
+  },
+  {
+    "key": "debug.nativeInstallerAcquiredPidLock",
+    "enValue": "Acquired PID lock on running version: {versionPath}"
+  },
+  {
+    "key": "debug.nativeInstallerLockOnRunningVersionCompromised",
+    "enValue": "NON-FATAL: Lock on running version was compromised: {message}"
+  },
+  {
+    "key": "debug.nativeInstallerAcquiredMtimeLock",
+    "enValue": "Acquired mtime-based lock on running version: {versionPath}"
+  },
+  {
+    "key": "debug.nativeInstallerCannotLockCurrentVersionFileNotExist",
+    "enValue": "Cannot lock current version - file does not exist: {versionPath}"
+  },
+  {
+    "key": "debug.nativeInstallerFailedToLockCurrentVersion",
+    "enValue": "NON-FATAL: Failed to lock current version during execution {error}"
+  },
+  {
+    "key": "debug.nativeInstallerForceRemovedLockFile",
+    "enValue": "Force-removed lock file at {lockfilePath}"
+  },
+  {
+    "key": "debug.nativeInstallerFailedToForceRemoveLockFile",
+    "enValue": "Failed to force-remove lock file: {error}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpOldWindowsExecutables",
+    "enValue": "Cleaned up {cleanedCount} old Windows executables on startup"
+  },
+  {
+    "key": "debug.nativeInstallerFailedToCleanUpOldWindowsExecutables",
+    "enValue": "Failed to clean up old Windows executables: {error}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpOldStagingDirectory",
+    "enValue": "Cleaned up old staging directory: {entry}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpOrphanedStagingDirectories",
+    "enValue": "Cleaned up {stagingCleanedCount} orphaned staging directories"
+  },
+  {
+    "key": "debug.nativeInstallerFailedToCleanUpStagingDirectories",
+    "enValue": "Failed to clean up staging directories: {error}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpStaleLocks",
+    "enValue": "Cleaned up {staleLocksCleaned} stale version locks"
+  },
+  {
+    "key": "debug.nativeInstallerFailedToReaddirVersionsDirectory",
+    "enValue": "Failed to readdir versions directory: {error}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpOrphanedTempInstallFile",
+    "enValue": "Cleaned up orphaned temp install file: {entry}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpOrphanedTempInstallFiles",
+    "enValue": "Cleaned up {tempFilesCleanedCount} orphaned temp install files"
+  },
+  {
+    "key": "debug.nativeInstallerProtectingLockedVersion",
+    "enValue": "Protecting locked version from cleanup: {name}"
+  },
+  {
+    "key": "debug.nativeInstallerSkippingDeletionLockedByAnotherProcess",
+    "enValue": "Skipping deletion of {name} - locked by another process"
+  },
+  {
+    "key": "debug.nativeInstallerSkippingRemovalNpmManaged",
+    "enValue": "Skipping removal of {executable} - appears to be npm-managed"
+  },
+  {
+    "key": "debug.nativeInstallerRemovedPoemSymlink",
+    "enValue": "Removed poem symlink at {executable}"
+  },
+  {
+    "key": "debug.nativeInstallerCleanedUpPoemAlias",
+    "enValue": "Cleaned up poem alias from {shellType} config"
+  },
+  {
+    "key": "debug.nativeInstallerManuallyRemoved",
+    "enValue": "Manually removed {description}: {filePath}"
+  },
+  {
+    "key": "debug.nativeInstallerSuccessfullyRemovedManually",
+    "enValue": "Successfully removed {packageName} manually"
+  },
+  {
+    "key": "debug.nativeInstallerManualRemovalFailed",
+    "enValue": "Manual removal failed: {manualError}"
+  },
+  {
+    "key": "debug.nativeInstallerRemovedGlobalNpmInstallation",
+    "enValue": "Removed global npm installation of {packageName}"
+  },
+  {
+    "key": "debug.nativeInstallerFailedToUninstallGlobalNpmPackage",
+    "enValue": "Failed to uninstall global npm package {packageName}: {stderr}"
+  },
+  {
+    "key": "debug.nativeInstallerAttemptingManualRemoval",
+    "enValue": "Attempting manual removal due to ENOTEMPTY error"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingApiResponse",
+    "enValue": "API Response: {response}"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingExporterShutdownComplete",
+    "enValue": "1P event logging exporter shutdown complete"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingExporterFlushComplete",
+    "enValue": "1P event logging exporter flush complete"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingFinalShutdownComplete",
+    "enValue": "1P event logging: final shutdown complete"
+  },
+  {
+    "key": "debug.firstPartyEventLoggingNotEnabled",
+    "enValue": "1P event logging not enabled"
+  },
+  {
+    "key": "debug.agentSummaryTimerFired",
+    "enValue": "[AgentSummary] Timer fired for agent {agentId}"
+  },
+  {
+    "key": "debug.agentSummaryStoppingSummarization",
+    "enValue": "[AgentSummary] Stopping summarization for {taskId}"
+  },
+  {
+    "key": "debug.teamsDialogFailedToKillPane",
+    "enValue": "[TeamsDialog] Failed to kill pane {paneId}: {error}"
+  },
+  {
+    "key": "debug.teamsDialogSkippingPaneKill",
+    "enValue": "[TeamsDialog] Skipping pane kill for {paneId}: no backendType recorded"
+  },
+  {
+    "key": "debug.teamsDialogRemovedFromTeamContext",
+    "enValue": "[TeamsDialog] Removed {teammateId} from teamContext"
+  },
+  {
+    "key": "debug.teamsDialogSentModeChange",
+    "enValue": "[TeamsDialog] Sent mode change to {teammateName}: {targetMode}"
+  },
+  {
+    "key": "debug.teamsDialogSentModeChangeToAll",
+    "enValue": "[TeamsDialog] Sent mode change to all {count} teammates: {targetMode}"
+  },
+  {
+    "key": "debug.installCleaningUpNpm",
+    "enValue": "Install: Cleaning up npm installations after successful install"
+  },
+  {
+    "key": "debug.installCleanedUp",
+    "enValue": "Cleaned up {count} npm installation(s)"
+  },
+  {
+    "key": "debug.generateSessionNameFailed",
+    "enValue": "generateSessionName failed: {error}"
+  },
+  {
+    "key": "debug.replMounted",
+    "enValue": "[REPL:mount] REPL mounted, disabled={disabled}"
+  },
+  {
+    "key": "debug.replUnmounting",
+    "enValue": "[REPL:unmount] REPL unmounting"
+  },
+  {
+    "key": "debug.useDeferredValueMessagesDeferred",
+    "enValue": "[useDeferredValue] Messages deferred by {behind} ({deferredLength}→{messagesLength})"
+  },
+  {
+    "key": "debug.onCancelFocusedInputDialog",
+    "enValue": "[onCancel] focusedInputDialog={focusedInputDialog} streamMode={streamMode}"
+  },
+  {
+    "key": "debug.attributionFailedToSaveSnapshotRepl",
+    "enValue": "Attribution: Failed to save snapshot: {error}"
+  },
+  {
+    "key": "debug.resumeAgentBackgroundFailed",
+    "enValue": "resumeAgentBackground failed: {error}"
+  },
+  {
+    "key": "debug.autoRunFailed",
+    "enValue": "Auto-run {command} failed: {error}"
+  },
+  {
+    "key": "debug.surveyFeedbackRequestFailed",
+    "enValue": "Survey feedback request failed: {error}"
+  },
+  {
+    "key": "debug.loadedPoemaiMdFiles",
+    "enValue": "Loaded {count} POEMAI.md/rules files:\\n{fileList}"
+  },
+  {
+    "key": "debug.noPoemaiMdFilesFound",
+    "enValue": "No POEMAI.md/rules files found"
+  },
+  {
+    "key": "debug.sessionsWebSocketAlreadyConnecting",
+    "enValue": "[SessionsWebSocket] Already connecting"
+  },
+  {
+    "key": "debug.sessionsWebSocketConnecting",
+    "enValue": "[SessionsWebSocket] Connecting to {url}"
+  },
+  {
+    "key": "debug.sessionsWebSocketPongReceived",
+    "enValue": "[SessionsWebSocket] Pong received"
+  },
+  {
+    "key": "debug.sessionsWebSocketNotReconnecting",
+    "enValue": "[SessionsWebSocket] Not reconnecting"
+  },
+  {
+    "key": "debug.sessionsWebSocketSendingControlResponse",
+    "enValue": "[SessionsWebSocket] Sending control response"
+  },
+  {
+    "key": "debug.sessionsWebSocketClosingConnection",
+    "enValue": "[SessionsWebSocket] Closing connection"
+  },
+  {
+    "key": "debug.sessionsWebSocketForceReconnecting",
+    "enValue": "[SessionsWebSocket] Force reconnecting"
+  },
+  {
+    "key": "debug.sdkMessageAdapterIgnoringAuthStatus",
+    "enValue": "[sdkMessageAdapter] Ignoring auth_status message"
+  },
+  {
+    "key": "debug.sdkMessageAdapterIgnoringToolUseSummary",
+    "enValue": "[sdkMessageAdapter] Ignoring tool_use_summary message"
+  },
+  {
+    "key": "debug.sdkMessageAdapterIgnoringRateLimitEvent",
+    "enValue": "[sdkMessageAdapter] Ignoring rate_limit_event message"
+  },
+  {
+    "key": "debug.remoteSessionManagerConnected",
+    "enValue": "[RemoteSessionManager] Connected"
+  },
+  {
+    "key": "debug.remoteSessionManagerDisconnected",
+    "enValue": "[RemoteSessionManager] Disconnected"
+  },
+  {
+    "key": "debug.remoteSessionManagerReconnecting",
+    "enValue": "[RemoteSessionManager] Reconnecting"
+  },
+  {
+    "key": "debug.remoteSessionManagerReceivedControlResponse",
+    "enValue": "[RemoteSessionManager] Received control response"
+  },
+  {
+    "key": "debug.remoteSessionManagerSendingInterruptSignal",
+    "enValue": "[RemoteSessionManager] Sending interrupt signal"
+  },
+  {
+    "key": "debug.remoteSessionManagerDisconnecting",
+    "enValue": "[RemoteSessionManager] Disconnecting"
+  },
+  {
+    "key": "debug.remoteSessionManagerReconnectingWebSocket",
+    "enValue": "[RemoteSessionManager] Reconnecting WebSocket"
+  },
+  {
+    "key": "debug.failedToFetchInstallCounts",
+    "enValue": "Failed to fetch install counts: {error}"
+  },
+  {
+    "key": "debug.persistedTokenToPath",
+    "enValue": "Persisted {tokenName} to {path} for subprocess access"
+  },
+  {
+    "key": "debug.readTokenFromWellKnownFile",
+    "enValue": "Read {tokenName} from well-known file {path}"
+  },
+  {
+    "key": "debug.successfullyReadFromFileDescriptor",
+    "enValue": "Successfully read {label} from file descriptor {fd}"
+  },
+  {
+    "key": "debug.languageNotSupportedFallingBackToMarkdown",
+    "enValue": "Language not supported while highlighting code, falling back to markdown: {language}"
+  },
+  {
+    "key": "debug.fetchingAwsCallerIdentity",
+    "enValue": "Fetching AWS caller identity for AWS auth refresh command"
+  },
+  {
+    "key": "debug.runningAwsAuthRefresh",
+    "enValue": "Running AWS auth refresh command"
+  },
+  {
+    "key": "debug.awsAuthRefreshOutput",
+    "enValue": "{output}"
+  },
+  {
+    "key": "debug.awsAuthRefreshError",
+    "enValue": "{error}"
+  },
+  {
+    "key": "debug.awsAuthRefreshCompletedSuccessfully",
+    "enValue": "AWS auth refresh completed successfully"
+  },
+  {
+    "key": "debug.runningAwsCredentialExport",
+    "enValue": "Running AWS credential export command"
+  },
+  {
+    "key": "debug.awsCredentialsRetrieved",
+    "enValue": "AWS credentials retrieved from awsCredentialExport"
+  },
+  {
+    "key": "debug.checkingGcpCredentialsValidity",
+    "enValue": "Checking GCP credentials validity for auth refresh"
+  },
+  {
+    "key": "debug.runningGcpAuthRefresh",
+    "enValue": "Running GCP auth refresh command"
+  },
+  {
+    "key": "debug.gcpAuthRefreshOutput",
+    "enValue": "{output}"
+  },
+  {
+    "key": "debug.gcpAuthRefreshError",
+    "enValue": "{error}"
+  },
+  {
+    "key": "debug.gcpAuthRefreshCompletedSuccessfully",
+    "enValue": "GCP auth refresh completed successfully"
+  },
+  {
+    "key": "debug.failedToLoadPostCommitAttribution",
+    "enValue": "Failed to load postCommitAttribution module: {error}"
+  },
+  {
+    "key": "debug.resumingExistingWorktree",
+    "enValue": "Resuming existing worktree at: {path}"
+  },
+  {
+    "key": "debug.removedHookBasedWorktree",
+    "enValue": "Removed hook-based worktree at: {path}"
+  },
+  {
+    "key": "debug.removedLinkedWorktree",
+    "enValue": "Removed linked worktree at: {path}"
+  },
+  {
+    "key": "debug.deletedWorktreeBranch",
+    "enValue": "Deleted worktree branch: {branch}"
+  },
+  {
+    "key": "debug.linkedWorktreeCleanedUp",
+    "enValue": "Linked worktree cleaned up completely"
+  },
+  {
+    "key": "debug.resumingExistingAgentWorktree",
+    "enValue": "Resuming existing agent worktree at: {path}"
+  },
+  {
+    "key": "debug.removedHookBasedAgentWorktree",
+    "enValue": "Removed hook-based agent worktree at: {path}"
+  },
+  {
+    "key": "debug.removedAgentWorktree",
+    "enValue": "Removed agent worktree at: {path}"
+  },
+  {
+    "key": "debug.failedToReadRawMarketplaceJson",
+    "enValue": "Failed to read raw marketplace.json: {error}"
+  },
+  {
+    "key": "debug.packageManagerAutoUpdaterMaxVersion",
+    "enValue": "PackageManagerAutoUpdater: maxVersion {maxVersion} is set, capping update from {latest} to {maxVersion}"
+  },
+  {
+    "key": "debug.packageManagerAutoUpdaterSkippingUpdate",
+    "enValue": "PackageManagerAutoUpdater: current version {currentVersion} is already at or above maxVersion {maxVersion}, skipping update"
+  },
+  {
+    "key": "debug.tasksTaskFailedSchemaValidation",
+    "enValue": "[Tasks] Task {taskId} failed schema validation: {error}"
+  },
+  {
+    "key": "debug.tasksFailedToReadTask",
+    "enValue": "[Tasks] Failed to read task {taskId}: {error}"
+  },
+  {
+    "key": "debug.tasksFailedToClaimTask",
+    "enValue": "[Tasks] Failed to claim task {taskId}: {error}"
+  },
+  {
+    "key": "debug.tasksFailedToClaimTaskWithBusyCheck",
+    "enValue": "[Tasks] Failed to claim task {taskId} with busy check: {error}"
+  },
+  {
+    "key": "debug.tasksFailedToReadTeamFile",
+    "enValue": "[Tasks] Failed to read team file for {teamName}: {error}"
+  },
+  {
+    "key": "debug.tasksUnassignedTasksFrom",
+    "enValue": "[Tasks] Unassigned {count} task(s) from {teammateName}"
+  },
+  {
+    "key": "debug.systemDirectoriesUnknownPlatform",
+    "enValue": "Unknown platform detected, using default paths"
+  },
+  {
+    "key": "debug.thinkbackCheckingForDataPath",
+    "enValue": "Checking for {dataPath}: {status}"
+  },
+  {
+    "key": "debug.taskOutputReadStdoutFromFileFailed",
+    "enValue": "TaskOutput.#readStdoutFromFile: failed to read {path} ({code}): {error}"
+  },
+  {
+    "key": "debug.feedbackSurveyCollectingTranscript",
+    "enValue": "Collecting transcript for sharing"
+  },
+  {
+    "key": "debug.feedbackSurveySkippingRawTranscriptRead",
+    "enValue": "Skipping raw transcript read: file too large ({size} bytes)"
+  },
+  {
+    "key": "debug.feedbackSurveyTranscriptSharedSuccessfully",
+    "enValue": "Transcript shared successfully"
+  },
+  {
+    "key": "debug.feedbackSurveyTranscriptShareError",
+    "enValue": "Transcript share error: {error}"
+  },
+  {
+    "key": "debug.teammateInitTeamFileNotFound",
+    "enValue": "[TeammateInit] Team file not found for team: {teamName}"
+  },
+  {
+    "key": "debug.teammateInitFoundTeamWidePaths",
+    "enValue": "[TeammateInit] Found {count} team-wide allowed path(s)"
+  },
+  {
+    "key": "debug.teammateInitApplyingTeamPermission",
+    "enValue": "[TeammateInit] Applying team permission: {toolName} allowed in {path} (rule: {ruleContent})"
+  },
+  {
+    "key": "debug.teammateInitThisAgentIsLeader",
+    "enValue": "[TeammateInit] This agent is the team leader - skipping idle notification hook"
+  },
+  {
+    "key": "debug.teammateInitRegisteringStopHook",
+    "enValue": "[TeammateInit] Registering Stop hook for teammate {agentName} to notify leader {leadAgentName}"
+  },
+  {
+    "key": "debug.teammateInitSentIdleNotification",
+    "enValue": "[TeammateInit] Sent idle notification to leader {leadAgentName}"
+  },
+  {
+    "key": "debug.teamHelpersFailedToReadTeamFile",
+    "enValue": "[TeammateTool] Failed to read team file for {teamName}: {error}"
+  },
+  {
+    "key": "debug.teamHelpersAddedHiddenPane",
+    "enValue": "[TeammateTool] Added {paneId} to hidden panes for team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersRemovedHiddenPane",
+    "enValue": "[TeammateTool] Removed {paneId} from hidden panes for team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersRemovedMemberWithPane",
+    "enValue": "[TeammateTool] Removed member with pane {tmuxPaneId} from team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersRemovedMemberById",
+    "enValue": "[TeammateTool] Removed member {agentId} from team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersCannotSetMemberMode",
+    "enValue": "[TeammateTool] Cannot set member mode: member {memberName} not found in team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersSetMemberMode",
+    "enValue": "[TeammateTool] Set member {memberName} in team {teamName} to mode: {mode}"
+  },
+  {
+    "key": "debug.teamHelpersSetMultipleMemberModes",
+    "enValue": "[TeammateTool] Set {count} member modes in team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersCannotSetMemberActive",
+    "enValue": "[TeammateTool] Cannot set member active: member {memberName} not found in team {teamName}"
+  },
+  {
+    "key": "debug.teamHelpersSetMemberActive",
+    "enValue": "[TeammateTool] Set member {memberName} in team {teamName} to {status}"
+  },
+  {
+    "key": "debug.teamHelpersRemovedWorktreeViaGit",
+    "enValue": "[TeammateTool] Removed worktree via git: {worktreePath}"
+  },
+  {
+    "key": "debug.teamHelpersWorktreeAlreadyRemoved",
+    "enValue": "[TeammateTool] Worktree already removed: {worktreePath}"
+  },
+  {
+    "key": "debug.teamHelpersGitWorktreeRemoveFailed",
+    "enValue": "[TeammateTool] git worktree remove failed, falling back to rm: {stderr}"
+  },
+  {
+    "key": "debug.teamHelpersRemovedWorktreeManually",
+    "enValue": "[TeammateTool] Removed worktree directory manually: {worktreePath}"
+  },
+  {
+    "key": "debug.teamHelpersFailedToRemoveWorktree",
+    "enValue": "[TeammateTool] Failed to remove worktree {worktreePath}: {error}"
+  },
+  {
+    "key": "debug.teamHelpersCleanupSessionTeams",
+    "enValue": "cleanupSessionTeams: removing {count} orphan team dir(s): {teams}"
+  },
+  {
+    "key": "debug.teamHelpersKillPane",
+    "enValue": "cleanupSessionTeams: killPane {name} ({backendType} {tmuxPaneId}) → {ok}"
+  },
+  {
+    "key": "debug.teamHelpersCleanedUpTeamDirectory",
+    "enValue": "[TeammateTool] Cleaned up team directory: {teamDir}"
+  },
+  {
+    "key": "debug.teamHelpersFailedToCleanupTeamDirectory",
+    "enValue": "[TeammateTool] Failed to clean up team directory {teamDir}: {error}"
+  },
+  {
+    "key": "debug.teamHelpersCleanedUpTasksDirectory",
+    "enValue": "[TeammateTool] Cleaned up tasks directory: {tasksDir}"
+  },
+  {
+    "key": "debug.teamHelpersFailedToCleanupTasksDirectory",
+    "enValue": "[TeammateTool] Failo clean up tasks directory {tasksDir}: {error}"
+  },
+  {
+    "key": "debug.teamHelpersRemoveTeammateNoIdentifier",
+    "enValue": "[TeammateTool] removeTeammateFromTeamFile called with no identifier"
+  },
+  {
+    "key": "debug.teamHelpersCannotRemoveTeammate",
+    "enValue": "[TeammateTool] Cannot remove teammate {identifier}: failed to read team file for \"{teamName}\""
+  },
+  {
+    "key": "debug.teamHelpersTeammateNotFoundInTeamFile",
+    "enValue": "[TeammateTool] Teammate {identifier} not found in team file for \"{teamName}\""
+  },
+  {
+    "key": "debug.teamHelpersRemovedTeammateFromTeamFile",
+    "enValue": "[TeammateTool] Removed teammate from team file: {identifier}"
+  },
+  {
+    "key": "debug.spawnInProcessSpawning",
+    "enValue": "[spawnInProcessTeammate] Spawning {agentId} (taskId: {taskId})"
+  },
+  {
+    "key": "debug.spawnInProcessCleanupCalled",
+    "enValue": "[spawnInProcessTeammate] Cleanup called for {agentId}"
+  },
+  {
+    "key": "debug.spawnInProcessRegistered",
+    "enValue": "[spawnInProcessTeammate] Registered {agentId} in AppState"
+  },
+  {
+    "key": "debug.spawnInProcessFailedToSpawn",
+    "enValue": "[spawnInProcessTeammate] Failed to spawn {agentId}: {error}"
+  },
+  {
+    "key": "debug.permissionSyncWrotePendingRequest",
+    "enValue": "[PermissionSync] Wrote pending request {id} from {workerName} for {toolName}"
+  },
+  {
+    "key": "debug.permissionSyncFailedToWriteRequest",
+    "enValue": "[PermissionSync] Failed to write permission request: {error}"
+  },
+  {
+    "key": "debug.permissionSyncNoTeamName",
+    "enValue": "[PermissionSync] No team name available"
+  },
+  {
+    "key": "debug.permissionSyncFailedToReadPendingRequests",
+    "enValue": "[PermissionSync] Failed to read pending requests: {error}"
+  },
+  {
+    "key": "debug.permissionSyncInvalidRequestFile",
+    "enValue": "[PermissionSync] Invalid request file {file}: {error}"
+  },
+  {
+    "key": "debug.permissionSyncFailedToReadRequestFile",
+    "enValue": "[PermissionSync] Failed to read request file {file}: {error}"
+  },
+  {
+    "key": "debug.permissionSyncInvalidResolvedRequest",
+    "enValue": "[PermissionSync] Invalid resolved request {requestId}: {error}"
+  },
+  {
+    "key": "debug.permissionSyncFailedToReadResolvedRequest",
+    "enValue": "[PermissionSync] Failed to read resolved request {requestId}: {error}"
+  },
+  {
+    "key": "debug.permissionSyncPendingRequestNotFound",
+    "enValue": "[PermissionSync] Pending request not found: {requestId}"
+  },
+  {
+    "key": "debug.permissionSyncInvalidPendingRequest",
+    "enValue": "[PermissionSync] Invalid pending request {requestId}: {error}"
+  },
+  {
+    "key": "debug.permissionSyncResolvedRequest",
+    "enValue": "[PermissionSync] Resolved request {requestId} with {decision}"
+  },
+  {
+    "key": "debug.permissionSyncFailedToResolveRequest",
+    "enValue": "[PermissionSync] Failed to resolve request: {error}"
+  },
+  {
+    "key": "debug.permissionSyncFailedToCleanupResolutions",
+    "enValue": "[PermissionSync] Failed to cleanup resolutions: {error}"
+  },
+  {
+    "key": "debug.permissionSyncCleanedUpOldResolution",
+    "enValue": "[PermissionSync] Cleaned up old resolution: {file}"
+  },
+  {
+    "key": "debug.permissionSyncCleanedUpResolutions",
+    "enValue": "[PermissionSync] Cleaned up {count} old resolutions"
+  },
+  {
+    "key": "debug.reconnectionComputeNoTeammateContext",
+    "enValue": "[Reconnection] computeInitialTeamContext: No teammate context set (not a teammate)"
+  },
+  {
+    "key": "debug.reconnectionComputedInitialTeamContext",
+    "enValue": "[Reconnection] Computed initial team context for {role} in team {teamName}"
+  },
+  {
+    "key": "debug.reconnectionMemberNotFoundInTeam",
+    "enValue": "[Reconnection] Member {agentName} not found in team {teamName} - may have been removed"
+  },
+  {
+    "key": "debug.reconnectionInitializedAgentContext",
+    "enValue": "[Reconnection] Initialized agent context from session for {agentName} in team {teamName}"
+  },
+  {
+    "key": "debug.remoteSettingsLoadingPromiseTimedOut",
+    "enValue": "Remote settings: Loading promise timed out, resolving anyway"
+  },
+  {
+    "key": "debug.remoteSettingsRetryAfterDelay",
+    "enValue": "Remote settings: Retry {attempt}/{maxRetries} after {delayMs}ms"
+  },
+  {
+    "key": "debug.remoteSettingsUsingCachedSettings",
+    "enValue": "Remote settings: Using cached settings (304)"
+  },
+  {
+    "key": "debug.remoteSettingsInvalidResponseFormat",
+    "enValue": "Remote settings: Invalid response format - {error}"
+  },
+  {
+    "key": "debug.remoteSettingsValidationFailed",
+    "enValue": "Remote settings: Settings validation failed - {error}"
+  },
+  {
+    "key": "debug.remoteSettingsSavedToPath",
+    "enValue": "Remote settings: Saved to {path}"
+  },
+  {
+    "key": "debug.remoteSettingsFailedToSave",
+    "enValue": "Remote settings: Failed to save - {error}"
+  },
+  {
+    "key": "debug.remoteSettingsUsingStaleCacheAfterFetchFailure",
+    "enValue": "Remote settings: Using stale cache after fetch failure"
+  },
+  {
+    "key": "debug.remoteSettingsCacheStillValid",
+    "enValue": "Remote settings: Cache still valid (304 Not Modified)"
+  },
+  {
+    "key": "debug.remoteSettingsUserRejectedNewSettings",
+    "enValue": "Remote settings: User rejected new settings, using cached settings"
+  },
+  {
+    "key": "debug.remoteSettingsFailedToDeleteCachedFile",
+    "enValue": "Remote settings: Failed to delete cached file - {error}"
+  },
+  {
+    "key": "debug.teamMemorySyncGivingUpAfterConflictRetries",
+    "enValue": "team-memory-sync: giving up after {maxRetries} conflict retries"
+  },
+  {
+    "key": "debug.teamMemorySyncConflictProbingServerHashes",
+    "enValue": "team-memory-sync: conflict (412), probing server hashes (attempt {attempt}/{maxRetries})"
+  },
+  {
+    "key": "debug.teamMemorySyncConflictResolutionHashesProbeFailed",
+    "enValue": "Conflict resolution hashes probe failed: {error}"
+  },
+  {
+    "key": "debug.sessionHistoryHttpError",
+    "enValue": "[{label}] HTTP {status}"
+  },
+  {
+    "key": "debug.wsTransportCannotConnect",
+    "enValue": "WebSocketTransport: Cannot connect, current state is {state}"
+  },
+  {
+    "key": "debug.wsTransportOpening",
+    "enValue": "WebSocketTransport: Opening {href}"
+  },
+  {
+    "key": "debug.wsTransportAddingLastRequestId",
+    "enValue": "WebSocketTransport: Adding X-Last-Request-Id header: {lastSentId}"
+  },
+  {
+    "key": "debug.wsTransportError",
+    "enValue": "WebSocketTransport: Error"
+  },
+  {
+    "key": "debug.wsTransportClosed",
+    "enValue": "WebSocketTransport: Closed: {code}"
+  },
+  {
+    "key": "debug.wsTransportErrorMessage",
+    "enValue": "WebSocketTransport: Error: {message}"
+  },
+  {
+    "key": "debug.wsTransportConnected",
+    "enValue": "WebSocketTransport: Connected"
+  },
+  {
+    "key": "debug.wsTransportNotConnected",
+    "enValue": "WebSocketTransport: Not connected"
+  },
+  {
+    "key": "debug.wsTransportFailedToSend",
+    "enValue": "WebSocketTransport: Failed to send: {error}"
+  },
+  {
+    "key": "debug.wsTransportDisconnected",
+    "enValue": "WebSocketTransport: Disconnected from {href}{closeCode}"
+  },
+  {
+    "key": "debug.wsTransport4003HeadersRefreshed",
+    "enValue": "WebSocketTransport: 4003 received but headers refreshed, scheduling reconnect"
+  },
+  {
+    "key": "debug.wsTransportPermanentCloseCode",
+    "enValue": "WebSocketTransport: Permanent close code {closeCode}, not reconnecting"
+  },
+  {
+    "key": "debug.wsTransportDetectedSystemSleep",
+    "enValue": "WebSocketTransport: Detected system sleep ({gapSeconds}s gap), resetting reconnection budget"
+  },
+  {
+    "key": "debug.wsTransportRefreshedHeaders",
+    "enValue": "WebSocketTransport: Refreshed headers for reconnect"
+  },
+  {
+    "key": "debug.wsTransportReconnecting",
+    "enValue": "WebSocketTransport: Reconnecting in {delay}ms (attempt {attempt}, {elapsedSeconds}s elapsed)"
+  },
+  {
+    "key": "debug.wsTransportReconnectBudgetExhausted",
+    "enValue": "WebSocketTransport: Reconnection time budget exhausted after {elapsedSeconds}s for {href}"
+  },
+  {
+    "key": "debug.wsTransportEvictedConfirmedMessages",
+    "enValue": "WebSocketTransport: Evicted {evicted} confirmed messages, {remaining} remaining"
+  },
+  {
+    "key": "debug.wsTransportNoMessagesToReplay",
+    "enValue": "WebSocketTransport: No new messages to replay"
+  },
+  {
+    "key": "debug.wsTransportReplayingMessages",
+    "enValue": "WebSocketTransport: Replaying {count} buffered messages"
+  },
+  {
+    "key": "debug.wsTransportSendingMessage",
+    "enValue": "WebSocketTransport: Sending message type={type}{sessionLabel}{detailLabel}"
+  },
+  {
+    "key": "debug.wsTransportTickGapDetected",
+    "enValue": "WebSocketTransport: {gapSeconds}s tick gap detected — process was suspended, forcing reconnect"
+  },
+  {
+    "key": "debug.wsTransportNoPongReceived",
+    "enValue": "WebSocketTransport: No pong received, connection appears dead"
+  },
+  {
+    "key": "debug.wsTransportPingFailed",
+    "enValue": "WebSocketTransport: Ping failed: {error}"
+  },
+  {
+    "key": "debug.wsTransportSentKeepalive",
+    "enValue": "WebSocketTransport: Sent periodic keep_alive data frame"
+  },
+  {
+    "key": "debug.wsTransportKeepaliveFailed",
+    "enValue": "WebSocketTransport: Periodic keep_alive failed: {error}"
+  },
+  {
+    "key": "debug.sseTransportCannotConnect",
+    "enValue": "SSETransport: Cannot connect, current state is {state}"
+  },
+  {
+    "key": "debug.sseTransportHttpError",
+    "enValue": "SSETransport: HTTP {status}{permanent}"
+  },
+  {
+    "key": "debug.sseTransportDuplicateFrame",
+    "enValue": "SSETransport: DUPLICATE frame seq={seqNum} (lastSequenceNum={lastSequenceNum}, seenCount={seenCount})"
+  },
+  {
+    "key": "debug.sseTransportFrameMissingEvent",
+    "enValue": "SSETransport: Frame has data: but no event: field — dropped"
+  },
+  {
+    "key": "debug.sseTransportUnexpectedEventType",
+    "enValue": "SSETransport: Unexpected SSE event type \\'{eventType}\\' on worker stream"
+  },
+  {
+    "key": "debug.sseTransportFailedToParse",
+    "enValue": "SSETransport: Failed to parse client_event data: {error}"
+  },
+  {
+    "key": "debug.sseTransportEvent",
+    "enValue": "SSETransport: Event seq={sequenceNum} event_id={eventId} event_type={eventType} payload_type={payloadType}{sessionLabel}"
+  },
+  {
+    "key": "debug.sseTransportIgnoringEvent",
+    "enValue": "SSETransport: Ignoring client_event with no type in payload: event_id={eventId}"
+  },
+  {
+    "key": "debug.sseTransportStreamReadError",
+    "enValue": "SSETransport: Stream read error: {error}"
+  },
+  {
+    "key": "debug.sseTransportConnectionError",
+    "enValue": "SSETransport: Connection error: {error}"
+  },
+  {
+    "key": "debug.sseTransportReconnecting",
+    "enValue": "SSETransport: Reconnecting in {delay}ms (attempt {attempt}, {elapsedSeconds}s elapsed)"
+  },
+  {
+    "key": "debug.sseTransportReconnectBudgetExhausted",
+    "enValue": "SSETransport: Reconnection time budget exhausted after {elapsedSeconds}s"
+  },
+  {
+    "key": "debug.sseTransportLivenessTimeout",
+    "enValue": "SSETransport: Liveness timeout, reconnecting"
+  },
+  {
+    "key": "debug.sseTransportPostBodyKeys",
+    "enValue": "SSETransport: POST body keys={keys}"
+  },
+  {
+    "key": "debug.sseTransportPostResponse",
+    "enValue": "SSETransport: POST {status} body={body}"
+  },
+  {
+    "key": "debug.sseTransportPostClientError",
+    "enValue": "SSETransport: POST returned {status} (client error), not retrying"
+  },
+  {
+    "key": "debug.sseTransportPostRetrying",
+    "enValue": "SSETransport: POST returned {status}, attempt {attempt}/{maxRetries}"
+  },
+  {
+    "key": "debug.sseTransportPostError",
+    "enValue": "SSETransport: POST error: {message}, attempt {attempt}/{maxRetries}"
+  },
+  {
+    "key": "debug.sseTransportPostRetriesExhausted",
+    "enValue": "SSETransport: POST failed after {maxRetries} attempts, continuing"
+  },
+  {
+    "key": "debug.hybridTransportPostPermanent",
+    "enValue": "HybridTransport: POST returned {status} (permanent), dropping"
+  },
+  {
+    "key": "debug.hybridTransportPostRetryable",
+    "enValue": "HybridTransport: POST returned {status} (retryable)"
+  },
+  {
+    "key": "debug.ccrClientTokenExpired",
+    "enValue": "CCRClient: session_token expired (exp={exp}) — no refresh was delivered, exiting"
+  },
+  {
+    "key": "debug.ccrClientAuthFailuresExhausted",
+    "enValue": "CCRClient: {failures} consecutive auth failures with a valid-looking token — server-side auth unrecoverable, exiting"
+  },
+  {
+    "key": "debug.ccrClientRequestReturned",
+    "enValue": "CCRClient: {label} returned {status}"
+  },
+  {
+    "key": "debug.ccrClientRequestFailed",
+    "enValue": "CCRClient: {label} failed: {error}"
+  },
+  {
+    "key": "debug.ccrClientReadInternalEvents",
+    "enValue": "CCRClient: Read {count} internal events from {path}{subagents}"
+  },
+  {
+    "key": "debug.ccrClientGetFailed",
+    "enValue": "CCRClient: GET {url} failed (attempt {attempt}/{maxAttempts}): {error}"
+  },
+  {
+    "key": "debug.ccrClientGetReturned",
+    "enValue": "CCRClient: GET {url} returned {status} (attempt {attempt}/{maxAttempts})"
+  },
+  {
+    "key": "debug.structuredIOAppliedEnvVars",
+    "enValue": "[structuredIO] applied update_environment_variables: {keys}"
+  },
+  {
+    "key": "debug.structuredIOIgnoringDuplicateResponse",
+    "enValue": "Ignoring duplicate control_response for already-resolved toolUseID={toolUseID} request_id={requestId}"
+  },
+  {
+    "key": "debug.structuredIOIgnoringUnknownMessageType",
+    "enValue": "Ignoring unknown message type: {type}"
+  },
+  {
+    "key": "debug.remoteIONoSessionToken",
+    "enValue": "[remote-io] No session ingress token available"
+  },
+  {
+    "key": "debug.remoteIOKeepAliveSent",
+    "enValue": "[remote-io] keep_alive sent"
+  },
+  {
+    "key": "debug.remoteIOKeepAliveFailed",
+    "enValue": "[remote-io] keep_alive write failed: {error}"
+  },
+  {
+    "key": "debug.autoUpdaterWrapperSkippingDetection",
+    "enValue": "AutoUpdaterWrapper: Skipping detection, auto-updates disabled"
+  },
+  {
+    "key": "debug.autoUpdaterWrapperInstallationType",
+    "enValue": "AutoUpdaterWrapper: Installation type: {installationType}"
+  },
+  {
+    "key": "debug.autoUpdaterSkippingUpdateCheck",
+    "enValue": "AutoUpdater: Skipping update check in test/dev environment"
+  },
+  {
+    "key": "debug.autoUpdaterMaxVersionCapping",
+    "enValue": "AutoUpdater: maxVersion {maxVersion} is set, capping update from {latestVersion} to {cappedVersion}"
+  },
+  {
+    "key": "debug.autoUpdaterCurrentVersionAboveMax",
+    "enValue": "AutoUpdater: current version {currentVersion} is already at or above maxVersion {maxVersion}, skipping update"
+  },
+  {
+    "key": "debug.autoUpdaterDetectedInstallationType",
+    "enValue": "AutoUpdater: Detected installation type: {installationType}"
+  },
+  {
+    "key": "debug.autoUpdaterCannotUpdateDevelopment",
+    "enValue": "AutoUpdater: Cannot auto-update development build"
+  },
+  {
+    "key": "debug.autoUpdaterUsingLocalUpdate",
+    "enValue": "AutoUpdater: Using local update method"
+  },
+  {
+    "key": "debug.autoUpdaterUsingGlobalUpdate",
+    "enValue": "AutoUpdater: Using global update method"
+  },
+  {
+    "key": "debug.autoUpdaterUnexpectedNative",
+    "enValue": "AutoUpdater: Unexpected native installation in non-native updater"
+  },
+  {
+    "key": "debug.autoUpdaterUnknownInstallationType",
+    "enValue": "AutoUpdater: Unknown installation type, falling back to config"
+  },
+  {
+    "key": "debug.printHandleOrphanedPermissionResponseReceived",
+    "enValue": "handleOrphanedPermissionResponse: received orphaned control_response for toolUseID={toolUseID} request_id={requestId}"
+  },
+  {
+    "key": "debug.printHandleOrphanedPermissionResponseSkippingDuplicate",
+    "enValue": "handleOrphanedPermissionResponse: skipping duplicate orphaned permission for toolUseID={toolUseID} (already handled)"
+  },
+  {
+    "key": "debug.printHandleOrphanedPermissionResponseNoUnresolved",
+    "enValue": "handleOrphanedPermissionResponse: no unresolved tool_use found for toolUseID={toolUseID} (already resolved in transcript)"
+  },
+  {
+    "key": "debug.printHandleOrphanedPermissionResponseEnqueuing",
+    "enValue": "handleOrphanedPermissionResponse: enqueuing orphaned permission for toolUseID={toolUseID} messageID={messageID}"
+  },
+  {
+    "key": "debug.microCompactCachedMcDeleting",
+    "enValue": "Cached MC deleting {count} tool(s): {tools}"
+  },
+  {
+    "key": "debug.microCompactTimeBasedCleared",
+    "enValue": "[TIME-BASED MC] gap {gapMinutes}min > {thresholdMinutes}min, cleared {clearedCount} tool results (~{tokensSaved} tokens), kept last {keptCount}"
+  },
+  {
+    "key": "debug.filesApiError",
+    "enValue": "[files-api] {message}"
+  },
+  {
+    "key": "debug.filesApiDebug",
+    "enValue": "[files-api] {message}"
+  },
+  {
+    "key": "debug.withRetryStaleConnectionDisablingKeepalive",
+    "enValue": "Stale connection (ECONNRESET/EPIPE) — disabling keep-alive for retry"
+  },
+  {
+    "key": "debug.withRetryApiError",
+    "enValue": "API error (attempt {attempt}/{maxAttempts}): {error}"
+  },
+  {
+    "key": "debug.extractMemoriesAutoMemDenied",
+    "enValue": "[autoMem] denied {toolName}: {reason}"
+  },
+  {
+    "key": "debug.extractMemoriesSkippingDirectWrite",
+    "enValue": "[extractMemories] skipping — conversation already wrote to memory files"
+  },
+  {
+    "key": "debug.extractMemoriesStarting",
+    "enValue": "[extractMemories] starting — {newMessageCount} new messages, memoryDir={memoryDir}"
+  },
+  {
+    "key": "debug.extractMemoriesFinished",
+    "enValue": "[extractMemories] finished — {filesWritten} files written, cache: read={cacheRead} create={cacheCreate} input={input} ({hitPct}% hit)"
+  },
+  {
+    "key": "debug.extractMemoriesMemoriesSaved",
+    "enValue": "[extractMemories] memories saved: {paths}"
+  },
+  {
+    "key": "debug.extractMemoriesNoMemoriesSaved",
+    "enValue": "[extractMemories] no memories saved this run"
+  },
+  {
+    "key": "debug.extractMemoriesWrittenPathsInfo",
+    "enValue": "[extractMemories] writtenPaths={writtenPathsCount} memoryPaths={memoryPathsCount} appendSystemMessage defined={appendSystemMessageDefined}"
+  },
+  {
+    "key": "debug.extractMemoriesError",
+    "enValue": "[extractMemories] error: {error}"
+  },
+  {
+    "key": "debug.extractMemoriesRunningTrailing",
+    "enValue": "[extractMemories] running trailing extraction for stashed context"
+  },
+  {
+    "key": "debug.extractMemoriesStashingForTrailing",
+    "enValue": "[extractMemories] extraction in progress — stashing for trailing run"
+  },
+  {
+    "key": "debug.authAwsRefreshOutput",
+    "enValue": "{output}"
+  },
+  {
+    "key": "debug.authAwsRefreshError",
+    "enValue": "{error}"
+  },
+  {
+    "key": "debug.authGcpRefreshOutput",
+    "enValue": "{output}"
+  },
+  {
+    "key": "debug.authGcpRefreshError",
+    "enValue": "{error}"
+  },
+  {
+    "key": "debug.apiBetasStripped",
+    "enValue": "[betas] Stripped from tool schemas: [{stripped}] (POEM_CODE_DISABLE_EXPERIMENTAL_BETAS=1)"
+  },
+  {
+    "key": "debug.attachmentsSendingSkills",
+    "enValue": "Sending {count} skills via attachment ({type}, {totalSent} total sent)"
+  },
+  {
+    "key": "debug.attachmentsLspDiagnosticsCalled",
+    "enValue": "LSP Diagnostics: getLSPDiagnosticAttachments called"
+  },
+  {
+    "key": "debug.attachmentsLspDiagnosticsFound",
+    "enValue": "LSP Diagnostics: Found {count} pending diagnostic set(s)"
+  },
+  {
+    "key": "debug.attachmentsLspDiagnosticsCleared",
+    "enValue": "LSP Diagnostics: Cleared {count} delivered diagnostic(s) from registry"
+  },
+  {
+    "key": "debug.attachmentsLspDiagnosticsReturning",
+    "enValue": "LSP Diagnostics: Returning {count} diagnostic attachment(s)"
+  },
+  {
+    "key": "debug.permissionsHookInterrupt",
+    "enValue": "Hook interrupt: tool={toolName} hookMessage={hookMessage}"
+  },
+  {
+    "key": "debug.permissionsSkippingClassifierRequiresPermission",
+    "enValue": "Skipping auto mode classifier for {toolName}: tool requires explicit user permission"
+  },
+  {
+    "key": "debug.permissionsSkippingClassifierAcceptEdits",
+    "enValue": "Skipping auto mode classifier for {toolName}: would be allowed in acceptEdits mode"
+  },
+  {
+    "key": "debug.permissionsSkippingClassifierAllowlist",
+    "enValue": "Skipping auto mode classifier for {toolName}: tool is on the safe allowlist"
+  },
+  {
+    "key": "debug.permissionsClassifierTranscriptTooLong",
+    "enValue": "Auto mode classifier transcript too long, falling back to normal permission handling"
+  },
+  {
+    "key": "debug.permissionsClassifierUnavailableFailClosed",
+    "enValue": "Auto mode classifier unavailable, denying with retry guidance (fail closed)"
+  },
+  {
+    "key": "debug.permissionsClassifierUnavailableFailOpen",
+    "enValue": "Auto mode classifier unavailable, falling back to normal permission handling (fail open)"
+  },
+  {
+    "key": "debug.permissionsClassifierBlockedAction",
+    "enValue": "Auto mode classifier blocked action: {reason}"
+  },
+  {
+    "key": "debug.permissionsDenialLimitExceeded",
+    "enValue": "Classifier denial limit exceeded, falling back to prompting: {warning}"
+  },
+  {
+    "key": "debug.permissionsSuggestionsForTool",
+    "enValue": "Permission suggestions for {toolName}: {suggestions}"
+  },
+  {
+    "key": "debug.mainMcpConfigValidationFailed",
+    "enValue": "--mcp-config validation failed ({errorCount} errors): {formattedErrors}"
+  },
+  {
+    "key": "debug.mainPoemInChromeError",
+    "enValue": "[Poem in Chrome] Error: {error}"
+  },
+  {
+    "key": "debug.mainPoemInChromeAutoEnableError",
+    "enValue": "[Poem in Chrome] Error (auto-enable): {error}"
+  },
+  {
+    "key": "debug.mainComputerUseMcpSetupFailed",
+    "enValue": "[Computer Use MCP] Setup failed: {error}"
+  },
+  {
+    "key": "debug.mainIgnoringOverlyBroadShellPermission",
+    "enValue": "Ignoring overly broad shell permission {ruleDisplay} from {sourceDisplay}"
+  },
+  {
+    "key": "debug.mainStartupLoadingMcpConfigs",
+    "enValue": "[STARTUP] Loading MCP configs..."
+  },
+  {
+    "key": "debug.mainStartupRunningSetup",
+    "enValue": "[STARTUP] Running setup()..."
+  },
+  {
+    "key": "debug.mainStartupSetupSkippedLocalRecovery",
+    "enValue": "[STARTUP] setup() skipped in local recovery mode"
+  },
+  {
+    "key": "debug.mainStartupSetupCompleted",
+    "enValue": "[STARTUP] setup() completed in {duration}ms"
+  },
+  {
+    "key": "debug.mainStartupLoadingCommandsAndAgents",
+    "enValue": "[STARTUP] Loading commands and agents..."
+  },
+  {
+    "key": "debug.mainStartupCommandsAndAgentsLoaded",
+    "enValue": "[STARTUP] Commands and agents loaded in {duration}ms"
+  },
+  {
+    "key": "debug.mainAgentNotFound",
+    "enValue": "Warning: agent \"{agentSetting}\" not found. Available agents: {availableAgents}. Using default behavior."
+  },
+  {
+    "key": "debug.mainAdvisorToolOption",
+    "enValue": "[AdvisorTool] --advisor {advisorOption}"
+  },
+  {
+    "key": "debug.mainAdvisorToolModel",
+    "enValue": "[AdvisorTool] Advisor model: {advisorModel}"
+  },
+  {
+    "key": "debug.mainTeammateBuiltInAgentSkippingPrompt",
+    "enValue": "[teammate] Built-in agent {agentType} - skipping custom prompt (not supported)"
+  },
+  {
+    "key": "debug.mainTeammateCustomAgentNotFound",
+    "enValue": "[teammate] Custom agent {agentType} not found in available agents"
+  },
+  {
+    "key": "debug.mainStartupRunningShowSetupScreens",
+    "enValue": "[STARTUP] Running showSetupScreens()..."
+  },
+  {
+    "key": "debug.mainStartupShowSetupScreensCompleted",
+    "enValue": "[STARTUP] showSetupScreens() completed in {duration}ms"
+  },
+  {
+    "key": "debug.mainGracefulShutdownSkippingInit",
+    "enValue": "Graceful shutdown initiated, skipping further initialization"
+  },
+  {
+    "key": "debug.mainStartingBackgroundPrefetches",
+    "enValue": "Starting background startup prefetches{lastPrefetchedInfo}"
+  },
+  {
+    "key": "debug.mainSkippingStartupPrefetches",
+    "enValue": "Skipping startup prefetches, last ran {secondsAgo}s ago"
+  },
+  {
+    "key": "debug.mainStartupMcpConfigsResolved",
+    "enValue": "[STARTUP] MCP configs resolved in {resolvedMs}ms (awaited at +{awaitedMs}ms)"
+  },
+  {
+    "key": "debug.mainMcpConnectError",
+    "enValue": "[MCP] {label} connect error: {error}"
+  },
+  {
+    "key": "debug.mainMcpLazyDedupSuppressing",
+    "enValue": "[MCP] Lazy dedup: suppressing {count} plugin server(s) that duplicate poem.ai connectors: {servers}"
+  },
+  {
+    "key": "debug.mainMcpPoemAiConnectorsNotReady",
+    "enValue": "[MCP] poem.ai connectors not ready after {timeoutMs}ms — proceeding; background connection continues"
+  },
+  {
+    "key": "debug.mainTeleportStartingFlow",
+    "enValue": "selectAndResumeTeleportTask: Starting teleport flow..."
+  },
+  {
+    "key": "debug.fastModeUnavailable",
+    "enValue": "Fast mode unavailable: {reason}"
+  },
+  {
+    "key": "debug.fastModeCooldownExpired",
+    "enValue": "Fast mode cooldown expired, re-enabling fast mode"
+  },
+  {
+    "key": "debug.fastModeCooldownTriggered",
+    "enValue": "Fast mode cooldown triggered ({reason}), duration {durationSeconds}s"
+  },
+  {
+    "key": "debug.fastModeOverageRejection",
+    "enValue": "Fast mode overage rejection: {reason} — {message}"
+  },
+  {
+    "key": "debug.fastModePrefetchInProgress",
+    "enValue": "Fast mode prefetch in progress, returning in-flight promise"
+  },
+  {
+    "key": "debug.fastModeSkippingPrefetchRecent",
+    "enValue": "Skipping fast mode prefetch, fetched recently"
+  },
+  {
+    "key": "debug.fastModeOrgStatus",
+    "enValue": "Org fast mode: {status}"
+  },
+  {
+    "key": "debug.fastModeOrgStatusFetchFailed",
+    "enValue": "Failed to fetch org fast mode status, defaulting to {status}: {error}"
+  },
+  {
+    "key": "debug.messagesFilteringToolReference",
+    "enValue": "Filtering out tool_reference for unavailable tool: {toolName}"
+  },
+  {
+    "key": "debug.messagesToolInputJsonParseFail",
+    "enValue": "tool input JSON parse fail: {input}"
+  },
+  {
+    "key": "debug.messagesMicrocompactSavedTokens",
+    "enValue": "[microcompact] saved ~{tokensSaved} tokens (cleared {toolResultsCleared} tool results)"
+  },
+  {
+    "key": "debug.agentToolHandoffClassifierUnavailable",
+    "enValue": "Handoff classifier unavailable, allowing sub-agent output with warning"
+  },
+  {
+    "key": "debug.agentToolHandoffClassifierFlagged",
+    "enValue": "Handoff classifier flagged sub-agent output: {reason}"
+  },
+  {
+    "key": "debug.updateStartingUpdateCheck",
+    "enValue": "update: Starting update check"
+  },
+  {
+    "key": "debug.updateDetectedNativeInstallation",
+    "enValue": "update: Detected native installation, using native updater"
+  },
+  {
+    "key": "debug.updateLatestVersionFromNpm",
+    "enValue": "update: Latest version from npm: {version}"
+  },
+  {
+    "key": "debug.updateFailedToGetLatestVersion",
+    "enValue": "update: Failed to get latest version from npm registry"
+  },
+  {
+    "key": "debug.updateUpdateMethodDetermined",
+    "enValue": "update: Update method determined: {updateMethodName}"
+  },
+  {
+    "key": "debug.updateCallingInstallOrUpdateClaudePackage",
+    "enValue": "update: Calling installOrUpdateClaudePackage() for local update"
+  },
+  {
+    "key": "debug.inkWarnShouldBeInteger",
+    "enValue": "{name} should be an integer, got {value}"
+  },
+  {
+    "key": "debug.inkRootFirstRender",
+    "enValue": "[render] first ink render: {uptime}ms since process start"
+  },
+  {
+    "key": "debug.inkRendererInvalidYogaDimensions",
+    "enValue": "Invalid yoga dimensions: width={width}, height={height}, childNodes={childNodes}, terminalWidth={terminalWidth}, terminalRows={terminalRows}"
+  },
+  {
+    "key": "debug.inkRendererAltScreenYogaHeightExceeds",
+    "enValue": "alt-screen: yoga height {yogaHeight} > terminalRows {terminalRows} — something is rendering outside <AlternateScreen>. Overflow clipped."
+  },
+  {
+    "key": "debug.inkRenderToScreenTiming",
+    "enValue": "renderToScreen: {calls} calls · reconcile={reconcile}ms yoga={yoga}ms paint={paint}ms scan={scan}ms · total={total}ms · avg {avg}ms/call"
+  }
+]

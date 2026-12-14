@@ -1,0 +1,157 @@
+[workspace]
+members = [
+    "crates/poem-protocol",
+    "crates/poem-core",
+    "crates/poem-runtime-data",
+    "crates/poem-testkit",
+    "crates/poem-config",
+    "crates/poem-telemetry",
+    "crates/poem-api",
+    "crates/poem-tools",
+    "crates/poem-apply-patch",
+    "crates/poem-word-slug",
+    "crates/poem-permission",
+    "crates/poem-session",
+    "crates/poem-file-tools",
+    "crates/poem-search",
+    "crates/poem-shell",
+    "crates/poem-web",
+    "crates/poem-mcp",
+    "crates/poem-lsp",
+    "crates/poem-plugins",
+    "crates/poem-plugin-sdk",
+    "crates/poem-agent-bridge",
+    "crates/poem-skills",
+    "crates/poem-memory",
+    "crates/poem-task",
+    "crates/poem-agent",
+    "crates/poem-remote",
+    "crates/poem-cli",
+    "crates/poem-slash",
+    "crates/poem-tui",
+    "crates/poem-i18n",
+    "crates/poem-highlight",
+    "crates/poem-syntect",
+    "crates/poem-migration",
+    "crates/poem-security",
+    "crates/poem-perf",
+    "crates/poem-platform",
+    "crates/poem-doctor",
+    "crates/poem-build",
+    "crates/poem-e2e",
+    "crates/poem-acceptance",
+    "crates/poem-freeze",
+    "crates/poem-release",
+    "crates/poem-archive",
+    "crates/poem-maintenance",
+    "crates/poem-services",
+    "crates/poem-utils",
+    "crates/poem-hooks",
+    "crates/poem-voice",
+    "crates/poem-buddy",
+    "crates/poem-vim",
+    "crates/poem-keybindings",
+    "crates/poem-upstreamproxy",
+    "crates/poem-bridge",
+    "crates/poem-cron",
+    "crates/poem-chrome",
+    "crates/poem-db",
+    "crates/poem-permission-profile",
+    # poem-network-sandbox 已合并进 poem-sandbox（见 poem-sandbox/src/network.rs），
+    # 独立 crate 没有任何依赖者，源码目录已删除。
+    "crates/poem-workflow",
+    "crates/poem-tool-registry",
+    "crates/poem-config-center",
+    "crates/poem-cache",
+    "crates/poem-metrics",
+    "crates/poem-event-bus",
+    "crates/poem-secrets",
+    "crates/poem-rate-limit",
+    "crates/poem-execpolicy",
+    "crates/poem-sandbox",
+    # poem-hardening - Process hardening via #[ctor]
+    "crates/poem-hardening",
+    # poem-guardian - Guardian approval system
+    "crates/poem-guardian",
+    # poem-gui - Tauri GUI 桌面应用
+    "crates/poem-gui",
+    # poem-gui-core - GUI 核心逻辑共享模块
+    "crates/poem-gui-core",
+    # poem-app-server - stdio JSON-RPC app-server 模式
+    "crates/poem-app-server",
+    # poem-Android - 原生 Happy 手机中继协议（纯逻辑层，见 plans/happy-native-integration.md）
+    "crates/poem-Android",
+    "xtask",
+]
+resolver = "2"
+
+# Phase 修复: 禁用增量链接以解决 Windows debug 构建 STATUS_ENTRYPOINT_NOT_FOUND (0xc0000139)
+# 这是 Tauri 在 Windows 上的已知问题 —— 增量链接可能生成不正确的 IAT
+[profile.dev]
+incremental = false
+
+# Release binaries are distributed as standalone Windows executables. Enable
+# whole-program optimization and strip symbols to reduce GUI/CLI size.
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"
+
+[profile.dev.package]
+aho-corasick.opt-level = 2
+fancy-regex.opt-level = 2
+regex-automata.opt-level = 2
+regex-syntax.opt-level = 2
+# 会话 transcript 解析、配置读取、序列化在 debug 下是 opt-level=0，会比优化后慢一个数量级；
+# 只优化这些热点依赖，不影响业务代码的调试体验。
+serde.opt-level = 2
+serde_json.opt-level = 2
+serde_with.opt-level = 2
+chrono.opt-level = 2
+memchr.opt-level = 2
+itoa.opt-level = 2
+ryu.opt-level = 2
+hashbrown.opt-level = 2
+indexmap.opt-level = 2
+uuid.opt-level = 2
+toml.opt-level = 2
+toml_edit.opt-level = 2
+
+[workspace.package]
+version = "1.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["JensenLi"]
+publish = false
+description = "PoemAI - AI-powered command line interface"
+repository = "https://github.com/JensenLi/poemcli"
+
+# Workspace 共享依赖（用于 Tauri GUI）
+[workspace.dependencies]
+tauri = { version = "2", default-features = false, features = [
+    "wry",
+    "protocol-asset",
+    "tray-icon",
+] }
+tauri-build = { version = "2", default-features = false }
+tauri-plugin-shell = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+parking_lot = "0.12"
+
+# Backport explicit unit decodes without changing the shared SQLite ABI.
+[patch.crates-io]
+# o200k vocabulary is loaded from resources/data instead of being embedded.
+tiktoken-rs = { path = "vendor/tiktoken-rs" }
+sqlx-postgres = { path = "vendor/sqlx-postgres" }
+# Keep Windows WASI fd-flag changes within the original handle's access rights.
+system-interface = { path = "vendor/system-interface" }
+# Use the Windows user-mode CSPRNG without initializing bcrypt.dll in workers.
+getrandom = { path = "vendor/getrandom" }

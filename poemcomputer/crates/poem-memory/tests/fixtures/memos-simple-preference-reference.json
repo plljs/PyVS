@@ -1,0 +1,74 @@
+{
+  "sources_sha256": {
+    "memories/textual/preference.py": "b5ec388e213e8526ee20be2a571f86e77a73d8522b6e8d0a3c9e04dda86d5268",
+    "memories/textual/simple_preference.py": "2bfaea76086486e7282b53d74af838d8f0d4237899dcbf499da327ff1ab2c6b6",
+    "configs/memory.py": "fda5e6859254cbad964df050ac674569bfe6807c1caa4f86ad54b232b4f3784b",
+    "memories/factory.py": "79404176fb1abce31e3fca0dc65220e862f76b65011617685aebf07a40311459"
+  },
+  "injected_dependencies": 7,
+  "inherits_operations": true,
+  "upstream_simple_has_config": false,
+  "config_factory_registers_simple": false,
+  "memory_factory_registers_simple": true,
+  "events": [
+    {
+      "operation": "extract",
+      "messages": [
+        [
+          {
+            "role": "user",
+            "content": "tea"
+          }
+        ]
+      ],
+      "kind": "conversation",
+      "info": {
+        "user_id": "alice"
+      },
+      "max_workers": 3
+    },
+    {
+      "operation": "add",
+      "memories": [
+        {
+          "id": "original-id",
+          "memory": "tea"
+        }
+      ]
+    },
+    {
+      "operation": "retrieve",
+      "query": "tea",
+      "top_k": 2,
+      "info": {
+        "user_id": "alice"
+      },
+      "filter": {
+        "status": "activated"
+      }
+    },
+    {
+      "operation": "retrieve",
+      "query": "tea",
+      "top_k": 2,
+      "info": {
+        "user_id": "alice"
+      },
+      "filter": {
+        "status": "activated"
+      }
+    },
+    {
+      "operation": "retrieve",
+      "query": "tea",
+      "top_k": 2,
+      "info": {
+        "user_id": "alice"
+      },
+      "filter": {
+        "topic": "tea",
+        "status": "activated"
+      }
+    }
+  ]
+}

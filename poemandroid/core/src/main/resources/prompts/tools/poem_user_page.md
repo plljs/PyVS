@@ -1,0 +1,1 @@
+Read the page the user is looking at in Poem's browser: whether one is open, its host, title and URL, whether it is borrowed by a task, and whether the browser supports multiple tabs. Read-only; it does not change the page.

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="selfcheck_title">Compatibility self-check</string>
+    <string name="selfcheck_row_sub">See what works on this phone and report it</string>
+    <string name="selfcheck_intro">Takes about 1 minute. It doesn’t touch your other apps, doesn’t change settings and doesn’t use the network. Please stay on this page while it runs.</string>
+    <string name="selfcheck_start">Start</string>
+    <string name="selfcheck_again">Run again</string>
+    <string name="selfcheck_cancel">Cancel</string>
+    <string name="selfcheck_task_running">A task is running. Start the self-check after it finishes.</string>
+    <string name="selfcheck_checks">Checks</string>
+    <string name="selfcheck_report">Report</string>
+    <string name="selfcheck_copy">Copy report</string>
+    <string name="selfcheck_github">Report on GitHub</string>
+    <string name="selfcheck_copied">Report copied</string>
+    <string name="selfcheck_github_copied">Report copied. Paste it into “Self-check report” on the page that opens.</string>
+    <string name="selfcheck_report_note">The report only has the phone model, system version and the result of each check, with no accounts, app lists or your content. You can read it before posting.</string>
+
+    <string name="selfcheck_check_device">Device</string>
+    <string name="selfcheck_check_permissions">Permissions</string>
+    <string name="selfcheck_check_helper">Built-in helper</string>
+    <string name="selfcheck_check_display">Virtual display</string>
+    <string name="selfcheck_check_launch">Opening apps</string>
+    <string name="selfcheck_check_reading">Reading the screen</string>
+    <string name="selfcheck_check_actions">Taps and typing</string>
+    <string name="selfcheck_check_alive">Keeps running</string>
+    <string name="selfcheck_check_main">Your screen undisturbed</string>
+    <string name="selfcheck_check_browser">Built-in browser</string>
+    <string name="selfcheck_check_sandbox">Sandbox</string>
+    <string name="selfcheck_check_copies">App copies</string>
+
+    <string name="selfcheck_status_pending">Waiting</string>
+    <string name="selfcheck_status_running">Checking</string>
+    <string name="selfcheck_status_pass">Pass</string>
+    <string name="selfcheck_status_partial">Partial</string>
+    <string name="selfcheck_status_fail">Failed</string>
+    <string name="selfcheck_status_skipped">Skipped</string>
+
+    <string name="selfcheck_line_pending">Not started yet</string>
+    <string name="selfcheck_line_running">Checking…</string>
+    <string name="selfcheck_line_pass">Works</string>
+    <string name="selfcheck_line_needs">Skipped: “%1$s” has to pass first</string>
+    <string name="selfcheck_line_other">Didn’t pass. See the report for details.</string>
+
+    <string name="selfcheck_advice_too_old">This system is older than Android 12, so phone control isn’t available. Chat, web and the sandbox still work.</string>
+    <string name="selfcheck_advice_no_wireless">This system has no Wireless debugging. You can start phone control from a computer over USB instead.</string>
+    <string name="selfcheck_advice_phone_unavailable">This environment can’t operate the apps on your phone (no Developer options or Wireless debugging); chat, web, files and calculations work as usual.</string>
+    <string name="selfcheck_advice_a11y_off">Accessibility is off. Turn on Poem’s accessibility in Settings › Phone control.</string>
+    <string name="selfcheck_advice_a11y_restart">Accessibility is on but not running. Turn Poem’s accessibility off and on again in system settings.</string>
+    <string name="selfcheck_advice_notifications">Notifications are blocked, so you won’t see task progress or “needs you” alerts.</string>
+    <string name="selfcheck_advice_battery">Battery use is restricted, so Poem may be stopped in the background. You can lift this in Recovery &amp; repair.</string>
+    <string name="selfcheck_advice_setup">The built-in helper isn’t running. Finish setup in Settings › Phone control, then run this again.</string>
+    <string name="selfcheck_advice_display">Poem’s virtual display couldn’t be created. Reconnect the helper and try again; if it still fails, please report it.</string>
+    <string name="selfcheck_advice_focus">Poem’s virtual display has no focus of its own, so your screen may briefly lose input focus while Poem works. Everything still works.</string>
+    <string name="selfcheck_advice_launch">A page didn’t open on Poem’s virtual display. Please report this.</string>
+    <string name="selfcheck_advice_on_main">System Settings opened on your screen instead of Poem’s virtual display. Please report this.</string>
+    <string name="selfcheck_advice_settings_in_use">System Settings is open on your screen, so this step didn’t open it. Close it and run this again.</string>
+    <string name="selfcheck_advice_read">The page’s controls couldn’t be read. Turn Poem’s accessibility off and on again, then run this again.</string>
+    <string name="selfcheck_advice_blank">The virtual display’s picture is all black or empty. Please report this.</string>
+    <string name="selfcheck_advice_action">Some actions didn’t take effect (see the report). Please report this.</string>
+    <string name="selfcheck_advice_frames">The virtual display stops updating after a while, so tasks may get stuck. Please report this.</string>
+    <string name="selfcheck_advice_main">Your screen changed during the check. If you stayed on this page, please report this.</string>
+    <string name="selfcheck_advice_no_webview">There’s no usable WebView on this system, so the built-in browser can’t work. Install or update the system WebView component.</string>
+    <string name="selfcheck_advice_web">The built-in browser couldn’t read or tap the local test page. Please report this.</string>
+    <string name="selfcheck_advice_sandbox_unsupported">The sandbox is only available on 64-bit ARM phones.</string>
+    <string name="selfcheck_advice_sandbox_not_prepared">The sandbox isn’t prepared yet. It gets ready the first time a task uses it; then run this again.</string>
+    <string name="selfcheck_advice_sandbox_failed">The sandbox commands didn’t give the expected result. You can reset the environment in Files &amp; computing environment and try again.</string>
+    <string name="selfcheck_advice_timeout">This check took too long. Run it again; if it keeps timing out, please report it.</string>
+    <string name="selfcheck_advice_error">This check ran into an error. Please report it.</string>
+    <string name="selfcheck_advice_out_of_time">The self-check ran out of time before this check.</string>
+    <string name="selfcheck_advice_cancelled">Cancelled.</string>
+
+    <string name="selfcheck_target_title">Poem self-check page</string>
+    <string name="selfcheck_target_note">This is Poem’s own test page. The compatibility self-check taps and types here; it doesn’t touch your other apps.</string>
+    <string name="selfcheck_target_taps">Taps: %1$d</string>
+    <string name="selfcheck_target_button">Tap me</string>
+    <string name="selfcheck_target_input">Type here</string>
+    <string name="selfcheck_target_tick">Tick %1$d</string>
+    <string name="selfcheck_target_row">Row %1$d</string>
+
+    <string name="selfcheck_screen_off_start">Screen-off self-check</string>
+    <string name="selfcheck_screen_off_wait">Press the power button to turn the screen off and lock the phone within 45 seconds. Come back here after the test to see the result.</string>
+    <string name="selfcheck_screen_off_interrupted">The screen turned on, the phone was unlocked, or another task started during the test.</string>
+    <string name="selfcheck_screen_off_lock">Screen off and phone locked</string>
+    <string name="selfcheck_screen_off_capture">Virtual display screenshot</string>
+    <string name="selfcheck_screen_off_no_app_window">Accessibility reported no app window on the virtual display</string>
+    <string name="selfcheck_screen_off_no_root">Accessibility found an app window but its root is not readable</string>
+    <string name="selfcheck_screen_off_no_settings_window">Accessibility reported no Settings window on the virtual display</string>
+    <string name="selfcheck_screen_off_no_elements">The Settings window has no readable elements</string>
+    <string name="selfcheck_screen_off_tree_readable">The Settings accessibility tree is readable</string>
+    <string name="selfcheck_screen_off_no_frame">No frame arrived from the virtual display</string>
+    <string name="selfcheck_screen_off_black_frame">The virtual display frame is black</string>
+    <string name="selfcheck_screen_off_frame_readable">The virtual display frame has visible content</string>
+</resources>

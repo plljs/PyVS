@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">操作未完成，請稍後重試。</string>
+    <string name="login_connection_options">連線選項</string>
+    <string name="security_disable_totp_hint">如需關閉二次驗證，請填寫驗證器目前顯示的六位驗證碼，再點擊關閉。</string>
+    <string name="settings_group_models">模型與電腦</string>
+    <string name="settings_group_devices">裝置與自動化</string>
+    <string name="settings_group_voice">語音與喚醒</string>
+    <string name="settings_group_appearance">外觀與通知</string>
+    <string name="settings_group_data">對話與資料</string>
+    <string name="settings_group_privacy">隱私與權限</string>
+    <string name="settings_group_system">系統與維護</string>
+    <string name="models_api_setup">API 設定</string>
+    <string name="models_official_login">官方帳號登入</string>
+    <string name="models_connection_method">模型連線方式</string>
+    <string name="models_api_method_note">設定服務商和 API Key，支援從電腦匯入 API 設定。</string>
+    <string name="models_official_local_note">使用服務商官方帳號登入，僅用於本機。電腦端暫不支援官方帳號登入，不同步此類憑證。</string>
+    <string name="models_api_sync">電腦 API 設定</string>
+    <string name="models_api_sync_note">重新整理電腦 API 設定，按需匯入手機；官方帳號登入憑證不參與同步。</string>
+    <string name="wake_group_activation">喚醒開關</string>
+    <string name="wake_enable">啟用語音喚醒</string>
+    <string name="wake_local_privacy">喚醒詞在本機辨識，需要麥克風權限；喚醒後的指令使用已設定的語音辨識服務。</string>
+    <string name="wake_phrase_title">喚醒詞</string>
+    <string name="wake_phrase_hint">支援 2–12 個漢字，建議使用 4–6 個字以減少誤喚醒。儲存後立即套用。</string>
+    <string name="wake_phrase_invalid">目前模型無法辨識此喚醒詞，請使用其他中文詞語。</string>
+    <string name="wake_group_display">懸浮狀態顯示</string>
+    <string name="wake_show_waiting">始終顯示等待懸浮球</string>
+    <string name="wake_show_waiting_note">關閉後僅隱藏等待喚醒狀態；錄音、任務執行和異常狀態仍會顯示。</string>
+    <string name="wake_paused">螢幕關閉時已暫停</string>
+    <string name="wake_group_power">省電</string>
+    <string name="wake_pause_screen_off">螢幕關閉時暫停</string>
+    <string name="wake_pause_screen_off_note">螢幕關閉時釋放麥克風並停止聆聽，亮起後恢復。最省電，但螢幕關閉時無法語音喚醒。</string>
+    <string name="wake_group_speed">喚醒速度</string>
+    <string name="wake_speed_fast">快（100 毫秒）</string>
+    <string name="wake_speed_medium">中（200 毫秒）</string>
+    <string name="wake_speed_slow">慢（300 毫秒）</string>
+    <string name="wake_speed_note">依此時長分段處理麥克風音訊。快檔回應最早，但最頻繁喚醒 CPU；慢檔最省電，可能最多晚 0.2 秒回應。</string>
+</resources>

@@ -1,0 +1,154 @@
+{
+  "source": "C:\\Users\\ljs\\Downloads\\MemOS-main\\src\\memos\\memories\\textual\\item.py",
+  "pydantic": "2.11.7",
+  "adapter": "annotation unions/isinstance union tuple for Python 3.9; original model and validators executed",
+  "cases": [
+    {
+      "input": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "info": {
+            "keep_null": null
+          }
+        }
+      },
+      "expected": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "info": {
+            "keep_null": null
+          }
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "sources": [
+            {
+              "role": "user",
+              "content": "tea",
+              "page": 7
+            }
+          ]
+        }
+      },
+      "expected": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "tea",
+              "page": 7
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "relativity": "0.75",
+          "history": [
+            {
+              "memory": "old",
+              "created_at": "2026-10-14T12:34:56.123456"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "created_at": "2026-10-14T12:34:56.123456"
+            }
+          ],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "relativity": 0.75
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "metadata": {
+            "id": "discard",
+            "memory": "discard",
+            "updated_at": "2026-10-14T12:34:56.123456",
+            "created_at": "2026-10-14T12:34:56.123456",
+            "embedding": [
+              "0.5",
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            0.5,
+            1.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    }
+  ]
+}

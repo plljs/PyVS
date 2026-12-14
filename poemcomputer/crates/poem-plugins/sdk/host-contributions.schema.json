@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem session plugin panel and card contracts",
+  "description": "Business parameters only. Native UTF-8 byte budgets, 1 MiB combined encoded storage, session ownership, permissions and revision checks remain authoritative. Lists return unowned stored entries. Mutations return native ownership metadata; opening a panel projects to id/title/sessionId after UI application. No permission is granted.",
+  "$defs": {
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "html"
+      ]
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536
+        },
+        "html": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536
+        },
+        "panelId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "not": {
+                "pattern": "[^A-Za-z0-9_-]"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "body",
+        "html",
+        "panelId"
+      ]
+    },
+    "ownedPanel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        },
+        "pluginId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "html",
+        "pluginId",
+        "sessionId",
+        "workspace",
+        "revision"
+      ]
+    },
+    "ownedCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536
+        },
+        "html": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536
+        },
+        "panelId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "not": {
+                "pattern": "[^A-Za-z0-9_-]"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pluginId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "body",
+        "html",
+        "panelId",
+        "pluginId",
+        "sessionId",
+        "workspace",
+        "revision"
+      ]
+    },
+    "panelCreate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        }
+      },
+      "required": [
+        "sessionId",
+        "id",
+        "title",
+        "html"
+      ]
+    },
+    "panelCreateNativeResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "panelCreateResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "panelList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "panelListNativeResult": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/panel"
+      }
+    },
+    "panelListResult": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/panel"
+      }
+    },
+    "panelOpen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "sessionId",
+        "id"
+      ]
+    },
+    "panelOpenNativeResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "panelOpenResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "sessionId"
+      ]
+    },
+    "panelRename": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "sessionId",
+        "id",
+        "title"
+      ]
+    },
+    "panelRenameNativeResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "panelRenameResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "panelRemove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "sessionId",
+        "id"
+      ]
+    },
+    "panelRemoveNativeResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "panelRemoveResult": {
+      "$ref": "#/$defs/ownedPanel"
+    },
+    "cardUpsert": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536
+        },
+        "html": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536
+        },
+        "panelId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "not": {
+                "pattern": "[^A-Za-z0-9_-]"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sessionId",
+        "id",
+        "title",
+        "body"
+      ]
+    },
+    "cardUpsertNativeResult": {
+      "$ref": "#/$defs/ownedCard"
+    },
+    "cardUpsertResult": {
+      "$ref": "#/$defs/ownedCard"
+    },
+    "cardList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "cardListNativeResult": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    },
+    "cardListResult": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    },
+    "cardRemove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "sessionId",
+        "id"
+      ]
+    },
+    "cardRemoveNativeResult": {
+      "$ref": "#/$defs/ownedCard"
+    },
+    "cardRemoveResult": {
+      "$ref": "#/$defs/ownedCard"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.panels.create"
+        },
+        "params": {
+          "$ref": "#/$defs/panelCreate"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.panels.list"
+        },
+        "params": {
+          "$ref": "#/$defs/panelList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.panels.open"
+        },
+        "params": {
+          "$ref": "#/$defs/panelOpen"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.panels.rename"
+        },
+        "params": {
+          "$ref": "#/$defs/panelRename"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.panels.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/panelRemove"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "chat.cards.upsert"
+        },
+        "params": {
+          "$ref": "#/$defs/cardUpsert"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "chat.cards.list"
+        },
+        "params": {
+          "$ref": "#/$defs/cardList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "chat.cards.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/cardRemove"
+        }
+      }
+    }
+  ]
+}

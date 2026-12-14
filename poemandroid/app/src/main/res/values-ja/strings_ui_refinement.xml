@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">操作を完了できませんでした。再試行してください。</string>
+    <string name="login_connection_options">接続オプション</string>
+    <string name="security_disable_totp_hint">2段階認証を無効にするには、認証アプリの現在の6桁コードを入力してください。</string>
+    <string name="settings_group_models">モデルとパソコン</string>
+    <string name="settings_group_devices">デバイスと自動化</string>
+    <string name="settings_group_voice">音声とウェイク</string>
+    <string name="settings_group_appearance">外観と通知</string>
+    <string name="settings_group_data">会話とデータ</string>
+    <string name="settings_group_privacy">プライバシーと権限</string>
+    <string name="settings_group_system">システムと保守</string>
+    <string name="models_api_setup">API 設定</string>
+    <string name="models_official_login">公式アカウントでログイン</string>
+    <string name="models_connection_method">モデルの接続方法</string>
+    <string name="models_api_method_note">プロバイダーと API キーを設定します。パソコンの API 設定をインポートできます。</string>
+    <string name="models_official_local_note">公式アカウントのログインはこの端末専用です。パソコンへのログイン情報の同期には未対応です。</string>
+    <string name="models_api_sync">パソコンの API 設定</string>
+    <string name="models_api_sync_note">パソコンの API 設定を更新し、必要に応じて端末にインポートします。公式アカウントの認証情報は除外されます。</string>
+    <string name="wake_group_activation">有効化</string>
+    <string name="wake_enable">音声ウェイクを有効にする</string>
+    <string name="wake_local_privacy">ウェイクワードは端末内で検出します。マイク権限が必要です。指示の認識には設定済みの音声サービスを使います。</string>
+    <string name="wake_phrase_title">ウェイクワード</string>
+    <string name="wake_phrase_hint">中国語の漢字2～12文字を使用してください。誤検出を減らすため4～6文字を推奨します。保存後すぐ適用されます。</string>
+    <string name="wake_phrase_invalid">内蔵モデルがこの語句に対応していません。別の中国語の語句を選んでください。</string>
+    <string name="wake_group_display">フローティング表示</string>
+    <string name="wake_show_waiting">待機バブルを常に表示</string>
+    <string name="wake_show_waiting_note">オフにすると待機中の表示のみ隠します。録音、タスク、エラーの表示は残ります。</string>
+    <string name="wake_paused">画面消灯中は一時停止</string>
+    <string name="wake_group_power">節電</string>
+    <string name="wake_pause_screen_off">画面消灯時に一時停止</string>
+    <string name="wake_pause_screen_off_note">画面消灯時はマイクを解放して音声の検出を止め、点灯時に再開します。最も節電できますが、消灯中は音声で起動できません。</string>
+    <string name="wake_group_speed">音声起動の速度</string>
+    <string name="wake_speed_fast">速い（100 ミリ秒）</string>
+    <string name="wake_speed_medium">標準（200 ミリ秒）</string>
+    <string name="wake_speed_slow">遅い（300 ミリ秒）</string>
+    <string name="wake_speed_note">マイクの音声をこの長さに分割して処理します。速い設定はすぐ反応しますが CPU を頻繁に起動します。遅い設定は最も節電できますが、反応が最大 0.2 秒遅れます。</string>
+</resources>

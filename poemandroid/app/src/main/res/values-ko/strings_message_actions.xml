@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">다시 생성</string>
+    <string name="chat_regenerate_failed">다시 생성할 수 없습니다. 다시 시도해 주세요.</string>
+    <string name="chat_regenerate_reattach">누락된 첨부 파일이나 스크린샷을 다시 추가한 뒤 복원된 메시지를 보내세요.</string>
+    <string name="chat_regenerate_not_sent">메시지가 준비되었습니다. 조건을 확인한 뒤 다시 보내세요.</string>
+    <string name="chat_action_failed">작업 실패: %1$s</string>
+    <string name="message_select_all">모두 선택</string>
+    <string name="message_copy_selection">선택 항목 복사</string>
+    <string name="message_selection_close">텍스트 선택 닫기</string>
+    <string name="message_selection_hint">선택 핸들을 드래그해 범위를 조절하세요. 긴 메시지는 스크롤할 수 있습니다.</string>
+</resources>

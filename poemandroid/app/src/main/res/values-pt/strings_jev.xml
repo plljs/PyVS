@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">Modelo de decisão · Jev</string>
+    <string name="jev_row_sub">Identificação de intenção e seleção de rotas opcionais</string>
+    <string name="jev_enabled">Usar o modelo de decisão</string>
+    <string name="jev_privacy">Ao ativar, sua solicitação, o contexto recente da conversa e as rotas candidatas são enviados ao provedor configurado para identificar a intenção e escolher rotas. Se falhar, o Poem usa o modelo habitual. Os modelos principal, de visão e leve continuam com configurações separadas.</string>
+    <string name="jev_provider">Provedor</string>
+    <string name="jev_endpoint">Endpoint</string>
+    <string name="jev_model">ID do modelo</string>
+    <string name="jev_endpoint_note">Digite a URL completa do endpoint SystemOne. HTTPS é obrigatório, exceto para serviços HTTP locais. A chave de API é armazenada criptografada neste dispositivo.</string>
+    <string name="jev_invalid">Digite um endpoint e um ID de modelo válidos. Para ativar ou testar, também é necessária uma chave de API.</string>
+    <string name="jev_apply_note">Salve para aplicar a ativação e a conexão às novas tarefas.</string>
+    <string name="jev_test">Testar conexão</string>
+    <string name="jev_test_note">O teste envia apenas uma saudação fixa e duas opções a este endpoint. Não envia suas conversas, telas ou memórias, não salva alterações nem ativa o serviço.</string>
+    <string name="jev_test_success">A conexão funciona e a escolha do teste foi correta.</string>
+    <string name="jev_test_failed">O teste falhou. Verifique o endpoint, o modelo, a chave de API e a rede.</string>
+    <string name="jev_saved">Salvo. Novas tarefas usarão estas configurações.</string>
+    <string name="jev_save_failed">Não foi possível salvar. As configurações salvas anteriormente não foram alteradas.</string>
+    <string name="jev_google_endpoint_note">Usa a Gemini Developer API (generativelanguage.googleapis.com) com o modelo gemini-decision-1. Usa sua chave de API do Gemini existente em Configurações › Modelos se não for alterada. US$ 0,10 por 1M de tokens de entrada, US$ 0 de saída, até 1.000 perguntas, contexto de 256K. A chave de API é armazenada criptografada neste dispositivo.</string>
+    <string name="jev_aiplatform_unsupported">Os endpoints do Google Cloud AI Platform (aiplatform.googleapis.com) não são compatíveis. Use a Gemini Developer API (generativelanguage.googleapis.com) com uma chave de API do Gemini.</string>
+</resources>

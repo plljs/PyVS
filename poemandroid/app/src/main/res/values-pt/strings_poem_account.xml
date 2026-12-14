@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Conta Poem</string>
+    <string name="poem_account_sign_in">Entrar no Poem</string>
+    <string name="poem_account_sign_in_hint">Entre ou cadastre-se para sincronizar modelos e conversas do computador</string>
+    <string name="poem_account_mine">Minha conta Poem</string>
+    <string name="poem_account_signed_in_hint">Conectado · Gerenciar conta e dispositivos</string>
+    <string name="poem_account_settings_subtitle">Login, perfil, senha e dispositivos</string>
+    <string name="poem_account_subtitle">Entre ou cadastre-se no Poem. Use a mesma conta no celular e no computador para acessar modelos na nuvem e conversas do computador.</string>
+</resources>

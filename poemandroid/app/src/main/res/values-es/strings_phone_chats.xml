@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">Chats del teléfono</string>
+    <string name="phone_chats_open">Lista de chats</string>
+    <string name="phone_chats_more">Más funciones</string>
+    <string name="phone_chats_reload">Actualizar chats</string>
+    <string name="phone_chats_count">%1$d chats</string>
+    <string name="phone_chats_loading">Cargando chats…</string>
+    <string name="phone_chats_empty">Aún no hay chats. Toca el botón de nuevo chat de arriba para empezar.</string>
+    <string name="phone_chats_load_failed">No se pudieron cargar los chats. Toca para reintentar.</string>
+    <string name="phone_chats_create_failed">No se pudo crear el chat. Tus chats existentes no han cambiado.</string>
+</resources>

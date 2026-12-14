@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">Mais %1$d aguardando após esta solicitação</string>
+    <string name="perm_allow_once">Permitir uma vez</string>
+    <string name="perm_allow_session">Permitir nesta sessão</string>
+    <string name="perm_allow_global_session">Permitir em todas as sessões</string>
+    <string name="perm_apply_suggestions">Aplicar regras sugeridas</string>
+    <string name="perm_always_allow">Sempre permitir</string>
+    <string name="perm_title">Permissões</string>
+    <string name="perm_loading">Lendo do computador…</string>
+    <string name="perm_offline">Não é possível acessar o computador.</string>
+    <string name="perm_ask_external">Perguntar sobre acesso externo</string>
+    <string name="perm_ask_external_sub">Perguntar antes de acessar algo fora do espaço de trabalho ou a rede</string>
+    <string name="perm_risk_only">Perguntar sobre riscos</string>
+    <string name="perm_risk_only_sub">Perguntar somente sobre ações arriscadas</string>
+    <string name="perm_full_access">Acesso total</string>
+    <string name="perm_full_access_sub">Executar tudo sem perguntar. Use com cuidado.</string>
+    <string name="perm_unset">Padrão do computador</string>
+    <string name="perm_changed">Permissão alterada no computador</string>
+    <string name="perm_confirm_full">Mudar para acesso total? O computador deixará de perguntar antes de executar ferramentas.</string>
+    <string name="perm_confirm">Mudar</string>
+    <string name="perm_cancel">Cancelar</string>
+    <string name="perm_btn">Permissões</string>
+    <string name="model_btn">Modelo</string>
+    <string name="computer_refresh">Atualizar conversas</string>
+</resources>

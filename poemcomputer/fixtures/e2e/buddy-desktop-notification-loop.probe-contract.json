@@ -1,0 +1,93 @@
+{
+  "scenario": "buddy_desktop_notification_loop",
+  "runner": "cargo run -p xtask -- buddy-desktop-notification-probe <evidence.json>",
+  "final_gate_env_template": "fixtures/e2e/buddy-desktop-notification-final-gate.env.ps1",
+  "final_gate_preflight": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/buddy-desktop-notification-final-gate.preflight.ps1",
+  "final_gate_command_env": "POEM_E2E_BUDDY_DESKTOP_NOTIFICATION_LOOP",
+  "final_gate_evidence_env": "POEM_E2E_BUDDY_DESKTOP_NOTIFICATION_LOOP_EVIDENCE_JSON",
+  "probe_plan_runner": "cargo run -p xtask -- buddy-desktop-notification-probe-plan <plan.json>",
+  "windows_toast_runner_kit": "cargo run -p xtask -- buddy-desktop-notification-windows-toast-runner-kit <dir>",
+  "external_runbook": "fixtures/e2e/buddy-desktop-notification-loop.runbook.json",
+  "marker": "notification_loop=ok",
+  "fail_closed": true,
+  "required_env": [
+    "POEM_BUDDY_NOTIFICATION_RUN_ID",
+    "POEM_BUDDY_NOTIFICATION_RUST_BINARY_SHA256",
+    "POEM_BUDDY_NOTIFICATION_BACKEND_NAME",
+    "POEM_BUDDY_NOTIFICATION_ID",
+    "POEM_BUDDY_NOTIFICATION_DELIVER_COMMAND",
+    "POEM_BUDDY_NOTIFICATION_CALLBACK_COMMAND",
+    "POEM_BUDDY_NOTIFICATION_STATE_RESTORE_COMMAND"
+  ],
+  "machine_gates": [
+    "probe_plan lists platform backend candidates and blocked gates before external execution",
+    "Windows runner kit provides BurntToast delivery script plus callback/state proof validators",
+    "Windows runner kit writes callback-proof.schema.json and state-restore-proof.schema.json",
+    "final gate env template wires POEM_E2E_BUDDY_DESKTOP_NOTIFICATION_LOOP to buddy-desktop-notification-probe",
+    "final gate preflight reports ready=true before full-migration-evidence is accepted",
+    "preflight rejects invalid POEM_BUDDY_NOTIFICATION_RUST_BINARY_SHA256 values before runner execution",
+    "preflight rejects probe commands that only print notification_id without real probe hints",
+    "Windows Toast preflight requires callback/state proof JSON files to exist and match notification_id",
+    "Windows Toast preflight validates callback proof observed=true and allowed callback source",
+    "Windows Toast preflight validates callback proof has non-empty probe and diagnostics",
+    "Windows Toast preflight validates state proof restored=true and non-empty state source",
+    "Windows Toast preflight validates state proof has non-empty probe and diagnostics",
+    "deliver_command exits 0 and outputs notification_id=<id>",
+    "deliver_command output also includes a delivery role token shaped as delivery_probe=BurntToast:New-BurntToastNotification, delivery_probe=notify-send, delivery_probe=osascript, delivery_probe=terminal-notifier, delivery_probe=org.freedesktop.Notifications, or delivery_probe=toast-history",
+    "callback_command exits 0 and outputs the same notification_id=<id>",
+    "callback_command output also includes a callback role token shaped as callback_source=activate|click|action|ack|timeout|event-log|toast-history|external-watcher or callback_source=DBus",
+    "state_restore_command exits 0 and outputs the same notification_id=<id>",
+    "state_restore_command output also includes a state role token shaped as state_restore_source=buddy-state-restore-check, state_restore_source=persisted-state, or state_restore_probe=<summary>",
+    "runner rejects probe commands that only echo notification_id before generating evidence, even when the command text includes a probe-looking hint",
+    "verifier rejects template/example/placeholder identifiers and non-64-hex sha256 values",
+    "verifier requires delivered_event.probe, callback_event.probe, and state_snapshot.probe to be non-empty non-placeholder summaries",
+    "generated evidence has notification_delivered=true",
+    "generated evidence has callback_or_ack_received=true",
+    "generated evidence has state_restored=true",
+    "generated evidence has non-empty diagnostics",
+    "generated evidence passes external-migration-verify-evidence buddy_desktop_notification_loop"
+  ],
+  "forbidden_substitutes": [
+    "local poem-buddy state model tests",
+    "TUI notification queue tests",
+    "commands that only echo notification_id without observing a real OS notification backend"
+  ],
+  "platform_probe_plan": {
+    "windows": {
+      "backend": "Windows Toast",
+      "runner_kit": "cargo run -p xtask -- buddy-desktop-notification-windows-toast-runner-kit <dir>",
+      "runner_kit_files": [
+        "deliver-toast.ps1",
+        "verify-callback-proof.ps1",
+        "verify-state-restore-proof.ps1",
+        "windows-toast.env.ps1",
+        "callback-proof.schema.json",
+        "state-restore-proof.schema.json",
+        "contract.json",
+        "README.md"
+      ],
+      "delivery": "Generated deliver-toast.ps1 imports BurntToast and calls New-BurntToastNotification with the real notification_id",
+      "callback": "Generated verify-callback-proof.ps1 requires POEM_BUDDY_WINDOWS_TOAST_CALLBACK_PROOF_JSON from a real activation/click/action/ack/timeout/event-log/toast-history/external watcher, including source, probe, and diagnostics",
+      "state_restore": "Generated verify-state-restore-proof.ps1 requires POEM_BUDDY_WINDOWS_TOAST_STATE_PROOF_JSON from a real Buddy state restore checker, including source, probe, and diagnostics",
+      "fail_closed": [
+        "missing_optional_module:BurntToast",
+        "missing_callback_proof:<path>",
+        "callback_not_observed",
+        "missing_state_restore_proof:<path>",
+        "state_not_restored"
+      ]
+    },
+    "macos": {
+      "backend": "macOS UserNotifications",
+      "delivery": "osascript, terminal-notifier, or custom UserNotifications runner must trigger a real notification",
+      "callback": "terminal-notifier callback or custom delegate must observe the same notification_id",
+      "state_restore": "Buddy state restore probe must print the same notification_id"
+    },
+    "linux": {
+      "backend": "Linux DBus Notifications",
+      "delivery": "notify-send or equivalent org.freedesktop.Notifications runner must trigger real delivery",
+      "callback": "DBus ActionInvoked/NotificationClosed or notification daemon log watcher must observe the same notification_id",
+      "state_restore": "Buddy state restore probe must print the same notification_id"
+    }
+  }
+}

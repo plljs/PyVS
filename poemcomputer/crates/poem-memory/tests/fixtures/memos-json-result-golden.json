@@ -1,0 +1,127 @@
+[
+  {
+    "text": "",
+    "result": {}
+  },
+  {
+    "text": "no object",
+    "result": {}
+  },
+  {
+    "text": "{}",
+    "result": {}
+  },
+  {
+    "text": "{\"a\":1}",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "{\"a\":1",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "{\"items\":[1,2",
+    "result": {}
+  },
+  {
+    "text": "{\"path\":\"C:\\q\"}",
+    "result": {
+      "path": "C:\\q"
+    }
+  },
+  {
+    "text": "{\"a\":\"brace {\"}",
+    "result": {
+      "a": "brace {"
+    }
+  },
+  {
+    "text": "[1,2]",
+    "result": {}
+  },
+  {
+    "text": "before {\"a\":1} after",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "{\"nested\":{\"a\":1",
+    "result": {
+      "nested": {
+        "a": 1
+      }
+    }
+  },
+  {
+    "text": "{\"a\":1} {\"b\":2}",
+    "result": {}
+  },
+  {
+    "text": "explanation\n```json\n{\"a\":1}\n```\nend",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "explanation\n```json\n{\"items\":[1,2]}\n```\nend",
+    "result": {
+      "items": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "text": "explanation\n```json\n{\"a\":1\n```\nend",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "explanation\n```JSON\n{\"a\":1}\n```\nend",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "explanation\n```JSON\n{\"items\":[1,2]}\n```\nend",
+    "result": {
+      "items": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "text": "explanation\n```JSON\n{\"a\":1\n```\nend",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "explanation\n```\n{\"a\":1}\n```\nend",
+    "result": {
+      "a": 1
+    }
+  },
+  {
+    "text": "explanation\n```\n{\"items\":[1,2]}\n```\nend",
+    "result": {
+      "items": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "text": "explanation\n```\n{\"a\":1\n```\nend",
+    "result": {
+      "a": 1
+    }
+  }
+]

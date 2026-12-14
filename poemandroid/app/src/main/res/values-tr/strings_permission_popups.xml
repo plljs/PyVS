@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">Bundan sonra %1$d öğe daha bekliyor</string>
+    <string name="perm_allow_once">Bir kez izin ver</string>
+    <string name="perm_allow_session">Bu oturum için izin ver</string>
+    <string name="perm_allow_global_session">Tüm oturumlar için izin ver</string>
+    <string name="perm_apply_suggestions">Önerilen kuralları uygula</string>
+    <string name="perm_always_allow">Her zaman izin ver</string>
+    <string name="perm_title">İzinler</string>
+    <string name="perm_loading">Bilgisayardan okunuyor…</string>
+    <string name="perm_offline">Bilgisayara ulaşılamıyor.</string>
+    <string name="perm_ask_external">Dış erişimde sor</string>
+    <string name="perm_ask_external_sub">Çalışma alanı dışındaki veya ağla ilgili işlemlerden önce sor</string>
+    <string name="perm_risk_only">Riskli işlemlerde sor</string>
+    <string name="perm_risk_only_sub">Yalnızca riskli işlemlerden önce sor</string>
+    <string name="perm_full_access">Tam erişim</string>
+    <string name="perm_full_access_sub">Her şeyi sormadan çalıştır. Dikkatli kullanın.</string>
+    <string name="perm_unset">Bilgisayar varsayılanı</string>
+    <string name="perm_changed">İzin bilgisayarda değiştirildi</string>
+    <string name="perm_confirm_full">Tam erişime geçilsin mi? Bilgisayar araçları çalıştırmadan önce artık sormayacak.</string>
+    <string name="perm_confirm">Değiştir</string>
+    <string name="perm_cancel">İptal</string>
+    <string name="perm_btn">İzinler</string>
+    <string name="model_btn">Model</string>
+    <string name="computer_refresh">Sohbetleri yenile</string>
+</resources>

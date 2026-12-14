@@ -1,0 +1,7 @@
+{
+  "tool_name": "bash",
+  "command": "cargo test",
+  "working_dir": "/home/user/project",
+  "permission_mode": "ask",
+  "risk_level": "medium"
+}

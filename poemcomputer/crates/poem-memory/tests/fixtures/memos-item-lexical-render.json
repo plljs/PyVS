@@ -1,0 +1,4749 @@
+{
+  "source": "C:\\Users\\ljs\\Downloads\\MemOS-main\\src\\memos\\memories\\textual\\item.py",
+  "pydantic": "2.11.7",
+  "python_uuid": "3.9 uuid.UUID",
+  "unicode": "13.0.0",
+  "timestamp": "2026-10-14T12:34:56.123456",
+  "uuid_cases": [
+    {
+      "id": "12345678-1234-1234-1234-123456789abc",
+      "expected": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "12345678123412341234123456789ABC",
+      "expected": {
+        "id": "12345678123412341234123456789ABC",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "{{}12345678123412341234123456789abc}{{",
+      "expected": {
+        "id": "{{}12345678123412341234123456789abc}{{",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "urn:uuid:12345678-1234-1234-1234-123456789abc",
+      "expected": {
+        "id": "urn:uuid:12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "uuid:1234567urn:8123412341234123456789abc",
+      "expected": {
+        "id": "uuid:1234567urn:8123412341234123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "1-2-3-4-5-6-7-8-1-2-3-4-1-2-3-4-1-2-3-4-1-2-3-4-5-6-7-8-9-a-b-c",
+      "expected": {
+        "id": "1-2-3-4-5-6-7-8-1-2-3-4-1-2-3-4-1-2-3-4-1-2-3-4-5-6-7-8-9-a-b-c",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "+1111111111111111111111111111111",
+      "expected": {
+        "id": "+1111111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "0x111111111111111111111111111111",
+      "expected": {
+        "id": "0x111111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "0x_11111111111111111111111111111",
+      "expected": {
+        "id": "0x_11111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "1_111111111111111111111111111111",
+      "expected": {
+        "id": "1_111111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "-11111111111111111111111111111111",
+      "expected": {
+        "id": "-11111111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "URN:UUID:12345678-1234-1234-1234-123456789abc",
+      "reject": true
+    },
+    {
+      "id": "[12345678123412341234123456789abc]",
+      "reject": true
+    },
+    {
+      "id": "1__11111111111111111111111111111",
+      "reject": true
+    },
+    {
+      "id": "1111111111111111111111111111111_",
+      "reject": true
+    },
+    {
+      "id": "1111111111111111111111111111111",
+      "reject": true
+    },
+    {
+      "id": "111111111111111111111111111111111",
+      "reject": true
+    },
+    {
+      "id": "gggggggggggggggggggggggggggggggg",
+      "reject": true
+    },
+    {
+      "id": "0x11111111111111111111111111111",
+      "reject": true
+    },
+    {
+      "id": "++++++++++++++++++++++++++++++++",
+      "reject": true
+    },
+    {
+      "id": "                                ",
+      "reject": true
+    },
+    {
+      "id": "٠x١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١",
+      "expected": {
+        "id": "٠x١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\u001c111111111111111111111111111111\u001f",
+      "reject": true
+    },
+    {
+      "id": "11111111111111111111111111111111",
+      "expected": {
+        "id": "11111111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١",
+      "expected": {
+        "id": "١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱",
+      "expected": {
+        "id": "۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱۱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁",
+      "expected": {
+        "id": "߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁߁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "११११११११११११११११११११११११११११११११",
+      "expected": {
+        "id": "११११११११११११११११११११११११११११११११",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "১১১১১১১১১১১১১১১১১১১১১১১১১১১১১১১১",
+      "expected": {
+        "id": "১১১১১১১১১১১১১১১১১১১১১১১১১১১১১১১১",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧",
+      "expected": {
+        "id": "੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧੧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧",
+      "expected": {
+        "id": "૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧૧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧",
+      "expected": {
+        "id": "୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧୧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧",
+      "expected": {
+        "id": "௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧௧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧",
+      "expected": {
+        "id": "౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧౧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧",
+      "expected": {
+        "id": "೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧೧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧",
+      "expected": {
+        "id": "൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧൧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧",
+      "expected": {
+        "id": "෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧෧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑",
+      "expected": {
+        "id": "๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑๑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑",
+      "expected": {
+        "id": "໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑໑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡",
+      "expected": {
+        "id": "༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡༡",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁",
+      "expected": {
+        "id": "၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁၁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑",
+      "expected": {
+        "id": "႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑႑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "១១១១១១១១១១១១១១១១១១១១១១១១១១១១១១១១",
+      "expected": {
+        "id": "១១១១១១១១១១១១១១១១១១១១១១១១១១១១១១១១",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑",
+      "expected": {
+        "id": "᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑᠑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇",
+      "expected": {
+        "id": "᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇᥇",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑",
+      "expected": {
+        "id": "᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑᧑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁",
+      "expected": {
+        "id": "᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁᪁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑",
+      "expected": {
+        "id": "᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑᪑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑",
+      "expected": {
+        "id": "᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑᭑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱",
+      "expected": {
+        "id": "᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱᮱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁",
+      "expected": {
+        "id": "᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁᱁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑",
+      "expected": {
+        "id": "᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑᱑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡",
+      "expected": {
+        "id": "꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡꘡",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑",
+      "expected": {
+        "id": "꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑꣑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁",
+      "expected": {
+        "id": "꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁꤁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑",
+      "expected": {
+        "id": "꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑꧑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱",
+      "expected": {
+        "id": "꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱꧱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑",
+      "expected": {
+        "id": "꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑꩑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱",
+      "expected": {
+        "id": "꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱꯱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "１１１１１１１１１１１１１１１１１１１１１１１１１１１１１１１１",
+      "expected": {
+        "id": "１１１１１１１１１１１１１１１１１１１１１１１１１１１１１１１１",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡",
+      "expected": {
+        "id": "𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡𐒡",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱",
+      "expected": {
+        "id": "𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱𐴱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧",
+      "expected": {
+        "id": "𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧𑁧",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱",
+      "expected": {
+        "id": "𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱𑃱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷",
+      "expected": {
+        "id": "𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷𑄷",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑",
+      "expected": {
+        "id": "𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑𑇑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱",
+      "expected": {
+        "id": "𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱𑋱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑",
+      "expected": {
+        "id": "𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑𑑑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑",
+      "expected": {
+        "id": "𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑𑓑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑",
+      "expected": {
+        "id": "𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑𑙑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁",
+      "expected": {
+        "id": "𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁𑛁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱",
+      "expected": {
+        "id": "𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱𑜱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡",
+      "expected": {
+        "id": "𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡𑣡",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑",
+      "expected": {
+        "id": "𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑𑥑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑",
+      "expected": {
+        "id": "𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑𑱑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑",
+      "expected": {
+        "id": "𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑𑵑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡",
+      "expected": {
+        "id": "𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡𑶡",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡",
+      "expected": {
+        "id": "𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡𖩡",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑",
+      "expected": {
+        "id": "𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑𖭑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏",
+      "expected": {
+        "id": "𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏𝟏",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙",
+      "expected": {
+        "id": "𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙𝟙",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣",
+      "expected": {
+        "id": "𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣𝟣",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭",
+      "expected": {
+        "id": "𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭𝟭",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷",
+      "expected": {
+        "id": "𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷𝟷",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁",
+      "expected": {
+        "id": "𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁𞅁",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱",
+      "expected": {
+        "id": "𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱𞋱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑",
+      "expected": {
+        "id": "𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑𞥑",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱",
+      "expected": {
+        "id": "🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱🯱",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\t111111111111111111111111111111\t",
+      "expected": {
+        "id": "\t111111111111111111111111111111\t",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\n111111111111111111111111111111\n",
+      "expected": {
+        "id": "\n111111111111111111111111111111\n",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\u000b111111111111111111111111111111\u000b",
+      "expected": {
+        "id": "\u000b111111111111111111111111111111\u000b",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\f111111111111111111111111111111\f",
+      "expected": {
+        "id": "\f111111111111111111111111111111\f",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\r111111111111111111111111111111\r",
+      "expected": {
+        "id": "\r111111111111111111111111111111\r",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "\u001c111111111111111111111111111111\u001c",
+      "reject": true
+    },
+    {
+      "id": "\u001d111111111111111111111111111111\u001d",
+      "reject": true
+    },
+    {
+      "id": "\u001e111111111111111111111111111111\u001e",
+      "reject": true
+    },
+    {
+      "id": "\u001f111111111111111111111111111111\u001f",
+      "reject": true
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "111111111111111111111111111111",
+      "expected": {
+        "id": "111111111111111111111111111111",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": " 111111111111111111111111111111 ",
+      "expected": {
+        "id": " 111111111111111111111111111111 ",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "id": "　111111111111111111111111111111　",
+      "expected": {
+        "id": "　111111111111111111111111111111　",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    }
+  ],
+  "render_cases": [
+    {
+      "model": "TextualMemoryMetadata",
+      "input": {
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "model": "TextualMemoryMetadata",
+      "input": {
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, custom=[None, \"it's tea\", 'both\\'\"quotes']",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "internal_info": null,
+        "covered_history": null,
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, custom=[None, \"it's tea\", 'both\\'\"quotes']>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      }
+    },
+    {
+      "model": "TextualMemoryMetadata",
+      "input": {
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "archived_memory_id": null,
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            },
+            "memory_form": null
+          }
+        ],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": 1e-05,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "confidence": 1e-05,
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "created_at": "2026-10-14T12:34:56.123456",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456"
+        }
+      }
+    },
+    {
+      "model": "TextualMemoryMetadata",
+      "input": {
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null,
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, embedding=[1.0, 2.0], score=1e+20, dialog_id=dialog",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, embedding=[1.0, 2.0], score=1e+20, dialog_id=dialog>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "score": 1e+20,
+          "dialog_id": "dialog"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "score": 1e+20,
+          "dialog_id": "dialog"
+        }
+      }
+    },
+    {
+      "model": "TextualMemoryMetadata",
+      "input": {
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        },
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "TextualMemoryMetadata",
+      "input": {
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, sources=[{'content': 'tea', 'message_id': None, 'custom': {'keep': None}}]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, sources=[{'content': 'tea', 'message_id': None, 'custom': {'keep': None}}]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "sources": [
+            {
+              "content": "tea",
+              "message_id": null,
+              "custom": {
+                "keep": null
+              }
+            }
+          ]
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "doc",
+              "content": "tea",
+              "custom": {
+                "keep": null
+              }
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "TreeNodeTextualMemoryMetadata",
+      "input": {
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "TreeNodeTextualMemoryMetadata",
+      "input": {
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ],
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom=[None, \"it's tea\", 'both\\'\"quotes']",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom=[None, \"it's tea\", 'both\\'\"quotes']>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      }
+    },
+    {
+      "model": "TreeNodeTextualMemoryMetadata",
+      "input": {
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "archived_memory_id": null,
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            },
+            "memory_form": null
+          }
+        ],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": 1e-05,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "confidence": 1e-05,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "created_at": "2026-10-14T12:34:56.123456",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "TreeNodeTextualMemoryMetadata",
+      "input": {
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], score=1e+20, dialog_id=dialog",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "score": 1e+20,
+        "dialog_id": "dialog"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], score=1e+20, dialog_id=dialog>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "score": 1e+20,
+          "dialog_id": "dialog"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "score": 1e+20,
+          "dialog_id": "dialog"
+        }
+      }
+    },
+    {
+      "model": "TreeNodeTextualMemoryMetadata",
+      "input": {
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        },
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "TreeNodeTextualMemoryMetadata",
+      "input": {
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, sources=[{'type': 'doc', 'content': 'tea', 'custom': {'keep': None}}], created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": [
+          {
+            "type": "doc",
+            "role": null,
+            "chat_time": null,
+            "message_id": null,
+            "content": "tea",
+            "doc_path": null,
+            "file_info": null,
+            "image_info": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "sources": [
+          {
+            "type": "doc",
+            "content": "tea",
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, sources=[{'type': 'doc', 'content': 'tea', 'custom': {'keep': None}}], created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "doc",
+              "content": "tea",
+              "custom": {
+                "keep": null
+              }
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "doc",
+              "content": "tea",
+              "custom": {
+                "keep": null
+              }
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "SearchedTreeNodeTextualMemoryMetadata",
+      "input": {
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "relativity": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "SearchedTreeNodeTextualMemoryMetadata",
+      "input": {
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ],
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom=[None, \"it's tea\", 'both\\'\"quotes']",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "relativity": null,
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom=[None, \"it's tea\", 'both\\'\"quotes']>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      }
+    },
+    {
+      "model": "SearchedTreeNodeTextualMemoryMetadata",
+      "input": {
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "archived_memory_id": null,
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            },
+            "memory_form": null
+          }
+        ],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": 1e-05,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "relativity": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "confidence": 1e-05,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "created_at": "2026-10-14T12:34:56.123456",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "SearchedTreeNodeTextualMemoryMetadata",
+      "input": {
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], score=1e+20, dialog_id=dialog",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "relativity": null,
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "score": 1e+20,
+        "dialog_id": "dialog"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], score=1e+20, dialog_id=dialog>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "score": 1e+20,
+          "dialog_id": "dialog"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "score": 1e+20,
+          "dialog_id": "dialog"
+        }
+      }
+    },
+    {
+      "model": "SearchedTreeNodeTextualMemoryMetadata",
+      "input": {
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        },
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": null,
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "relativity": null,
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[], custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "SearchedTreeNodeTextualMemoryMetadata",
+      "input": {
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, sources=[{'type': 'doc', 'content': 'tea', 'custom': {'keep': None}}], created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "memory_type": "WorkingMemory",
+        "sources": [
+          {
+            "type": "doc",
+            "role": null,
+            "chat_time": null,
+            "message_id": null,
+            "content": "tea",
+            "doc_path": null,
+            "file_info": null,
+            "image_info": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "embedding": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": [],
+        "relativity": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "memory_type": "WorkingMemory",
+        "sources": [
+          {
+            "type": "doc",
+            "content": "tea",
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "created_at": "2026-10-14T12:34:56.123456",
+        "usage": [],
+        "background": "",
+        "file_ids": []
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, memory_type=WorkingMemory, sources=[{'type': 'doc', 'content': 'tea', 'custom': {'keep': None}}], created_at=2026-10-14T12:34:56.123456, usage=[], background=, file_ids=[]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "doc",
+              "content": "tea",
+              "custom": {
+                "keep": null
+              }
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "doc",
+              "content": "tea",
+              "custom": {
+                "keep": null
+              }
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": []
+        }
+      }
+    },
+    {
+      "model": "PreferenceTextualMemoryMetadata",
+      "input": {
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "preference_type": "explicit_preference",
+        "dialog_id": null,
+        "original_text": null,
+        "embedding": null,
+        "preference": null,
+        "created_at": null,
+        "mem_cube_id": null,
+        "score": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "preference_type": "explicit_preference"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference"
+        }
+      }
+    },
+    {
+      "model": "PreferenceTextualMemoryMetadata",
+      "input": {
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, preference_type=explicit_preference, custom=[None, \"it's tea\", 'both\\'\"quotes']",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "internal_info": null,
+        "covered_history": null,
+        "preference_type": "explicit_preference",
+        "dialog_id": null,
+        "original_text": null,
+        "embedding": null,
+        "preference": null,
+        "created_at": null,
+        "mem_cube_id": null,
+        "score": null,
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "preference_type": "explicit_preference",
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], info={'z': None, 'a': True}, preference_type=explicit_preference, custom=[None, \"it's tea\", 'both\\'\"quotes']>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "preference_type": "explicit_preference",
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "info": {
+            "z": null,
+            "a": true
+          },
+          "preference_type": "explicit_preference",
+          "custom": [
+            null,
+            "it's tea",
+            "both'\"quotes"
+          ]
+        }
+      }
+    },
+    {
+      "model": "PreferenceTextualMemoryMetadata",
+      "input": {
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "archived_memory_id": null,
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            },
+            "memory_form": null
+          }
+        ],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": 1e-05,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "preference_type": "explicit_preference",
+        "dialog_id": null,
+        "original_text": null,
+        "embedding": null,
+        "preference": null,
+        "created_at": null,
+        "mem_cube_id": null,
+        "score": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 2,
+        "history": [
+          {
+            "version": 1,
+            "is_fast": false,
+            "memory": "old",
+            "update_type": "unrelated",
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "confidence": 1e-05,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "preference_type": "explicit_preference"
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=2, history=[{'version': 1, 'is_fast': False, 'memory': 'old', 'update_type': 'unrelated', 'timespec': {'z': None, 'a': 'now'}}], confidence=1e-05, updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference"
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 2,
+          "history": [
+            {
+              "version": 1,
+              "is_fast": false,
+              "memory": "old",
+              "update_type": "unrelated",
+              "created_at": "2026-10-14T12:34:56.123456",
+              "timespec": {
+                "z": null,
+                "a": "now"
+              }
+            }
+          ],
+          "confidence": 1e-05,
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference"
+        }
+      }
+    },
+    {
+      "model": "PreferenceTextualMemoryMetadata",
+      "input": {
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null,
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference, dialog_id=dialog, embedding=[1.0, 2.0], score=1e+20",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "preference_type": "explicit_preference",
+        "dialog_id": "dialog",
+        "original_text": null,
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "preference": null,
+        "created_at": null,
+        "mem_cube_id": null,
+        "score": 1e+20,
+        "extra_null": null
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "preference_type": "explicit_preference",
+        "dialog_id": "dialog",
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference, dialog_id=dialog, embedding=[1.0, 2.0], score=1e+20>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference",
+          "dialog_id": "dialog",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "score": 1e+20
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "embedding": [
+            1.0,
+            2.0
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "preference_type": "explicit_preference",
+          "dialog_id": "dialog",
+          "score": 1e+20
+        }
+      }
+    },
+    {
+      "model": "PreferenceTextualMemoryMetadata",
+      "input": {
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        },
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference, custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "preference_type": "explicit_preference",
+        "dialog_id": null,
+        "original_text": null,
+        "embedding": null,
+        "preference": null,
+        "created_at": null,
+        "mem_cube_id": null,
+        "score": null,
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "preference_type": "explicit_preference",
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference, custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference",
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference",
+          "custom": {
+            "spaces": " ​ ͸中文🐈",
+            "floats": [
+              0.0,
+              -0.0,
+              0.0001,
+              1e-05,
+              1e-06,
+              1e-07,
+              1000000000000000.0,
+              1e+16,
+              1e+20,
+              1.23456789e-05
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "PreferenceTextualMemoryMetadata",
+      "input": {
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "updated_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference, sources=[{'content': 'tea', 'message_id': None, 'custom': {'keep': None}}]",
+      "dump": {
+        "user_id": null,
+        "session_id": null,
+        "status": "activated",
+        "is_fast": null,
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "working_binding": null,
+        "type": null,
+        "key": null,
+        "confidence": null,
+        "source": null,
+        "tags": null,
+        "visibility": null,
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "info": null,
+        "internal_info": null,
+        "covered_history": null,
+        "preference_type": "explicit_preference",
+        "dialog_id": null,
+        "original_text": null,
+        "embedding": null,
+        "preference": null,
+        "created_at": null,
+        "mem_cube_id": null,
+        "score": null,
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      },
+      "dict": {
+        "status": "activated",
+        "evolve_to": [],
+        "version": 1,
+        "history": [],
+        "updated_at": "2026-10-14T12:34:56.123456",
+        "preference_type": "explicit_preference",
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      },
+      "item_str": "<ID: 12345678-1234-1234-1234-123456789abc | Memory: fact | Metadata: status=activated, evolve_to=[], version=1, history=[], updated_at=2026-10-14T12:34:56.123456, preference_type=explicit_preference, sources=[{'content': 'tea', 'message_id': None, 'custom': {'keep': None}}]>",
+      "item_dict": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "preference_type": "explicit_preference",
+          "sources": [
+            {
+              "content": "tea",
+              "message_id": null,
+              "custom": {
+                "keep": null
+              }
+            }
+          ]
+        }
+      },
+      "reloaded": {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "memory": "fact",
+        "metadata": {
+          "status": "activated",
+          "evolve_to": [],
+          "version": 1,
+          "history": [],
+          "updated_at": "2026-10-14T12:34:56.123456",
+          "memory_type": "WorkingMemory",
+          "sources": [
+            {
+              "type": "doc",
+              "content": "tea",
+              "custom": {
+                "keep": null
+              }
+            }
+          ],
+          "created_at": "2026-10-14T12:34:56.123456",
+          "usage": [],
+          "background": "",
+          "file_ids": [],
+          "preference_type": "explicit_preference"
+        }
+      }
+    },
+    {
+      "model": "SourceMessage",
+      "input": {},
+      "str": "type='chat' role=None chat_time=None message_id=None content=None doc_path=None file_info=None image_info=None",
+      "dump": {
+        "type": "chat",
+        "role": null,
+        "chat_time": null,
+        "message_id": null,
+        "content": null,
+        "doc_path": null,
+        "file_info": null,
+        "image_info": null
+      },
+      "dict": {
+        "type": "chat"
+      }
+    },
+    {
+      "model": "SourceMessage",
+      "input": {
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "str": "type='chat' role=None chat_time=None message_id=None content=None doc_path=None file_info=None image_info=None updated_at=None info={'z': None, 'a': True} custom=[None, \"it's tea\", 'both\\'\"quotes']",
+      "dump": {
+        "type": "chat",
+        "role": null,
+        "chat_time": null,
+        "message_id": null,
+        "content": null,
+        "doc_path": null,
+        "file_info": null,
+        "image_info": null,
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      },
+      "dict": {
+        "type": "chat",
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ]
+      }
+    },
+    {
+      "model": "SourceMessage",
+      "input": {
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ]
+      },
+      "str": "type='chat' role=None chat_time=None message_id=None content=None doc_path=None file_info=None image_info=None confidence=1e-05 version=2 history=[{'memory': 'old', 'created_at': None, 'timespec': {'z': None, 'a': 'now'}}]",
+      "dump": {
+        "type": "chat",
+        "role": null,
+        "chat_time": null,
+        "message_id": null,
+        "content": null,
+        "doc_path": null,
+        "file_info": null,
+        "image_info": null,
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ]
+      },
+      "dict": {
+        "type": "chat",
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "SourceMessage",
+      "input": {
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null
+      },
+      "str": "type='chat' role=None chat_time=None message_id=None content=None doc_path=None file_info=None image_info=None embedding=[1.0, 2.0] score=1e+20 dialog_id='dialog' extra_null=None",
+      "dump": {
+        "type": "chat",
+        "role": null,
+        "chat_time": null,
+        "message_id": null,
+        "content": null,
+        "doc_path": null,
+        "file_info": null,
+        "image_info": null,
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null
+      },
+      "dict": {
+        "type": "chat",
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog"
+      }
+    },
+    {
+      "model": "SourceMessage",
+      "input": {
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "str": "type='chat' role=None chat_time=None message_id=None content=None doc_path=None file_info=None image_info=None custom={'spaces': '\\xa0\\u200b\\u2028\\ue000\\u0378中文🐈', 'floats': [0.0, -0.0, 0.0001, 1e-05, 1e-06, 1e-07, 1000000000000000.0, 1e+16, 1e+20, 1.23456789e-05]}",
+      "dump": {
+        "type": "chat",
+        "role": null,
+        "chat_time": null,
+        "message_id": null,
+        "content": null,
+        "doc_path": null,
+        "file_info": null,
+        "image_info": null,
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      },
+      "dict": {
+        "type": "chat",
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        }
+      }
+    },
+    {
+      "model": "SourceMessage",
+      "input": {
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      },
+      "str": "type='chat' role=None chat_time=None message_id=None content=None doc_path=None file_info=None image_info=None sources=[{'content': 'tea', 'message_id': None, 'custom': {'keep': None}}]",
+      "dump": {
+        "type": "chat",
+        "role": null,
+        "chat_time": null,
+        "message_id": null,
+        "content": null,
+        "doc_path": null,
+        "file_info": null,
+        "image_info": null,
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      },
+      "dict": {
+        "type": "chat",
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "ArchivedTextualMemory",
+      "input": {
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "version=1 is_fast=False memory='' update_type='unrelated' archived_memory_id=None created_at='2026-10-14T12:34:56.123456' timespec=None memory_form=None",
+      "dump": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "archived_memory_id": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "timespec": null,
+        "memory_form": null
+      },
+      "dict": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "created_at": "2026-10-14T12:34:56.123456"
+      }
+    },
+    {
+      "model": "ArchivedTextualMemory",
+      "input": {
+        "updated_at": null,
+        "info": {
+          "z": null,
+          "a": true
+        },
+        "custom": [
+          null,
+          "it's tea",
+          "both'\"quotes"
+        ],
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "version=1 is_fast=False memory='' update_type='unrelated' archived_memory_id=None created_at='2026-10-14T12:34:56.123456' timespec=None memory_form=None",
+      "dump": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "archived_memory_id": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "timespec": null,
+        "memory_form": null
+      },
+      "dict": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "created_at": "2026-10-14T12:34:56.123456"
+      }
+    },
+    {
+      "model": "ArchivedTextualMemory",
+      "input": {
+        "confidence": 1e-05,
+        "version": 2,
+        "history": [
+          {
+            "memory": "old",
+            "created_at": null,
+            "timespec": {
+              "z": null,
+              "a": "now"
+            }
+          }
+        ],
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "version=2 is_fast=False memory='' update_type='unrelated' archived_memory_id=None created_at='2026-10-14T12:34:56.123456' timespec=None memory_form=None",
+      "dump": {
+        "version": 2,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "archived_memory_id": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "timespec": null,
+        "memory_form": null
+      },
+      "dict": {
+        "version": 2,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "created_at": "2026-10-14T12:34:56.123456"
+      }
+    },
+    {
+      "model": "ArchivedTextualMemory",
+      "input": {
+        "embedding": [
+          1.0,
+          2.0
+        ],
+        "score": 1e+20,
+        "dialog_id": "dialog",
+        "extra_null": null,
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "version=1 is_fast=False memory='' update_type='unrelated' archived_memory_id=None created_at='2026-10-14T12:34:56.123456' timespec=None memory_form=None",
+      "dump": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "archived_memory_id": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "timespec": null,
+        "memory_form": null
+      },
+      "dict": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "created_at": "2026-10-14T12:34:56.123456"
+      }
+    },
+    {
+      "model": "ArchivedTextualMemory",
+      "input": {
+        "custom": {
+          "spaces": " ​ ͸中文🐈",
+          "floats": [
+            0.0,
+            -0.0,
+            0.0001,
+            1e-05,
+            1e-06,
+            1e-07,
+            1000000000000000.0,
+            1e+16,
+            1e+20,
+            1.23456789e-05
+          ]
+        },
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "version=1 is_fast=False memory='' update_type='unrelated' archived_memory_id=None created_at='2026-10-14T12:34:56.123456' timespec=None memory_form=None",
+      "dump": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "archived_memory_id": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "timespec": null,
+        "memory_form": null
+      },
+      "dict": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "created_at": "2026-10-14T12:34:56.123456"
+      }
+    },
+    {
+      "model": "ArchivedTextualMemory",
+      "input": {
+        "sources": [
+          {
+            "content": "tea",
+            "message_id": null,
+            "custom": {
+              "keep": null
+            }
+          }
+        ],
+        "created_at": "2026-10-14T12:34:56.123456"
+      },
+      "str": "version=1 is_fast=False memory='' update_type='unrelated' archived_memory_id=None created_at='2026-10-14T12:34:56.123456' timespec=None memory_form=None",
+      "dump": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "archived_memory_id": null,
+        "created_at": "2026-10-14T12:34:56.123456",
+        "timespec": null,
+        "memory_form": null
+      },
+      "dict": {
+        "version": 1,
+        "is_fast": false,
+        "memory": "",
+        "update_type": "unrelated",
+        "created_at": "2026-10-14T12:34:56.123456"
+      }
+    }
+  ]
+}

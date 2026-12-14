@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">تنظیمات رایانه</string>
+    <string name="cs_entry_sub">پوشه کاری، مجوزها، MCP و افزونه‌های رایانه</string>
+    <string name="cs_lead">این تنظیمات در رایانه ذخیره می‌شوند. تغییرات بلافاصله در رایانه اعمال می‌شوند.</string>
+    <string name="cs_loading">در حال خواندن از رایانه…</string>
+    <string name="cs_offline">ارتباط با رایانه ممکن نیست. Poem را در رایانه باز کنید و وارد شوید.</string>
+    <string name="cs_retry">تلاش دوباره</string>
+    <string name="cs_group_basic">تنظیمات پایه</string>
+    <string name="cs_workdir">پوشه کاری</string>
+    <string name="cs_workdir_sub">مربوط به آخرین گفتگوی رایانه که باز کرده‌اید</string>
+    <string name="cs_model">مدل</string>
+    <string name="cs_memory">حالت حافظه</string>
+    <string name="cs_group_perm">حالت مجوزها</string>
+    <string name="cs_perm_full">دسترسی کامل</string>
+    <string name="cs_perm_full_sub">اجرای ابزارها بدون پرسش</string>
+    <string name="cs_perm_ask">پرسش برای دسترسی بیرونی</string>
+    <string name="cs_perm_ask_sub">پرسش پیش از دسترسی به هر چیزی خارج از فضای کاری</string>
+    <string name="cs_perm_risk">پرسش برای کارهای پرخطر</string>
+    <string name="cs_perm_risk_sub">پرسش فقط برای کارهای پرخطر</string>
+    <string name="cs_perm_unset">پیش‌فرض رایانه</string>
+    <string name="cs_group_mcp">سرورهای MCP</string>
+    <string name="cs_mcp_none">در رایانه سرور MCP تنظیم نشده است.</string>
+    <string name="cs_group_plugins">افزونه‌ها</string>
+    <string name="cs_plugins_none">رایانه افزونه‌ای ندارد.</string>
+    <string name="cs_on">روشن</string>
+    <string name="cs_off">خاموش</string>
+    <string name="cs_workdir_title">پوشه کاری</string>
+    <string name="cs_workdir_hint">مسیر مطلق در رایانه</string>
+    <string name="cs_save">ذخیره</string>
+    <string name="cs_cancel">لغو</string>
+    <string name="cs_pick_chat">ابتدا یک گفتگوی رایانه باز کنید</string>
+    <string name="cs_done">در رایانه اعمال شد</string>
+    <string name="cs_failed">ناموفق: %1$s</string>
+</resources>

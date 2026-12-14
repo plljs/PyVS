@@ -1,0 +1,4 @@
+user:hello
+assistant:partial answer
+user:[Request interrupted by user]
+system:⚠ 查询已被用户取消

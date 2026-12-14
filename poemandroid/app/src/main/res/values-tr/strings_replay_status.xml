@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">Yenile</string>
+    <string name="replay_loading">Görev kaydı yükleniyor…</string>
+    <string name="replay_load_failed">Kayıt yüklenemedi. Yeniden denemek için yenileyin.</string>
+    <string name="replay_running">Görev çalışıyor. Yeni kareler otomatik olarak görünecek.</string>
+    <string name="replay_waiting">Henüz kare yok. Bir ekran işleminden sonra kayıt görünecek.</string>
+    <string name="replay_no_frames">Ekran görüntüsü kaydedilmedi. Yalnızca metin içeren görevlerde ve korumalı ekranlarda oynatma olmayabilir.</string>
+    <string name="replay_decode_failed">Bu kare gösterilemedi. Yenileyin veya sonraki kareye geçin.</string>
+</resources>

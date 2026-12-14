@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">電腦離線</string>
+    <string name="computer_presence_note">請啟動電腦端 Poem 並登入同一帳號。遠端操作已暫停，已快取的聊天仍可檢視；離線期間會降低連線偵測頻率。</string>
+    <string name="computer_presence_checking">正在偵測電腦是否在線…</string>
+    <string name="computer_presence_retry">重新偵測</string>
+</resources>

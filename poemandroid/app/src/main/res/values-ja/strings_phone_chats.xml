@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">スマートフォンのチャット</string>
+    <string name="phone_chats_open">チャット一覧</string>
+    <string name="phone_chats_more">その他の機能</string>
+    <string name="phone_chats_reload">チャットを更新</string>
+    <string name="phone_chats_count">%1$d 件のチャット</string>
+    <string name="phone_chats_loading">チャットを読み込み中…</string>
+    <string name="phone_chats_empty">チャットはまだありません。上の新規作成ボタンをタップして始めましょう。</string>
+    <string name="phone_chats_load_failed">チャットを読み込めませんでした。タップして再試行してください。</string>
+    <string name="phone_chats_create_failed">チャットを作成できませんでした。既存のチャットは変更されていません。</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">信箱驗證碼</string>
+    <string name="email_auth_old_code">原信箱驗證碼</string>
+    <string name="email_auth_send">取得信箱驗證碼</string>
+    <string name="email_auth_sending">正在傳送…</string>
+    <string name="email_auth_resend">%1$d 秒後重新傳送</string>
+    <string name="email_auth_forgot">忘記密碼？</string>
+    <string name="email_auth_reset">重設密碼</string>
+    <string name="email_auth_reset_hint">透過已驗證信箱重設密碼，聊天記錄和設定均會保留。新密碼須為 8–64 位，包含字母和數字。</string>
+    <string name="email_auth_reset_done">密碼已重設，請使用新密碼登入。</string>
+    <string name="email_auth_bind">驗證並綁定信箱</string>
+    <string name="email_auth_verified">已驗證</string>
+    <string name="email_auth_unverified">請先驗證信箱，再修改安全設定。</string>
+    <string name="email_auth_hint">請查看收件匣或垃圾郵件，請勿將驗證碼提供給他人。</string>
+    <string name="email_auth_password_rules">新密碼須為 8–64 位，包含字母和數字，不能有空格。</string>
+    <string name="email_auth_sent">如信箱符合條件，驗證碼將傳送至該信箱，請檢查收件匣和垃圾郵件。</string>
+    <string name="email_auth_expired">驗證碼已過期，請重新取得。</string>
+    <string name="email_auth_invalid_email">請填寫有效的信箱地址。</string>
+    <string name="email_auth_invalid_code">信箱驗證碼錯誤或已過期，請重新取得。</string>
+    <string name="email_auth_email_taken">該信箱已綁定其他帳號，請使用其他信箱。</string>
+    <string name="email_auth_unavailable">郵件服務尚未設定，請聯絡管理員。</string>
+    <string name="email_auth_send_failed">驗證碼傳送失敗，請稍後重試。</string>
+    <string name="email_auth_rate_limited">驗證碼傳送過於頻繁，請稍後重試。</string>
+</resources>

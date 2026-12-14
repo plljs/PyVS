@@ -1,0 +1,55 @@
+/* A narrow highlight travels across the current activity's text only. */
+.activity-text-shimmer {
+  color: var(--color-text-secondary);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .activity-text-shimmer {
+    background-image: linear-gradient(105deg, var(--color-text-secondary) 38%, var(--color-text-primary) 48%, var(--color-text-primary) 52%, var(--color-text-secondary) 62%);
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: activity-text-sweep 2.6s linear infinite;
+  }
+}
+@keyframes activity-text-sweep {
+  from { background-position: 150% 0; }
+  to { background-position: -100% 0; }
+}
+.reply-thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+  padding-block: 3px;
+  color: var(--color-text-secondary);
+  font-size: var(--appearance-chatSize, 13px);
+  line-height: 1.5;
+}
+.reply-thinking-dots { display: inline-flex; align-items: center; gap: 3px; }
+.reply-thinking-dots > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: reply-thinking-dot 1.4s ease-in-out infinite;
+}
+.reply-thinking-dots > span:nth-child(2) { animation-delay: .18s; }
+.reply-thinking-dots > span:nth-child(3) { animation-delay: .36s; }
+@keyframes reply-thinking-dot {
+  0%, 70%, 100% { opacity: .3; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .activity-text-shimmer {
+    animation: none;
+    background: none;
+    color: var(--color-text-secondary);
+    -webkit-text-fill-color: currentColor;
+  }
+  .reply-thinking-dots > span { animation: none; opacity: .65; transform: none; }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">مجلدات الجهاز</string>
+    <string name="device_dirs_explanation">تساعد تلميحات المجلدات Poem في العثور على الملفات. لا تمنح إضافة تلميح إذن الوصول؛ اسمح بالوصول لكل مجلد محفوظ بشكل منفصل.</string>
+    <string name="device_dirs_authorize">السماح بقراءة هذا المجلد</string>
+    <string name="device_dirs_recursive">تضمين المجلدات الفرعية</string>
+    <string name="device_dirs_not_synced">لم تتم مزامنة الإذن</string>
+    <string name="device_dirs_synced">تمت مزامنة الإذن</string>
+    <string name="device_dirs_retry_sync">إعادة محاولة المزامنة</string>
+    <string name="device_dirs_edit_path">عدّل مسار المجلد وحاول مجدداً.</string>
+    <string name="device_dirs_not_authorized">غير مصرح به</string>
+    <string name="device_dirs_write_failed">تعذر حفظ إعدادات المجلدات. أعد تشغيل التطبيق وحاول مجدداً.</string>
+    <string name="device_dirs_add">إضافة تلميح مجلد</string>
+    <string name="device_dirs_edit">تلميح المجلد</string>
+    <string name="device_dirs_name">الاسم</string>
+    <string name="device_dirs_path">مسار الجهاز</string>
+    <string name="device_dirs_description">الوصف</string>
+    <string name="device_dirs_invalid">أدخل اسماً ومساراً فريداً في مساحة التخزين المشتركة.</string>
+    <string name="device_dirs_delete">حذف التلميح</string>
+    <string name="device_dirs_save">حفظ</string>
+    <string name="device_dirs_cancel">إلغاء</string>
+    <string name="device_dirs_available">قراءة واستيراد فقط</string>
+    <string name="device_dirs_missing">المجلد غير موجود</string>
+    <string name="device_dirs_denied">تم رفض الوصول</string>
+    <string name="device_dirs_unknown">الحالة غير متاحة</string>
+    <string name="device_dirs_entry">تلميحات المجلدات</string>
+    <string name="device_dirs_entry_sub">ساعد Poem في العثور على الملفات التي تم تنزيلها</string>
+    <string name="device_dirs_source_preset">إعداد مسبق</string>
+    <string name="device_dirs_source_user">عدّلته أنت</string>
+    <string name="device_dirs_source_poem">عدّلته Poem</string>
+</resources>

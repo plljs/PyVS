@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">تحديث</string>
+    <string name="replay_loading">جارٍ تحميل سجل المهمة…</string>
+    <string name="replay_load_failed">تعذّر تحميل السجل. حدّث لإعادة المحاولة.</string>
+    <string name="replay_running">المهمة قيد التنفيذ. ستظهر الإطارات الجديدة تلقائيًا.</string>
+    <string name="replay_waiting">لا توجد إطارات بعد. سيظهر التسجيل بعد إجراء على الشاشة.</string>
+    <string name="replay_no_frames">لم تُسجَّل أي لقطات شاشة. قد لا يتوفر تشغيل للمهام النصية فقط والشاشات المحمية.</string>
+    <string name="replay_decode_failed">تعذّر عرض هذا الإطار. حدّث أو انتقل إلى الإطار التالي.</string>
+</resources>

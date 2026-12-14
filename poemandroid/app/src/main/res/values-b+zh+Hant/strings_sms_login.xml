@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sms_login_title">簡訊驗證碼登入（實驗性）</string>
+    <string name="sms_login_enable">允許簡訊驗證碼登入</string>
+    <string name="sms_login_default_off">預設關閉 · 本機可信設定</string>
+    <string name="sms_login_limits">已設定的原生 App 可自動登入，嚴格比對簽章、發送方、服務及帳戶，無須每次確認。證據或權限不足時手動接管。驗證後恢復原生文字讀屏；本次圖像留在本機。</string>
+    <string name="sms_login_permission">Android 簡訊權限</string>
+    <string name="sms_login_error">權限或儲存失敗。請手動登入並檢查系統權限。</string>
+    <string name="sms_login_disclosure">僅對此處設定的帳戶及簽章 App 啟用自動登入。Poem 無須再次詢問即可請求、填碼、提交並在本機核驗帳戶。不允許付款、找回或註冊；不儲存或傳送簡訊及驗證碼至模型。關閉或刪除即撤銷。</string>
+    <string name="sms_login_sender">確切簡訊發送方</string>
+    <string name="sms_login_signature">括號內服務名稱</string>
+    <string name="sms_login_account">共同可見帳戶數字（4–11 位）</string>
+    <string name="sms_login_listening">正在自動請求、填入並核驗已設定帳戶，可取消本次操作。</string>
+    <string name="sms_login_tool">簡訊驗證碼登入</string>
+    <string name="sms_profile_title">可信服務與帳戶</string>
+    <string name="sms_profile_help">一次設定後，儲存即授權此簽章 App 自動請求驗證碼、填入帳戶與驗證碼、點擊登入並核驗帳戶。須使用已核實的原生資源 ID 和明確的已登入帳戶標誌；每個 App 一個帳戶，可修改或刪除撤銷。使用 Android 金鑰庫在本機加密儲存。</string>
+    <string name="sms_profile_accountvalue">帳戶號碼（僅留在本機）</string>
+    <string name="sms_profile_package">已安裝 App 套件名稱</string>
+    <string name="sms_profile_accountfield">帳戶輸入框資源 ID</string>
+    <string name="sms_profile_codefield">驗證碼輸入框資源 ID</string>
+    <string name="sms_profile_sendbutton">請求驗證碼按鈕資源 ID</string>
+    <string name="sms_profile_loginbutton">最終登入按鈕資源 ID</string>
+    <string name="sms_profile_successview">已登入標誌資源 ID</string>
+    <string name="sms_profile_successtext">已登入標誌的確切文字</string>
+    <string name="sms_profile_successaccount">已登入帳戶元件資源 ID</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">حساب Poem</string>
+    <string name="poem_account_sign_in">ورود به Poem</string>
+    <string name="poem_account_sign_in_hint">برای همگام‌سازی مدل‌ها و گفتگوهای رایانه وارد شوید یا ثبت‌نام کنید</string>
+    <string name="poem_account_mine">حساب Poem من</string>
+    <string name="poem_account_signed_in_hint">وارد شده‌اید · مدیریت حساب و دستگاه‌ها</string>
+    <string name="poem_account_settings_subtitle">ورود، نمایه، گذرواژه و دستگاه‌ها</string>
+    <string name="poem_account_subtitle">در Poem وارد شوید یا ثبت‌نام کنید. برای دسترسی به مدل‌های ابری و گفتگوهای رایانه از یک حساب در تلفن و رایانه استفاده کنید.</string>
+</resources>

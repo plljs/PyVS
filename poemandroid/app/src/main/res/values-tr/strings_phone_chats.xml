@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">Telefon sohbetleri</string>
+    <string name="phone_chats_open">Sohbet listesi</string>
+    <string name="phone_chats_more">Daha fazla özellik</string>
+    <string name="phone_chats_reload">Sohbetleri yenile</string>
+    <string name="phone_chats_count">%1$d sohbet</string>
+    <string name="phone_chats_loading">Sohbetler yükleniyor…</string>
+    <string name="phone_chats_empty">Henüz sohbet yok. Başlamak için yukarıdaki yeni sohbet düğmesine dokunun.</string>
+    <string name="phone_chats_load_failed">Sohbetler yüklenemedi. Yeniden denemek için dokunun.</string>
+    <string name="phone_chats_create_failed">Sohbet oluşturulamadı. Mevcut sohbetleriniz değişmedi.</string>
+</resources>

@@ -1,0 +1,214 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "test",
+  "version": "0.1.0",
+  "description": "Test fixture for Poem's plugin UI slots, process commands, chat modes and chat write API. Not for daily use.",
+  "author": {
+    "name": "JensenLi"
+  },
+  "keywords": [
+    "test",
+    "fixture",
+    "slots",
+    "chat"
+  ],
+  "extensions": {
+    "com.poem": {
+      "apiVersion": "1",
+      "minHostVersion": "1.1.0",
+      "type": "software",
+      "runtime": {
+        "kind": "native",
+        "protocol": "mcp",
+        "entries": {
+          "windows-x86_64": "bin/poem-test.exe"
+        }
+      },
+      "capabilities": [
+        "mcp",
+        "page"
+      ],
+      "permissions": [
+        "host.chat.read",
+        "host.chat.append",
+        "host.tools.read",
+        "host.tools.execute"
+      ],
+      "i18n": {
+        "zh-CN": {
+          "name": "测试插件",
+          "description": "用于测试 Poem 插件界面槽位、进程命令、聊天模式和聊天写入接口的测试夹具，不用于日常使用。"
+        },
+        "en-US": {
+          "name": "Test plugin",
+          "description": "Test fixture for Poem's plugin UI slots, process commands, chat modes and chat write API. Not for daily use."
+        }
+      },
+      "ui": {
+        "dialog": {
+          "title": "Test plugin dialog"
+        },
+        "route": "test-page",
+        "entry": "web/index.html",
+        "navigation": "settings-only",
+        "slots": [
+          {
+            "slot": "settings.api.sidebar.footer",
+            "type": "button",
+            "id": "slot-api-footer",
+            "icon": "sparkles",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：模型页槽位",
+              "en-US": "Test: API page slot"
+            },
+            "action": {
+              "type": "plugin-request"
+            }
+          },
+          {
+            "slot": "settings.nav.footer",
+            "type": "button",
+            "id": "slot-settings-nav",
+            "icon": "settings",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：打开设置页",
+              "en-US": "Test: open a settings tab"
+            },
+            "action": {
+              "type": "open-settings",
+              "tab": "plugins"
+            }
+          },
+          {
+            "slot": "rail.products",
+            "type": "button",
+            "id": "slot-rail-products",
+            "icon": "flask",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试",
+              "en-US": "Test"
+            },
+            "action": {
+              "type": "open-dialog"
+            }
+          },
+          {
+            "slot": "rail.footer",
+            "type": "button",
+            "id": "slot-rail-footer",
+            "icon": "globe",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：打开外部链接",
+              "en-US": "Test: open external link"
+            },
+            "action": {
+              "type": "open-external",
+              "url": "https://github.com/"
+            }
+          },
+          {
+            "slot": "sidebar.toolbar",
+            "type": "button",
+            "id": "slot-sidebar-toolbar",
+            "icon": "plug",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：侧边栏工具条",
+              "en-US": "Test: sidebar toolbar"
+            },
+            "action": {
+              "type": "plugin-request"
+            }
+          },
+          {
+            "slot": "sidebar.footer",
+            "type": "button",
+            "id": "slot-sidebar-footer",
+            "icon": "download",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：打开插件页面",
+              "en-US": "Test: open plugin page"
+            },
+            "action": {
+              "type": "open-page"
+            }
+          },
+          {
+            "slot": "input.toolbar",
+            "type": "button",
+            "id": "slot-input-toolbar",
+            "icon": "sparkles",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：输入框按钮",
+              "en-US": "Test: input toolbar"
+            },
+            "action": {
+              "type": "plugin-request"
+            }
+          },
+          {
+            "slot": "message.actions",
+            "type": "button",
+            "id": "slot-message-actions",
+            "icon": "message",
+            "order": 10,
+            "label": {
+              "zh-CN": "测试：消息操作",
+              "en-US": "Test: message action"
+            },
+            "action": {
+              "type": "plugin-request"
+            }
+          }
+        ],
+        "commands": [
+          {
+            "name": "ping",
+            "description": {
+              "zh-CN": "回一条测试消息，确认命令和写回聊天可用",
+              "en-US": "Reply with a test message (checks commands and chat writing)"
+            }
+          },
+          {
+            "name": "history",
+            "description": {
+              "zh-CN": "读取当前会话完整记录并写回统计",
+              "en-US": "Read the whole chat and post a summary"
+            }
+          },
+          {
+            "name": "stream",
+            "description": {
+              "zh-CN": "流式输出一段文字，测试逐字更新",
+              "en-US": "Stream a piece of text (tests incremental updates)"
+            }
+          },
+          {
+            "name": "tool",
+            "description": {
+              "zh-CN": "写一条带工具卡片的消息",
+              "en-US": "Post a message with a tool card"
+            }
+          },
+          {
+            "name": "forbidden",
+            "description": {
+              "zh-CN": "尝试越权操作，验证宿主会拒绝",
+              "en-US": "Try forbidden operations; the host must refuse them"
+            }
+          }
+        ],
+        "chatModes": [
+          "observe",
+          "takeover"
+        ]
+      }
+    }
+  }
+}

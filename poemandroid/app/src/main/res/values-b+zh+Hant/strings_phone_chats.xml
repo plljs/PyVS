@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">手機聊天</string>
+    <string name="phone_chats_open">聊天列表</string>
+    <string name="phone_chats_more">更多功能</string>
+    <string name="phone_chats_reload">重新整理聊天列表</string>
+    <string name="phone_chats_count">%1$d 個聊天</string>
+    <string name="phone_chats_loading">正在載入聊天…</string>
+    <string name="phone_chats_empty">暫無聊天，點擊上方新增按鈕開始聊天。</string>
+    <string name="phone_chats_load_failed">聊天列表載入失敗，點擊重試。</string>
+    <string name="phone_chats_create_failed">新增聊天失敗，原有聊天已保留。</string>
+</resources>

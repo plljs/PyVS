@@ -1,0 +1,23 @@
+const {chromium}=require('C:/Users/ljs/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{
+ const page=await browser.newPage({viewport:{width:1400,height:1000}});const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('http://127.0.0.1:1440/workspace-isolation-regression.html');await page.waitForFunction(()=>window.workspaceTest?.ready());
+ assert((await page.getByLabel('默认工作路径',{exact:true}).boundingBox()).height >= 30, 'settings input lost spacing after stylesheet migration');
+ await page.getByLabel('默认工作路径',{exact:true}).fill('D:/custom-default-work');await page.getByRole('button',{name:'保存默认路径',exact:true}).click();
+ await page.waitForFunction(()=>window.workspaceTest.saved().default_work_directory==='D:/custom-default-work');
+ assert.equal(await page.evaluate(()=>window.workspaceTest.calls.find(call=>call.command==='patch_settings').args.scope),'user');
+ await page.evaluate(()=>window.workspaceTest.reload());assert.equal(await page.getByLabel('默认工作路径',{exact:true}).inputValue(),'D:/custom-default-work');
+ const input=page.locator('textarea');await input.fill('主页直接发送回归');await page.getByTitle('发送消息',{exact:true}).click();
+ await page.waitForFunction(()=>window.workspaceTest.calls.some(call=>call.command==='process_query'));await page.getByTestId('sidebar').getByText('主页直接发送回归',{exact:true}).waitFor();
+ assert.equal(await page.evaluate(()=>window.workspaceTest.backend[0].working_directory),'D:/custom-default-work/fixture-1');
+ await page.getByTitle('新建面板',{exact:true}).click();await page.waitForFunction(()=>window.workspaceTest.state().current==='fixture-2');
+ await page.waitForTimeout(120);assert.equal(await page.getByTestId('messages').innerText(),'');
+ assert.deepEqual(await page.evaluate(()=>window.workspaceTest.state().panelSessions.slice().sort()),['fixture-1','fixture-2']);
+ await page.evaluate(()=>window.workspaceTest.open('fixture-1'));await page.getByTestId('messages').getByText('原会话持续输出',{exact:false}).waitFor();
+ assert.equal(await page.evaluate(()=>window.workspaceTest.state().messages.at(-1).status),'streaming');
+ await page.waitForFunction(()=>window.workspaceTest.state().messages.at(-1)?.status==='complete');
+ assert.equal(await page.evaluate(()=>window.workspaceTest.state().current),'fixture-1');
+ assert.deepEqual(errors,[]);await page.screenshot({path:'artifacts/workspace-isolation-browser.png',fullPage:true});
+ console.log('PASS actual InputComposer + Sidebar + WorkspaceTabs + GeneralSettings: default work root saved globally and reloaded, homepage creates session and sidebar entry, streaming survives switches without cross-session writes.');
+}finally{await browser.close();}})().catch(error=>{console.error(error);process.exitCode=1});

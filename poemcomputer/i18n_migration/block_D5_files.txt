@@ -1,0 +1,14 @@
+mcp_runtime_controller.rs
+voice.rs
+skill_history_authority.rs
+memos_shared_model.rs
+skill_source_guard.rs
+bridge.rs
+plugin_command_activation.rs
+memos_pro_runtime.rs
+desktop.rs
+memos_vllm_runtime.rs
+plugin_plan_source.rs
+memos_vector_recall_runtime.rs
+compound_ai_config.rs
+ide_runtime.rs

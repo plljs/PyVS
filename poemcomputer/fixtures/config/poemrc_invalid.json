@@ -1,0 +1,6 @@
+{
+  "api": {
+    "model": 12345,
+    "maxTokens": "not_a_number"
+  }
+}

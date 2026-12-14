@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Poem 账号</string>
+    <string name="poem_account_sign_in">登录 Poem</string>
+    <string name="poem_account_sign_in_hint">登录 / 注册，同步模型与电脑会话</string>
+    <string name="poem_account_mine">我的 Poem 账号</string>
+    <string name="poem_account_signed_in_hint">已登录 · 管理账号与登录设备</string>
+    <string name="poem_account_settings_subtitle">登录、账号资料、密码与登录设备</string>
+    <string name="poem_account_subtitle">登录或注册 Poem 账号，手机与电脑使用同一账号，即可访问云端模型和电脑会话。</string>
+</resources>

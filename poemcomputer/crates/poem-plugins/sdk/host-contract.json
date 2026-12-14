@@ -1,0 +1,704 @@
+{
+  "sdkVersion": 1,
+  "authorization": "Declarations and discovery do not grant permission. Secondary scopes are conditional; native authorization remains authoritative.",
+  "methods": [
+    {
+      "method": "commands.register",
+      "scope": "host.commands.manage"
+    },
+    {
+      "method": "commands.list",
+      "scope": "host.commands.manage"
+    },
+    {
+      "method": "commands.remove",
+      "scope": "host.commands.manage"
+    },
+    {
+      "method": "chat.delete",
+      "scope": "host.chat.delete"
+    },
+    {
+      "method": "documents.open",
+      "scope": "host.documents.read"
+    },
+    {
+      "method": "navigation.open",
+      "scope": "host.navigation.open"
+    },
+    {
+      "method": "navigation.external",
+      "scope": "host.navigation.external"
+    },
+    {
+      "method": "workspace.panels.create",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.panels.list",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.panels.open",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.panels.rename",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.panels.remove",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.actions.register",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.actions.list",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.actions.remove",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "workspace.actions.resolve",
+      "scope": "host.workspace.contribute"
+    },
+    {
+      "method": "storage.migrations.status",
+      "scope": "host.storage.migrate"
+    },
+    {
+      "method": "storage.migrations.preview",
+      "scope": "host.storage.migrate"
+    },
+    {
+      "method": "storage.migrations.snapshot",
+      "scope": "host.storage.migrate"
+    },
+    {
+      "method": "storage.migrations.commit",
+      "scope": "host.storage.migrate"
+    },
+    {
+      "method": "storage.migrations.recover",
+      "scope": "host.storage.migrate"
+    },
+    {
+      "method": "storage.migrations.restoreBackup",
+      "scope": "host.storage.migrate"
+    },
+    {
+      "method": "storage.migrations.releaseBackup",
+      "scope": "host.storage.backup.delete"
+    },
+    {
+      "method": "storage.get",
+      "scope": "host.storage.read"
+    },
+    {
+      "method": "storage.readVersioned",
+      "scope": "host.storage.read"
+    },
+    {
+      "method": "storage.compareAndSet",
+      "scope": "host.storage.write"
+    },
+    {
+      "method": "storage.set",
+      "scope": "host.storage.write"
+    },
+    {
+      "method": "storage.remove",
+      "scope": "host.storage.write"
+    },
+    {
+      "method": "settings.read",
+      "scope": "host.settings.read"
+    },
+    {
+      "method": "settings.describe",
+      "scope": "host.settings.read"
+    },
+    {
+      "method": "ui.settings",
+      "scope": "host.ui.settings"
+    },
+    {
+      "method": "pluginSettings.read",
+      "scope": "host.plugin.settings"
+    },
+    {
+      "method": "pluginSettings.write",
+      "scope": "host.plugin.settings"
+    },
+    {
+      "method": "settings.patch",
+      "scope": "host.settings.write"
+    },
+    {
+      "method": "extensions.list",
+      "scope": "host.extensions.read"
+    },
+    {
+      "method": "skills.list",
+      "scope": "host.extensions.read"
+    },
+    {
+      "method": "skills.load",
+      "scope": "host.extensions.read"
+    },
+    {
+      "method": "mcp.list",
+      "scope": "host.extensions.read"
+    },
+    {
+      "method": "extensions.install",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "extensions.remove",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "extensions.enable",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "mcp.connect",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "mcp.disconnect",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "mcp.reconnect",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "agents.list",
+      "scope": "host.agents.read"
+    },
+    {
+      "method": "chat.create",
+      "scope": "host.chat.write"
+    },
+    {
+      "method": "chat.list",
+      "scope": "host.chat.read"
+    },
+    {
+      "method": "chat.messages",
+      "scope": "host.chat.read"
+    },
+    {
+      "method": "chat.send",
+      "scope": "host.chat.send"
+    },
+    {
+      "method": "chat.append",
+      "scope": "host.chat.append"
+    },
+    {
+      "method": "chat.update",
+      "scope": "host.chat.append"
+    },
+    {
+      "method": "chat.cards.upsert",
+      "scope": "host.chat.cards.write"
+    },
+    {
+      "method": "chat.cards.list",
+      "scope": "host.chat.cards.read"
+    },
+    {
+      "method": "chat.cards.remove",
+      "scope": "host.chat.cards.write"
+    },
+    {
+      "method": "chat.exportMarkdown",
+      "scope": "host.chat.export"
+    },
+    {
+      "method": "chat.copy",
+      "scope": "host.chat.export"
+    },
+    {
+      "method": "chat.cancel",
+      "scope": "host.chat.cancel"
+    },
+    {
+      "method": "chat.get",
+      "scope": "host.chat.read"
+    },
+    {
+      "method": "chat.rename",
+      "scope": "host.chat.write"
+    },
+    {
+      "method": "workspace.current",
+      "scope": "host.workspace.read"
+    },
+    {
+      "method": "workspace.open",
+      "scope": "host.workspace.open"
+    },
+    {
+      "method": "mcp.resources.list",
+      "scope": "host.mcp.resources.read"
+    },
+    {
+      "method": "mcp.resources.read",
+      "scope": "host.mcp.resources.read"
+    },
+    {
+      "method": "mcp.resources.templates",
+      "scope": "host.mcp.resources.read"
+    },
+    {
+      "method": "mcp.prompts.list",
+      "scope": "host.mcp.prompts.read"
+    },
+    {
+      "method": "mcp.prompts.get",
+      "scope": "host.mcp.prompts.read"
+    },
+    {
+      "method": "tools.describe",
+      "scope": "host.tools.read"
+    },
+    {
+      "method": "tools.list",
+      "scope": "host.tools.read"
+    },
+    {
+      "method": "tools.call",
+      "scope": "host.tools.execute"
+    },
+    {
+      "method": "pages.create",
+      "scope": "host.pages"
+    },
+    {
+      "method": "pages.list",
+      "scope": "host.pages"
+    },
+    {
+      "method": "pages.open",
+      "scope": "host.pages"
+    },
+    {
+      "method": "pages.remove",
+      "scope": "host.pages"
+    },
+    {
+      "method": "skills.install",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "skills.remove",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "skills.enable",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "mcp.install",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "mcp.remove",
+      "scope": "host.extensions.manage"
+    },
+    {
+      "method": "mcp.enable",
+      "scope": "host.extensions.manage"
+    }
+  ],
+  "conditionalSecondaryScopes": [
+    {
+      "method": "tools.call",
+      "scope": "host.extensions.read"
+    },
+    {
+      "method": "settings.read",
+      "scope": "host.settings.secrets"
+    },
+    {
+      "method": "settings.patch",
+      "scope": "host.settings.secrets"
+    },
+    {
+      "method": "settings.patch",
+      "scope": "host.security.manage"
+    },
+    {
+      "method": "storage.migrations.snapshot",
+      "scope": "host.storage.read"
+    },
+    {
+      "method": "storage.migrations.commit",
+      "scope": "host.storage.write"
+    },
+    {
+      "method": "storage.migrations.recover",
+      "scope": "host.storage.write"
+    },
+    {
+      "method": "storage.migrations.restoreBackup",
+      "scope": "host.storage.write"
+    },
+    {
+      "method": "storage.migrations.releaseBackup",
+      "scope": "host.storage.migrate"
+    }
+  ],
+  "taskControls": [
+    "tasks.status",
+    "tasks.cancel"
+  ],
+  "metadataMethods": [
+    "host.describe"
+  ],
+  "errorCodes": [
+    "plugin.permission_expired",
+    "plugin.permission_denied",
+    "plugin.permission_required",
+    "plugin.context_changed",
+    "plugin.timeout",
+    "plugin.cancelled",
+    "plugin.conflict",
+    "plugin.limit_exceeded",
+    "plugin.unavailable",
+    "plugin.invalid_request",
+    "plugin.internal",
+    "plugin.disposed"
+  ],
+  "methodSchemas": {
+    "settings.read": {
+      "params": "host-settings.schema.json#/$defs/read",
+      "result": "host-settings.schema.json#/$defs/readResult"
+    },
+    "settings.describe": {
+      "params": "host-settings.schema.json#/$defs/describe",
+      "result": "host-settings.schema.json#/$defs/describeResult"
+    },
+    "settings.patch": {
+      "params": "host-settings.schema.json#/$defs/patch",
+      "result": "host-settings.schema.json#/$defs/patchResult"
+    },
+    "mcp.list": {
+      "params": "host-mcp.schema.json#/$defs/list",
+      "result": "host-mcp.schema.json#/$defs/serverList"
+    },
+    "mcp.connect": {
+      "params": "host-mcp.schema.json#/$defs/connect",
+      "result": "host-mcp.schema.json#/$defs/serverList"
+    },
+    "mcp.disconnect": {
+      "params": "host-mcp.schema.json#/$defs/disconnect",
+      "result": "host-mcp.schema.json#/$defs/serverList"
+    },
+    "mcp.reconnect": {
+      "params": "host-mcp.schema.json#/$defs/reconnect",
+      "result": "host-mcp.schema.json#/$defs/serverList"
+    },
+    "mcp.resources.list": {
+      "params": "host-mcp.schema.json#/$defs/resourcesList",
+      "result": "host-mcp.schema.json#/$defs/resourcesListResult"
+    },
+    "mcp.resources.templates": {
+      "params": "host-mcp.schema.json#/$defs/resourceTemplates",
+      "result": "host-mcp.schema.json#/$defs/resourceTemplatesResult"
+    },
+    "mcp.resources.read": {
+      "params": "host-mcp.schema.json#/$defs/resourcesRead",
+      "result": "host-mcp.schema.json#/$defs/resourcesReadResult"
+    },
+    "mcp.prompts.list": {
+      "params": "host-mcp.schema.json#/$defs/promptsList",
+      "result": "host-mcp.schema.json#/$defs/promptsListResult"
+    },
+    "mcp.prompts.get": {
+      "params": "host-mcp.schema.json#/$defs/promptsGet",
+      "result": "host-mcp.schema.json#/$defs/promptsGetResult"
+    },
+    "storage.get": {
+      "params": "host-storage.schema.json#/$defs/get",
+      "result": "host-storage.schema.json#/$defs/getResult"
+    },
+    "storage.readVersioned": {
+      "params": "host-storage.schema.json#/$defs/readVersioned",
+      "result": "host-storage.schema.json#/$defs/readVersionedResult"
+    },
+    "storage.set": {
+      "params": "host-storage.schema.json#/$defs/set",
+      "result": "host-storage.schema.json#/$defs/setResult"
+    },
+    "storage.remove": {
+      "params": "host-storage.schema.json#/$defs/remove",
+      "result": "host-storage.schema.json#/$defs/removeResult"
+    },
+    "storage.compareAndSet": {
+      "params": "host-storage.schema.json#/$defs/compareAndSet",
+      "result": "host-storage.schema.json#/$defs/compareAndSetResult"
+    },
+    "storage.migrations.status": {
+      "params": "host-migrations.schema.json#/$defs/statusParams",
+      "result": "host-migrations.schema.json#/$defs/statusResult"
+    },
+    "storage.migrations.preview": {
+      "params": "host-migrations.schema.json#/$defs/previewParams",
+      "result": "host-migrations.schema.json#/$defs/previewResult"
+    },
+    "storage.migrations.snapshot": {
+      "params": "host-migrations.schema.json#/$defs/snapshotParams",
+      "result": "host-migrations.schema.json#/$defs/snapshotResult"
+    },
+    "storage.migrations.commit": {
+      "params": "host-migrations.schema.json#/$defs/commitParams",
+      "result": "host-migrations.schema.json#/$defs/commitResult"
+    },
+    "storage.migrations.recover": {
+      "params": "host-migrations.schema.json#/$defs/recoveryParams",
+      "result": "host-migrations.schema.json#/$defs/recoverResult"
+    },
+    "storage.migrations.restoreBackup": {
+      "params": "host-migrations.schema.json#/$defs/recoveryParams",
+      "result": "host-migrations.schema.json#/$defs/restoreBackupResult"
+    },
+    "storage.migrations.releaseBackup": {
+      "params": "host-migrations.schema.json#/$defs/recoveryParams",
+      "result": "host-migrations.schema.json#/$defs/releaseBackupResult"
+    },
+    "tools.list": {
+      "params": "host-tools.schema.json#/$defs/list",
+      "result": "host-tools.schema.json#/$defs/listResult"
+    },
+    "tools.describe": {
+      "params": "host-tools.schema.json#/$defs/describe",
+      "result": "host-tools.schema.json#/$defs/describeResult"
+    },
+    "tools.call": {
+      "params": "host-tools.schema.json#/$defs/call",
+      "result": "host-tools.schema.json#/$defs/callResult"
+    },
+    "pages.list": {
+      "params": "host-pages.schema.json#/$defs/list",
+      "result": "host-pages.schema.json#/$defs/listResult",
+      "nativeResult": "host-pages.schema.json#/$defs/listNativeResult"
+    },
+    "pages.create": {
+      "params": "host-pages.schema.json#/$defs/create",
+      "result": "host-pages.schema.json#/$defs/createResult",
+      "nativeResult": "host-pages.schema.json#/$defs/createNativeResult"
+    },
+    "pages.open": {
+      "params": "host-pages.schema.json#/$defs/open",
+      "result": "host-pages.schema.json#/$defs/openResult",
+      "nativeResult": "host-pages.schema.json#/$defs/openNativeResult"
+    },
+    "pages.remove": {
+      "params": "host-pages.schema.json#/$defs/remove",
+      "result": "host-pages.schema.json#/$defs/removeResult",
+      "nativeResult": "host-pages.schema.json#/$defs/removeNativeResult"
+    },
+    "workspace.panels.create": {
+      "params": "host-contributions.schema.json#/$defs/panelCreate",
+      "result": "host-contributions.schema.json#/$defs/panelCreateResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/panelCreateNativeResult"
+    },
+    "workspace.panels.list": {
+      "params": "host-contributions.schema.json#/$defs/panelList",
+      "result": "host-contributions.schema.json#/$defs/panelListResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/panelListNativeResult"
+    },
+    "workspace.panels.open": {
+      "params": "host-contributions.schema.json#/$defs/panelOpen",
+      "result": "host-contributions.schema.json#/$defs/panelOpenResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/panelOpenNativeResult"
+    },
+    "workspace.panels.rename": {
+      "params": "host-contributions.schema.json#/$defs/panelRename",
+      "result": "host-contributions.schema.json#/$defs/panelRenameResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/panelRenameNativeResult"
+    },
+    "workspace.panels.remove": {
+      "params": "host-contributions.schema.json#/$defs/panelRemove",
+      "result": "host-contributions.schema.json#/$defs/panelRemoveResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/panelRemoveNativeResult"
+    },
+    "chat.cards.upsert": {
+      "params": "host-contributions.schema.json#/$defs/cardUpsert",
+      "result": "host-contributions.schema.json#/$defs/cardUpsertResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/cardUpsertNativeResult"
+    },
+    "chat.cards.list": {
+      "params": "host-contributions.schema.json#/$defs/cardList",
+      "result": "host-contributions.schema.json#/$defs/cardListResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/cardListNativeResult"
+    },
+    "chat.cards.remove": {
+      "params": "host-contributions.schema.json#/$defs/cardRemove",
+      "result": "host-contributions.schema.json#/$defs/cardRemoveResult",
+      "nativeResult": "host-contributions.schema.json#/$defs/cardRemoveNativeResult"
+    },
+    "workspace.actions.register": {
+      "params": "host-workspace-resources.schema.json#/$defs/actionRegister",
+      "result": "host-workspace-resources.schema.json#/$defs/actionRegisterResult"
+    },
+    "workspace.actions.list": {
+      "params": "host-workspace-resources.schema.json#/$defs/actionList",
+      "result": "host-workspace-resources.schema.json#/$defs/actionListResult"
+    },
+    "workspace.actions.remove": {
+      "params": "host-workspace-resources.schema.json#/$defs/actionRemove",
+      "result": "host-workspace-resources.schema.json#/$defs/actionRemoveResult"
+    },
+    "workspace.actions.resolve": {
+      "params": "host-workspace-resources.schema.json#/$defs/actionResolve",
+      "result": "host-workspace-resources.schema.json#/$defs/actionResolveResult"
+    },
+    "documents.open": {
+      "params": "host-workspace-resources.schema.json#/$defs/documentOpen",
+      "result": "host-workspace-resources.schema.json#/$defs/documentOpenResult",
+      "nativeResult": "host-workspace-resources.schema.json#/$defs/documentOpenNativeResult"
+    },
+    "navigation.open": {
+      "params": "host-workspace-resources.schema.json#/$defs/navigationOpen",
+      "result": "host-workspace-resources.schema.json#/$defs/navigationOpenResult"
+    },
+    "navigation.external": {
+      "params": "host-workspace-resources.schema.json#/$defs/navigationExternal",
+      "result": "host-workspace-resources.schema.json#/$defs/navigationExternalResult"
+    },
+    "ui.settings": {
+      "params": "host-workspace-resources.schema.json#/$defs/settingsOpen",
+      "result": "host-workspace-resources.schema.json#/$defs/settingsOpenResult"
+    },
+    "extensions.list": {
+      "params": "host-extensions.schema.json#/$defs/extensionList",
+      "result": "host-extensions.schema.json#/$defs/extensionListResult"
+    },
+    "skills.list": {
+      "params": "host-extensions.schema.json#/$defs/skillList",
+      "result": "host-extensions.schema.json#/$defs/skillListResult"
+    },
+    "skills.load": {
+      "params": "host-extensions.schema.json#/$defs/skillLoad",
+      "result": "host-extensions.schema.json#/$defs/skillLoadResult"
+    },
+    "agents.list": {
+      "params": "host-extensions.schema.json#/$defs/agentList",
+      "result": "host-extensions.schema.json#/$defs/agentListResult"
+    },
+    "extensions.install": {
+      "params": "host-extensions.schema.json#/$defs/extensionInstall",
+      "result": "host-extensions.schema.json#/$defs/extensionInstallResult"
+    },
+    "skills.install": {
+      "params": "host-extensions.schema.json#/$defs/aliasInstall",
+      "result": "host-extensions.schema.json#/$defs/extensionInstallResult"
+    },
+    "mcp.install": {
+      "params": "host-extensions.schema.json#/$defs/aliasInstall",
+      "result": "host-extensions.schema.json#/$defs/extensionInstallResult"
+    },
+    "extensions.remove": {
+      "params": "host-extensions.schema.json#/$defs/extensionRemove",
+      "result": "host-extensions.schema.json#/$defs/extensionRemoveResult"
+    },
+    "skills.remove": {
+      "params": "host-extensions.schema.json#/$defs/aliasRemove",
+      "result": "host-extensions.schema.json#/$defs/extensionRemoveResult"
+    },
+    "mcp.remove": {
+      "params": "host-extensions.schema.json#/$defs/aliasRemove",
+      "result": "host-extensions.schema.json#/$defs/extensionRemoveResult"
+    },
+    "extensions.enable": {
+      "params": "host-extensions.schema.json#/$defs/extensionEnable",
+      "result": "host-extensions.schema.json#/$defs/extensionEnableResult"
+    },
+    "skills.enable": {
+      "params": "host-extensions.schema.json#/$defs/aliasEnable",
+      "result": "host-extensions.schema.json#/$defs/extensionEnableResult"
+    },
+    "mcp.enable": {
+      "params": "host-extensions.schema.json#/$defs/aliasEnable",
+      "result": "host-extensions.schema.json#/$defs/extensionEnableResult"
+    },
+    "chat.list": {
+      "params": "host-chat.schema.json#/$defs/list",
+      "result": "host-chat.schema.json#/$defs/listResult"
+    },
+    "chat.create": {
+      "params": "host-chat.schema.json#/$defs/create",
+      "result": "host-chat.schema.json#/$defs/createResult"
+    },
+    "chat.get": {
+      "params": "host-chat.schema.json#/$defs/get",
+      "result": "host-chat.schema.json#/$defs/getResult"
+    },
+    "chat.rename": {
+      "params": "host-chat.schema.json#/$defs/rename",
+      "result": "host-chat.schema.json#/$defs/renameResult"
+    },
+    "chat.messages": {
+      "params": "host-chat.schema.json#/$defs/messages",
+      "result": "host-chat.schema.json#/$defs/messagesResult"
+    },
+    "chat.send": {
+      "params": "host-chat.schema.json#/$defs/send",
+      "result": "host-chat.schema.json#/$defs/sendResult"
+    },
+    "chat.cancel": {
+      "params": "host-chat.schema.json#/$defs/cancel",
+      "result": "host-chat.schema.json#/$defs/cancelResult"
+    },
+    "chat.delete": {
+      "params": "host-chat.schema.json#/$defs/delete",
+      "result": "host-chat.schema.json#/$defs/deleteResult"
+    },
+    "chat.copy": {
+      "params": "host-chat.schema.json#/$defs/copy",
+      "result": "host-chat.schema.json#/$defs/copyResult"
+    },
+    "chat.exportMarkdown": {
+      "params": "host-chat.schema.json#/$defs/exportMarkdown",
+      "result": "host-chat.schema.json#/$defs/exportMarkdownResult"
+    },
+    "workspace.current": {
+      "params": "host-chat.schema.json#/$defs/current",
+      "result": "host-chat.schema.json#/$defs/currentResult"
+    },
+    "workspace.open": {
+      "params": "host-chat.schema.json#/$defs/open",
+      "result": "host-chat.schema.json#/$defs/openResult"
+    },
+    "commands.register": {
+      "params": "host-commands.schema.json#/$defs/register",
+      "result": "host-commands.schema.json#/$defs/registerResult"
+    },
+    "commands.list": {
+      "params": "host-commands.schema.json#/$defs/list",
+      "result": "host-commands.schema.json#/$defs/listResult"
+    },
+    "commands.remove": {
+      "params": "host-commands.schema.json#/$defs/remove",
+      "result": "host-commands.schema.json#/$defs/removeResult"
+    },
+    "tasks.status": {
+      "params": "host-call.schema.json#/$defs/taskStatusParams",
+      "result": "host-call.schema.json#/$defs/taskStatusResult"
+    },
+    "tasks.cancel": {
+      "params": "host-call.schema.json#/$defs/taskCancelParams",
+      "result": "host-call.schema.json#/$defs/taskCancelResult"
+    }
+  }
+}

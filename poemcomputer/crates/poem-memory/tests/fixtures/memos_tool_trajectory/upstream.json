@@ -1,0 +1,687 @@
+{
+  "source_sha256": {
+    "mem_reader\\multi_modal_struct.py": "f2f5db77e9787418b7d4f6ac9752204f77aefdba036cc377740e7f7402259b65",
+    "mem_reader\\simple_struct.py": "0eb303d4dbd19f33aedb6b2ab82c509878c1de44e133d4e73c7005fcc5bba86a",
+    "memories\\textual\\item.py": "b3571ddb63735ca1f4f480a605d76e477946654162335119410db7e5956d92ad",
+    "templates\\tool_mem_prompts.py": "ede755901e326961fa467f856bd47cee228bfb7d211c3dbbe44b9b5d79924a56",
+    "mem_reader\\read_multi_modal\\utils.py": "c2b68ad6146a943a311df2aa6119257baa82680d5dc31e6308f48720c733a628"
+  },
+  "execution": "actual upstream AST methods and actual Pydantic models; controlled fake model/embedder; PEP604 annotations/instance-check syntax adapted for Python 3.9",
+  "cases": [
+    {
+      "name": "ordinary",
+      "text": "user: hello",
+      "response": "[{\"trajectory\": \"Read file! Answer user.\", \"correctness\": \"success\", \"experience\": \"when reading then use the path\", \"tool_used_status\": [{\"used_tool\": \"read\", \"success_rate\": 1.0, \"error_type\": \"\", \"tool_experience\": \"provide path\"}]}, {\"trajectory\": \"bad embedding\"}, {\"trajectory\": null}, \"bad row\", {}]",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "user: hello",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [],
+      "embedded": [],
+      "items": []
+    },
+    {
+      "name": "tool",
+      "text": "tool: contents",
+      "response": "```json\n[{\"trajectory\": \"Read file! Answer user.\", \"correctness\": \"success\", \"experience\": \"when reading then use the path\", \"tool_used_status\": [{\"used_tool\": \"read\", \"success_rate\": 1.0, \"error_type\": \"\", \"tool_experience\": \"provide path\"}]}, {\"trajectory\": \"bad embedding\"}, {\"trajectory\": null}, \"bad row\", {}]\n```",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "tool: contents",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\nYou are a professional tool experience extraction expert. Your task is to extract complete tool call trajectory experiences from given conversation messages.\n\n## Analysis and Judgment Steps:\n\n**Step 1: Assess Task Completion**\nDetermine correctness based on user feedback: success or failed, user feedback has higher priority than execution results, if user feedback is incorrect, then determine as failed\n\n**Step 2: Successful Trajectory (success) - Experience Extraction**\nExtract general principles or rules from success patterns, using \"when...then...\" structure:\n- when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n- then: summarize effective parameter patterns, calling strategies, and best practices\nNote: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n**Step 3: Failed Trajectory (failed) - Error Analysis and Experience Extraction**\n\n3.1 Tool Requirement Assessment\n  - Does the task require tools? (required/direct answer/unnecessary call)\n\n3.2 Tool Call Verification\n  - Tool availability: provided in system?\n  - Tool selection: correct tool chosen?\n  - Parameter correctness: conform to type definitions?\n  - Hallucination detection: calling non-existent tools?\n\n3.3 Root Cause Identification\n  Combine error feedback from messages with above analysis to precisely output root cause\n\n3.4 Experience Extraction (Core)\n  Extract general principles or rules from failure patterns, using \"when...then...\" structure:\n  - when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n  - then: provide general strategies to avoid errors, correct calling approaches, or decision rules\n  Note: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n## Output Format:\nReturn a JSON array in the following format:\n\n```json\n[\n  {\n    \"correctness\": \"success or failed\",\n    \"trajectory\": \"Concise and complete natural language summary including: [task (user task) -> execution action (tool called/direct answer) -> execution result] (possibly multiple rounds) -> final answer\",\n    \"experience\": \"Use when...then... format, e.g., 'when encountering XX tasks, should do YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"Tool name (if tool was called)\",\n        \"success_rate\": \"Numerical value between 0.0-1.0, indicating the success rate of this tool in current trajectory\",\n        \"error_type\": \"Error type and description when call fails, empty string when successful\",\n        \"tool_experience\": \"Experience of using this tool, including possible preconditions and possible post-effects\"\n      }\n    ]\n  }\n]\n```\n\n## Notes:\n- Each trajectory must be an independent complete process\n- A trajectory may involve multiple tools, each recorded independently in tool_used_status\n- If no tool was called, tool_used_status is an empty array []\n- If multiple trajectories have sequential dependencies, treat them as one trajectory\n- Only extract factual content, do not add any explanations or extra information\n- Ensure the returned content is valid JSON format\n- The trajectory should be arranged according to the development order of messages\n- Experience must be general and reusable rules, not descriptions specific to concrete cases\n- Whether success or failed, always extract experience using when...then... format\n\nPlease analyze the following conversation messages and extract tool call trajectories based on:\n<messages>\ntool: contents\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [
+        "Read file! Answer user.",
+        "bad embedding",
+        null,
+        ""
+      ],
+      "items": [
+        {
+          "memory": "Read file! Answer user.",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": "session-real",
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": "fact",
+            "key": "Read file",
+            "confidence": 0.99,
+            "source": null,
+            "tags": [],
+            "visibility": null,
+            "info": {
+              "origin": "upload-17",
+              "custom": {
+                "keep": true
+              }
+            },
+            "internal_info": null,
+            "covered_history": null,
+            "memory_type": "ToolTrajectoryMemory",
+            "sources": [
+              {
+                "type": "chat",
+                "role": "tool",
+                "chat_time": null,
+                "message_id": "source-message",
+                "content": "tool: contents",
+                "doc_path": null,
+                "file_info": {
+                  "chunk_index": 2
+                },
+                "image_info": null,
+                "tool_call_id": "call-7"
+              }
+            ],
+            "embedding": [
+              0.25,
+              0.75
+            ],
+            "usage": [],
+            "background": "",
+            "file_ids": [],
+            "correctness": "success",
+            "experience": "when reading then use the path",
+            "tool_used_status": [
+              {
+                "used_tool": "read",
+                "success_rate": 1.0,
+                "error_type": "",
+                "tool_experience": "provide path"
+              }
+            ],
+            "manager_user_id": "manager-a",
+            "project_id": "project-a"
+          }
+        },
+        {
+          "memory": "",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": "session-real",
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": "fact",
+            "key": "",
+            "confidence": 0.99,
+            "source": null,
+            "tags": [],
+            "visibility": null,
+            "info": {
+              "origin": "upload-17",
+              "custom": {
+                "keep": true
+              }
+            },
+            "internal_info": null,
+            "covered_history": null,
+            "memory_type": "ToolTrajectoryMemory",
+            "sources": [
+              {
+                "type": "chat",
+                "role": "tool",
+                "chat_time": null,
+                "message_id": "source-message",
+                "content": "tool: contents",
+                "doc_path": null,
+                "file_info": {
+                  "chunk_index": 2
+                },
+                "image_info": null,
+                "tool_call_id": "call-7"
+              }
+            ],
+            "embedding": [
+              0.25,
+              0.75
+            ],
+            "usage": [],
+            "background": "",
+            "file_ids": [],
+            "correctness": "",
+            "experience": "",
+            "tool_used_status": [],
+            "manager_user_id": "manager-a",
+            "project_id": "project-a"
+          }
+        }
+      ]
+    },
+    {
+      "name": "schema",
+      "text": "system: <tool_schema>\nread(path)\n</tool_schema>",
+      "response": "[{\"trajectory\": \"Read file! Answer user.\", \"correctness\": \"success\", \"experience\": \"when reading then use the path\", \"tool_used_status\": [{\"used_tool\": \"read\", \"success_rate\": 1.0, \"error_type\": \"\", \"tool_experience\": \"provide path\"}]}]",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "system: <tool_schema>\nread(path)\n</tool_schema>",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\nYou are a professional tool experience extraction expert. Your task is to extract complete tool call trajectory experiences from given conversation messages.\n\n## Analysis and Judgment Steps:\n\n**Step 1: Assess Task Completion**\nDetermine correctness based on user feedback: success or failed, user feedback has higher priority than execution results, if user feedback is incorrect, then determine as failed\n\n**Step 2: Successful Trajectory (success) - Experience Extraction**\nExtract general principles or rules from success patterns, using \"when...then...\" structure:\n- when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n- then: summarize effective parameter patterns, calling strategies, and best practices\nNote: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n**Step 3: Failed Trajectory (failed) - Error Analysis and Experience Extraction**\n\n3.1 Tool Requirement Assessment\n  - Does the task require tools? (required/direct answer/unnecessary call)\n\n3.2 Tool Call Verification\n  - Tool availability: provided in system?\n  - Tool selection: correct tool chosen?\n  - Parameter correctness: conform to type definitions?\n  - Hallucination detection: calling non-existent tools?\n\n3.3 Root Cause Identification\n  Combine error feedback from messages with above analysis to precisely output root cause\n\n3.4 Experience Extraction (Core)\n  Extract general principles or rules from failure patterns, using \"when...then...\" structure:\n  - when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n  - then: provide general strategies to avoid errors, correct calling approaches, or decision rules\n  Note: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n## Output Format:\nReturn a JSON array in the following format:\n\n```json\n[\n  {\n    \"correctness\": \"success or failed\",\n    \"trajectory\": \"Concise and complete natural language summary including: [task (user task) -> execution action (tool called/direct answer) -> execution result] (possibly multiple rounds) -> final answer\",\n    \"experience\": \"Use when...then... format, e.g., 'when encountering XX tasks, should do YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"Tool name (if tool was called)\",\n        \"success_rate\": \"Numerical value between 0.0-1.0, indicating the success rate of this tool in current trajectory\",\n        \"error_type\": \"Error type and description when call fails, empty string when successful\",\n        \"tool_experience\": \"Experience of using this tool, including possible preconditions and possible post-effects\"\n      }\n    ]\n  }\n]\n```\n\n## Notes:\n- Each trajectory must be an independent complete process\n- A trajectory may involve multiple tools, each recorded independently in tool_used_status\n- If no tool was called, tool_used_status is an empty array []\n- If multiple trajectories have sequential dependencies, treat them as one trajectory\n- Only extract factual content, do not add any explanations or extra information\n- Ensure the returned content is valid JSON format\n- The trajectory should be arranged according to the development order of messages\n- Experience must be general and reusable rules, not descriptions specific to concrete cases\n- Whether success or failed, always extract experience using when...then... format\n\nPlease analyze the following conversation messages and extract tool call trajectories based on:\n<messages>\nsystem: <tool_schema>\nread(path)\n</tool_schema>\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [
+        "Read file! Answer user."
+      ],
+      "items": [
+        {
+          "memory": "Read file! Answer user.",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": "session-real",
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": "fact",
+            "key": "Read file",
+            "confidence": 0.99,
+            "source": null,
+            "tags": [],
+            "visibility": null,
+            "info": {
+              "origin": "upload-17",
+              "custom": {
+                "keep": true
+              }
+            },
+            "internal_info": null,
+            "covered_history": null,
+            "memory_type": "ToolTrajectoryMemory",
+            "sources": [
+              {
+                "type": "chat",
+                "role": "tool",
+                "chat_time": null,
+                "message_id": "source-message",
+                "content": "system: <tool_schema>\nread(path)\n</tool_schema>",
+                "doc_path": null,
+                "file_info": {
+                  "chunk_index": 2
+                },
+                "image_info": null,
+                "tool_call_id": "call-7"
+              }
+            ],
+            "embedding": [
+              0.25,
+              0.75
+            ],
+            "usage": [],
+            "background": "",
+            "file_ids": [],
+            "correctness": "success",
+            "experience": "when reading then use the path",
+            "tool_used_status": [
+              {
+                "used_tool": "read",
+                "success_rate": 1.0,
+                "error_type": "",
+                "tool_experience": "provide path"
+              }
+            ],
+            "manager_user_id": "manager-a",
+            "project_id": "project-a"
+          }
+        }
+      ]
+    },
+    {
+      "name": "chinese",
+      "text": "用户：请帮我查询北京天气，并检查今天的温度。\ntool: 今天北京晴朗，气温二十度。",
+      "response": "[{\"trajectory\": \"Read file! Answer user.\", \"correctness\": \"success\", \"experience\": \"when reading then use the path\", \"tool_used_status\": [{\"used_tool\": \"read\", \"success_rate\": 1.0, \"error_type\": \"\", \"tool_experience\": \"provide path\"}]}]",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "用户：请帮我查询北京天气，并检查今天的温度。\ntool: 今天北京晴朗，气温二十度。",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\n你是一个专业的工具经验提取专家。你的任务是从给定的对话消息中提取完整的工具调用轨迹经验。\n\n## 分析判断步骤：\n**步骤1：判断任务完成度**\n根据用户反馈，判定correctness：success（成功）或 failed（失败），用户反馈决定权大于执行结果，用户反馈有误，则判定为failed\n\n**步骤2：成功轨迹（success）- 经验提炼**\n从成功模式中提炼通用原则或规则，采用\"when...then...\"结构：\n- when: 明确描述触发该经验的场景特征（任务类型、工具环境、参数特征等）\n- then: 总结有效的参数模式、调用策略、最佳实践\n注意：经验是解决整个轨迹问题级别的，不仅仅针对单个工具\n\n**步骤3：失败轨迹（failed）- 错误分析与经验提炼**\n3.1 工具需求判断\n  - 任务是否需要工具？（需要/直接回答/误调用）\n3.2 工具调用检查\n  - 工具存在性：是否在system中提供\n  - 工具选择：是否选对工具\n  - 参数正确性：是否符合类型定义\n  - 幻觉检测：是否调用不存在的工具\n3.3 错误根因定位\n  结合消息中的错误反馈信息和上述分析，精准输出根本原因\n3.4 经验提炼（核心）\n  从失败模式中提炼通用原则或规则，采用\"when...then...\"结构：\n  - when: 明确描述触发该经验的场景特征（任务类型、工具环境、参数特征等）\n  - then: 给出避免错误的通用策略、正确调用方式或决策规则\n  注意：经验是解决整个轨迹问题级别的，不仅仅针对单个工具\n\n## 输出格式：\n返回一个JSON数组，格式如下：\n\n```json\n[\n  {\n    \"correctness\": \"success 或 failed\",\n    \"trajectory\": \"精炼完整的自然语言总结，包含：[任务（用户任务） -> 执行动作（调用的工具/直接回答） -> 执行结果] (可能多轮) -> 最终回答\",\n    \"experience\": \"采用when...then...格式，例如：'when 遇到XX的任务时，应该YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"工具名称（如果调用了工具）\",\n        \"success_rate\": \"0.0-1.0之间的数值，表示该工具在本次轨迹中的成功率\",\n        \"error_type\": \"调用失败时的错误类型和描述，成功时为空字符串\",\n        \"tool_experience\": \"调用该工具的经验，包括可能的前置条件和可能的后置效果\"\n      }\n    ]\n  }\n]\n```\n\n## 注意事项：\n- 每个轨迹必须是独立的完整过程\n- 一个轨迹中可能涉及多个工具的使用，每个工具在tool_used_status中独立记录\n- 如果没有调用工具，tool_used_status为空数组[]\n- 如果多条轨迹存在顺序依赖关系，需要将它们视为一条轨迹\n- 只提取事实内容，不要添加任何解释或额外信息\n- 确保返回的是有效的JSON格式\n- 输出的trajectory需要按照messages的发展顺序排列\n- experience必须是通用的、可复用的经验规则，而不是针对具体案例的描述\n- 无论成功或失败，都要提炼经验并使用when...then...格式\n\n请分析以下对话消息并提取工具调用轨迹，基于以下对话消息：\n<messages>\n用户：请帮我查询北京天气，并检查今天的温度。\ntool: 今天北京晴朗，气温二十度。\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [
+        "Read file! Answer user."
+      ],
+      "items": [
+        {
+          "memory": "Read file! Answer user.",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": "session-real",
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": "fact",
+            "key": "Read file",
+            "confidence": 0.99,
+            "source": null,
+            "tags": [],
+            "visibility": null,
+            "info": {
+              "origin": "upload-17",
+              "custom": {
+                "keep": true
+              }
+            },
+            "internal_info": null,
+            "covered_history": null,
+            "memory_type": "ToolTrajectoryMemory",
+            "sources": [
+              {
+                "type": "chat",
+                "role": "tool",
+                "chat_time": null,
+                "message_id": "source-message",
+                "content": "用户：请帮我查询北京天气，并检查今天的温度。\ntool: 今天北京晴朗，气温二十度。",
+                "doc_path": null,
+                "file_info": {
+                  "chunk_index": 2
+                },
+                "image_info": null,
+                "tool_call_id": "call-7"
+              }
+            ],
+            "embedding": [
+              0.25,
+              0.75
+            ],
+            "usage": [],
+            "background": "",
+            "file_ids": [],
+            "correctness": "success",
+            "experience": "when reading then use the path",
+            "tool_used_status": [
+              {
+                "used_tool": "read",
+                "success_rate": 1.0,
+                "error_type": "",
+                "tool_experience": "provide path"
+              }
+            ],
+            "manager_user_id": "manager-a",
+            "project_id": "project-a"
+          }
+        }
+      ]
+    },
+    {
+      "name": "calls",
+      "text": "assistant: [tool_calls]: read(path)",
+      "response": "[{}]",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "assistant: [tool_calls]: read(path)",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\nYou are a professional tool experience extraction expert. Your task is to extract complete tool call trajectory experiences from given conversation messages.\n\n## Analysis and Judgment Steps:\n\n**Step 1: Assess Task Completion**\nDetermine correctness based on user feedback: success or failed, user feedback has higher priority than execution results, if user feedback is incorrect, then determine as failed\n\n**Step 2: Successful Trajectory (success) - Experience Extraction**\nExtract general principles or rules from success patterns, using \"when...then...\" structure:\n- when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n- then: summarize effective parameter patterns, calling strategies, and best practices\nNote: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n**Step 3: Failed Trajectory (failed) - Error Analysis and Experience Extraction**\n\n3.1 Tool Requirement Assessment\n  - Does the task require tools? (required/direct answer/unnecessary call)\n\n3.2 Tool Call Verification\n  - Tool availability: provided in system?\n  - Tool selection: correct tool chosen?\n  - Parameter correctness: conform to type definitions?\n  - Hallucination detection: calling non-existent tools?\n\n3.3 Root Cause Identification\n  Combine error feedback from messages with above analysis to precisely output root cause\n\n3.4 Experience Extraction (Core)\n  Extract general principles or rules from failure patterns, using \"when...then...\" structure:\n  - when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n  - then: provide general strategies to avoid errors, correct calling approaches, or decision rules\n  Note: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n## Output Format:\nReturn a JSON array in the following format:\n\n```json\n[\n  {\n    \"correctness\": \"success or failed\",\n    \"trajectory\": \"Concise and complete natural language summary including: [task (user task) -> execution action (tool called/direct answer) -> execution result] (possibly multiple rounds) -> final answer\",\n    \"experience\": \"Use when...then... format, e.g., 'when encountering XX tasks, should do YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"Tool name (if tool was called)\",\n        \"success_rate\": \"Numerical value between 0.0-1.0, indicating the success rate of this tool in current trajectory\",\n        \"error_type\": \"Error type and description when call fails, empty string when successful\",\n        \"tool_experience\": \"Experience of using this tool, including possible preconditions and possible post-effects\"\n      }\n    ]\n  }\n]\n```\n\n## Notes:\n- Each trajectory must be an independent complete process\n- A trajectory may involve multiple tools, each recorded independently in tool_used_status\n- If no tool was called, tool_used_status is an empty array []\n- If multiple trajectories have sequential dependencies, treat them as one trajectory\n- Only extract factual content, do not add any explanations or extra information\n- Ensure the returned content is valid JSON format\n- The trajectory should be arranged according to the development order of messages\n- Experience must be general and reusable rules, not descriptions specific to concrete cases\n- Whether success or failed, always extract experience using when...then... format\n\nPlease analyze the following conversation messages and extract tool call trajectories based on:\n<messages>\nassistant: [tool_calls]: read(path)\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [
+        ""
+      ],
+      "items": [
+        {
+          "memory": "",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": "session-real",
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": "fact",
+            "key": "",
+            "confidence": 0.99,
+            "source": null,
+            "tags": [],
+            "visibility": null,
+            "info": {
+              "origin": "upload-17",
+              "custom": {
+                "keep": true
+              }
+            },
+            "internal_info": null,
+            "covered_history": null,
+            "memory_type": "ToolTrajectoryMemory",
+            "sources": [
+              {
+                "type": "chat",
+                "role": "tool",
+                "chat_time": null,
+                "message_id": "source-message",
+                "content": "assistant: [tool_calls]: read(path)",
+                "doc_path": null,
+                "file_info": {
+                  "chunk_index": 2
+                },
+                "image_info": null,
+                "tool_call_id": "call-7"
+              }
+            ],
+            "embedding": [
+              0.25,
+              0.75
+            ],
+            "usage": [],
+            "background": "",
+            "file_ids": [],
+            "correctness": "",
+            "experience": "",
+            "tool_used_status": [],
+            "manager_user_id": "manager-a",
+            "project_id": "project-a"
+          }
+        }
+      ]
+    },
+    {
+      "name": "malformed",
+      "text": "tool: error",
+      "response": "not json",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "tool: error",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\nYou are a professional tool experience extraction expert. Your task is to extract complete tool call trajectory experiences from given conversation messages.\n\n## Analysis and Judgment Steps:\n\n**Step 1: Assess Task Completion**\nDetermine correctness based on user feedback: success or failed, user feedback has higher priority than execution results, if user feedback is incorrect, then determine as failed\n\n**Step 2: Successful Trajectory (success) - Experience Extraction**\nExtract general principles or rules from success patterns, using \"when...then...\" structure:\n- when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n- then: summarize effective parameter patterns, calling strategies, and best practices\nNote: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n**Step 3: Failed Trajectory (failed) - Error Analysis and Experience Extraction**\n\n3.1 Tool Requirement Assessment\n  - Does the task require tools? (required/direct answer/unnecessary call)\n\n3.2 Tool Call Verification\n  - Tool availability: provided in system?\n  - Tool selection: correct tool chosen?\n  - Parameter correctness: conform to type definitions?\n  - Hallucination detection: calling non-existent tools?\n\n3.3 Root Cause Identification\n  Combine error feedback from messages with above analysis to precisely output root cause\n\n3.4 Experience Extraction (Core)\n  Extract general principles or rules from failure patterns, using \"when...then...\" structure:\n  - when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n  - then: provide general strategies to avoid errors, correct calling approaches, or decision rules\n  Note: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n## Output Format:\nReturn a JSON array in the following format:\n\n```json\n[\n  {\n    \"correctness\": \"success or failed\",\n    \"trajectory\": \"Concise and complete natural language summary including: [task (user task) -> execution action (tool called/direct answer) -> execution result] (possibly multiple rounds) -> final answer\",\n    \"experience\": \"Use when...then... format, e.g., 'when encountering XX tasks, should do YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"Tool name (if tool was called)\",\n        \"success_rate\": \"Numerical value between 0.0-1.0, indicating the success rate of this tool in current trajectory\",\n        \"error_type\": \"Error type and description when call fails, empty string when successful\",\n        \"tool_experience\": \"Experience of using this tool, including possible preconditions and possible post-effects\"\n      }\n    ]\n  }\n]\n```\n\n## Notes:\n- Each trajectory must be an independent complete process\n- A trajectory may involve multiple tools, each recorded independently in tool_used_status\n- If no tool was called, tool_used_status is an empty array []\n- If multiple trajectories have sequential dependencies, treat them as one trajectory\n- Only extract factual content, do not add any explanations or extra information\n- Ensure the returned content is valid JSON format\n- The trajectory should be arranged according to the development order of messages\n- Experience must be general and reusable rules, not descriptions specific to concrete cases\n- Whether success or failed, always extract experience using when...then... format\n\nPlease analyze the following conversation messages and extract tool call trajectories based on:\n<messages>\ntool: error\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [],
+      "items": []
+    },
+    {
+      "name": "exception",
+      "text": "tool: error",
+      "response": "__MODEL_ERROR__",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "tool: error",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\nYou are a professional tool experience extraction expert. Your task is to extract complete tool call trajectory experiences from given conversation messages.\n\n## Analysis and Judgment Steps:\n\n**Step 1: Assess Task Completion**\nDetermine correctness based on user feedback: success or failed, user feedback has higher priority than execution results, if user feedback is incorrect, then determine as failed\n\n**Step 2: Successful Trajectory (success) - Experience Extraction**\nExtract general principles or rules from success patterns, using \"when...then...\" structure:\n- when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n- then: summarize effective parameter patterns, calling strategies, and best practices\nNote: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n**Step 3: Failed Trajectory (failed) - Error Analysis and Experience Extraction**\n\n3.1 Tool Requirement Assessment\n  - Does the task require tools? (required/direct answer/unnecessary call)\n\n3.2 Tool Call Verification\n  - Tool availability: provided in system?\n  - Tool selection: correct tool chosen?\n  - Parameter correctness: conform to type definitions?\n  - Hallucination detection: calling non-existent tools?\n\n3.3 Root Cause Identification\n  Combine error feedback from messages with above analysis to precisely output root cause\n\n3.4 Experience Extraction (Core)\n  Extract general principles or rules from failure patterns, using \"when...then...\" structure:\n  - when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n  - then: provide general strategies to avoid errors, correct calling approaches, or decision rules\n  Note: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n## Output Format:\nReturn a JSON array in the following format:\n\n```json\n[\n  {\n    \"correctness\": \"success or failed\",\n    \"trajectory\": \"Concise and complete natural language summary including: [task (user task) -> execution action (tool called/direct answer) -> execution result] (possibly multiple rounds) -> final answer\",\n    \"experience\": \"Use when...then... format, e.g., 'when encountering XX tasks, should do YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"Tool name (if tool was called)\",\n        \"success_rate\": \"Numerical value between 0.0-1.0, indicating the success rate of this tool in current trajectory\",\n        \"error_type\": \"Error type and description when call fails, empty string when successful\",\n        \"tool_experience\": \"Experience of using this tool, including possible preconditions and possible post-effects\"\n      }\n    ]\n  }\n]\n```\n\n## Notes:\n- Each trajectory must be an independent complete process\n- A trajectory may involve multiple tools, each recorded independently in tool_used_status\n- If no tool was called, tool_used_status is an empty array []\n- If multiple trajectories have sequential dependencies, treat them as one trajectory\n- Only extract factual content, do not add any explanations or extra information\n- Ensure the returned content is valid JSON format\n- The trajectory should be arranged according to the development order of messages\n- Experience must be general and reusable rules, not descriptions specific to concrete cases\n- Whether success or failed, always extract experience using when...then... format\n\nPlease analyze the following conversation messages and extract tool call trajectories based on:\n<messages>\ntool: error\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [],
+      "items": []
+    },
+    {
+      "name": "wrong_top",
+      "text": "tool: error",
+      "response": "{\"trajectory\":\"ignored\"}",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "tool: error",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "\nYou are a professional tool experience extraction expert. Your task is to extract complete tool call trajectory experiences from given conversation messages.\n\n## Analysis and Judgment Steps:\n\n**Step 1: Assess Task Completion**\nDetermine correctness based on user feedback: success or failed, user feedback has higher priority than execution results, if user feedback is incorrect, then determine as failed\n\n**Step 2: Successful Trajectory (success) - Experience Extraction**\nExtract general principles or rules from success patterns, using \"when...then...\" structure:\n- when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n- then: summarize effective parameter patterns, calling strategies, and best practices\nNote: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n**Step 3: Failed Trajectory (failed) - Error Analysis and Experience Extraction**\n\n3.1 Tool Requirement Assessment\n  - Does the task require tools? (required/direct answer/unnecessary call)\n\n3.2 Tool Call Verification\n  - Tool availability: provided in system?\n  - Tool selection: correct tool chosen?\n  - Parameter correctness: conform to type definitions?\n  - Hallucination detection: calling non-existent tools?\n\n3.3 Root Cause Identification\n  Combine error feedback from messages with above analysis to precisely output root cause\n\n3.4 Experience Extraction (Core)\n  Extract general principles or rules from failure patterns, using \"when...then...\" structure:\n  - when: clearly describe the scenario characteristics that trigger this experience (task type, tool environment, parameter characteristics, etc.)\n  - then: provide general strategies to avoid errors, correct calling approaches, or decision rules\n  Note: Experience is at the trajectory-level problem-solving, not just for a single tool\n\n## Output Format:\nReturn a JSON array in the following format:\n\n```json\n[\n  {\n    \"correctness\": \"success or failed\",\n    \"trajectory\": \"Concise and complete natural language summary including: [task (user task) -> execution action (tool called/direct answer) -> execution result] (possibly multiple rounds) -> final answer\",\n    \"experience\": \"Use when...then... format, e.g., 'when encountering XX tasks, should do YY'\",\n    \"tool_used_status\": [\n      {\n        \"used_tool\": \"Tool name (if tool was called)\",\n        \"success_rate\": \"Numerical value between 0.0-1.0, indicating the success rate of this tool in current trajectory\",\n        \"error_type\": \"Error type and description when call fails, empty string when successful\",\n        \"tool_experience\": \"Experience of using this tool, including possible preconditions and possible post-effects\"\n      }\n    ]\n  }\n]\n```\n\n## Notes:\n- Each trajectory must be an independent complete process\n- A trajectory may involve multiple tools, each recorded independently in tool_used_status\n- If no tool was called, tool_used_status is an empty array []\n- If multiple trajectories have sequential dependencies, treat them as one trajectory\n- Only extract factual content, do not add any explanations or extra information\n- Ensure the returned content is valid JSON format\n- The trajectory should be arranged according to the development order of messages\n- Experience must be general and reusable rules, not descriptions specific to concrete cases\n- Whether success or failed, always extract experience using when...then... format\n\nPlease analyze the following conversation messages and extract tool call trajectories based on:\n<messages>\ntool: error\n</messages>\n"
+          }
+        ]
+      ],
+      "embedded": [],
+      "items": []
+    },
+    {
+      "name": "no_schema_close",
+      "text": "<tool_schema>read",
+      "response": "[]",
+      "sources": [
+        {
+          "type": "chat",
+          "role": "tool",
+          "chat_time": null,
+          "message_id": "source-message",
+          "content": "<tool_schema>read",
+          "doc_path": null,
+          "file_info": {
+            "chunk_index": 2
+          },
+          "image_info": null,
+          "tool_call_id": "call-7"
+        }
+      ],
+      "info": {
+        "user_id": "alice",
+        "session_id": "session-real",
+        "origin": "upload-17",
+        "custom": {
+          "keep": true
+        }
+      },
+      "context": {
+        "manager_user_id": "manager-a",
+        "project_id": "project-a"
+      },
+      "calls": [],
+      "embedded": [],
+      "items": []
+    }
+  ]
+}

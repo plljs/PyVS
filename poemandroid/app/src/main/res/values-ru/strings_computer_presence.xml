@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">Компьютер не в сети</string>
+    <string name="computer_presence_note">Запустите Poem на компьютере и войдите в тот же аккаунт. Удалённые действия приостановлены, сохранённые чаты по-прежнему доступны. Пока компьютер не в сети, проверка подключения выполняется реже.</string>
+    <string name="computer_presence_checking">Проверяем доступность компьютера…</string>
+    <string name="computer_presence_retry">Проверить снова</string>
+</resources>

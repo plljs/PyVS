@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem settings method parameter and result shapes",
+  "description": "Parameter and result shapes. Native UTF-8 byte limits, nested setting-value validation, secret/security authorization and runtime application rules remain authoritative.",
+  "$defs": {
+    "read": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^*.]+(?:\\.[^*.]+)*$",
+            "x-poem-maxUtf8Bytes": 512,
+            "description": "Native validation additionally enforces the UTF-8 byte limit; maxLength counts characters."
+          }
+        },
+        "includeSecrets": {
+          "type": "boolean"
+        }
+      }
+    },
+    "describe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^*.]+(?:\\.[^*.]+)*$",
+            "x-poem-maxUtf8Bytes": 512,
+            "description": "Native validation additionally enforces the UTF-8 byte limit; maxLength counts characters."
+          }
+        }
+      }
+    },
+    "patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "updates"
+      ],
+      "properties": {
+        "updates": {
+          "type": "object"
+        },
+        "scope": {
+          "enum": [
+            "user",
+            "workspace"
+          ]
+        }
+      }
+    },
+    "readResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "config"
+      ],
+      "properties": {
+        "config": {
+          "type": "object",
+          "description": "Selected settings; individual setting-value schemas are not covered here."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "has_workspace_config": {
+          "type": "boolean"
+        }
+      }
+    },
+    "settingField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "type",
+        "sensitive",
+        "securityManaged",
+        "requiredWriteScopes",
+        "scopes",
+        "application"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "array",
+            "boolean",
+            "number",
+            "nullable",
+            "string"
+          ]
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "securityManaged": {
+          "type": "boolean"
+        },
+        "requiredWriteScopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "host.settings.read",
+              "host.ui.settings",
+              "host.plugin.settings",
+              "host.settings.write",
+              "host.settings.secrets",
+              "host.security.manage",
+              "host.extensions.read",
+              "host.extensions.manage",
+              "host.chat.read",
+              "host.chat.write",
+              "host.chat.append",
+              "host.chat.send",
+              "host.chat.cancel",
+              "host.chat.export",
+              "host.chat.cards.read",
+              "host.chat.cards.write",
+              "host.agents.read",
+              "host.workspace.read",
+              "host.workspace.open",
+              "host.chat.delete",
+              "host.tools.read",
+              "host.tools.execute",
+              "host.mcp.resources.read",
+              "host.mcp.prompts.read",
+              "host.pages",
+              "host.storage.read",
+              "host.storage.write",
+              "host.storage.migrate",
+              "host.storage.backup.delete",
+              "host.documents.read",
+              "host.navigation.open",
+              "host.navigation.external",
+              "host.workspace.contribute",
+              "host.commands.manage"
+            ]
+          }
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "user",
+              "workspace"
+            ]
+          }
+        },
+        "application": {
+          "enum": [
+            "restart",
+            "next_query"
+          ]
+        }
+      }
+    },
+    "describeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fields",
+        "actions",
+        "arrayUpdates",
+        "runtimeApplication",
+        "nativeProcessSandbox"
+      ],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/settingField"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "settings.read",
+              "settings.patch",
+              "ui.settings"
+            ]
+          }
+        },
+        "arrayUpdates": {
+          "const": "replace"
+        },
+        "runtimeApplication": {
+          "const": "next_query"
+        },
+        "nativeProcessSandbox": {
+          "const": "not_os_isolated"
+        }
+      }
+    },
+    "patchResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "application"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "application": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "settings.read"
+        },
+        "params": {
+          "$ref": "#/$defs/read"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "settings.describe"
+        },
+        "params": {
+          "$ref": "#/$defs/describe"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "settings.patch"
+        },
+        "params": {
+          "$ref": "#/$defs/patch"
+        }
+      }
+    }
+  ]
+}

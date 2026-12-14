@@ -1,0 +1,2 @@
+system:Sandbox permission requested for example.com
+system:Sandbox permission deny for example.com (persist=false)

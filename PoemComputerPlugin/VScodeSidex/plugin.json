@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vscode-sidex",
+  "version": "0.1.0",
+  "description": "Adds a VS Code (SideX) entry to the product rail and shows the editor inside Poem, opened on the current chat's working directory.",
+  "author": { "name": "JensenLi" },
+  "keywords": ["vscode", "sidex", "editor", "ide"],
+  "extensions": {
+    "com.poem": {
+      "apiVersion": "1",
+      "minHostVersion": "1.1.0",
+      "capabilities": ["page"],
+      "ui": {
+        "route": "plugin:vscode-sidex",
+        "title": "VSCode",
+        "icon": "icon.png",
+        "navigation": "product-rail",
+        "embed": { "exe": "bin/SideX.exe" }
+      },
+      "i18n": {
+        "zh-CN": { "name": "VSCode", "description": "在产品栏增加 VSCode 入口，把 SideX 编辑器显示在 Poem 内，并打开当前会话所在的目录。" },
+        "en-US": { "name": "VSCode", "description": "Adds a VS Code (SideX) entry to the product rail and shows the editor inside Poem, opened on the current chat's working directory." }
+      }
+    }
+  }
+}

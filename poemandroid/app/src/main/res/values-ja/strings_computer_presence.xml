@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">パソコンはオフラインです</string>
+    <string name="computer_presence_note">パソコンで Poem を起動し、同じアカウントでログインしてください。リモート操作は一時停止中ですが、保存済みのチャットは表示できます。オフライン中は接続確認の頻度が下がります。</string>
+    <string name="computer_presence_checking">パソコンの接続状態を確認しています…</string>
+    <string name="computer_presence_retry">もう一度確認</string>
+</resources>

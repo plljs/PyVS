@@ -1,0 +1,1 @@
+{"cases":[{"memories":[{"id":"m1","text":"Orchid flowers need gentle care"},{"id":"m2","text":"Humidity promotes healthy growth"},{"id":"m3","text":"Travel plans for winter"}],"edges":[["m1","m2"]],"questions":[{"query":"Orchid","relevant_ids":["m1","m2"]},{"query":"winter","relevant_ids":["m3"]}]}]}

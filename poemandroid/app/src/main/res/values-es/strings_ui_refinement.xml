@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">No se pudo completar la acción. Inténtalo de nuevo.</string>
+    <string name="login_connection_options">Opciones de conexión</string>
+    <string name="security_disable_totp_hint">Para desactivar la verificación en dos pasos, introduce el código actual de seis dígitos de tu aplicación de autenticación.</string>
+    <string name="settings_group_models">Modelos y ordenador</string>
+    <string name="settings_group_devices">Dispositivos y automatización</string>
+    <string name="settings_group_voice">Voz y activación</string>
+    <string name="settings_group_appearance">Apariencia y notificaciones</string>
+    <string name="settings_group_data">Conversaciones y datos</string>
+    <string name="settings_group_privacy">Privacidad y permisos</string>
+    <string name="settings_group_system">Sistema y mantenimiento</string>
+    <string name="models_api_setup">Configuración de API</string>
+    <string name="models_official_login">Iniciar sesión con cuenta oficial</string>
+    <string name="models_connection_method">Conexión del modelo</string>
+    <string name="models_api_method_note">Configura el proveedor y la clave API. Permite importar la configuración API del ordenador.</string>
+    <string name="models_official_local_note">El inicio de sesión oficial solo se usa en este teléfono. El ordenador aún no admite este inicio de sesión ni sincronizar sus credenciales.</string>
+    <string name="models_api_sync">API del ordenador</string>
+    <string name="models_api_sync_note">Actualiza la configuración API del ordenador e impórtala al teléfono cuando lo necesites. Se excluyen las credenciales de cuentas oficiales.</string>
+    <string name="wake_group_activation">Activación</string>
+    <string name="wake_enable">Activación por voz</string>
+    <string name="wake_local_privacy">La palabra de activación se detecta en el dispositivo. Se requiere permiso de micrófono; los comandos usan el servicio de voz configurado.</string>
+    <string name="wake_phrase_title">Frase de activación</string>
+    <string name="wake_phrase_hint">Usa entre 2 y 12 caracteres chinos. Se recomiendan entre 4 y 6 para evitar activaciones accidentales. Se aplica al guardar.</string>
+    <string name="wake_phrase_invalid">El modelo incluido no admite esta frase. Elige otra frase en chino.</string>
+    <string name="wake_group_display">Estado flotante</string>
+    <string name="wake_show_waiting">Mostrar siempre la burbuja de espera</string>
+    <string name="wake_show_waiting_note">Al desactivarlo, solo se oculta el estado de espera. La grabación, las tareas y los errores siguen visibles.</string>
+    <string name="wake_paused">En pausa con la pantalla apagada</string>
+    <string name="wake_group_power">Ahorro de batería</string>
+    <string name="wake_pause_screen_off">Pausar al apagar la pantalla</string>
+    <string name="wake_pause_screen_off_note">Libera el micrófono y deja de escuchar con la pantalla apagada; se reanuda al encenderla. Ahorra más batería, pero la activación por voz no funciona con la pantalla apagada.</string>
+    <string name="wake_group_speed">Velocidad de activación</string>
+    <string name="wake_speed_fast">Rápida (100 ms)</string>
+    <string name="wake_speed_medium">Media (200 ms)</string>
+    <string name="wake_speed_slow">Lenta (300 ms)</string>
+    <string name="wake_speed_note">El audio del micrófono se procesa en fragmentos de esta duración. La opción rápida responde antes, pero activa más la CPU; la lenta ahorra más batería y puede tardar hasta 0,2 s más.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">محادثات الكمبيوتر</string>
+    <string name="computer_chats_online">متصل</string>
+    <string name="computer_chats_refreshing">جارٍ التحديث…</string>
+    <string name="computer_chats_loaded_count">تم تحميل %1$d محادثة</string>
+</resources>

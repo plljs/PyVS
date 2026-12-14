@@ -1,0 +1,26 @@
+{
+ "en": {
+  "cli.mcp.auditHint": "Use `poem mcp list` for detailed audit information.",
+  "cli.sandboxToggle.excludeHint": "Use `/sandbox exclude <pattern>` to exclude commands from sandbox restrictions.",
+  "cli.memosPostgresRuntime.scopeMismatch": "configured PostgreSQL Cube scope does not match current principal",
+  "cli.mcpOauthBroker.discoveryHttp": "MCP OAuth discovery HTTP {status}",
+  "cli.mcpOauthBroker.resourceMetadataHttp": "MCP OAuth resource metadata HTTP {status}",
+  "cli.ultrareview.noReviewOutput": "no review output - orchestrator may have exited early",
+  "cli.ultrareview.remoteSessionError": "remote session returned an error",
+  "cli.summary.disabledStub": "summary is a disabled hidden stub in the TS command tree; Rust CLI will not fabricate a conversation summary from snapshot counters",
+  "cli.memosDreamSignals.persistFailed": "Cube memories were committed, but Dream ADD signals could not be persisted: {error}",
+  "cli.installGithubApp.failClosedReason": "legacy TS install-github-app requires interactive React wizard, gh CLI execution, browser opening, repo permission checks, secret/workflow writes, OAuth/API key collection, compare PR URL opening, analytics, and global-config persistence; Rust CLI will not report GitHub App installation or workflow setup as successful without those runtimes"
+ },
+ "zh": {
+  "cli.mcp.auditHint": "使用 `poem mcp list` 查看详细审计信息。",
+  "cli.sandboxToggle.excludeHint": "使用 `/sandbox exclude <pattern>` 将命令排除在沙箱限制之外。",
+  "cli.memosPostgresRuntime.scopeMismatch": "已配置的 PostgreSQL Cube 范围与当前主体不匹配",
+  "cli.mcpOauthBroker.discoveryHttp": "MCP OAuth 发现请求返回 HTTP {status}",
+  "cli.mcpOauthBroker.resourceMetadataHttp": "MCP OAuth 资源元数据请求返回 HTTP {status}",
+  "cli.ultrareview.noReviewOutput": "没有审查输出，编排器可能已提前退出",
+  "cli.ultrareview.remoteSessionError": "远程会话返回了错误",
+  "cli.summary.disabledStub": "summary 在 TS 命令树中是已禁用的隐藏占位命令；Rust CLI 不会根据快照计数伪造会话摘要",
+  "cli.memosDreamSignals.persistFailed": "Cube 记忆已提交，但 Dream ADD 信号未能持久化：{error}",
+  "cli.installGithubApp.failClosedReason": "旧版 TS install-github-app 需要交互式 React 向导、gh CLI 执行、打开浏览器、仓库权限检查、写入密钥/工作流、收集 OAuth/API 密钥、打开对比 PR 链接、统计上报和全局配置持久化；缺少这些运行时，Rust CLI 不会将 GitHub App 安装或工作流设置报告为成功"
+ }
+}

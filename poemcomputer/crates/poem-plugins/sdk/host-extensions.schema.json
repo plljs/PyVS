@@ -1,0 +1,789 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem extension, skill and agent contracts",
+  "description": "Supported SDK inputs and actual native serialized results; Frame does not project these results. Native admission rejects unknown fields and malformed optional kind/id values. Skill/MCP aliases inject a fixed kind and reject caller-supplied kind. File imports require a 1–100 ASCII alphanumeric/underscore/hyphen id, while plugin/Skill-directory imports may omit it. Native filesystem type, ownership, permissions, enabled state and encoded limits remain authoritative. No permission or startup is granted.",
+  "$defs": {
+    "preflightCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "status",
+        "message",
+        "remediation"
+      ]
+    },
+    "preflightReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/preflightCheck"
+          }
+        }
+      },
+      "required": [
+        "ready",
+        "checks"
+      ]
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "enabled",
+        "source",
+        "source_file"
+      ]
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "system_prompt": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "model",
+        "system_prompt",
+        "enabled"
+      ]
+    },
+    "hostPermissionSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "declaredScopes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blanketGrants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "customRules": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "declaredScopes",
+        "blanketGrants",
+        "customRules"
+      ]
+    },
+    "extension": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preflight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/preflightReport"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hostPermissions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hostPermissionSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readiness": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "plugin",
+            "skill",
+            "mcp"
+          ]
+        },
+        "origin": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "toggleSupported": {
+          "type": "boolean"
+        },
+        "manageSupported": {
+          "type": "boolean"
+        },
+        "runtimeId": {
+          "type": "string"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extension"
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ui": {},
+        "iconUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "iconCustomized": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preflight",
+        "hostPermissions",
+        "readiness",
+        "id",
+        "name",
+        "description",
+        "kind",
+        "origin",
+        "version",
+        "enabled",
+        "toggleSupported",
+        "manageSupported",
+        "runtimeId",
+        "source",
+        "detail",
+        "tags",
+        "categories",
+        "status",
+        "children",
+        "capabilities",
+        "ui",
+        "iconUrl",
+        "iconCustomized"
+      ]
+    },
+    "extensionList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "skillList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "agentList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "skillLoad": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "extensionInstall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        },
+        "kind": {
+          "enum": [
+            "plugin",
+            "skill",
+            "mcp"
+          ]
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ]
+    },
+    "extensionRemove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "plugin",
+            "skill",
+            "mcp"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    "extensionEnable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "plugin",
+            "skill",
+            "mcp"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "enabled"
+      ]
+    },
+    "aliasInstall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ]
+    },
+    "aliasRemove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "aliasEnable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "enabled"
+      ]
+    },
+    "extensionListResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extension"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "diagnostics"
+      ]
+    },
+    "skillListResult": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
+    },
+    "agentListResult": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/agent"
+      }
+    },
+    "skillLoadResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "source"
+      ]
+    },
+    "extensionInstallResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "type": "string"
+        },
+        "packageId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ownerPackageId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "package": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/extension"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applyBoundary": {
+          "const": "next_query"
+        }
+      },
+      "required": [
+        "result",
+        "packageId",
+        "ownerPackageId",
+        "package",
+        "applyBoundary"
+      ]
+    },
+    "extensionRemoveResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "removed": {
+              "type": "string"
+            },
+            "backup": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "removed",
+            "backup"
+          ]
+        }
+      ]
+    },
+    "extensionEnableResult": {
+      "type": "null"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "extensions.list"
+        },
+        "params": {
+          "$ref": "#/$defs/extensionList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "skills.list"
+        },
+        "params": {
+          "$ref": "#/$defs/skillList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "skills.load"
+        },
+        "params": {
+          "$ref": "#/$defs/skillLoad"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "agents.list"
+        },
+        "params": {
+          "$ref": "#/$defs/agentList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "extensions.install"
+        },
+        "params": {
+          "$ref": "#/$defs/extensionInstall"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "skills.install"
+        },
+        "params": {
+          "$ref": "#/$defs/aliasInstall"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.install"
+        },
+        "params": {
+          "$ref": "#/$defs/aliasInstall"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "extensions.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/extensionRemove"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "skills.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/aliasRemove"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/aliasRemove"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "extensions.enable"
+        },
+        "params": {
+          "$ref": "#/$defs/extensionEnable"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "skills.enable"
+        },
+        "params": {
+          "$ref": "#/$defs/aliasEnable"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.enable"
+        },
+        "params": {
+          "$ref": "#/$defs/aliasEnable"
+        }
+      }
+    }
+  ]
+}

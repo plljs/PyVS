@@ -1,0 +1,715 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem MCP management method parameters and results",
+  "description": "Business parameters only; transport _requestId is stripped before validation. No permission is granted. UTF-8 byte bounds remain authoritative in native admission. Status and transport are dynamic strings.",
+  "$defs": {
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "serverId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "x-poem-maxUtf8Bytes": 512,
+      "description": "Exact server ID, preserved without trimming. Must contain a non-whitespace character under Rust str::trim; native validation also enforces the UTF-8 byte limit."
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "status",
+        "type",
+        "source_path",
+        "detail",
+        "command",
+        "url",
+        "disabled",
+        "tool_count",
+        "resource_count"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "null"
+        },
+        "command": {
+          "type": "null"
+        },
+        "url": {
+          "type": "null"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "tool_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resource_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "serverList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/server"
+      }
+    },
+    "connect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        }
+      }
+    },
+    "disconnect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        }
+      }
+    },
+    "reconnect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        }
+      }
+    },
+    "resourcesList": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "resourceTemplates": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "resourcesRead": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "x-poem-maxUtf8Bytes": 65536,
+          "description": "Exact nonblank URI or prompt name, preserved without trimming. Native validation enforces the UTF-8 byte limit."
+        }
+      },
+      "required": [
+        "id",
+        "uri"
+      ],
+      "additionalProperties": false
+    },
+    "promptsList": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "promptsGet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/serverId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "x-poem-maxUtf8Bytes": 65536,
+          "description": "Exact nonblank URI or prompt name, preserved without trimming. Native validation enforces the UTF-8 byte limit."
+        },
+        "arguments": {
+          "type": "object",
+          "maxProperties": 128,
+          "propertyNames": {
+            "maxLength": 512,
+            "x-poem-maxUtf8Bytes": 512
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 8192,
+            "x-poem-maxUtf8Bytes": 8192
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "resourcesListResult": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "uri",
+          "name",
+          "mimeType",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resourceTemplatesResult": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uriTemplate": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uriTemplate",
+          "name",
+          "mimeType",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resourcesReadResult": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blob": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "uri",
+          "mimeType",
+          "text",
+          "blob"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "promptsListResult": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "arguments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "description",
+                "required"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "arguments"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "promptsGetResult": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "_meta": {
+          "type": "object"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "content": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "_meta": {
+                    "type": "object"
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "text"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "text"
+                      ],
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "image",
+                            "audio"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "data",
+                        "mimeType"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "resource_link"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "uri",
+                        "name"
+                      ],
+                      "properties": {
+                        "uri": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "resource"
+                        }
+                      }
+                    },
+                    "then": {
+                      "if": {
+                        "required": [
+                          "resource"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "resource": {
+                            "type": "object",
+                            "required": [
+                              "uri"
+                            ],
+                            "properties": {
+                              "uri": {
+                                "type": "string"
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "blob": {
+                                "type": "string"
+                              },
+                              "mimeType": {
+                                "type": "string"
+                              }
+                            },
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "text"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "blob"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "type": "object",
+                        "required": [
+                          "uri"
+                        ],
+                        "properties": {
+                          "uri": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "blob": {
+                            "type": "string"
+                          },
+                          "mimeType": {
+                            "type": "string"
+                          }
+                        },
+                        "anyOf": [
+                          {
+                            "required": [
+                              "text"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "blob"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "messages"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.list"
+        },
+        "params": {
+          "$ref": "#/$defs/list"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.connect"
+        },
+        "params": {
+          "$ref": "#/$defs/connect"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.disconnect"
+        },
+        "params": {
+          "$ref": "#/$defs/disconnect"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.reconnect"
+        },
+        "params": {
+          "$ref": "#/$defs/reconnect"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.resources.list"
+        },
+        "params": {
+          "$ref": "#/$defs/resourcesList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.resources.templates"
+        },
+        "params": {
+          "$ref": "#/$defs/resourceTemplates"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.resources.read"
+        },
+        "params": {
+          "$ref": "#/$defs/resourcesRead"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.prompts.list"
+        },
+        "params": {
+          "$ref": "#/$defs/promptsList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "mcp.prompts.get"
+        },
+        "params": {
+          "$ref": "#/$defs/promptsGet"
+        }
+      }
+    }
+  ]
+}

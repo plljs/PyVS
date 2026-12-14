@@ -1,0 +1,18 @@
+[package]
+name = "poem-permission"
+version = "1.6.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "poem_permission"
+path = "src/lib.rs"
+
+[dependencies]
+poem-i18n = { path = "../poem-i18n" }
+poem-protocol = { path = "../poem-protocol" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+glob = "0.3"
+regex = "1"

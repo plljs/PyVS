@@ -1,0 +1,910 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem workspace actions and resource UI contracts",
+  "description": "Public iframe business contracts. Native paths, HTTP(S) URL canonicalization and credential rejection, permission checks and byte/encoded limits remain authoritative. navigation.external forces external mode after validation; navigation.open with mode external is normalized to navigation.external before authorization. ui.settings is validated and dispatched by the native host through the settings event. Document native/task payload contains content; public result omits content and workspace. Action registration has a 64 KiB encoded limit, with 32 actions and 1 MiB combined storage. No permission is granted.",
+  "$defs": {
+    "actionRegister": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "pdf",
+                    "file"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                }
+              },
+              "required": [
+                "type",
+                "path"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "url"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                  "x-poem-maxUtf8Bytes": 4096,
+                  "description": "Native URL parsing, canonicalization and credential rejection remain authoritative."
+                },
+                "mode": {
+                  "enum": [
+                    "workspace",
+                    "external"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "url"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "chat"
+                },
+                "sessionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                }
+              },
+              "required": [
+                "type",
+                "sessionId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "tool"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                },
+                "input": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "name",
+                "input"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "settings"
+                },
+                "tab": {
+                  "enum": [
+                    "general",
+                    "appearance",
+                    "api",
+                    "language",
+                    "plugins",
+                    "permissions",
+                    "security",
+                    "agents",
+                    "prompts",
+                    "memory",
+                    "cache",
+                    "usage"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "tab"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "plugin"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "target"
+      ]
+    },
+    "actionList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "actionRemove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "actionResolve": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "pdf",
+                    "file"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                }
+              },
+              "required": [
+                "type",
+                "path"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "url"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                  "x-poem-maxUtf8Bytes": 4096,
+                  "description": "Native URL parsing, canonicalization and credential rejection remain authoritative."
+                },
+                "mode": {
+                  "enum": [
+                    "workspace",
+                    "external"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "url"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "chat"
+                },
+                "sessionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                }
+              },
+              "required": [
+                "type",
+                "sessionId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "tool"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                },
+                "input": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "name",
+                "input"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "settings"
+                },
+                "tab": {
+                  "enum": [
+                    "general",
+                    "appearance",
+                    "api",
+                    "language",
+                    "plugins",
+                    "permissions",
+                    "security",
+                    "agents",
+                    "prompts",
+                    "memory",
+                    "cache",
+                    "usage"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "tab"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "plugin"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          ]
+        },
+        "pluginId": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "target",
+        "pluginId",
+        "workspace",
+        "revision"
+      ]
+    },
+    "actionRegisterResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "pdf",
+                    "file"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                }
+              },
+              "required": [
+                "type",
+                "path"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "url"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+                  "x-poem-maxUtf8Bytes": 4096,
+                  "description": "Native URL parsing, canonicalization and credential rejection remain authoritative."
+                },
+                "mode": {
+                  "enum": [
+                    "workspace",
+                    "external"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "url"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "chat"
+                },
+                "sessionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                }
+              },
+              "required": [
+                "type",
+                "sessionId"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "tool"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+                },
+                "input": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type",
+                "name",
+                "input"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "settings"
+                },
+                "tab": {
+                  "enum": [
+                    "general",
+                    "appearance",
+                    "api",
+                    "language",
+                    "plugins",
+                    "permissions",
+                    "security",
+                    "agents",
+                    "prompts",
+                    "memory",
+                    "cache",
+                    "usage"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "tab"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "plugin"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          ]
+        },
+        "pluginId": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "target",
+        "pluginId",
+        "workspace",
+        "revision"
+      ]
+    },
+    "actionListResult": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "actionRemoveResult": {
+      "type": "null"
+    },
+    "actionResolveResult": {
+      "$ref": "#/$defs/action"
+    },
+    "documentOpen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+        },
+        "kind": {
+          "enum": [
+            "pdf",
+            "file"
+          ]
+        },
+        "sessionId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "documentOpenResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pdf",
+            "image",
+            "markdown",
+            "html",
+            "code"
+          ]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "revision",
+        "sessionId"
+      ]
+    },
+    "documentOpenNativeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pdf",
+            "image",
+            "markdown",
+            "html",
+            "code"
+          ]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "revision",
+        "sessionId",
+        "content",
+        "workspace"
+      ]
+    },
+    "navigationOpen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+          "x-poem-maxUtf8Bytes": 4096,
+          "description": "Native URL parsing, canonicalization and credential rejection remain authoritative."
+        },
+        "mode": {
+          "enum": [
+            "workspace",
+            "external"
+          ]
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "navigationExternal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+          "x-poem-maxUtf8Bytes": 4096,
+          "description": "Native URL parsing, canonicalization and credential rejection remain authoritative."
+        },
+        "mode": {
+          "enum": [
+            "workspace",
+            "external"
+          ]
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "navigationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "workspace",
+            "external"
+          ]
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "mode",
+        "workspace"
+      ]
+    },
+    "settingsOpen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tab": {
+          "enum": [
+            "general",
+            "appearance",
+            "api",
+            "language",
+            "plugins",
+            "permissions",
+            "security",
+            "agents",
+            "prompts",
+            "memory",
+            "cache",
+            "usage"
+          ]
+        }
+      },
+      "required": [
+        "tab"
+      ]
+    },
+    "settingsOpenResult": {
+      "type": "null"
+    },
+    "navigationOpenResult": {
+      "$ref": "#/$defs/navigationResult"
+    },
+    "navigationExternalResult": {
+      "$ref": "#/$defs/navigationResult"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.actions.register"
+        },
+        "params": {
+          "$ref": "#/$defs/actionRegister"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.actions.list"
+        },
+        "params": {
+          "$ref": "#/$defs/actionList"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.actions.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/actionRemove"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "workspace.actions.resolve"
+        },
+        "params": {
+          "$ref": "#/$defs/actionResolve"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "documents.open"
+        },
+        "params": {
+          "$ref": "#/$defs/documentOpen"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "navigation.open"
+        },
+        "params": {
+          "$ref": "#/$defs/navigationOpen"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "navigation.external"
+        },
+        "params": {
+          "$ref": "#/$defs/navigationExternal"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "ui.settings"
+        },
+        "params": {
+          "$ref": "#/$defs/settingsOpen"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">E-posta doğrulama kodu</string>
+    <string name="email_auth_old_code">Mevcut e-posta doğrulama kodu</string>
+    <string name="email_auth_send">Doğrulama kodu gönder</string>
+    <string name="email_auth_sending">Gönderiliyor…</string>
+    <string name="email_auth_resend">%1$d sn sonra yeniden gönder</string>
+    <string name="email_auth_forgot">Parolanızı mı unuttunuz?</string>
+    <string name="email_auth_reset">Parolayı sıfırla</string>
+    <string name="email_auth_reset_hint">Parolanızı sıfırlamak için doğrulanmış e-postanızı kullanın. Konuşmalarınız ve ayarlarınız korunur. Harf ve rakam içeren 8–64 karakter kullanın.</string>
+    <string name="email_auth_reset_done">Parola sıfırlandı. Yeni parolanızla giriş yapın.</string>
+    <string name="email_auth_bind">E-postayı doğrula ve bağla</string>
+    <string name="email_auth_verified">Doğrulandı</string>
+    <string name="email_auth_unverified">Güvenlik ayarlarını değiştirmeden önce e-postanızı doğrulayın.</string>
+    <string name="email_auth_hint">Gelen kutunuzu ve spam klasörünüzü kontrol edin. Kodu paylaşmayın.</string>
+    <string name="email_auth_password_rules">Boşluksuz, harf ve rakam içeren 8–64 karakter kullanın.</string>
+    <string name="email_auth_sent">Adres uygunsa bir kod gönderilecektir. Gelen kutunuzu ve spam klasörünüzü kontrol edin.</string>
+    <string name="email_auth_expired">Kodun süresi doldu. Yeni bir kod isteyin.</string>
+    <string name="email_auth_invalid_email">Geçerli bir e-posta adresi girin.</string>
+    <string name="email_auth_invalid_code">E-posta kodu hatalı veya süresi dolmuş. Yeni bir kod isteyin.</string>
+    <string name="email_auth_email_taken">Bu e-posta başka bir hesaba ait. Farklı bir e-posta kullanın.</string>
+    <string name="email_auth_unavailable">E-posta hizmeti yapılandırılmadı. Yöneticinize başvurun.</string>
+    <string name="email_auth_send_failed">Kod gönderilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="email_auth_rate_limited">Çok fazla kod isteği. Daha sonra tekrar deneyin.</string>
+</resources>

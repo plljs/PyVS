@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">更新</string>
+    <string name="replay_loading">タスク記録を読み込み中…</string>
+    <string name="replay_load_failed">記録を読み込めませんでした。更新して再試行してください。</string>
+    <string name="replay_running">タスクは実行中です。新しいフレームは自動的に追加されます。</string>
+    <string name="replay_waiting">まだフレームがありません。画面操作の後に記録が表示されます。</string>
+    <string name="replay_no_frames">スクリーンショットは記録されませんでした。テキストのみのタスクや保護された画面では再生できない場合があります。</string>
+    <string name="replay_decode_failed">このフレームを表示できませんでした。更新するか、次のフレームに移動してください。</string>
+</resources>

@@ -1,0 +1,36 @@
+
+$ cat /opt/poem-relay/deploy/relay/docker-compose.yml
+name: poem-relay
+services:
+  mysql:
+    image: mysql:8.2
+    restart: always
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --innodb-buffer-pool-size=128M --performance-schema=off --default-table-encryption=ON --innodb-redo-log-encrypt=ON --innodb-undo-log-encrypt=ON --binlog-encryption=ON --general-log=OFF --slow-query-log=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: nest_admin
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - /opt/poem-secrets/mysql-keyring:/var/lib/mysql-keyring
+      - ./storage-encryption/mysqld.my:/usr/sbin/mysqld.my:ro
+      - ./storage-encryption/component_keyring_file.cnf:/usr/lib64/mysql/plugin/component_keyring_file.cnf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    restart: always
+    command: redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 128mb --maxmemory-policy allkeys-lru --save "" --appendonly no
+    volumes: [redis_data:/data]
+  app:
+    build: { context: ../.., dockerfile: deploy/relay/Dockerfile }
+    restart: always
+    depends_on: [mysql, redis]
+    env_file: [.env]
+    environment: { DB_HOST: mysql, REDIS_HOST: redis }
+    ports: ["3010:7001"]
+    volumes: [site_downloads_data:/app/website/downloads]
+volumes: { mysql_data: {}, redis_data: {}, site_downloads_data: {} }

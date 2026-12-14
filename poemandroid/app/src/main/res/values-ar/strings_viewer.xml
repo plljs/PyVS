@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_no_open_app">لا يوجد تطبيق يمكنه فتح هذا الملف</string>
+    <string name="viewer_no_share_app">لا يوجد تطبيق يمكنه مشاركة هذا الملف</string>
+    <string name="viewer_open_elsewhere">الفتح باستخدام تطبيق آخر</string>
+    <string name="viewer_unsupported">لا يمكن عرض هذا الملف في Poem.</string>
+    <string name="viewer_read_error">حدث خطأ أثناء قراءة هذا الملف.</string>
+    <string name="viewer_page">الصفحة %1$d</string>
+    <string name="viewer_truncated">هذا الملف كبير؛ لا يُعرض سوى بدايته.</string>
+    <string name="viewer_find">البحث في الملف</string>
+    <string name="viewer_find_hint">اكتب للبحث</string>
+    <string name="viewer_find_prev">النتيجة السابقة</string>
+    <string name="viewer_find_next">النتيجة التالية</string>
+    <string name="viewer_find_close">إغلاق البحث</string>
+    <string name="viewer_find_no_matches">لا توجد نتائج</string>
+    <string name="viewer_copy">نسخ الكل</string>
+    <string name="viewer_copied">تم النسخ</string>
+    <string name="viewer_copied_part">تم النسخ (البداية فقط)</string>
+    <string name="viewer_copy_failed">المحتوى كبير جدًا للنسخ</string>
+</resources>

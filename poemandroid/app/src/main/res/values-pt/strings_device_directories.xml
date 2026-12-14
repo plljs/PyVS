@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Pastas do dispositivo</string>
+    <string name="device_dirs_explanation">As dicas de pasta ajudam o Poem a encontrar arquivos. Adicionar uma dica não concede acesso; autorize cada pasta salva separadamente.</string>
+    <string name="device_dirs_authorize">Permitir leitura desta pasta</string>
+    <string name="device_dirs_recursive">Incluir subpastas</string>
+    <string name="device_dirs_not_synced">Autorização não sincronizada</string>
+    <string name="device_dirs_synced">Autorização sincronizada</string>
+    <string name="device_dirs_retry_sync">Tentar sincronizar novamente</string>
+    <string name="device_dirs_edit_path">Edite o caminho da pasta e tente novamente.</string>
+    <string name="device_dirs_not_authorized">Não autorizado</string>
+    <string name="device_dirs_write_failed">Não foi possível salvar as configurações de pasta. Reinicie o aplicativo e tente novamente.</string>
+    <string name="device_dirs_add">Adicionar dica de pasta</string>
+    <string name="device_dirs_edit">Dica de pasta</string>
+    <string name="device_dirs_name">Nome</string>
+    <string name="device_dirs_path">Caminho no dispositivo</string>
+    <string name="device_dirs_description">Descrição</string>
+    <string name="device_dirs_invalid">Digite um nome e um caminho único no armazenamento compartilhado.</string>
+    <string name="device_dirs_delete">Excluir dica</string>
+    <string name="device_dirs_save">Salvar</string>
+    <string name="device_dirs_cancel">Cancelar</string>
+    <string name="device_dirs_available">Somente leitura e importação</string>
+    <string name="device_dirs_missing">Pasta não encontrada</string>
+    <string name="device_dirs_denied">Acesso negado</string>
+    <string name="device_dirs_unknown">Status indisponível</string>
+    <string name="device_dirs_entry">Dicas de pasta</string>
+    <string name="device_dirs_entry_sub">Ajude o Poem a encontrar arquivos baixados</string>
+    <string name="device_dirs_source_preset">Predefinida</string>
+    <string name="device_dirs_source_user">Editada por você</string>
+    <string name="device_dirs_source_poem">Editada pelo Poem</string>
+</resources>

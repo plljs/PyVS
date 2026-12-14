@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">Actualizar</string>
+    <string name="replay_loading">Cargando el registro de la tarea…</string>
+    <string name="replay_load_failed">No se pudo cargar el registro. Actualiza para intentarlo de nuevo.</string>
+    <string name="replay_running">La tarea se está ejecutando. Los nuevos fotogramas aparecerán automáticamente.</string>
+    <string name="replay_waiting">Aún no hay fotogramas. La grabación aparecerá después de una acción en pantalla.</string>
+    <string name="replay_no_frames">No se grabaron capturas de pantalla. Las tareas solo de texto y las pantallas protegidas pueden no tener reproducción.</string>
+    <string name="replay_decode_failed">No se pudo mostrar este fotograma. Actualiza o pasa al siguiente.</string>
+</resources>

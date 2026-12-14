@@ -1,0 +1,8 @@
+{
+  "en": {
+    "cli.multimodal.fallbackNetworkDenied": "Network sandbox denied the attachment fallback API: {error}"
+  },
+  "zh": {
+    "cli.multimodal.fallbackNetworkDenied": "网络沙箱拒绝附件兜底 API：{error}"
+  }
+}

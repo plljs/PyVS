@@ -1,0 +1,5 @@
+GPT-2 vocabulary and merge data from OpenAI GPT-2, licensed under the bundled MIT LICENSE.
+https://github.com/openai/gpt-2
+https://openaipublic.blob.core.windows.net/gpt-2/models/124M/encoder.json
+https://openaipublic.blob.core.windows.net/gpt-2/models/124M/vocab.bpe
+Reference fixtures generated using HuggingFace tokenizers 0.22.2 for tests only.

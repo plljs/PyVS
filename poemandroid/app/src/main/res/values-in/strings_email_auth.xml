@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">Kode verifikasi email</string>
+    <string name="email_auth_old_code">Kode verifikasi email saat ini</string>
+    <string name="email_auth_send">Kirim kode verifikasi</string>
+    <string name="email_auth_sending">Mengirim…</string>
+    <string name="email_auth_resend">Kirim ulang dalam %1$d dtk</string>
+    <string name="email_auth_forgot">Lupa kata sandi?</string>
+    <string name="email_auth_reset">Atur ulang kata sandi</string>
+    <string name="email_auth_reset_hint">Gunakan email terverifikasi untuk mengatur ulang kata sandi. Percakapan dan pengaturan Anda tetap tersimpan. Gunakan 8–64 karakter dengan huruf dan angka.</string>
+    <string name="email_auth_reset_done">Kata sandi telah diatur ulang. Masuk dengan kata sandi baru.</string>
+    <string name="email_auth_bind">Verifikasi dan tautkan email</string>
+    <string name="email_auth_verified">Terverifikasi</string>
+    <string name="email_auth_unverified">Verifikasi email Anda sebelum mengubah pengaturan keamanan.</string>
+    <string name="email_auth_hint">Periksa kotak masuk dan folder spam. Jangan bagikan kode ini.</string>
+    <string name="email_auth_password_rules">Gunakan 8–64 karakter dengan huruf dan angka, tanpa spasi.</string>
+    <string name="email_auth_sent">Jika alamat memenuhi syarat, kode akan dikirim. Periksa kotak masuk dan folder spam.</string>
+    <string name="email_auth_expired">Kode sudah kedaluwarsa. Minta kode baru.</string>
+    <string name="email_auth_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="email_auth_invalid_code">Kode email salah atau sudah kedaluwarsa. Minta kode baru.</string>
+    <string name="email_auth_email_taken">Email ini milik akun lain. Gunakan email yang berbeda.</string>
+    <string name="email_auth_unavailable">Layanan email belum dikonfigurasi. Hubungi administrator.</string>
+    <string name="email_auth_send_failed">Kode tidak dapat dikirim. Coba lagi nanti.</string>
+    <string name="email_auth_rate_limited">Terlalu banyak permintaan kode. Coba lagi nanti.</string>
+</resources>

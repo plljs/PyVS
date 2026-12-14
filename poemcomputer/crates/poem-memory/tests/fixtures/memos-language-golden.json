@@ -1,0 +1,454 @@
+[
+  {
+    "text": "",
+    "language": "en"
+  },
+  {
+    "text": "中文",
+    "language": "zh"
+  },
+  {
+    "text": "English",
+    "language": "en"
+  },
+  {
+    "text": "𠀀𠀁",
+    "language": "zh"
+  },
+  {
+    "text": "中文文abcdefg",
+    "language": "en"
+  },
+  {
+    "text": "中文abcd",
+    "language": "zh"
+  },
+  {
+    "text": "user: 中文 https://example.com/path",
+    "language": "zh"
+  },
+  {
+    "text": "image_id='long_opaque_identifier' file_data 中文",
+    "language": "zh"
+  },
+  {
+    "text": "[11:32 AM on 04 March, 2026] 中文",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] 12345",
+    "language": "en"
+  },
+  {
+    "text": "中文 é",
+    "language": "zh"
+  },
+  {
+    "text": "中文 ²Ⅲ",
+    "language": "zh"
+  },
+  {
+    "text": "文本١٢٣",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123 abc abc 123 123 image_id=abc123 中文 é   type é 文字 中文 中文 é 🙂   文字",
+    "language": "zh"
+  },
+  {
+    "text": "abc   type 中文 文字 abc é https://example.com/test   文字",
+    "language": "zh"
+  },
+  {
+    "text": "  user: 123 中文 type type https://example.com/test type [2025-01-01 10:00] image_id=abc123 https://example.com/test   🙂 https://example.com/test 123   abc [2025-01-01 10:00] https://example.com/test é",
+    "language": "zh"
+  },
+  {
+    "text": "123 type é assistant: user: 文字 é [2025-01-01 10:00]   中文 assistant:",
+    "language": "zh"
+  },
+  {
+    "text": "文字 [2025-01-01 10:00] é abc 文字 abc https://example.com/test abc https://example.com/test 🙂 [2025-01-01 10:00] https://example.com/test [2025-01-01 10:00] abc user: 123 https://example.com/test 文字 user: 中文 type [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "type assistant: image_id=abc123 image_id=abc123 assistant: type é 中文 🙂 user: é assistant: image_id=abc123 image_id=abc123     abc 文字 é assistant: é 中文",
+    "language": "zh"
+  },
+  {
+    "text": "中文 123 type image_id=abc123 image_id=abc123 🙂",
+    "language": "zh"
+  },
+  {
+    "text": "文字 type 🙂 中文 abc https://example.com/test 文字 文字",
+    "language": "zh"
+  },
+  {
+    "text": "user: type image_id=abc123 é 文字 文字 🙂 abc 文字 type",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test 123 123 https://example.com/test [2025-01-01 10:00] é  ",
+    "language": "en"
+  },
+  {
+    "text": "é assistant: 文字 文字 type assistant:   abc user: 123 123 https://example.com/test https://example.com/test",
+    "language": "zh"
+  },
+  {
+    "text": "🙂 user: type é 123",
+    "language": "en"
+  },
+  {
+    "text": "image_id=abc123 [2025-01-01 10:00] 🙂 🙂 abc image_id=abc123 中文 文字 type user: image_id=abc123",
+    "language": "zh"
+  },
+  {
+    "text": "user: abc type assistant:",
+    "language": "en"
+  },
+  {
+    "text": "abc 文字 user: 文字 https://example.com/test 🙂 é https://example.com/test 文字 [2025-01-01 10:00] 中文 文字 [2025-01-01 10:00] 123 中文",
+    "language": "zh"
+  },
+  {
+    "text": "é user: 🙂 image_id=abc123 123 https://example.com/test abc image_id=abc123 123 é 文字 é 🙂 user: https://example.com/test é type image_id=abc123 文字",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123 https://example.com/test user: user: abc 123 https://example.com/test image_id=abc123 https://example.com/test   [2025-01-01 10:00]",
+    "language": "en"
+  },
+  {
+    "text": "  中文 中文 中文 🙂 https://example.com/test abc type 中文 [2025-01-01 10:00] user:",
+    "language": "zh"
+  },
+  {
+    "text": "中文 🙂 assistant: 🙂   assistant: 文字 [2025-01-01 10:00] [2025-01-01 10:00]   user: image_id=abc123 123 assistant: 🙂 abc type assistant: 文字 é é",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test assistant: 🙂 🙂 é é 🙂 type [2025-01-01 10:00] 123 文字 https://example.com/test https://example.com/test 🙂 123 abc é 🙂 🙂",
+    "language": "en"
+  },
+  {
+    "text": "中文 type 123 🙂 assistant: image_id=abc123 🙂 é",
+    "language": "zh"
+  },
+  {
+    "text": "🙂 🙂 assistant: https://example.com/test image_id=abc123 https://example.com/test 123 é",
+    "language": "en"
+  },
+  {
+    "text": "abc https://example.com/test é é abc https://example.com/test [2025-01-01 10:00]",
+    "language": "en"
+  },
+  {
+    "text": "image_id=abc123 https://example.com/test user: https://example.com/test 🙂 [2025-01-01 10:00] abc abc 123 user: 中文 [2025-01-01 10:00] user: type é é",
+    "language": "en"
+  },
+  {
+    "text": "https://example.com/test 123 中文",
+    "language": "zh"
+  },
+  {
+    "text": "中文 é https://example.com/test https://example.com/test assistant: user: https://example.com/test user:   🙂 é",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123 assistant: image_id=abc123 https://example.com/test 123 type   user: 中文   type assistant: [2025-01-01 10:00] type 中文 é user:",
+    "language": "zh"
+  },
+  {
+    "text": "中文 image_id=abc123 assistant: é type     abc abc 中文 assistant: é abc image_id=abc123 type https://example.com/test [2025-01-01 10:00] image_id=abc123 é [2025-01-01 10:00] abc 文字",
+    "language": "en"
+  },
+  {
+    "text": "123 assistant: [2025-01-01 10:00] assistant: https://example.com/test abc 123 文字 123 assistant: 文字",
+    "language": "zh"
+  },
+  {
+    "text": "assistant: user: https://example.com/test [2025-01-01 10:00] assistant: image_id=abc123 [2025-01-01 10:00] é 中文 文字",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123 image_id=abc123 https://example.com/test assistant: 123 abc é 🙂 中文 中文 é 文字",
+    "language": "zh"
+  },
+  {
+    "text": "type   type [2025-01-01 10:00] user: é   123   assistant: 文字   中文 image_id=abc123 abc user:   [2025-01-01 10:00] é 文字 🙂",
+    "language": "zh"
+  },
+  {
+    "text": "type   é   image_id=abc123   user: 文字",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test 中文 user: assistant: [2025-01-01 10:00] type 文字",
+    "language": "zh"
+  },
+  {
+    "text": "中文 🙂 type assistant: https://example.com/test   123 🙂  ",
+    "language": "zh"
+  },
+  {
+    "text": "文字 [2025-01-01 10:00] assistant:   🙂 type 🙂 type abc assistant:",
+    "language": "zh"
+  },
+  {
+    "text": "123 https://example.com/test   type   image_id=abc123 assistant: assistant: https://example.com/test 🙂 123 [2025-01-01 10:00] image_id=abc123 type user: https://example.com/test https://example.com/test type",
+    "language": "en"
+  },
+  {
+    "text": "123 https://example.com/test abc   [2025-01-01 10:00] assistant: https://example.com/test assistant: 文字 abc image_id=abc123 assistant: user: é",
+    "language": "en"
+  },
+  {
+    "text": "文字 🙂 abc image_id=abc123 é",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123  ",
+    "language": "en"
+  },
+  {
+    "text": "🙂   https://example.com/test é",
+    "language": "en"
+  },
+  {
+    "text": "🙂 é 123 中文 abc 文字 [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123 image_id=abc123 image_id=abc123   user: 🙂 assistant: 文字",
+    "language": "zh"
+  },
+  {
+    "text": "image_id=abc123 type 🙂 中文 中文 type 文字 user: 中文 assistant:",
+    "language": "zh"
+  },
+  {
+    "text": "中文 中文 abc 123 中文 assistant: user: 123 123 abc type user: https://example.com/test https://example.com/test 123 🙂 type 🙂",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test 🙂 中文 abc 中文 assistant: é 🙂   [2025-01-01 10:00] é   中文 user: https://example.com/test [2025-01-01 10:00] type 中文",
+    "language": "zh"
+  },
+  {
+    "text": "🙂",
+    "language": "en"
+  },
+  {
+    "text": "文字",
+    "language": "zh"
+  },
+  {
+    "text": "🙂 abc     123 [2025-01-01 10:00] é https://example.com/test https://example.com/test assistant: assistant: 123 é é abc type type 文字 é 123 assistant: image_id=abc123 assistant:",
+    "language": "en"
+  },
+  {
+    "text": "https://example.com/test é 123 é 123 文字 123 123 image_id=abc123",
+    "language": "zh"
+  },
+  {
+    "text": "type abc 中文 type 123 assistant: https://example.com/test type [2025-01-01 10:00] é",
+    "language": "zh"
+  },
+  {
+    "text": "文字 image_id=abc123 中文 image_id=abc123 type abc",
+    "language": "zh"
+  },
+  {
+    "text": "abc image_id=abc123 123 user:",
+    "language": "en"
+  },
+  {
+    "text": "[2025-01-01 10:00] 🙂 [2025-01-01 10:00]",
+    "language": "en"
+  },
+  {
+    "text": "🙂 abc é é 文字 image_id=abc123 abc image_id=abc123 https://example.com/test 🙂 123 文字 123 123   type abc user: assistant: [2025-01-01 10:00] assistant: 123 https://example.com/test 123",
+    "language": "en"
+  },
+  {
+    "text": "[2025-01-01 10:00] 🙂 é 中文 user: https://example.com/test é image_id=abc123 [2025-01-01 10:00] 中文 中文 user: https://example.com/test assistant: assistant: assistant: assistant:",
+    "language": "zh"
+  },
+  {
+    "text": "中文 [2025-01-01 10:00] user: [2025-01-01 10:00] user: user: user: type https://example.com/test [2025-01-01 10:00]   文字 中文 type user:",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] 中文 type 🙂 abc abc 文字 é [2025-01-01 10:00] user:",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] type é 🙂 type https://example.com/test https://example.com/test 中文 user: https://example.com/test 🙂 image_id=abc123 abc 中文 https://example.com/test 123 user:   123 user: [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "assistant: type type 123   中文 assistant: https://example.com/test   image_id=abc123 image_id=abc123 中文 abc user: user: user: 🙂   assistant: 123 https://example.com/test é abc",
+    "language": "zh"
+  },
+  {
+    "text": "  [2025-01-01 10:00]",
+    "language": "en"
+  },
+  {
+    "text": "[2025-01-01 10:00] 文字 assistant: user: assistant: 中文 é 🙂 文字 assistant: assistant: user:   assistant: https://example.com/test abc     image_id=abc123 assistant:  ",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] type é abc user: 文字 user: assistant: image_id=abc123 image_id=abc123   é https://example.com/test é image_id=abc123",
+    "language": "en"
+  },
+  {
+    "text": "123 image_id=abc123 🙂 中文 type é 文字 [2025-01-01 10:00] 123 image_id=abc123 type image_id=abc123 type [2025-01-01 10:00] 中文 image_id=abc123 [2025-01-01 10:00] type 文字 image_id=abc123 user: 🙂 🙂 [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "123 [2025-01-01 10:00] é image_id=abc123",
+    "language": "en"
+  },
+  {
+    "text": "type [2025-01-01 10:00] abc https://example.com/test type",
+    "language": "en"
+  },
+  {
+    "text": "image_id=abc123 文字 🙂 abc image_id=abc123 type 🙂 https://example.com/test type 123",
+    "language": "zh"
+  },
+  {
+    "text": "🙂   https://example.com/test abc 🙂 中文 user: [2025-01-01 10:00] 文字 é type https://example.com/test   é",
+    "language": "zh"
+  },
+  {
+    "text": "123 https://example.com/test https://example.com/test   é https://example.com/test user:   🙂 [2025-01-01 10:00] https://example.com/test 🙂   文字 🙂 文字 [2025-01-01 10:00] abc 🙂 文字 https://example.com/test image_id=abc123 https://example.com/test",
+    "language": "zh"
+  },
+  {
+    "text": "é user:   🙂 assistant: é type abc [2025-01-01 10:00] 🙂",
+    "language": "en"
+  },
+  {
+    "text": "abc https://example.com/test image_id=abc123 type [2025-01-01 10:00] image_id=abc123 https://example.com/test abc abc é 123 abc 中文 文字 文字 [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "文字 abc type [2025-01-01 10:00] 中文 type   é 文字 [2025-01-01 10:00]   é 🙂 assistant: 123 abc",
+    "language": "zh"
+  },
+  {
+    "text": "中文 文字   文字 [2025-01-01 10:00] type é   🙂 🙂   https://example.com/test abc 文字 中文 中文 https://example.com/test 123 é image_id=abc123 中文 type [2025-01-01 10:00] [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "type é type   https://example.com/test assistant:   中文 type abc abc   🙂 https://example.com/test user: 文字 🙂   assistant: é é é 中文",
+    "language": "zh"
+  },
+  {
+    "text": "中文   123 type   🙂 [2025-01-01 10:00] assistant: [2025-01-01 10:00] [2025-01-01 10:00] abc type user: 文字 🙂 文字",
+    "language": "zh"
+  },
+  {
+    "text": "assistant:   https://example.com/test 🙂 中文 abc assistant: image_id=abc123 image_id=abc123 type 🙂 user: type user: image_id=abc123 文字",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test",
+    "language": "en"
+  },
+  {
+    "text": "abc [2025-01-01 10:00] image_id=abc123 🙂",
+    "language": "en"
+  },
+  {
+    "text": "文字 🙂 image_id=abc123 文字     文字 user: 🙂",
+    "language": "zh"
+  },
+  {
+    "text": "user: 123  ",
+    "language": "en"
+  },
+  {
+    "text": "123 123 https://example.com/test 中文   assistant:   123 文字",
+    "language": "zh"
+  },
+  {
+    "text": "type assistant: image_id=abc123 123 type user: 文字   user: é é   é 文字 user: user: 🙂 https://example.com/test user:",
+    "language": "zh"
+  },
+  {
+    "text": "type 中文 type 🙂 user: 中文 user: 中文 [2025-01-01 10:00] 中文   文字 https://example.com/test [2025-01-01 10:00] image_id=abc123 type é",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test assistant: type é assistant:   type",
+    "language": "en"
+  },
+  {
+    "text": "image_id=abc123 image_id=abc123 user: 中文   [2025-01-01 10:00] [2025-01-01 10:00] https://example.com/test é é image_id=abc123 user: 🙂 assistant: https://example.com/test 中文 image_id=abc123 é   abc é https://example.com/test",
+    "language": "zh"
+  },
+  {
+    "text": "123 type 中文 abc 中文 assistant: type user:   assistant: https://example.com/test 123 user: 文字 https://example.com/test   user: [2025-01-01 10:00] é",
+    "language": "zh"
+  },
+  {
+    "text": "    assistant: type 🙂  ",
+    "language": "en"
+  },
+  {
+    "text": "123 https://example.com/test   🙂 assistant: [2025-01-01 10:00] 🙂 image_id=abc123 123   image_id=abc123 文字 🙂 type assistant: abc image_id=abc123   [2025-01-01 10:00] 中文   abc",
+    "language": "zh"
+  },
+  {
+    "text": "文字 🙂 123 é é [2025-01-01 10:00] abc [2025-01-01 10:00] assistant: https://example.com/test image_id=abc123 abc abc 🙂 type image_id=abc123 user: https://example.com/test 文字 123 🙂 [2025-01-01 10:00]",
+    "language": "en"
+  },
+  {
+    "text": "é https://example.com/test é image_id=abc123 assistant: type 中文 🙂 123 123 abc 🙂 [2025-01-01 10:00]   https://example.com/test 123",
+    "language": "en"
+  },
+  {
+    "text": "abc 文字 type [2025-01-01 10:00] 123     123 abc   [2025-01-01 10:00] assistant: é assistant: image_id=abc123 123 é 🙂   image_id=abc123",
+    "language": "en"
+  },
+  {
+    "text": "[2025-01-01 10:00] user: https://example.com/test 文字   123 🙂 é abc abc https://example.com/test   https://example.com/test user: é image_id=abc123 user: type 🙂 assistant: 文字 abc",
+    "language": "en"
+  },
+  {
+    "text": "123 [2025-01-01 10:00] type",
+    "language": "en"
+  },
+  {
+    "text": "  https://example.com/test 文字 assistant: é 中文 [2025-01-01 10:00] abc   中文 assistant:   type user: 🙂 [2025-01-01 10:00] user: user:",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] 中文 abc user: assistant: [2025-01-01 10:00] image_id=abc123   abc",
+    "language": "en"
+  },
+  {
+    "text": "assistant: https://example.com/test 文字 user: image_id=abc123 https://example.com/test assistant: 123 [2025-01-01 10:00]   type assistant:",
+    "language": "zh"
+  },
+  {
+    "text": "user: type é 中文 [2025-01-01 10:00] é abc [2025-01-01 10:00] 123 type 中文 assistant:   123 [2025-01-01 10:00]  ",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] https://example.com/test 123 文字 é [2025-01-01 10:00] 文字 é image_id=abc123   123 中文 assistant: assistant:",
+    "language": "zh"
+  },
+  {
+    "text": "https://example.com/test image_id=abc123 [2025-01-01 10:00]   123 中文 assistant: 🙂 é [2025-01-01 10:00] https://example.com/test abc [2025-01-01 10:00]",
+    "language": "zh"
+  },
+  {
+    "text": "[2025-01-01 10:00] 中文 type é abc 中文 https://example.com/test   assistant: abc abc 🙂 type abc assistant: [2025-01-01 10:00]",
+    "language": "en"
+  }
+]

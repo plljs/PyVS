@@ -1,0 +1,16 @@
+[package]
+name = "slash-command-regression"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+poem-session = { path = "../../crates/poem-session" }
+poem-protocol = { path = "../../crates/poem-protocol" }
+poem-i18n = { path = "../../crates/poem-i18n" }
+uuid = { version = "1", features = ["v4"] }
+serde_json = "1"
+tempfile = "3"
+parking_lot = "0.12"

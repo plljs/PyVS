@@ -1,0 +1,28 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"
+
+[dependencies]
+poem-build = { path = "../crates/poem-build" }
+poem-agent = { path = "../crates/poem-agent" }
+# poem-bridge 已删除（死代码，无引用方）
+poem-buddy = { path = "../crates/poem-buddy" }
+poem-e2e = { path = "../crates/poem-e2e" }
+poem-hooks = { path = "../crates/poem-hooks" }
+poem-i18n = { path = "../crates/poem-i18n" }
+poem-mcp = { path = "../crates/poem-mcp" }
+poem-migration = { path = "../crates/poem-migration" }
+poem-remote = { path = "../crates/poem-remote", features = ["fixtures"] }
+poem-release = { path = "../crates/poem-release" }
+poem-task = { path = "../crates/poem-task" }
+poem-tui = { path = "../crates/poem-tui" }
+poem-voice = { path = "../crates/poem-voice" }
+serde_json = "1.0"
+sha2 = "0.10"

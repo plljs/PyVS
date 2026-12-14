@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">إعادة الإنشاء</string>
+    <string name="chat_regenerate_failed">تعذّرت إعادة الإنشاء. حاول مرة أخرى.</string>
+    <string name="chat_regenerate_reattach">أعد إضافة المرفقات أو لقطة الشاشة المفقودة، ثم أرسل الرسالة المستعادة.</string>
+    <string name="chat_regenerate_not_sent">الرسالة جاهزة. تحقق من المتطلبات ثم أرسلها مرة أخرى.</string>
+    <string name="chat_action_failed">فشلت العملية: %1$s</string>
+    <string name="message_select_all">تحديد الكل</string>
+    <string name="message_copy_selection">نسخ المحدد</string>
+    <string name="message_selection_close">إغلاق تحديد النص</string>
+    <string name="message_selection_hint">اسحب مقابض التحديد لاختيار النص. يمكن تمرير الرسائل الطويلة.</string>
+</resources>

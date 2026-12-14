@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Pengaturan komputer</string>
+    <string name="cs_entry_sub">Direktori kerja, izin, MCP, dan plugin di komputer</string>
+    <string name="cs_lead">Pengaturan ini disimpan di komputer. Perubahan langsung diterapkan di komputer.</string>
+    <string name="cs_loading">Membaca dari komputer…</string>
+    <string name="cs_offline">Tidak dapat menghubungi komputer. Buka Poem di komputer dan masuk.</string>
+    <string name="cs_retry">Coba lagi</string>
+    <string name="cs_group_basic">Dasar</string>
+    <string name="cs_workdir">Direktori kerja</string>
+    <string name="cs_workdir_sub">Dari percakapan komputer yang terakhir dibuka</string>
+    <string name="cs_model">Model</string>
+    <string name="cs_memory">Mode memori</string>
+    <string name="cs_group_perm">Mode izin</string>
+    <string name="cs_perm_full">Akses penuh</string>
+    <string name="cs_perm_full_sub">Jalankan alat tanpa bertanya</string>
+    <string name="cs_perm_ask">Tanya untuk akses eksternal</string>
+    <string name="cs_perm_ask_sub">Tanya sebelum mengakses apa pun di luar ruang kerja</string>
+    <string name="cs_perm_risk">Tanya untuk tindakan berisiko</string>
+    <string name="cs_perm_risk_sub">Tanya hanya untuk tindakan berisiko</string>
+    <string name="cs_perm_unset">Bawaan komputer</string>
+    <string name="cs_group_mcp">Server MCP</string>
+    <string name="cs_mcp_none">Tidak ada server MCP yang dikonfigurasi di komputer.</string>
+    <string name="cs_group_plugins">Plugin</string>
+    <string name="cs_plugins_none">Tidak ada plugin di komputer.</string>
+    <string name="cs_on">Aktif</string>
+    <string name="cs_off">Nonaktif</string>
+    <string name="cs_workdir_title">Direktori kerja</string>
+    <string name="cs_workdir_hint">Jalur absolut di komputer</string>
+    <string name="cs_save">Simpan</string>
+    <string name="cs_cancel">Batal</string>
+    <string name="cs_pick_chat">Buka percakapan komputer terlebih dahulu</string>
+    <string name="cs_done">Diterapkan di komputer</string>
+    <string name="cs_failed">Gagal: %1$s</string>
+</resources>

@@ -1,0 +1,7 @@
+{
+  "name": "grep",
+  "input": {
+    "pattern": "fn main",
+    "glob": "*.rs"
+  }
+}

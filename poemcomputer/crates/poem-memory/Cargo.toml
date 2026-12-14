@@ -1,0 +1,46 @@
+[package]
+name = "poem-memory"
+version = "0.9.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tiktoken-rs = "0.9"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+libm = "0.2"
+tokenizers = { version = "0.22", default-features = false, features = ["onig"] }
+minijinja = { version = "2", features = ["json", "loop_controls"] }
+minijinja-contrib = { version = "2", features = ["pycompat"] }
+regex = "1"
+jieba-rs = "0.11"
+fancy-regex = "0.18"
+base64 = "0.22"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+cfb = "0.7.3"
+quick-xml = "0.39"
+pdf-extract = "0.12.1"
+md-5 = "0.10"
+poem-i18n = { path = "../poem-i18n" }
+poem-runtime-data = { path = "../poem-runtime-data" }
+poem-config = { path = "../poem-config" }
+poem-permission = { path = "../poem-permission" }
+serde_json = { version = "1", features = ["preserve_order"] }
+# git diff baseline 集成（与 workspace 已有 git2 0.19 一致）
+git2 = "0.19"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = "0.1"
+tempfile = "3"
+tokio = { version = "1", features = ["fs", "io-util"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[lib]
+name = "poem_memory"
+path = "src/lib.rs"
+crate-type = ["rlib"]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">Buat ulang</string>
+    <string name="chat_regenerate_failed">Tidak dapat membuat ulang. Silakan coba lagi.</string>
+    <string name="chat_regenerate_reattach">Tambahkan kembali lampiran atau tangkapan layar yang hilang, lalu kirim pesan yang dipulihkan.</string>
+    <string name="chat_regenerate_not_sent">Pesan sudah siap. Periksa persyaratannya dan kirim lagi.</string>
+    <string name="chat_action_failed">Operasi gagal: %1$s</string>
+    <string name="message_select_all">Pilih semua</string>
+    <string name="message_copy_selection">Salin pilihan</string>
+    <string name="message_selection_close">Tutup pemilihan teks</string>
+    <string name="message_selection_hint">Seret gagang pilihan untuk memilih teks. Pesan yang panjang dapat digulir.</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_logout_partial">个别网站的登录可能仍在,如需彻底清除请用「全部退出」。</string>
+    <string name="web_challenged_note">Poem 最近在这个网站上碰到过人机验证或访问拦截。如果一直这样,可以清除这个网站的数据(Cookie 与网页存储)后重新登录。</string>
+    <string name="web_data_note">网站的登录数据只存在这台手机上 Poem 的私有目录里,没有另行加密,和系统浏览器的保护程度相同。</string>
+    <string name="web_none">还没有访问过的网站</string>
+    <string name="web_none_sub">Poem 在网页上办过事、或你在这里登录过之后会列在这里</string>
+    <string name="web_signed_in_by_you">在 Poem 里登录过</string>
+    <string name="web_challenged">碰到过验证或拦截</string>
+    <string name="web_last_visit">最近访问 %1$s</string>
+    <string name="web_manage">管理</string>
+    <string name="web_logout_all_title">全部退出并清除网页数据</string>
+    <string name="web_you_signed_in">你在 Poem 里登录过这个网站。</string>
+    <string name="web_poem_visited">Poem 访问过这个网站。</string>
+    <string name="web_open_login">打开登录</string>
+    <string name="web_cleared">已清除 %1$s 的 Cookie 与网页存储,下次用要重新登录。个别数据可能仍在,如需彻底清除请用「全部退出」。</string>
+    <string name="web_signed_out">已退出 %1$s。%2$s</string>
+    <string name="web_clear_site">清除这个网站的数据</string>
+    <string name="web_sign_out_site">退出这个网站</string>
+    <string name="web_logout_all_q">全部退出并清除网页数据?</string>
+    <string name="web_logout_all_body">会退出内置浏览器里所有网站的登录,并清除它们存在 Poem 里的网页数据。之后 Poem 用网页办事时要重新登录。</string>
+    <string name="web_logged_out_all">已全部退出并清除网页数据。</string>
+    <string name="web_logout_all">全部退出</string>
+    <string name="date_pattern_md_compact">M月d日</string>
+    <string name="web_takeover_login">在 Poem 的浏览器里登录,登好后点「完成」</string>
+    <string name="web_takeover_waiting">Poem 在等你:%1$s</string>
+    <string name="web_reason_security">安全验证</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">后台网页在运行</string>
+    <string name="kept_row_detail">%1$s · %2$s后自动关</string>
+    <string name="kept_close">关闭网页</string>
+    <string name="kept_open_chat">打开对话</string>
+    <string name="kept_row_title">这一页保持在后台运行</string>
+    <string name="kept_row_close">关闭</string>
+    <string name="kept_closed_note">后台网页已关闭（%1$s）</string>
+    <string name="kept_closed_plain">后台网页已关闭</string>
+    <string name="kept_reason_expired">到时间了</string>
+    <string name="kept_reason_memory">内存不够，被系统收回</string>
+    <string name="kept_reason_crashed">网页出错了</string>
+    <string name="kept_reason_user">你关掉了</string>
+    <string name="kept_reason_replaced">留下了另一页</string>
+    <string name="kept_reason_app_exit">Poem 退出了</string>
+    <string name="kept_chat_sub">后台保持着 1 个网页</string>
+    <string name="kept_capsule">后台网页运行中</string>
+    <string name="kept_card_title">后台网页</string>
+    <string name="kept_card_left">还剩 %1$s</string>
+    <string name="kept_card_from">来自对话「%1$s」</string>
+    <string name="kept_card_live">实时画面</string>
+    <string name="kept_hm">%1$d 小时 %2$d 分</string>
+    <string name="kept_h">%1$d 小时</string>
+    <string name="kept_m">%1$d 分钟</string>
+</resources>

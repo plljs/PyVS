@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">Bilgisayar çevrimdışı</string>
+    <string name="computer_presence_note">Bilgisayarınızda Poem uygulamasını başlatın ve aynı hesapla giriş yapın. Uzaktan işlemler duraklatılır; kayıtlı sohbetler kullanılabilir. Çevrimdışıyken bağlantı denetimleri daha seyrek yapılır.</string>
+    <string name="computer_presence_checking">Bilgisayarın erişilebilirliği denetleniyor…</string>
+    <string name="computer_presence_retry">Yeniden denetle</string>
+</resources>

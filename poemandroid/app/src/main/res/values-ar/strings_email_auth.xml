@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">رمز التحقق من البريد الإلكتروني</string>
+    <string name="email_auth_old_code">رمز التحقق من البريد الإلكتروني الحالي</string>
+    <string name="email_auth_send">إرسال رمز التحقق</string>
+    <string name="email_auth_sending">جارٍ الإرسال…</string>
+    <string name="email_auth_resend">إعادة الإرسال خلال %1$d ث</string>
+    <string name="email_auth_forgot">هل نسيت كلمة المرور؟</string>
+    <string name="email_auth_reset">إعادة تعيين كلمة المرور</string>
+    <string name="email_auth_reset_hint">استخدم بريدك الإلكتروني الموثّق لإعادة تعيين كلمة المرور. تبقى محادثاتك وإعداداتك كما هي. استخدم من 8 إلى 64 حرفًا تتضمن أحرفًا وأرقامًا.</string>
+    <string name="email_auth_reset_done">تمت إعادة تعيين كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.</string>
+    <string name="email_auth_bind">التحقق من البريد الإلكتروني وربطه</string>
+    <string name="email_auth_verified">تم التحقق</string>
+    <string name="email_auth_unverified">تحقق من بريدك الإلكتروني قبل تغيير إعدادات الأمان.</string>
+    <string name="email_auth_hint">تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها. لا تشارك الرمز مع أحد.</string>
+    <string name="email_auth_password_rules">استخدم من 8 إلى 64 حرفًا تتضمن أحرفًا وأرقامًا ودون مسافات.</string>
+    <string name="email_auth_sent">إذا كان العنوان مؤهلًا فسيصلك رمز. تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.</string>
+    <string name="email_auth_expired">انتهت صلاحية الرمز. اطلب رمزًا جديدًا.</string>
+    <string name="email_auth_invalid_email">أدخل عنوان بريد إلكتروني صالحًا.</string>
+    <string name="email_auth_invalid_code">رمز البريد الإلكتروني غير صحيح أو منتهي الصلاحية. اطلب رمزًا جديدًا.</string>
+    <string name="email_auth_email_taken">هذا البريد الإلكتروني تابع لحساب آخر. استخدم بريدًا إلكترونيًا مختلفًا.</string>
+    <string name="email_auth_unavailable">خدمة البريد الإلكتروني غير مُعدّة. تواصل مع المسؤول.</string>
+    <string name="email_auth_send_failed">تعذّر إرسال الرمز. حاول مرة أخرى لاحقًا.</string>
+    <string name="email_auth_rate_limited">طلبات الرمز كثيرة جدًا. حاول مرة أخرى لاحقًا.</string>
+</resources>

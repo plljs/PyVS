@@ -1,0 +1,23 @@
+.edit-diff-card { --review-function:#8651c4; min-width:0; margin:0; font-family:var(--font-ui); }
+:is(.dark, [data-theme='dark']) .edit-diff-card { --review-function:#bd82f5; }
+.edit-diff-heading { display:flex; align-items:center; gap:7px; padding:3px 0; color:var(--review-muted); font-size:var(--appearance-chatSize,13px); line-height:1.5; text-align:left; }
+.edit-diff-heading:hover { color:var(--review-text); }
+.edit-diff-panel { overflow:hidden; margin:4px 0 6px; border:1px solid var(--review-border); border-radius:14px; background:var(--review-code-bg); }
+.edit-diff-toolbar { display:flex; align-items:center; gap:12px; min-height:36px; padding:5px 12px; border-bottom:1px solid var(--review-border); background:var(--review-raised); color:var(--review-muted); font-size:var(--appearance-chatSize,13px); }
+.edit-diff-filename { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.edit-diff-counts { display:flex; flex-shrink:0; gap:5px; font-variant-numeric:tabular-nums; }
+.edit-diff-counts > :first-child { color:var(--review-add); }
+.edit-diff-counts > :last-child { color:var(--review-remove); }
+.edit-diff-copy { display:grid; place-items:center; flex-shrink:0; width:25px; height:25px; margin-left:auto; border-radius:5px; }
+.edit-diff-copy:hover { background:var(--review-hover); color:var(--review-text); }
+.edit-diff-scroll { max-height:280px; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--review-hover) transparent; }
+.edit-diff-scroll .review-code { overflow:visible; min-width:100%; width:max-content; font-size:var(--appearance-diffSize,13px); line-height:1.75; }
+.edit-diff-scroll .review-diff-line { min-height:24px; }
+.edit-diff-scroll .review-line-number { flex-basis:54px; width:54px; }
+.edit-diff-scroll .review-line-sign { display:none; }
+.edit-diff-scroll .review-code-text { padding-left:12px; }
+.edit-diff-heading:focus-visible, .edit-diff-copy:focus-visible, .edit-diff-scroll:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
+@media (max-width:480px) {
+  .edit-diff-toolbar { gap:7px; padding-inline:9px; }
+  .edit-diff-scroll .review-line-number { flex-basis:44px; width:44px; }
+}

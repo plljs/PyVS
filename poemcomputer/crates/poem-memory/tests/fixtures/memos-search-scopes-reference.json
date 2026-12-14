@@ -1,0 +1,387 @@
+{
+  "upstream_sha256": "6fe45af4f2438e5e772243ad6349397668a60a0a58dba53c8f08d92013321cfd",
+  "cases": [
+    {
+      "path": "Working",
+      "memory_type": "All",
+      "expected": [
+        [
+          "WorkingMemory",
+          7
+        ]
+      ]
+    },
+    {
+      "path": "Working",
+      "memory_type": "AllSummaryMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "WorkingMemory",
+      "expected": [
+        [
+          "WorkingMemory",
+          7
+        ]
+      ]
+    },
+    {
+      "path": "Working",
+      "memory_type": "LongTermMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "UserMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "RawFileMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "ToolSchemaMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "ToolTrajectoryMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "SkillMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "PreferenceMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "OuterMemory",
+      "expected": []
+    },
+    {
+      "path": "Working",
+      "memory_type": "unknown",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "All",
+      "expected": [
+        [
+          "LongTermMemory",
+          14
+        ],
+        [
+          "UserMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "AllSummaryMemory",
+      "expected": [
+        [
+          "LongTermMemory",
+          14
+        ],
+        [
+          "UserMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "WorkingMemory",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "LongTermMemory",
+      "expected": [
+        [
+          "LongTermMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "UserMemory",
+      "expected": [
+        [
+          "UserMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "RawFileMemory",
+      "expected": [
+        [
+          "RawFileMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "ToolSchemaMemory",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "ToolTrajectoryMemory",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "SkillMemory",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "PreferenceMemory",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "OuterMemory",
+      "expected": []
+    },
+    {
+      "path": "LongTermAndUser",
+      "memory_type": "unknown",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "All",
+      "expected": [
+        [
+          "ToolSchemaMemory",
+          14
+        ],
+        [
+          "ToolTrajectoryMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Tool",
+      "memory_type": "AllSummaryMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "WorkingMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "LongTermMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "UserMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "RawFileMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "ToolSchemaMemory",
+      "expected": [
+        [
+          "ToolSchemaMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Tool",
+      "memory_type": "ToolTrajectoryMemory",
+      "expected": [
+        [
+          "ToolTrajectoryMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Tool",
+      "memory_type": "SkillMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "PreferenceMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "OuterMemory",
+      "expected": []
+    },
+    {
+      "path": "Tool",
+      "memory_type": "unknown",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "All",
+      "expected": [
+        [
+          "SkillMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Skill",
+      "memory_type": "AllSummaryMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "WorkingMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "LongTermMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "UserMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "RawFileMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "ToolSchemaMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "ToolTrajectoryMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "SkillMemory",
+      "expected": [
+        [
+          "SkillMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Skill",
+      "memory_type": "PreferenceMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "OuterMemory",
+      "expected": []
+    },
+    {
+      "path": "Skill",
+      "memory_type": "unknown",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "All",
+      "expected": [
+        [
+          "PreferenceMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Preference",
+      "memory_type": "AllSummaryMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "WorkingMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "LongTermMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "UserMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "RawFileMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "ToolSchemaMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "ToolTrajectoryMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "SkillMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "PreferenceMemory",
+      "expected": [
+        [
+          "PreferenceMemory",
+          14
+        ]
+      ]
+    },
+    {
+      "path": "Preference",
+      "memory_type": "OuterMemory",
+      "expected": []
+    },
+    {
+      "path": "Preference",
+      "memory_type": "unknown",
+      "expected": []
+    }
+  ]
+}

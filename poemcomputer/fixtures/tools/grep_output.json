@@ -1,0 +1,5 @@
+{
+  "tool_use_id": "tu_003",
+  "content": "src/main.rs:1: fn main() {\nsrc/bin/server.rs:5: fn main() -> Result<(), Box<dyn std::error::Error>> {",
+  "is_error": false
+}

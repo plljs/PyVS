@@ -1,0 +1,424 @@
+/* PoemAI GUI theme tokens - Codex-like neutral app shell */
+
+:root {
+  /* Light theme text is intentionally ink-like instead of gray-on-gray.
+     The previous secondary and accent values lost contrast on glass panels. */
+  --color-accent: #3f6f9f;
+  --color-accent-hover: #315d8b;
+
+  --color-bg-main: #f8f8f8;
+  --color-bg-sidebar: #f0f0f0;
+  --color-bg-canvas: #f7f7f7;
+  --color-bg-tertiary: #dedede;
+  --bg-app-gradient: none;
+
+  --color-text-primary: #1f2328;
+  --color-text-secondary: #4d5661;
+
+  --color-success: #286345;
+  --color-danger: #963f3f;
+  --color-warning: #755817;
+  --color-skill: #53657c;
+
+  --color-bg-input: rgba(253, 253, 249, 0.82);
+  --color-bg-secondary: #f1f1f1;
+  --color-border: rgba(37, 40, 45, 0.08);
+  --color-border-strong: rgba(37, 40, 45, 0.15);
+  --code-bg: var(--color-bg-canvas);
+  --code-fg: #24292f;
+  --code-border: rgba(31, 31, 29, 0.10);
+  --color-focus-ring: rgba(118, 169, 216, 0.20);
+  --composer-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+
+  --overlay-bg: rgba(24, 24, 22, 0.34);
+  --modal-shadow: 0 28px 72px rgba(31, 31, 29, 0.22), 0 10px 28px rgba(31, 31, 29, 0.12);
+  --z-overlay: 9000;
+  --z-modal: 9010;
+  --z-popover: 9020;
+  --z-critical: 9030;
+
+  --glass-bg: rgba(247, 248, 249, 0.66);
+  --glass-bg-strong: rgba(250, 251, 252, 0.78);
+  --glass-bg-soft: rgba(238, 240, 243, 0.64);
+  --glass-border: rgba(37, 40, 45, 0.07);
+  --glass-border-highlight: rgba(255, 255, 255, 0.58);
+  --glass-shadow: 0 12px 30px rgba(31, 35, 40, 0.12), 0 2px 8px rgba(31, 35, 40, 0.05);
+  --glass-blur: blur(18px) saturate(112%);
+  --glass-blur-strong: blur(26px) saturate(120%);
+
+  --sidebar-gradient: var(--color-bg-sidebar);
+
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 360ms;
+  --duration-panel: 420ms;
+  --duration-dialog: 300ms;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  --text-ui: 14px;
+  --text-small: 12px;
+  --text-micro: 11px;
+  --text-body: 14px;
+  --text-control: 13px;
+  --text-title: 16px;
+  --line-ui: 1.55;
+  --control-h-sm: 28px;
+  --control-h-md: 32px;
+  --control-h-lg: 38px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-card: 12px;
+  --hover-bg: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  --active-bg: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  --hover-bg-strong: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  --hover-border: color-mix(in srgb, var(--color-border-strong) 72%, var(--glass-border-highlight) 28%);
+  --hover-shadow: none;
+  --hover-shadow-soft: none;
+  --active-shadow: 0 4px 12px rgba(31, 31, 29, 0.08);
+  --transcript-width: 860px;
+  --composer-width: 1040px;
+}
+
+.dark,
+[data-theme='dark'] {
+  --color-accent: #8ab4e8;
+  --color-accent-hover: #a6c9e9;
+
+  --color-bg-main: #181818;
+  --color-bg-sidebar: #1c1c1c;
+  --color-bg-canvas: #181818;
+  --color-bg-tertiary: #1c1c1c;
+  --bg-app-gradient: none;
+
+  --color-text-primary: #e8e8e8;
+  --color-text-secondary: #989898;
+
+  --color-success: #3FC675;
+  --color-danger: #c98282;
+  --color-warning: #c0a06a;
+  --color-skill: #9ba8bc;
+
+  --color-bg-input: rgba(28, 28, 28, 0.88);
+  --color-bg-secondary: #191919;
+  --color-border: rgba(226, 228, 232, 0.075);
+  --color-border-strong: rgba(226, 228, 232, 0.14);
+  --code-bg: #202020;
+  --code-fg: #d4d4d4;
+  --code-border: rgba(255, 255, 255, 0.06);
+  --color-focus-ring: rgba(131, 174, 218, 0.18);
+  --composer-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+
+  --overlay-bg: rgba(0, 0, 0, 0.50);
+  --modal-shadow: 0 30px 78px rgba(0, 0, 0, 0.62), 0 12px 32px rgba(0, 0, 0, 0.42);
+
+  --glass-bg: rgba(18, 18, 18, 0.78);
+  --glass-bg-strong: rgba(25, 25, 25, 0.86);
+  --glass-bg-soft: rgba(10, 10, 10, 0.74);
+  --glass-border: rgba(226, 228, 232, 0.075);
+  --glass-border-highlight: rgba(255, 255, 255, 0.065);
+  --glass-shadow: 0 14px 34px rgba(0, 0, 0, 0.34), 0 2px 8px rgba(0, 0, 0, 0.20);
+  --hover-bg-strong: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  --hover-border: color-mix(in srgb, var(--color-border-strong) 78%, transparent);
+  --hover-shadow: none;
+  --hover-shadow-soft: none;
+  --active-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --sidebar-gradient: var(--color-bg-sidebar);
+}
+
+/* IKun 特殊主题 - 金色强调 */
+[data-ikun-mode='on'] {
+  --color-accent: #f5c542;
+  --color-accent-hover: #e5b532;
+}
+
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--text-ui);
+  line-height: var(--line-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-main);
+  background-image: var(--bg-app-gradient);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  transition: background-color 0.42s var(--ease-smooth), color 0.42s var(--ease-smooth);
+}
+
+/* Palette transitions for native theme toggles and View Transition fallback. */
+html,
+body,
+#root {
+  transition: background-color 0.42s var(--ease-smooth), color 0.42s var(--ease-smooth);
+}
+
+html.theme-transitioning::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 45%, color-mix(in srgb, var(--color-accent) 10%, transparent));
+  animation: theme-gradient-wash 520ms var(--ease-smooth) both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-smooth);
+}
+
+@keyframes theme-gradient-wash {
+  0% { opacity: 0; transform: translateX(-8%); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(8%); }
+}
+
+.product-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 520;
+  transition: all 180ms var(--ease-smooth);
+}
+
+.product-nav-item:hover {
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  transform: translateY(-1px);
+}
+
+.product-nav-item.is-active {
+  color: var(--color-accent);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--color-accent) 18%, transparent), color-mix(in srgb, var(--color-accent) 7%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 24%, transparent), 0 4px 14px color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.product-rail {
+  background: color-mix(in srgb, var(--color-bg-sidebar) 86%, transparent);
+}
+
+.product-rail-icon {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+}
+
+.product-rail-item {
+  display: flex;
+  width: 52px;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  border-radius: 0.7rem;
+  color: var(--color-text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 180ms var(--ease-smooth);
+}
+
+.product-rail-item:hover {
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  transform: translateY(-1px);
+}
+
+.product-rail-item.is-active {
+  color: var(--color-accent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-accent) 22%, transparent), color-mix(in srgb, var(--color-accent) 8%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent), 0 5px 16px color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+.product-placeholder {
+  animation: product-fade-in 260ms var(--ease-spring);
+}
+
+.product-placeholder-icon {
+  color: var(--color-accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 18%, transparent), color-mix(in srgb, var(--color-accent) 5%, transparent));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+@keyframes product-fade-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 代码字体 */
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.poem-code-block,
+.poem-code-block pre,
+.poem-code-block code {
+  background: var(--code-bg) !important;
+}
+
+.poem-code-block {
+  border-color: var(--code-border) !important;
+}
+
+.poem-code-block code {
+  color: var(--code-fg) !important;
+  text-shadow: none !important;
+}
+
+.poem-code-block .token.comment,
+.poem-code-block .token.prolog,
+.poem-code-block .token.doctype,
+.poem-code-block .token.cdata {
+  color: #008000 !important;
+}
+
+.poem-code-block .token.punctuation,
+.poem-code-block .token.operator {
+  color: #24292f !important;
+}
+
+.poem-code-block .token.property,
+.poem-code-block .token.tag,
+.poem-code-block .token.boolean,
+.poem-code-block .token.number,
+.poem-code-block .token.constant,
+.poem-code-block .token.symbol,
+.poem-code-block .token.deleted {
+  color: #098658 !important;
+}
+
+.poem-code-block .token.selector,
+.poem-code-block .token.attr-name,
+.poem-code-block .token.string,
+.poem-code-block .token.char,
+.poem-code-block .token.builtin,
+.poem-code-block .token.inserted {
+  color: #a31515 !important;
+}
+
+.poem-code-block .token.keyword,
+.poem-code-block .token.atrule,
+.poem-code-block .token.important {
+  color: #0000ff !important;
+}
+
+.poem-code-block .token.function,
+.poem-code-block .token.class-name {
+  color: #795e26 !important;
+}
+
+.poem-code-block .token.regex,
+.poem-code-block .token.variable {
+  color: #811f3f !important;
+}
+
+.dark .poem-code-block .token.comment,
+.dark .poem-code-block .token.prolog,
+.dark .poem-code-block .token.doctype,
+.dark .poem-code-block .token.cdata {
+  color: #6a9955 !important;
+}
+
+.dark .poem-code-block .token.string,
+.dark .poem-code-block .token.char,
+.dark .poem-code-block .token.builtin,
+.dark .poem-code-block .token.inserted,
+.dark .poem-code-block .token.attr-value {
+  color: #ce9178 !important;
+}
+
+.dark .poem-code-block .token.keyword,
+.dark .poem-code-block .token.atrule,
+.dark .poem-code-block .token.important {
+  color: #569cd6 !important;
+}
+
+.dark .poem-code-block .token.function,
+.dark .poem-code-block .token.class-name {
+  color: #dcdcaa !important;
+}
+
+.dark .poem-code-block .token.number,
+.dark .poem-code-block .token.boolean,
+.dark .poem-code-block .token.constant,
+.dark .poem-code-block .token.symbol,
+.dark .poem-code-block .token.deleted {
+  color: #b5cea8 !important;
+}
+
+.dark .poem-code-block .token.property,
+.dark .poem-code-block .token.tag,
+.dark .poem-code-block .token.selector,
+.dark .poem-code-block .token.attr-name {
+  color: #9cdcfe !important;
+}
+
+.dark .poem-code-block .token.operator,
+.dark .poem-code-block .token.punctuation {
+  color: #d4d4d4 !important;
+}
+
+.dark .poem-code-block .token.regex,
+.dark .poem-code-block .token.variable {
+  color: #d7ba7d !important;
+}
+
+/* 选中文本样式 */
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 31, 29, 0.18);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 31, 29, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

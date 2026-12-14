@@ -1,0 +1,25 @@
+[package]
+name = "poem-apply-patch"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "PoemAI apply_patch tool — tree-sitter bash heredoc extraction + unified diff parsing"
+
+[dependencies]
+poem-tools = { path = "../poem-tools" }
+poem-protocol = { path = "../poem-protocol" }
+poem-file-tools = { path = "../poem-file-tools" }
+poem-permission = { path = "../poem-permission" }
+tempfile = "3"
+poem-i18n = { path = "../poem-i18n" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+tree-sitter = "0.20"
+tree-sitter-bash = "0.20"
+
+[lib]
+name = "poem_apply_patch"
+path = "src/lib.rs"

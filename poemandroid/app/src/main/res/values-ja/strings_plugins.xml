@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">プラグイン</string>
+    <string name="plugins_install">プラグインをインストール</string>
+    <string name="plugins_installing">インストール中…</string>
+    <string name="plugins_empty">プラグインはまだありません</string>
+    <string name="plugins_empty_sub">プラグインの zip をインストールすると、Poem が読めるスキルを追加できます。プラグインはアプリの設定を変更したり、他のデータを読んだりできません。</string>
+    <string name="plugins_enabled">有効</string>
+    <string name="plugins_disabled">無効</string>
+    <string name="plugins_skills">スキル</string>
+    <string name="plugins_no_skills">スキルなし</string>
+    <string name="plugins_permissions">権限</string>
+    <string name="plugins_none">なし</string>
+    <string name="plugins_version">バージョン %1$s</string>
+    <string name="plugins_uninstall">アンインストール</string>
+    <string name="plugins_uninstall_body">このプラグインとスキルを削除しますか？会話とメモリには影響しません。</string>
+    <string name="plugins_install_failed">インストールに失敗しました：%1$s</string>
+    <string name="plugins_unsupported_in_version">このバージョンはスキルのみのプラグインに対応しています。</string>
+    <string name="plugins_error_too_new">このプラグインには新しいバージョンの Poem が必要です。</string>
+    <string name="plugins_error_unsafe">安全でないパスが含まれているため、インストールを拒否しました。</string>
+    <string name="plugins_error_too_large">パッケージが大きすぎます。</string>
+    <string name="plugins_error_missing_manifest">パッケージのルートに manifest.json がありません。</string>
+    <string name="plugins_error_invalid">このパッケージは有効なプラグインではありません。</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="other">%1$d 個のスキル</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="other">%1$d 個のプラグイン</item>
+    </plurals>
+    <string name="env_vars_title">環境変数</string>
+    <string name="env_vars_add">変数を追加</string>
+    <string name="env_vars_name">名前</string>
+    <string name="env_vars_value">値</string>
+    <string name="env_vars_empty">環境変数はまだありません</string>
+    <string name="plugins_disclosure_title">このプラグインができること</string>
+    <string name="plugins_disclosure_prompt">システムプロンプトを書き換える</string>
+    <string name="plugins_disclosure_reads">会話・記憶・モデルキーを読める</string>
+    <string name="plugins_rules">プロンプト規則</string>
+    <string name="plugins_rules_view">表示</string>
+    <string name="plugins_rules_restore">既定に戻す</string>
+</resources>

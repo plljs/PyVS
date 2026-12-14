@@ -1,0 +1,106 @@
+{
+  "pydantic": "2.11.7",
+  "reference": "TypeAdapter(int), same declared version field type",
+  "cases": [
+    {
+      "input": "2.0",
+      "expected": 2
+    },
+    {
+      "input": "2.00",
+      "expected": 2
+    },
+    {
+      "input": "2e1",
+      "reject": true
+    },
+    {
+      "input": "1_000",
+      "expected": 1000
+    },
+    {
+      "input": "+2",
+      "expected": 2
+    },
+    {
+      "input": "9007199254740993.0",
+      "expected": 9007199254740993
+    },
+    {
+      "input": " 2.0 ",
+      "expected": 2
+    },
+    {
+      "input": "-0.0",
+      "expected": 0
+    },
+    {
+      "input": ".0",
+      "reject": true
+    },
+    {
+      "input": "2.",
+      "reject": true
+    },
+    {
+      "input": "2._0",
+      "reject": true
+    },
+    {
+      "input": "2.0_0",
+      "reject": true
+    },
+    {
+      "input": "2__0",
+      "reject": true
+    },
+    {
+      "input": "_2",
+      "reject": true
+    },
+    {
+      "input": "2_",
+      "reject": true
+    },
+    {
+      "input": "2_.0",
+      "reject": true
+    },
+    {
+      "input": "٢",
+      "reject": true
+    },
+    {
+      "input": "0002.00",
+      "expected": 2
+    },
+    {
+      "input": "-0_0.0",
+      "expected": 0
+    },
+    {
+      "input": "+_2",
+      "reject": true
+    },
+    {
+      "input": "00_02",
+      "expected": 2
+    },
+    {
+      "input": "1_2.000",
+      "expected": 12
+    },
+    {
+      "input": "2.01",
+      "reject": true
+    },
+    {
+      "input": "-9223372036854775808.0",
+      "expected": -9223372036854775808
+    },
+    {
+      "input": "9223372036854775807.0",
+      "expected": 9223372036854775807
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "scenario": "tui_legacy_snapshot_capture",
+  "version": 1,
+  "collector": "scripts/tui/collect-legacy-tui-snapshots.ps1",
+  "runbook": "fixtures/tui/legacy-tui-snapshot-runbook.md",
+  "legacy_root": "D:/Desktop/PoemAI/PoemAI",
+  "rust_root": "D:/Desktop/PoemAI/poemcli/rust",
+  "purpose": "Map every still-missing TUI 1:1 gate to a concrete legacy source path, scenario, target snapshot, command slot, and blocker.",
+  "required_env": [
+    "POEM_TUI_LEGACY_SNAPSHOT_OUT",
+    "POEM_TUI_LEGACY_SOURCE",
+    "POEM_TUI_LEGACY_SCENARIO",
+    "POEM_TUI_LEGACY_HARNESS_COMMAND",
+    "POEM_TUI_LEGACY_SCENARIO_MODULE",
+    "POEM_TUI_LEGACY_BUN_BINARY"
+  ],
+  "runner": {
+    "plan_only": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/collect-legacy-tui-snapshots.ps1",
+    "real_capture": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/collect-legacy-tui-snapshots.ps1 -RunLegacyHarness",
+    "static_render_bridge": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1",
+    "blocked_behavior": "Without POEM_TUI_LEGACY_HARNESS_COMMAND pointing at scripts/tui/invoke-legacy-tui-static-render.ps1 or another real legacy Ink/React harness, and without POEM_TUI_LEGACY_SCENARIO_MODULE exporting a real scenario wrapper, the collector emits tui_legacy_snapshot_capture=blocked.",
+    "verifier": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/collect-legacy-tui-snapshots.ps1 -RunLegacyHarness"
+  },
+  "ok_output": {
+    "marker": "tui_legacy_snapshot_capture=ok",
+    "blocked": false
+  },
+  "blocked_output": {
+    "marker": "tui_legacy_snapshot_capture=blocked",
+    "blocked": true
+  },
+  "proof_schema": {
+    "scenario": "tui_legacy_snapshot_capture",
+    "required_snapshot_fields": [
+      "ui",
+      "gate",
+      "legacy_source",
+      "target_snapshot",
+      "scenario",
+      "legacy_renderer",
+      "capture_kind",
+      "command",
+      "blocker"
+    ],
+    "snapshot_rules": [
+      "target_snapshot is workspace-output relative",
+      "snapshot file exists after real capture",
+      "snapshot file is non-empty",
+      "snapshot text includes the requested scenario",
+      "snapshot text includes the legacy_source header",
+      "snapshot text includes legacy_renderer from the legacy Ink/React render path",
+      "snapshot text includes capture_kind: legacy_ink_render",
+      "snapshot text includes legacy_static_render, legacy_renderer_export, legacy_renderer_execution, legacy_columns, and scenario_module provenance when the staticRender bridge is used",
+      "snapshot text contains a fenced ANSI capture body",
+      "snapshot text does not contain template:true",
+      "snapshot text does not reuse Rust snapshot evidence"
+    ]
+  },
+  "forbidden_substitutes": [
+    "Rust snapshot reused as legacy evidence",
+    "handwritten markdown without legacy Ink render output",
+    "source-path-only evidence marked as passed",
+    "partial/manual gate marked complete without owner approval"
+  ],
+  "ui": [
+    {
+      "name": "REPL",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/screens/REPL.tsx",
+      "missing_gates": [
+        {"name": "gate.streaming_state_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/screens/REPL.tsx", "target_snapshot": "REPL/streaming-state.legacy.snapshot.md", "scenario": "repl.streaming_state", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/repl-streaming-state.tsx", "blocker": "Uses the committed scenario module to import the real legacy REPL source and run the real legacy handleMessageFromStream streaming text path into Messages streamingText and finalized assistant rendering through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.keyboard_flow_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/screens/REPL.tsx", "target_snapshot": "REPL/keyboard-flow.legacy.snapshot.md", "scenario": "repl.keyboard_flow", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/repl-keyboard-flow.tsx", "blocker": "Uses the committed scenario module to import the real legacy REPL.tsx export and render real legacy PromptInput, PromptInputFooter, HistorySearchInput, and inputModes state through AppStateProvider, KeybindingProvider, TerminalSizeContext, prompt overlay providers, and src/utils/staticRender.tsx. The captured UI covers submit, interrupt, history search, Escape exit, and resume stash state. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.color_palette_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/ink.ts", "target_snapshot": "REPL/color-palette.legacy.snapshot.md", "scenario": "repl.color_palette", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/repl-color-palette.tsx", "blocker": "Uses the committed scenario module to render the real legacy src/ink.ts ThemeProvider, ThemedText, ThemedBox, color(), getTheme(), and themeColorToAnsi palette paths through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.ink_wrapping_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/screens/REPL.tsx", "target_snapshot": "REPL/ink-wrapping.legacy.snapshot.md", "scenario": "repl.ink_wrapping", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/repl-ink-wrapping.tsx", "blocker": "Uses the committed scenario module to render the real legacy REPL screen through components/App.tsx, AppState, TerminalSizeContext, and src/utils/staticRender.tsx at audited wrapping width. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "PromptInput",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/PromptInput.tsx",
+      "missing_gates": [
+        {"name": "gate.completion_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/PromptInputFooterSuggestions.tsx", "target_snapshot": "PromptInput/completion.legacy.snapshot.md", "scenario": "prompt_input.completion_menu", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/prompt-input-completion.tsx", "blocker": "Uses the committed scenario module to render the real legacy PromptInputFooterSuggestions completion menu with selected item and overflow through src/utils/staticRender.tsx and TerminalSizeContext. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.queued_command_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/PromptInputQueuedCommands.tsx", "target_snapshot": "PromptInput/queued-command.legacy.snapshot.md", "scenario": "prompt_input.queued_commands", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/prompt-input-queued-command.tsx", "blocker": "Uses the committed scenario module to enqueue prompt and bash commands through the real legacy messageQueueManager, then render PromptInputQueuedCommands through src/utils/staticRender.tsx with AppState, terminal size, and prompt overlay providers. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.footer_hint_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/PromptInputFooter.tsx", "target_snapshot": "PromptInput/footer-hint.legacy.snapshot.md", "scenario": "prompt_input.footer_hint", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/prompt-input-footer-hint.tsx", "blocker": "Uses the committed scenario module to render the real legacy PromptInputFooter hint state through src/utils/staticRender.tsx with AppState, terminal size, and prompt overlay providers. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.paste_image_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/inputPaste.ts", "target_snapshot": "PromptInput/paste-image.legacy.snapshot.md", "scenario": "prompt_input.paste_image", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/prompt-input-paste-image.tsx", "blocker": "Uses the committed scenario module to run the real legacy inputPaste truncation path and render PromptInput with real pasted image attachment state through src/utils/staticRender.tsx with AppState, terminal size, keybinding, stdin, TerminalQuerier, and prompt overlay providers. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.vim_mode_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/inputModes.ts", "target_snapshot": "PromptInput/vim-mode.legacy.snapshot.md", "scenario": "prompt_input.vim_mode", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/prompt-input-vim-mode.tsx", "blocker": "Uses the committed scenario module to render real legacy PromptInput vim mode inputModes logic and footer insert/normal indicators through src/utils/staticRender.tsx with AppState and TerminalSizeContext. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "PermissionDialog",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/permissions/PermissionDialog.tsx",
+      "missing_gates": [
+        {"name": "gate.per_tool_variant_fixtures", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/permissions/PermissionRequest.tsx", "target_snapshot": "PermissionDialog/per-tool-variants.legacy.snapshot.md", "scenario": "permission_dialog.per_tool_variants", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/permission-dialog-per-tool-variants.tsx", "blocker": "Uses the committed scenario module to render the real legacy PermissionRequest dispatcher with Bash, PowerShell, Edit, Read, WebFetch, Skill, and MCP variants through AppStateProvider, KeybindingProvider, TerminalSizeContext, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.rule_editing_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/permissions/rules/AddPermissionRules.tsx", "target_snapshot": "PermissionDialog/rule-editing.legacy.snapshot.md", "scenario": "permission_dialog.rule_editing", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/permission-dialog-rule-editing.tsx", "blocker": "Uses the committed scenario module to render the real legacy AddPermissionRules allow/deny save destination flow plus the real RemoveWorkspaceDirectory confirmation path through AppStateProvider, KeybindingProvider, TerminalSizeContext, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.debug_info_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/permissions/PermissionDecisionDebugInfo.tsx", "target_snapshot": "PermissionDialog/debug-info.legacy.snapshot.md", "scenario": "permission_dialog.debug_info", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/permission-dialog-debug-info.tsx", "blocker": "Uses the committed scenario module to render the real legacy PermissionDecisionDebugInfo with behavior, message, subcommand reasons, suggestions, directories, mode, and unreachable rule warning through AppStateProvider and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.sandbox_wording_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/permissions/SandboxPermissionRequest.tsx", "target_snapshot": "PermissionDialog/sandbox-wording.legacy.snapshot.md", "scenario": "permission_dialog.sandbox_wording", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/permission-dialog-sandbox-wording.tsx", "blocker": "Uses the committed scenario module to render the real legacy SandboxPermissionRequest wording through PermissionDialog, Select, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.shortcut_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/permissions/PermissionDialog.tsx", "target_snapshot": "PermissionDialog/shortcuts.legacy.snapshot.md", "scenario": "permission_dialog.shortcuts", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/permission-dialog-shortcuts.tsx", "blocker": "Uses the committed scenario module to render the real legacy PermissionDialog with titleRight and body shortcut children through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "MessageList",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/Messages.tsx",
+      "missing_gates": [
+        {"name": "gate.virtual_list_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/Messages.tsx", "target_snapshot": "MessageList/virtual-list.legacy.snapshot.md", "scenario": "message_list.virtual_list", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/message-list-virtual-list.tsx", "blocker": "Uses the committed scenario module to render the real legacy Messages component with a 520-row long history, covering the scrollRef-driven VirtualMessageList path and the disabled-virtual-scroll long-history cap boundary through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.grouped_tool_rendering_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/messages/GroupedToolUseContent.tsx", "target_snapshot": "MessageList/grouped-tool-rendering.legacy.snapshot.md", "scenario": "message_list.grouped_tool_rendering", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/message-list-grouped-tool-rendering.tsx", "blocker": "Uses the committed scenario module to render the real legacy GroupedToolUseContent with AgentTool grouped rendering through buildMessageLookups and src/utils/staticRender.tsx, covering resolved, async, errored, and in-progress grouped tool states. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.timestamp_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/Messages.tsx", "target_snapshot": "MessageList/timestamp.legacy.snapshot.md", "scenario": "message_list.timestamp", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/message-list-timestamp.tsx", "blocker": "Uses the committed scenario module to render the real legacy MessageList timestamp display path through HighlightedThinkingText and src/utils/staticRender.tsx, covering visible brief timestamp, missing timestamp, and standard prompt hidden timestamp states. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.redacted_thinking_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/messages/AssistantRedactedThinkingMessage.tsx", "target_snapshot": "MessageList/redacted-thinking.legacy.snapshot.md", "scenario": "message_list.redacted_thinking", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/message-list-redacted-thinking.tsx", "blocker": "Uses the committed scenario module to render the real legacy AssistantRedactedThinkingMessage no-margin and margin states through src/utils/staticRender.tsx with AppState and legacy Ink primitives. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.markdown_wrapping_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/messages/AssistantTextMessage.tsx", "target_snapshot": "MessageList/markdown-wrapping.legacy.snapshot.md", "scenario": "message_list.markdown_wrapping", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/message-list-markdown-wrapping.tsx", "blocker": "Uses the committed scenario module to render the real legacy AssistantTextMessage markdown wrapping path through MessageActionsSelectedContext, Markdown, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "Diff",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/StructuredDiff.tsx",
+      "missing_gates": [
+        {"name": "gate.file_list_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/StructuredDiffList.tsx", "target_snapshot": "Diff/file-list.legacy.snapshot.md", "scenario": "diff.file_list", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/diff-file-list.tsx", "blocker": "Uses the committed scenario module to render the real legacy StructuredDiffList multi-hunk file list through StructuredDiff, color-diff-napi, and src/utils/staticRender.tsx. If the legacy project, Bun runtime, or color diff module is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.hunk_control_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/StructuredDiff.tsx", "target_snapshot": "Diff/hunk-controls.legacy.snapshot.md", "scenario": "diff.hunk_controls", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/diff-hunk-controls.tsx", "blocker": "Uses the committed scenario module to render real legacy StructuredDiff selected-hunk accept/reject control states through color-diff-napi and src/utils/staticRender.tsx. If the legacy project, Bun runtime, or color diff module is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.ide_prompt_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/StructuredDiff.tsx", "target_snapshot": "Diff/ide-prompt.legacy.snapshot.md", "scenario": "diff.ide_prompt", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/diff-ide-prompt.tsx", "blocker": "Uses the committed scenario module to render the real legacy ShowInIDEPrompt reached from the FilePermissionDialog IDE diff flow, with file permission options, VS Code IDE name, symlink warning, accept/reject feedback state, Select, AppStateProvider, KeybindingProvider, TerminalSizeContext, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.side_by_side_sizing_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/StructuredDiff.tsx", "target_snapshot": "Diff/side-by-side-sizing.legacy.snapshot.md", "scenario": "diff.side_by_side_sizing", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/diff-side-by-side-sizing.tsx", "blocker": "Uses the committed scenario module to render the real legacy StructuredDiff fullscreen split gutter/content sizing path through color-diff-napi and src/utils/staticRender.tsx at audited terminal widths. If the legacy project, Bun runtime, or color diff module is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.syntax_color_snapshot", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/StructuredDiff/colorDiff.ts", "target_snapshot": "Diff/syntax-color.legacy.snapshot.md", "scenario": "diff.syntax_color", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/diff-syntax-color.tsx", "blocker": "Uses the committed scenario module to render the real legacy StructuredDiff syntax color path through color-diff-napi and src/utils/staticRender.tsx. If the legacy project, Bun runtime, or color diff module is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "Settings",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/ManagedSettingsSecurityDialog/ManagedSettingsSecurityDialog.tsx",
+      "missing_gates": [
+        {"name": "gate.managed_security_dialog_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/ManagedSettingsSecurityDialog/ManagedSettingsSecurityDialog.tsx", "target_snapshot": "Settings/managed-security-dialog.legacy.snapshot.md", "scenario": "settings.managed_security_dialog", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/settings-managed-security-dialog.tsx", "blocker": "Uses the committed scenario module to render the real legacy ManagedSettingsSecurityDialog through PermissionDialog, Select, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.full_catalog_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/Settings/Settings.tsx", "target_snapshot": "Settings/full-catalog.legacy.snapshot.md", "scenario": "settings.full_catalog", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/settings-full-catalog.tsx", "blocker": "Uses the committed scenario module to render the real legacy Settings Config tab full settings catalog through AppStateProvider, TerminalSizeContext, static keybinding context, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.validation_error_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/ValidationErrorsList.tsx", "target_snapshot": "Settings/validation-error.legacy.snapshot.md", "scenario": "settings.validation_error", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/settings-validation-error.tsx", "blocker": "Uses the committed scenario module to render the real legacy ValidationErrorsList with malformed root JSON, invalid enum, invalid permission rule, type mismatch, suggestions, doc links, multi-file grouping, sorting, and treeify output through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.save_cancel_flow_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/ManagedSettingsSecurityDialog/ManagedSettingsSecurityDialog.tsx", "target_snapshot": "Settings/save-cancel-flow.legacy.snapshot.md", "scenario": "settings.save_cancel_flow", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/settings-save-cancel-flow.tsx", "blocker": "Uses the committed scenario module to render the real legacy ManagedSettingsSecurityDialog accept/exit selection flow through PermissionDialog, Select, keybinding exit state, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "MCP",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/MCPSettings.tsx",
+      "missing_gates": [
+        {"name": "gate.stdio_server_menu_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/MCPStdioServerMenu.tsx", "target_snapshot": "MCP/stdio-server-menu.legacy.snapshot.md", "scenario": "mcp.stdio_server_menu", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/mcp-stdio-server-menu.tsx", "blocker": "Uses the committed scenario module to render the real legacy MCPStdioServerMenu connected stdio server state through AppStateProvider, MCPConnectionManager, CapabilitiesSection, Select, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.remote_server_menu_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/MCPRemoteServerMenu.tsx", "target_snapshot": "MCP/remote-server-menu.legacy.snapshot.md", "scenario": "mcp.remote_server_menu", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/mcp-remote-server-menu.tsx", "blocker": "Uses the committed scenario module to render the real legacy MCPRemoteServerMenu connected HTTP remote server and SSE needs-auth server states through AppStateProvider, MCPConnectionManager, CapabilitiesSection, Select, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.agent_server_menu_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/MCPAgentServerMenu.tsx", "target_snapshot": "MCP/agent-server-menu.legacy.snapshot.md", "scenario": "mcp.agent_server_menu", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/mcp-agent-server-menu.tsx", "blocker": "Uses the committed scenario module to render the real legacy MCPAgentServerMenu agent-only HTTP server state through AppStateProvider, MCPConnectionManager, KeybindingProvider, Select, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.reconnect_state_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/MCPReconnect.tsx", "target_snapshot": "MCP/reconnect-state.legacy.snapshot.md", "scenario": "mcp.reconnect_state", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/mcp-reconnect-state.tsx", "blocker": "Uses the committed scenario module to render the real legacy MCPReconnect reconnecting state through AppStateProvider, MCPConnectionManager, useMcpReconnect, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.import_dialog_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/MCPSettings.tsx", "target_snapshot": "MCP/import-dialog.legacy.snapshot.md", "scenario": "mcp.import_dialog", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/mcp-import-dialog.tsx", "blocker": "Uses the committed scenario module to render the real legacy MCPServerDesktopImportDialog reached from the MCP import flow, with Poem Desktop server import data, default multi-select state, ThemeProvider, stdin shim, TerminalQuerier patch, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.approval_flow_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/mcp/ElicitationDialog.tsx", "target_snapshot": "MCP/approval-flow.legacy.snapshot.md", "scenario": "mcp.approval_flow", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/mcp-approval-flow.tsx", "blocker": "Uses the committed scenario module to render the real legacy ElicitationDialog form approval request through AppStateProvider, TerminalSizeContext, KeybindingProvider, and src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."}
+      ]
+    },
+    {
+      "name": "Task",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/components/TaskListV2.tsx",
+      "missing_gates": [
+        {"name": "gate.resume_task_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/TaskListV2.tsx", "target_snapshot": "Task/resume-task.legacy.snapshot.md", "scenario": "task.resume_task", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/task-resume-task.tsx", "blocker": "Uses the committed scenario module to render the real legacy TaskListV2 task state and BackgroundTasksDialog resume-to-detail path through src/utils/staticRender.tsx with AppState and TerminalSizeContext. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.background_footer_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/PromptInput/PromptInputFooter.tsx", "target_snapshot": "Task/background-footer.legacy.snapshot.md", "scenario": "task.background_footer", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/task-background-footer.tsx", "blocker": "Uses the committed scenario module to render the real legacy PromptInputFooter background task footer state through src/utils/staticRender.tsx with AppState, terminal size, and prompt overlay providers. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {"name": "gate.agent_team_status_fixture", "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/TaskListV2.tsx", "target_snapshot": "Task/agent-team-status.legacy.snapshot.md", "scenario": "task.agent_team_status", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/task-agent-team-status.tsx", "blocker": "Uses the committed scenario module to render the real legacy TaskListV2 task owner/activity state and TeamStatus teammate count through src/utils/staticRender.tsx with AppState teamContext, in-process teammate task state, and TerminalSizeContext. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."},
+        {
+          "name": "gate.shutdown_state_fixture",
+          "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/messages/ShutdownMessage.tsx",
+          "target_snapshot": "Task/shutdown-state.legacy.snapshot.md",
+          "scenario": "task.shutdown_state",
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/task-shutdown-state.tsx",
+          "blocker": "Uses the committed scenario module to render the real legacy ShutdownMessage task state through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."
+        },
+        {
+          "name": "gate.error_state_fixture",
+          "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/components/messages/SystemAPIErrorMessage.tsx",
+          "target_snapshot": "Task/error-state.legacy.snapshot.md",
+          "scenario": "task.error_state",
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/task-error-state.tsx",
+          "blocker": "Uses the committed scenario module to render the real legacy SystemAPIErrorMessage task error state through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."
+        }
+      ]
+    },
+    {
+      "name": "AskUserQuestion",
+      "legacy_entry": "D:/Desktop/PoemAI/PoemAI/src/tools/AskUserQuestionTool/AskUserQuestionTool.tsx",
+      "missing_gates": [
+        {
+          "name": "gate.result_message_snapshot",
+          "legacy_source": "D:/Desktop/PoemAI/PoemAI/src/tools/AskUserQuestionTool/AskUserQuestionTool.tsx",
+          "target_snapshot": "AskUserQuestion/result-message.legacy.snapshot.md",
+          "scenario": "ask_user_question.result_message",
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/tui/invoke-legacy-tui-static-render.ps1 -ScenarioModule fixtures/tui/legacy-scenarios/ask-user-question-result.tsx",
+          "blocker": "Uses the committed scenario module to render the real legacy AskUserQuestionTool result message through src/utils/staticRender.tsx. If the legacy project or Bun runtime is missing, the bridge exits blocked instead of writing evidence."
+        }
+      ]
+    }
+  ]
+}
+

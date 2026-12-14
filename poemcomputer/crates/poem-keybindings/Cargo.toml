@@ -1,0 +1,10 @@
+[package]
+name = "poem-keybindings"
+version = "2.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "poem_keybindings"
+path = "src/lib.rs"

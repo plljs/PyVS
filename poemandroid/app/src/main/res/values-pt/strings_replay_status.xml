@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">Atualizar</string>
+    <string name="replay_loading">Carregando o registro da tarefa…</string>
+    <string name="replay_load_failed">Não foi possível carregar o registro. Atualize para tentar novamente.</string>
+    <string name="replay_running">A tarefa está em execução. Novos quadros aparecerão automaticamente.</string>
+    <string name="replay_waiting">Ainda não há quadros. A gravação aparecerá após uma ação na tela.</string>
+    <string name="replay_no_frames">Nenhuma captura de tela foi gravada. Tarefas apenas de texto e telas protegidas podem não ter reprodução.</string>
+    <string name="replay_decode_failed">Não foi possível exibir este quadro. Atualize ou vá para o próximo quadro.</string>
+</resources>

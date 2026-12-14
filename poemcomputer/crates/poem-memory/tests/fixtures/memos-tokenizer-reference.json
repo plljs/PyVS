@@ -1,0 +1,715 @@
+{
+  "upstream_sha256": "79e103fb050a682c97fb5bd9fac810bf0ad5e7d68625d3fc9e4f709034be872f",
+  "jieba_version": "0.42",
+  "cases": [
+    {
+      "text": "The user likes ORCHID flowers in a garden.",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "the",
+        "user",
+        "likes",
+        "orchid",
+        "flowers",
+        "in",
+        "a",
+        "garden"
+      ]
+    },
+    {
+      "text": "中文分词测试：用户喜欢兰花和玫瑰。",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "中",
+        "文",
+        "分",
+        "词",
+        "测",
+        "试",
+        "：",
+        "用",
+        "户",
+        "喜",
+        "欢",
+        "兰",
+        "花",
+        "和",
+        "玫",
+        "瑰",
+        "。"
+      ]
+    },
+    {
+      "text": "我来到北京清华大学",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "我",
+        "来",
+        "到",
+        "北",
+        "京",
+        "清",
+        "华",
+        "大",
+        "学"
+      ]
+    },
+    {
+      "text": "南京市长江大桥",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "南",
+        "京",
+        "市",
+        "长",
+        "江",
+        "大",
+        "桥"
+      ]
+    },
+    {
+      "text": "Rust记忆系统 memory 2026",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "memory",
+        "2026"
+      ]
+    },
+    {
+      "text": "abc_def café 123 ４５６",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "123"
+      ]
+    },
+    {
+      "text": "hello世界",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": []
+    },
+    {
+      "text": "这是一个关于记忆和偏好的测试",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "这",
+        "是",
+        "一",
+        "个",
+        "关",
+        "于",
+        "记",
+        "忆",
+        "和",
+        "偏",
+        "好",
+        "的",
+        "测",
+        "试"
+      ]
+    },
+    {
+      "text": "",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": []
+    },
+    {
+      "text": "🙂 a b 1 two",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "a",
+        "b",
+        "1",
+        "two"
+      ]
+    },
+    {
+      "text": "abc中文中文",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "中",
+        "文",
+        "中",
+        "文"
+      ]
+    },
+    {
+      "text": "abc中文",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "中",
+        "文"
+      ]
+    },
+    {
+      "text": "foo-bar don't stop",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "foo",
+        "bar",
+        "don",
+        "t",
+        "stop"
+      ]
+    },
+    {
+      "text": "重复重复的词语",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "重",
+        "复",
+        "重",
+        "复",
+        "的",
+        "词",
+        "语"
+      ]
+    },
+    {
+      "text": "用户计划明天去上海旅行，然后回北京。",
+      "use_jieba": false,
+      "use_stopwords": false,
+      "expected": [
+        "用",
+        "户",
+        "计",
+        "划",
+        "明",
+        "天",
+        "去",
+        "上",
+        "海",
+        "旅",
+        "行",
+        "，",
+        "然",
+        "后",
+        "回",
+        "北",
+        "京",
+        "。"
+      ]
+    },
+    {
+      "text": "The user likes ORCHID flowers in a garden.",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "user",
+        "likes",
+        "orchid",
+        "flowers",
+        "garden"
+      ]
+    },
+    {
+      "text": "中文分词测试：用户喜欢兰花和玫瑰。",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "中",
+        "文",
+        "分",
+        "词",
+        "测",
+        "试",
+        "用",
+        "户",
+        "喜",
+        "欢",
+        "兰",
+        "花",
+        "玫",
+        "瑰"
+      ]
+    },
+    {
+      "text": "我来到北京清华大学",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "来",
+        "北",
+        "京",
+        "清",
+        "华",
+        "大",
+        "学"
+      ]
+    },
+    {
+      "text": "南京市长江大桥",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "南",
+        "京",
+        "市",
+        "长",
+        "江",
+        "大",
+        "桥"
+      ]
+    },
+    {
+      "text": "Rust记忆系统 memory 2026",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "memory",
+        "2026"
+      ]
+    },
+    {
+      "text": "abc_def café 123 ４５６",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "123"
+      ]
+    },
+    {
+      "text": "hello世界",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": []
+    },
+    {
+      "text": "这是一个关于记忆和偏好的测试",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "个",
+        "关",
+        "于",
+        "记",
+        "忆",
+        "偏",
+        "测",
+        "试"
+      ]
+    },
+    {
+      "text": "",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": []
+    },
+    {
+      "text": "🙂 a b 1 two",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "b",
+        "two"
+      ]
+    },
+    {
+      "text": "abc中文中文",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "b",
+        "c",
+        "中",
+        "文",
+        "中",
+        "文"
+      ]
+    },
+    {
+      "text": "abc中文",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "b",
+        "c",
+        "中",
+        "文"
+      ]
+    },
+    {
+      "text": "foo-bar don't stop",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "foo",
+        "bar",
+        "don",
+        "t",
+        "stop"
+      ]
+    },
+    {
+      "text": "重复重复的词语",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "重",
+        "复",
+        "重",
+        "复",
+        "词",
+        "语"
+      ]
+    },
+    {
+      "text": "用户计划明天去上海旅行，然后回北京。",
+      "use_jieba": false,
+      "use_stopwords": true,
+      "expected": [
+        "用",
+        "户",
+        "计",
+        "划",
+        "明",
+        "天",
+        "海",
+        "旅",
+        "行",
+        "然",
+        "后",
+        "回",
+        "北",
+        "京"
+      ]
+    },
+    {
+      "text": "The user likes ORCHID flowers in a garden.",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "the",
+        "user",
+        "likes",
+        "orchid",
+        "flowers",
+        "in",
+        "a",
+        "garden"
+      ]
+    },
+    {
+      "text": "中文分词测试：用户喜欢兰花和玫瑰。",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "中文",
+        "分词",
+        "测试",
+        "：",
+        "用户",
+        "喜欢",
+        "兰花",
+        "和",
+        "玫瑰",
+        "。"
+      ]
+    },
+    {
+      "text": "我来到北京清华大学",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "我",
+        "来到",
+        "北京",
+        "清华大学"
+      ]
+    },
+    {
+      "text": "南京市长江大桥",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "南京市",
+        "长江大桥"
+      ]
+    },
+    {
+      "text": "Rust记忆系统 memory 2026",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "memory",
+        "2026"
+      ]
+    },
+    {
+      "text": "abc_def café 123 ４５６",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "123"
+      ]
+    },
+    {
+      "text": "hello世界",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": []
+    },
+    {
+      "text": "这是一个关于记忆和偏好的测试",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "这是",
+        "一个",
+        "关于",
+        "记忆",
+        "和",
+        "偏好",
+        "的",
+        "测试"
+      ]
+    },
+    {
+      "text": "",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": []
+    },
+    {
+      "text": "🙂 a b 1 two",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "a",
+        "b",
+        "1",
+        "two"
+      ]
+    },
+    {
+      "text": "abc中文中文",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "abc",
+        "中文",
+        "中文"
+      ]
+    },
+    {
+      "text": "abc中文",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "abc",
+        "中文"
+      ]
+    },
+    {
+      "text": "foo-bar don't stop",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "foo",
+        "bar",
+        "don",
+        "t",
+        "stop"
+      ]
+    },
+    {
+      "text": "重复重复的词语",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "重复",
+        "重复",
+        "的",
+        "词语"
+      ]
+    },
+    {
+      "text": "用户计划明天去上海旅行，然后回北京。",
+      "use_jieba": true,
+      "use_stopwords": false,
+      "expected": [
+        "用户",
+        "计划",
+        "明天",
+        "去",
+        "上海",
+        "旅行",
+        "，",
+        "然后",
+        "回",
+        "北京",
+        "。"
+      ]
+    },
+    {
+      "text": "The user likes ORCHID flowers in a garden.",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "user",
+        "likes",
+        "orchid",
+        "flowers",
+        "garden"
+      ]
+    },
+    {
+      "text": "中文分词测试：用户喜欢兰花和玫瑰。",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "中文",
+        "分词",
+        "测试",
+        "用户",
+        "喜欢",
+        "兰花",
+        "玫瑰"
+      ]
+    },
+    {
+      "text": "我来到北京清华大学",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "来到",
+        "北京",
+        "清华大学"
+      ]
+    },
+    {
+      "text": "南京市长江大桥",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "南京市",
+        "长江大桥"
+      ]
+    },
+    {
+      "text": "Rust记忆系统 memory 2026",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "memory",
+        "2026"
+      ]
+    },
+    {
+      "text": "abc_def café 123 ４５６",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "123"
+      ]
+    },
+    {
+      "text": "hello世界",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": []
+    },
+    {
+      "text": "这是一个关于记忆和偏好的测试",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "这是",
+        "关于",
+        "记忆",
+        "偏好",
+        "测试"
+      ]
+    },
+    {
+      "text": "",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": []
+    },
+    {
+      "text": "🙂 a b 1 two",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "b",
+        "two"
+      ]
+    },
+    {
+      "text": "abc中文中文",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "abc",
+        "中文",
+        "中文"
+      ]
+    },
+    {
+      "text": "abc中文",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "abc",
+        "中文"
+      ]
+    },
+    {
+      "text": "foo-bar don't stop",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "foo",
+        "bar",
+        "don",
+        "t",
+        "stop"
+      ]
+    },
+    {
+      "text": "重复重复的词语",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "重复",
+        "重复",
+        "词语"
+      ]
+    },
+    {
+      "text": "用户计划明天去上海旅行，然后回北京。",
+      "use_jieba": true,
+      "use_stopwords": true,
+      "expected": [
+        "用户",
+        "计划",
+        "明天",
+        "上海",
+        "旅行",
+        "然后",
+        "回",
+        "北京"
+      ]
+    }
+  ]
+}

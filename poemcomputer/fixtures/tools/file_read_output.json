@@ -1,0 +1,5 @@
+{
+  "tool_use_id": "tu_001",
+  "content": "fn main() {\n    println!(\"Hello, world!\");\n}",
+  "is_error": false
+}

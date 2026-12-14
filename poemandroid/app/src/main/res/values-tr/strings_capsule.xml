@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_approve_once">Yalnızca bu kez onayla</string>
+    <string name="card_see_process">Tüm süreç için Poem\'ya dön</string>
+    <string name="card_back_to_poem">Poem\'ya dön</string>
+    <string name="card_continue_last">Son sohbeti sürdür</string>
+    <string name="card_screen">Arka plan ekranı, büyütmek için dokunun</string>
+    <string name="card_screen_label">Arka plan</string>
+    <string name="card_zoomed">Büyütülmüş arka plan ekranı, kapatmak için dokunun</string>
+    <string name="card_zoom_hint">Poem arka planda çalışıyor · kapatmak için dokunun</string>
+    <string name="card_continuing">\“%1$s\” sürdürülüyor</string>
+    <string name="card_queued_ahead">Önce diğer devri bitirin, sonra bu</string>
+    <string name="card_hint_answer">Poem\'yı yanıtla…</string>
+    <string name="card_hint_continue">Konuşmaya devam…</string>
+    <plurals name="capsule_behind">
+        <item quantity="other">Bundan sonra %1$d daha sizi bekliyor</item>
+    </plurals>
+    <string name="capsule_hold">Beklemede</string>
+    <string name="capsule_handed_over">Sizdesiniz</string>
+    <string name="capsule_running">Çalışıyor</string>
+    <string name="capsule_done">Tamamlandı</string>
+    <string name="capsule_failed">Olmadı</string>
+    <string name="capsule_stopped">Durduruldu</string>
+    <string name="capsule_stop">Bunu yapmayı bırak</string>
+    <string name="capsule_expand">Bu görevi genişlet</string>
+    <string name="capsule_talk">Poem\'yla konuş</string>
+    <string name="capsule_swap_side">Diğer tarafa taşı</string>
+    <string name="capsule_desc_needs">%1$s, halletmek için dokunun</string>
+    <string name="capsule_desc_running">Poem çalışıyor: %1$s, ayrıntılar için dokunun</string>
+    <string name="capsule_desc_other">Poem: %1$s, ayrıntılar için dokunun</string>
+    <string name="capsule_then_tap_right">Bitince sağ tarafa dokunun</string>
+    <string name="capsule_need_of_total">%1$d size ihtiyaç duyuyor · toplam %2$d</string>
+    <string name="capsule_of_total">%1$s · toplam %2$d</string>
+    <string name="capsule_done_tap">Tamamlandı · sonucu görmek için dokunun</string>
+    <string name="capsule_failed_tap">Olmadı · nedenini görmek için dokunun</string>
+    <string name="capsule_needs_you">Size ihtiyaç duyuyor: %1$s</string>
+    <string name="capsule_handle_it">bir bak</string>
+    <string name="capsule_needs_ok">Onayınızı gerektiriyor: %1$s</string>
+    <string name="capsule_asks">Poem soruyor: %1$s</string>
+    <string name="capsule_hold_why">Beklemede: %1$s</string>
+    <string name="capsule_you_handle">Sıra sizde</string>
+    <string name="capsule_thinking">Sonraki adımı düşünüyor</string>
+    <string name="capsule_continuing">Devam ediyor</string>
+    <string name="capsule_replay">Bir rota izleniyor %1$d/%2$d</string>
+    <plurals name="capsule_batch">
+        <item quantity="other">Aynı anda %1$d adım</item>
+    </plurals>
+    <string name="and_more">" ve daha fazlası"</string>
+    <string name="capsule_hide">Kapsülü kapat</string>
+    <string name="capsule_hidden_hint">Yüzen kapsül kapatıldı. %1$s › %2$s\'de yeniden açabilirsiniz.</string>
+</resources>

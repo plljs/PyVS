@@ -1,0 +1,91 @@
+{
+  "upstream_sha256": "2cbc9e64c09b2d4944a57c9b3b84b8671cb2f6a7d65595cd9cfcf9bae4e7f30e",
+  "cases": [
+    {
+      "input": "[{'name':'read','parameters':{'properties':{'options':{'type':'object','properties':{'secret':{'type':'string'}},'description':'omit'},'path':{'type':'string'}},'required':['path']},'description':'omit'}]",
+      "normalized": [
+        {
+          "name": "read",
+          "parameters": {
+            "properties": {
+              "options": {
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string"
+                  }
+                },
+                "description": "omit"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          },
+          "description": "omit"
+        }
+      ],
+      "compressed": "read: [options (object), path (string)](required: path)"
+    },
+    {
+      "input": "[{'type':'function','function':{'name':'choose','parameters':{'properties':{'mode':{'enum':[True,None,2]}},'required':['mode']}}}]",
+      "normalized": [
+        {
+          "type": "function",
+          "function": {
+            "name": "choose",
+            "parameters": {
+              "properties": {
+                "mode": {
+                  "enum": [
+                    true,
+                    null,
+                    2
+                  ]
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            }
+          }
+        }
+      ],
+      "compressed": "choose: [mode (any[True, None, 2])](required: mode)"
+    },
+    {
+      "input": "[{}, {'name':'ping'}, {'type':'function','function':{}}, {'name':'nested','parameters':{'properties':{'array':{'type':'array','items':{'type':'string'},'enum':['a','b']}}}}]",
+      "normalized": [
+        {},
+        {
+          "name": "ping"
+        },
+        {
+          "type": "function",
+          "function": {}
+        },
+        {
+          "name": "nested",
+          "parameters": {
+            "properties": {
+              "array": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "enum": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "compressed": "ping: []\nnested: [array (array[a, b])]"
+    }
+  ]
+}

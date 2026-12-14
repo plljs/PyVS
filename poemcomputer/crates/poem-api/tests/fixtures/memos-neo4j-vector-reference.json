@@ -1,0 +1,1105 @@
+{
+  "upstream_sha256": "b873514db754380f0ff1a87e0c1e6acfdcc1ef8068dab21a44cf862105a80b3c",
+  "cases": [
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {},
+      "conditions": [],
+      "filter_parameters": {},
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant"
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "id": "one"
+      },
+      "conditions": [
+        "node.id = $filter_id_0"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.id = $filter_id_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_id_0": "one"
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "tags": {
+          "contains": "rust"
+        }
+      },
+      "conditions": [
+        "$filter_tags_contains_0 IN node.tags"
+      ],
+      "filter_parameters": {
+        "filter_tags_contains_0": "rust"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND $filter_tags_contains_0 IN node.tags AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_tags_contains_0": "rust"
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "id": {
+          "in": [
+            "one",
+            "two"
+          ]
+        }
+      },
+      "conditions": [
+        "node.id IN $filter_id_in_0"
+      ],
+      "filter_parameters": {
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.id IN $filter_id_in_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "memory": {
+          "like": "needle"
+        }
+      },
+      "conditions": [
+        "node.memory CONTAINS $filter_memory_like_0"
+      ],
+      "filter_parameters": {
+        "filter_memory_like_0": "needle"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.memory CONTAINS $filter_memory_like_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_memory_like_0": "needle"
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "created_at": {
+          "gte": "2026-01-01",
+          "lt": "2027-01-01"
+        }
+      },
+      "conditions": [
+        "datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1)"
+      ],
+      "filter_parameters": {
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "confidence": {
+          "gt": 0.2,
+          "lte": 0.9
+        }
+      },
+      "conditions": [
+        "node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1"
+      ],
+      "filter_parameters": {
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "or": [
+          {
+            "id": "one"
+          },
+          {
+            "tags": {
+              "contains": "中文"
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags))"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND ((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags)) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      }
+    },
+    {
+      "scope": null,
+      "priority": null,
+      "filter": {
+        "and": [
+          {
+            "status": "activated"
+          },
+          {
+            "version": {
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "(node.status = $filter_status_0)",
+        "(node.version >= $filter_version_gte_1)"
+      ],
+      "filter_parameters": {
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND (node.status = $filter_status_0) AND (node.version >= $filter_version_gte_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {},
+      "conditions": [],
+      "filter_parameters": {},
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session"
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "id": "one"
+      },
+      "conditions": [
+        "node.id = $filter_id_0"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.id = $filter_id_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_id_0": "one"
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "tags": {
+          "contains": "rust"
+        }
+      },
+      "conditions": [
+        "$filter_tags_contains_0 IN node.tags"
+      ],
+      "filter_parameters": {
+        "filter_tags_contains_0": "rust"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND $filter_tags_contains_0 IN node.tags AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_tags_contains_0": "rust"
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "id": {
+          "in": [
+            "one",
+            "two"
+          ]
+        }
+      },
+      "conditions": [
+        "node.id IN $filter_id_in_0"
+      ],
+      "filter_parameters": {
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.id IN $filter_id_in_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "memory": {
+          "like": "needle"
+        }
+      },
+      "conditions": [
+        "node.memory CONTAINS $filter_memory_like_0"
+      ],
+      "filter_parameters": {
+        "filter_memory_like_0": "needle"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.memory CONTAINS $filter_memory_like_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_memory_like_0": "needle"
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "created_at": {
+          "gte": "2026-01-01",
+          "lt": "2027-01-01"
+        }
+      },
+      "conditions": [
+        "datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1)"
+      ],
+      "filter_parameters": {
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "confidence": {
+          "gt": 0.2,
+          "lte": 0.9
+        }
+      },
+      "conditions": [
+        "node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1"
+      ],
+      "filter_parameters": {
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "or": [
+          {
+            "id": "one"
+          },
+          {
+            "tags": {
+              "contains": "中文"
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags))"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND ((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags)) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      }
+    },
+    {
+      "scope": null,
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "and": [
+          {
+            "status": "activated"
+          },
+          {
+            "version": {
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "(node.status = $filter_status_0)",
+        "(node.version >= $filter_version_gte_1)"
+      ],
+      "filter_parameters": {
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND (node.status = $filter_status_0) AND (node.version >= $filter_version_gte_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {},
+      "conditions": [],
+      "filter_parameters": {},
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "id": "one"
+      },
+      "conditions": [
+        "node.id = $filter_id_0"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.id = $filter_id_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_id_0": "one"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "tags": {
+          "contains": "rust"
+        }
+      },
+      "conditions": [
+        "$filter_tags_contains_0 IN node.tags"
+      ],
+      "filter_parameters": {
+        "filter_tags_contains_0": "rust"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND $filter_tags_contains_0 IN node.tags AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_tags_contains_0": "rust"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "id": {
+          "in": [
+            "one",
+            "two"
+          ]
+        }
+      },
+      "conditions": [
+        "node.id IN $filter_id_in_0"
+      ],
+      "filter_parameters": {
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.id IN $filter_id_in_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "memory": {
+          "like": "needle"
+        }
+      },
+      "conditions": [
+        "node.memory CONTAINS $filter_memory_like_0"
+      ],
+      "filter_parameters": {
+        "filter_memory_like_0": "needle"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.memory CONTAINS $filter_memory_like_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_memory_like_0": "needle"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "created_at": {
+          "gte": "2026-01-01",
+          "lt": "2027-01-01"
+        }
+      },
+      "conditions": [
+        "datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1)"
+      ],
+      "filter_parameters": {
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "confidence": {
+          "gt": 0.2,
+          "lte": 0.9
+        }
+      },
+      "conditions": [
+        "node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1"
+      ],
+      "filter_parameters": {
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "or": [
+          {
+            "id": "one"
+          },
+          {
+            "tags": {
+              "contains": "中文"
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags))"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND ((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags)) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": null,
+      "filter": {
+        "and": [
+          {
+            "status": "activated"
+          },
+          {
+            "version": {
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "(node.status = $filter_status_0)",
+        "(node.version >= $filter_version_gte_1)"
+      ],
+      "filter_parameters": {
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND (node.status = $filter_status_0) AND (node.version >= $filter_version_gte_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {},
+      "conditions": [],
+      "filter_parameters": {},
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "id": "one"
+      },
+      "conditions": [
+        "node.id = $filter_id_0"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.id = $filter_id_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_id_0": "one"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "tags": {
+          "contains": "rust"
+        }
+      },
+      "conditions": [
+        "$filter_tags_contains_0 IN node.tags"
+      ],
+      "filter_parameters": {
+        "filter_tags_contains_0": "rust"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND $filter_tags_contains_0 IN node.tags AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_tags_contains_0": "rust"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "id": {
+          "in": [
+            "one",
+            "two"
+          ]
+        }
+      },
+      "conditions": [
+        "node.id IN $filter_id_in_0"
+      ],
+      "filter_parameters": {
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.id IN $filter_id_in_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_id_in_0": [
+          "one",
+          "two"
+        ]
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "memory": {
+          "like": "needle"
+        }
+      },
+      "conditions": [
+        "node.memory CONTAINS $filter_memory_like_0"
+      ],
+      "filter_parameters": {
+        "filter_memory_like_0": "needle"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.memory CONTAINS $filter_memory_like_0 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_memory_like_0": "needle"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "created_at": {
+          "gte": "2026-01-01",
+          "lt": "2027-01-01"
+        }
+      },
+      "conditions": [
+        "datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1)"
+      ],
+      "filter_parameters": {
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND datetime(node.created_at) >= datetime($filter_created_at_gte_0) AND datetime(node.created_at) < datetime($filter_created_at_lt_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_created_at_gte_0": "2026-01-01",
+        "filter_created_at_lt_1": "2027-01-01"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "confidence": {
+          "gt": 0.2,
+          "lte": 0.9
+        }
+      },
+      "conditions": [
+        "node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1"
+      ],
+      "filter_parameters": {
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND node.confidence > $filter_confidence_gt_0 AND node.confidence <= $filter_confidence_lte_1 AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_confidence_gt_0": 0.2,
+        "filter_confidence_lte_1": 0.9
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "or": [
+          {
+            "id": "one"
+          },
+          {
+            "tags": {
+              "contains": "中文"
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags))"
+      ],
+      "filter_parameters": {
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND ((node.id = $filter_id_0) OR ($filter_tags_contains_1 IN node.tags)) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_id_0": "one",
+        "filter_tags_contains_1": "中文"
+      }
+    },
+    {
+      "scope": "LongTermMemory",
+      "priority": {
+        "session_id": "session"
+      },
+      "filter": {
+        "and": [
+          {
+            "status": "activated"
+          },
+          {
+            "version": {
+              "gte": 2
+            }
+          }
+        ]
+      },
+      "conditions": [
+        "(node.status = $filter_status_0)",
+        "(node.version >= $filter_version_gte_1)"
+      ],
+      "filter_parameters": {
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      },
+      "query": "\n                MATCH (node:Memory)\n                WHERE node.memory_type = $scope AND node.status = $status AND node.user_name = $user_name AND node.session_id = $filter_session_id AND (node.status = $filter_status_0) AND (node.version >= $filter_version_gte_1) AND node.embedding IS NOT NULL\n                WITH node, vector.similarity.cosine(node.embedding, $embedding) AS score\n                RETURN node.id AS id, score\n                ORDER BY score DESC\n                LIMIT $top_k\n            ",
+      "parameters": {
+        "embedding": [
+          0.2,
+          0.8
+        ],
+        "top_k": 5,
+        "scope": "LongTermMemory",
+        "status": "activated",
+        "user_name": "tenant",
+        "filter_session_id": "session",
+        "filter_status_0": "activated",
+        "filter_version_gte_1": 2
+      }
+    }
+  ]
+}

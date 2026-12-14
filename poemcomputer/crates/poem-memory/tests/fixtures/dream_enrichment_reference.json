@@ -1,0 +1,1482 @@
+[
+  {
+    "name": "Can we make the Dream plan use plugins?",
+    "items": [
+      {
+        "memory": "Can we make the Dream plan use plugins?",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Can we make the Dream plan use plugins?"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "Can we make the Dream plan use plugins?",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Can we make the Dream plan use plugins?"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": true,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "你刚才说错了，我不是要展开 memory_ids。",
+    "items": [
+      {
+        "memory": "你刚才说错了，我不是要展开 memory_ids。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "你刚才说错了，我不是要展开 memory_ids。"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "你刚才说错了，我不是要展开 memory_ids。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "你刚才说错了，我不是要展开 memory_ids。"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": true
+              },
+              "salience": {
+                "has_feedback": true
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "你的回答不对，我说的是 Context summary。",
+    "items": [
+      {
+        "memory": "你的回答不对，我说的是 Context summary。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "你的回答不对，我说的是 Context summary。"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "你的回答不对，我说的是 Context summary。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "你的回答不对，我说的是 Context summary。"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": true
+              },
+              "salience": {
+                "has_feedback": true
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "你没有理解我的意思，我要默认关闭。",
+    "items": [
+      {
+        "memory": "你没有理解我的意思，我要默认关闭。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "你没有理解我的意思，我要默认关闭。"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "你没有理解我的意思，我要默认关闭。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "你没有理解我的意思，我要默认关闭。"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": true
+              },
+              "salience": {
+                "has_feedback": true
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Your answer is wrong; context recall should be gated.",
+    "items": [
+      {
+        "memory": "Your answer is wrong; context recall should be gated.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Your answer is wrong; context recall should be gated."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "Your answer is wrong; context recall should be gated.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Your answer is wrong; context recall should be gated."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": true,
+                "has_correction": true
+              },
+              "salience": {
+                "has_feedback": true
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "You misunderstood me: do not expand the raw memories.",
+    "items": [
+      {
+        "memory": "You misunderstood me: do not expand the raw memories.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "You misunderstood me: do not expand the raw memories."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "You misunderstood me: do not expand the raw memories.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "You misunderstood me: do not expand the raw memories."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": true
+              },
+              "salience": {
+                "has_feedback": true
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "其实是我想用 Context summary 做背景。",
+    "items": [
+      {
+        "memory": "其实是我想用 Context summary 做背景。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "其实是我想用 Context summary 做背景。"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "其实是我想用 Context summary 做背景。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "其实是我想用 Context summary 做背景。"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "不对称的设计会引入噪声。",
+    "items": [
+      {
+        "memory": "不对称的设计会引入噪声。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "不对称的设计会引入噪声。"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "不对称的设计会引入噪声。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "不对称的设计会引入噪声。"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "这不是为了生成漂亮反思，而是为了提升 search。",
+    "items": [
+      {
+        "memory": "这不是为了生成漂亮反思，而是为了提升 search。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "这不是为了生成漂亮反思，而是为了提升 search。"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "这不是为了生成漂亮反思，而是为了提升 search。",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "这不是为了生成漂亮反思，而是为了提升 search。"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Actually, I want Context recall to be gated.",
+    "items": [
+      {
+        "memory": "Actually, I want Context recall to be gated.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Actually, I want Context recall to be gated."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "Actually, I want Context recall to be gated.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Actually, I want Context recall to be gated."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "I mean the search path should return summaries.",
+    "items": [
+      {
+        "memory": "I mean the search path should return summaries.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "I mean the search path should return summaries."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "I mean the search path should return summaries.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "I mean the search path should return summaries."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": true,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "How can I proceed？",
+    "items": [
+      {
+        "memory": "How can I proceed？",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "How can I proceed？"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "How can I proceed？",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "How can I proceed？"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": true,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Whatsoever is not a question keyword.",
+    "items": [
+      {
+        "memory": "Whatsoever is not a question keyword.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Whatsoever is not a question keyword."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "Whatsoever is not a question keyword.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Whatsoever is not a question keyword."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "session_fallback",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s2",
+          "project_id": null,
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s2",
+          "project_id": null,
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "session:s2",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "default_session",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "default_session",
+          "project_id": null,
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "default_session",
+          "project_id": null,
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": null,
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "context_fallback",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": null,
+          "project_id": null,
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ],
+    "context": {
+      "project_id": "context-project",
+      "session_id": "context-session"
+    },
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": null,
+          "project_id": null,
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:context-project",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "batch_chunks",
+    "items": [
+      {
+        "memory": "chunk one",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk one"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-1",
+            "chunk_index": 0,
+            "chunk_total": 2
+          }
+        }
+      },
+      {
+        "memory": "chunk two",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk two"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-1",
+            "chunk_index": 1,
+            "chunk_total": 2
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "chunk one",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk one"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-1",
+            "chunk_index": 0,
+            "chunk_total": 2,
+            "dream": {
+              "weak_context_id": "batch:ingest-1",
+              "batch_context_id": "batch:ingest-1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": true,
+                "chunk_index": 0,
+                "chunk_total": 2,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      },
+      {
+        "memory": "chunk two",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk two"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-1",
+            "chunk_index": 1,
+            "chunk_total": 2,
+            "dream": {
+              "weak_context_id": "batch:ingest-1",
+              "batch_context_id": "batch:ingest-1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": true,
+                "chunk_index": 1,
+                "chunk_total": 2,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "mixed_batches",
+    "items": [
+      {
+        "memory": "chunk one",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk one"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-1",
+            "chunk_index": 0
+          }
+        }
+      },
+      {
+        "memory": "chunk two",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk two"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-2",
+            "chunk_index": 1
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "chunk one",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk one"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-1",
+            "chunk_index": 0,
+            "dream": {
+              "weak_context_id": "batch:ingest-1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": true,
+                "chunk_index": 0,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      },
+      {
+        "memory": "chunk two",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "chunk two"
+            }
+          ],
+          "internal_info": {
+            "ingest_batch_id": "ingest-2",
+            "chunk_index": 1,
+            "dream": {
+              "weak_context_id": "batch:ingest-2",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": true,
+                "chunk_index": 1,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "source_file_chunk",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": {
+            "role": "user",
+            "content": "Which chapter?",
+            "file_info": {
+              "chunk_total": 3,
+              "chunk_index": 0,
+              "ingest_batch_id": "file-batch"
+            }
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": {
+            "role": "user",
+            "content": "Which chapter?",
+            "file_info": {
+              "chunk_total": 3,
+              "chunk_index": 0,
+              "ingest_batch_id": "file-batch"
+            }
+          },
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "batch:file-batch",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": true,
+                "chunk_index": 0,
+                "chunk_total": 3,
+                "has_question": true,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "assistant_does_not_override_user",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Everything works."
+            },
+            {
+              "role": "assistant",
+              "content": "You misunderstood. Why?"
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Everything works."
+            },
+            {
+              "role": "assistant",
+              "content": "You misunderstood. Why?"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user",
+                  "assistant"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "preserve",
+    "items": [
+      {
+        "memory": "Your answer is wrong",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Your answer is wrong"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": null,
+              "context_hint": "Existing",
+              "signals": {
+                "has_correction": false
+              },
+              "salience": {
+                "unresolved": true,
+                "has_feedback": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "Your answer is wrong",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Your answer is wrong"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": null,
+              "context_hint": "Existing",
+              "signals": {
+                "has_correction": false,
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false
+              },
+              "salience": {
+                "unresolved": true,
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "overwrite",
+    "overwrite": true,
+    "items": [
+      {
+        "memory": "Your answer is wrong",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Your answer is wrong"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "signals": {
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "Your answer is wrong",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "Your answer is wrong"
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "signals": {
+                "has_correction": true,
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false
+              },
+              "salience": {
+                "has_feedback": true
+              },
+              "weak_context_id": "project:p1",
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "non_object_internal",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ],
+          "internal_info": "{\"preserved\": false}"
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ],
+          "internal_info": {
+            "dream": {
+              "weak_context_id": "project:p1",
+              "signals": {
+                "source_roles": [
+                  "user"
+                ],
+                "is_chunk": false,
+                "chunk_index": null,
+                "chunk_total": null,
+                "has_question": false,
+                "has_correction": false
+              },
+              "salience": {
+                "has_feedback": false
+              },
+              "enriched_by": {
+                "heuristic": "0.1.0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "disabled",
+    "enabled": false,
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "fast",
+    "mode": "fast",
+    "items": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "memory": "User plans Dream v1.",
+        "metadata": {
+          "session_id": "s1",
+          "project_id": "p1",
+          "sources": [
+            {
+              "role": "user",
+              "content": "User plans Dream v1."
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

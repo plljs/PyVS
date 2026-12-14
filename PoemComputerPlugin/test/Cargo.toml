@@ -1,0 +1,28 @@
+[package]
+name = "poem-test-plugin"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Poem test plugin: exercises plugin UI slots, process commands, chat modes and the chat write API"
+
+[lib]
+name = "poem_test"
+path = "src/lib.rs"
+
+[[bin]]
+name = "poem-test"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 1

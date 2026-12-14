@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backup & data (Settings > Backup & data). English-only initial strings with translatable="false" pending localization. -->
+    <string name="backup_title">Backup &amp; data</string>
+    <string name="backup_sub">Export everything to a ZIP file, or restore from one</string>
+    <string name="backup_warning_title">This backup is not encrypted</string>
+    <string name="backup_warning_body">The ZIP file contains all your secrets: API keys, OAuth tokens, and service credentials. Keep it private, do not share it, and delete it after you have imported it.</string>
+    <string name="backup_included_label">What is included</string>
+    <string name="backup_included_body">Providers and keys, chats, personas, skills, memory, workflows, task runs, and settings.</string>
+    <string name="backup_excluded_body">Not included: wireless-debugging pairing (re-pair after import), the accessibility service setting (turn it back on in Android Settings), the sandbox workspace, and file library attachments.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_export_sub">Save a ZIP file with all your data</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_import_sub">Restore everything from a backup ZIP file</string>
+    <string name="backup_exported">Backup saved: %1$d files.</string>
+    <string name="backup_exported_skipped">Backup saved: %1$d files. %2$d keys could not be decrypted and were left out.</string>
+    <string name="backup_export_failed">Could not save the backup.</string>
+    <string name="backup_import_failed">Could not import this backup.</string>
+    <string name="backup_import_confirm_title">Replace current data?</string>
+    <string name="backup_import_confirm_body">This phone already has chats and providers. Importing will replace them.</string>
+    <string name="backup_replace">Replace all</string>
+    <string name="backup_imported_title">Backup restored</string>
+    <string name="backup_imported_body">Restored %1$d files.</string>
+    <string name="backup_after_import_body">Close Poem and open it again to use the restored data. Then re-pair wireless debugging, turn the accessibility service back on in Android Settings, and delete the backup ZIP file.</string>
+    <string name="backup_close_app">Close Poem</string>
+    <string name="backup_restart_note">Export first, before you uninstall anything: only this install can decrypt your data.</string>
+</resources>

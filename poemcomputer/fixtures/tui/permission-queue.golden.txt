@@ -1,0 +1,7 @@
+active:Bash
+queued:1 permission request(s) queued
+resolved:tool-perm-hint-1:deny
+active:Write
+queued:none
+resolved:tool-perm-hint-2:deny
+active:none

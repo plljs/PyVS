@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">작업을 완료하지 못했습니다. 다시 시도하세요.</string>
+    <string name="login_connection_options">연결 옵션</string>
+    <string name="security_disable_totp_hint">2단계 인증을 끄려면 인증 앱에 표시된 현재 6자리 코드를 입력하세요.</string>
+    <string name="settings_group_models">모델 및 컴퓨터</string>
+    <string name="settings_group_devices">기기 및 자동화</string>
+    <string name="settings_group_voice">음성 및 호출</string>
+    <string name="settings_group_appearance">화면 및 알림</string>
+    <string name="settings_group_data">대화 및 데이터</string>
+    <string name="settings_group_privacy">개인정보 및 권한</string>
+    <string name="settings_group_system">시스템 및 유지관리</string>
+    <string name="models_api_setup">API 설정</string>
+    <string name="models_official_login">공식 계정 로그인</string>
+    <string name="models_connection_method">모델 연결 방식</string>
+    <string name="models_api_method_note">공급자와 API 키를 설정합니다. 컴퓨터의 API 설정을 가져올 수 있습니다.</string>
+    <string name="models_official_local_note">공식 계정 로그인은 이 휴대폰에서만 사용됩니다. 컴퓨터 로그인과 자격 증명 동기화는 아직 지원하지 않습니다.</string>
+    <string name="models_api_sync">컴퓨터 API 설정</string>
+    <string name="models_api_sync_note">컴퓨터 API 설정을 새로 고친 후 필요하면 휴대폰으로 가져옵니다. 공식 계정 자격 증명은 제외됩니다.</string>
+    <string name="wake_group_activation">활성화</string>
+    <string name="wake_enable">음성 호출 사용</string>
+    <string name="wake_local_privacy">호출어는 기기에서 감지합니다. 마이크 권한이 필요하며 음성 명령에는 설정된 음성 서비스를 사용합니다.</string>
+    <string name="wake_phrase_title">호출어</string>
+    <string name="wake_phrase_hint">중국어 한자 2~12자를 사용하세요. 오작동을 줄이려면 4~6자를 권장합니다. 저장하면 즉시 적용됩니다.</string>
+    <string name="wake_phrase_invalid">내장 모델에서 지원하지 않는 호출어입니다. 다른 중국어 문구를 선택하세요.</string>
+    <string name="wake_group_display">플로팅 상태</string>
+    <string name="wake_show_waiting">대기 버블 항상 표시</string>
+    <string name="wake_show_waiting_note">끄면 대기 표시만 숨깁니다. 녹음, 작업 및 오류 상태는 계속 표시됩니다.</string>
+    <string name="wake_paused">화면이 꺼진 동안 일시중지됨</string>
+    <string name="wake_group_power">배터리 절약</string>
+    <string name="wake_pause_screen_off">화면이 꺼지면 일시중지</string>
+    <string name="wake_pause_screen_off_note">화면이 꺼지면 마이크를 해제하고 듣기를 중지하며 켜지면 재개합니다. 배터리를 가장 많이 절약하지만 화면이 꺼진 동안 음성으로 깨울 수 없습니다.</string>
+    <string name="wake_group_speed">음성 깨우기 속도</string>
+    <string name="wake_speed_fast">빠름(100ms)</string>
+    <string name="wake_speed_medium">보통(200ms)</string>
+    <string name="wake_speed_slow">느림(300ms)</string>
+    <string name="wake_speed_note">마이크 오디오를 이 길이로 나누어 처리합니다. 빠름은 가장 빨리 반응하지만 CPU를 자주 깨웁니다. 느림은 배터리를 가장 적게 쓰지만 최대 0.2초 늦게 반응할 수 있습니다.</string>
+</resources>

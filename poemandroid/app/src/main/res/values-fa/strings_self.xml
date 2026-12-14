@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">اجازه دادن به Poem برای کار با صفحه‌های خودش</string>
+    <string name="settings_self_operate_sub">پیش از باز کردن پیوند در مرورگر شما همچنان می‌پرسد.</string>
+    <string name="settings_pip_operate">کنترل مستقیم نمای کوچک</string>
+    <string name="settings_pip_operate_sub">برای کنترل صفحه، در پنجرهٔ کوچک بزنید و بکشید</string>
+    <string name="settings_external_schedule">به اسکریپت‌ها اجازهٔ ایجاد کارهای زمان‌بندی‌شده بده</string>
+    <string name="settings_external_schedule_sub">برنامه‌های دیگر می‌توانند از طریق broadcast کار ارسال کنند، با محدودیت نرخ و برچسب ساختهٔ اسکریپت.</string>
+    <string name="self_notify_channel">اقدام‌های Poem</string>
+    <string name="self_notify_channel_desc">آنچه Poem باز می‌کند یا از شما می‌خواهد ببینید</string>
+    <string name="self_notify_open">مشاهده</string>
+    <string name="self_screen_notice">Poem می‌خواهد %1$s را به شما نشان دهد</string>
+    <string name="self_file_notice">Poem فایلی برای نشان دادن به شما دارد</string>
+    <string name="self_file_failed">باز کردن آن فایل ممکن نشد</string>
+    <string name="self_consent_open">Poem می‌خواهد این صفحه را در مرورگر شما باز کند. اجازه می‌دهید؟\n%1$s</string>
+    <string name="self_consent_search">Poem می‌خواهد «%1$s» را در مرورگر شما جستجو کند. اجازه می‌دهید؟</string>
+    <string name="self_consent_login">Poem می‌خواهد %1$s را باز کند تا وارد شوید. اجازه می‌دهید؟</string>
+    <string name="self_consent_replace">این کار صفحهٔ باز شما را جایگزین می‌کند.</string>
+    <string name="self_consent_allow">باز کردن</string>
+    <string name="self_consent_deny">باز نکردن</string>
+    <string name="self_browser_notice">برای باز کردن %1$s در مرورگر خود ضربه بزنید</string>
+    <string name="self_browser_failed">باز کردن آن صفحه ممکن نشد</string>
+</resources>

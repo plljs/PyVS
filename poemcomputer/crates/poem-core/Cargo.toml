@@ -1,0 +1,53 @@
+[package]
+name = "poem-core"
+version = "1.9.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "poem_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[features]
+default = []
+# Deterministic backend for tests and explicit compatibility harnesses only.
+mock-core = []
+# 启用 execpolicy 执行策略引擎
+exec-policy = ["poem-execpolicy", "poem-permission"]
+# 启用配置集成
+config-integration = ["poem-config"]
+
+[dependencies]
+glob = "0.3"
+poem-api = { path = "../poem-api" }
+poem-agent = { path = "../poem-agent" }
+poem-config = { path = "../poem-config", optional = true }
+poem-hooks = { path = "../poem-hooks" }
+poem-protocol = { path = "../poem-protocol" }
+poem-telemetry = { path = "../poem-telemetry" }
+poem-i18n = { path = "../poem-i18n" }
+poem-tools = { path = "../poem-tools" }
+poem-session = { path = "../poem-session" }
+poem-execpolicy = { path = "../poem-execpolicy", optional = true }
+poem-permission = { path = "../poem-permission", optional = true }
+poem-guardian = { path = "../poem-guardian" }
+serde ={ version = "1", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+async-trait = "0.1"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+poem-mcp = { path = "../poem-mcp" }
+poem-lsp = { path = "../poem-lsp" }
+poem-api = { path = "../poem-api", features = ["test-utils"] }
+tempfile = "3"
+tokio = { version = "1", features = ["test-util", "rt-multi-thread", "macros"] }
+wiremock = "0.6"
+

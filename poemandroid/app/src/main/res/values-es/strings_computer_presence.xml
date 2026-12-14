@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">Ordenador sin conexión</string>
+    <string name="computer_presence_note">Abre Poem en tu ordenador e inicia sesión con la misma cuenta. Las acciones remotas están en pausa; los chats guardados siguen disponibles. Mientras esté sin conexión, la comprobación se hará con menos frecuencia.</string>
+    <string name="computer_presence_checking">Comprobando si el ordenador está disponible…</string>
+    <string name="computer_presence_retry">Comprobar de nuevo</string>
+</resources>

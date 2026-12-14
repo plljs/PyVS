@@ -1,0 +1,18 @@
+{
+  "$schema": "./.poemrc.schema.json",
+  "language": "zh",
+  "api": {
+    "format": "auto",
+    "baseUrl": "https://api.anthropic.com",
+    "model": "claude-sonnet-4",
+    "maxTokens": 8192,
+    "temperature": 1.0,
+    "topP": 1.0,
+    "timeout": 300000
+  },
+  "permission": {
+    "mode": "ask",
+    "allowRead": true,
+    "denyWrite": false
+  }
+}

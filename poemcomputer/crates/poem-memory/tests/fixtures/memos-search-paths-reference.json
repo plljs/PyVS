@@ -1,0 +1,549 @@
+{
+  "upstream_sha256": "6fe45af4f2438e5e772243ad6349397668a60a0a58dba53c8f08d92013321cfd",
+  "cases": [
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Skill",
+          4
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Skill",
+          4
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ],
+        [
+          "Skill",
+          4
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": false,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ],
+        [
+          "Skill",
+          4
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": false,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Skill",
+          4
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": false,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Skill",
+          4
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": false,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ],
+        [
+          "Skill",
+          4
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    },
+    {
+      "options": {
+        "top_k": 7,
+        "fulltext": true,
+        "tool": true,
+        "tool_top_k": 8,
+        "skill": true,
+        "skill_top_k": 4,
+        "preference": true,
+        "preference_top_k": 9
+      },
+      "expected": [
+        [
+          "Working",
+          7
+        ],
+        [
+          "LongTermAndUser",
+          7
+        ],
+        [
+          "Internet",
+          7
+        ],
+        [
+          "Keyword",
+          7
+        ],
+        [
+          "Tool",
+          8
+        ],
+        [
+          "Skill",
+          4
+        ],
+        [
+          "Preference",
+          9
+        ]
+      ]
+    }
+  ]
+}

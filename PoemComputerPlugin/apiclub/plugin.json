@@ -1,0 +1,62 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apiclub",
+  "version": "0.4.1",
+  "description": "在“模型与连接”设置中增加“从 Helunox 导入”按钮：登录 ai.apiclub.top 后一键导入 API 密钥、模型、上下文长度和价格。",
+  "author": {
+    "name": "JensenLi"
+  },
+  "keywords": [
+    "中文",
+    "helunox",
+    "apiclub",
+    "models",
+    "import"
+  ],
+  "extensions": {
+    "com.poem": {
+      "apiVersion": "1",
+      "minHostVersion": "1.1.0",
+      "type": "software",
+      "runtime": {
+        "kind": "native",
+        "protocol": "mcp",
+        "entries": {
+          "windows-x86_64": "bin/poem-apiclub.exe"
+        }
+      },
+      "capabilities": [
+        "mcp"
+      ],
+      "permissions": [],
+      "i18n": {
+        "zh-CN": {
+          "name": "apiclub",
+          "description": "在“模型与连接”设置中增加“从 Helunox 导入”按钮：登录 ai.apiclub.top 后一键导入 API 密钥、模型、上下文长度和价格。"
+        },
+        "en-US": {
+          "name": "apiclub",
+          "description": "Adds an \"Import from Helunox\" button to Model & Connections settings: sign in to ai.apiclub.top and import your API keys, models, context lengths and prices."
+        }
+      },
+      "ui": {
+        "slots": [
+          {
+            "slot": "settings.api.sidebar.footer",
+            "type": "button",
+            "id": "import",
+            "icon": "download",
+            "order": 0,
+            "label": {
+              "zh-CN": "从 Helunox 导入",
+              "en-US": "Import from Helunox"
+            },
+            "action": {
+              "type": "plugin-request"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

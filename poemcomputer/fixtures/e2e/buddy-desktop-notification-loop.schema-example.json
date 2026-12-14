@@ -1,0 +1,36 @@
+{
+  "scenario": "buddy_desktop_notification_loop",
+  "marker": "notification_loop=ok",
+  "evidence_runner": "poem-buddy-desktop-notification-probe",
+  "evidence_runner_version": "1",
+  "run_id": "schema-example-not-a-real-os-run",
+  "platform": "windows-x86_64",
+  "rust_binary_sha256": "abc123",
+  "desktop_notification_backend": true,
+  "desktop_notification_backend_name": "Windows Toast",
+  "notification_delivered": true,
+  "notification_id": "notification-1",
+  "callback_or_ack_received": true,
+  "state_restored": true,
+  "delivery_probe": "delivery_probe=BurntToast:New-BurntToastNotification",
+  "callback_source": "callback_source=activate",
+  "state_restored_notification_id": "notification-1",
+  "delivered_event": {
+    "notification_id": "notification-1",
+    "probe": "delivered_event:notification_id=notification-1 delivery_probe=BurntToast:New-BurntToastNotification"
+  },
+  "callback_event": {
+    "notification_id": "notification-1",
+    "probe": "callback_event:notification_id=notification-1 callback_source=activate"
+  },
+  "state_snapshot": {
+    "notification_id": "notification-1",
+    "restored": true,
+    "probe": "state_snapshot:notification_id=notification-1 state_restore_source=buddy-state-restore-check"
+  },
+  "diagnostics": [
+    "delivered_event success=true code=0 stdout=notification_id=notification-1",
+    "callback_event success=true code=0 stdout=notification_id=notification-1",
+    "state_snapshot success=true code=0 stdout=notification_id=notification-1"
+  ]
+}

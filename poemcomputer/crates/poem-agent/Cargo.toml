@@ -1,0 +1,40 @@
+[package]
+name = "poem-agent"
+version = "2.4.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "poem_agent"
+path = "src/lib.rs"
+# Rust dylib exports exceed the Windows PE 65,535-symbol limit. Link the
+# orchestration crate statically; public C ABI boundaries remain in their hosts.
+crate-type = ["rlib"]
+
+[dependencies]
+poem-protocol = { path = "../poem-protocol" }
+poem-api = { path = "../poem-api" }
+poem-task = { path = "../poem-task" }
+poem-session = { path = "../poem-session" }
+poem-mcp = { path = "../poem-mcp", optional = true }
+poem-i18n = { path = "../poem-i18n" }
+poem-runtime-data = { path = "../poem-runtime-data" }
+async-trait = "0.1"
+futures-util = "0.3"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "rt", "macros", "time"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+blake3 = "1"
+sha2 = "0.10"
+fd-lock = "4"
+
+[features]
+default = []
+mcp = ["poem-mcp"]
+

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Poem アカウント</string>
+    <string name="poem_account_sign_in">Poem にログイン</string>
+    <string name="poem_account_sign_in_hint">ログインまたは登録してモデルとパソコンの会話を同期</string>
+    <string name="poem_account_mine">自分の Poem アカウント</string>
+    <string name="poem_account_signed_in_hint">ログイン済み · アカウントとデバイスを管理</string>
+    <string name="poem_account_settings_subtitle">ログイン、プロフィール、パスワード、デバイス</string>
+    <string name="poem_account_subtitle">Poem にログインまたは登録してください。スマートフォンとパソコンで同じアカウントを使うと、クラウドモデルとパソコンの会話にアクセスできます。</string>
+</resources>

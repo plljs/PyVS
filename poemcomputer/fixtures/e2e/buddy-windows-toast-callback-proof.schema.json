@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PoemAI Buddy Windows Toast callback proof",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notification_id",
+    "observed",
+    "source",
+    "probe",
+    "diagnostics"
+  ],
+  "properties": {
+    "notification_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Must match POEM_BUDDY_NOTIFICATION_ID."
+    },
+    "observed": {
+      "const": true,
+      "description": "True only when a real Toast activation/click/action/ack/timeout/event-log/toast-history/external watcher observed this notification."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "activate",
+        "click",
+        "action",
+        "ack",
+        "timeout",
+        "event-log",
+        "toast-history",
+        "external-watcher"
+      ]
+    },
+    "probe": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Watcher summary; must not be a manual claim."
+    },
+    "diagnostics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+┌─ Permission Request ─────────────────────────────────┐
+│                                                       │
+│  Tool: bash                                           │
+│  Command: cargo test                                  │
+│  Working Dir: /home/user/project                      │
+│                                                       │
+│  Risk Level: ●●○○○ (medium)                          │
+│                                                       │
+│  [A] Allow once   [D] Deny   [T] Trust (this tool)   │
+│                                                       │
+└───────────────────────────────────────────────────────┘

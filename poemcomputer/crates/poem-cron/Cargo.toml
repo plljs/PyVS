@@ -1,0 +1,20 @@
+[package]
+name = "poem-cron"
+version = "1.9.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "PoemAI cron scheduling system"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+cron = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["sync", "time", "macros", "rt"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4", "v7"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

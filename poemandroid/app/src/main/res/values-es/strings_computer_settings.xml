@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Ajustes del ordenador</string>
+    <string name="cs_entry_sub">Directorio de trabajo, permisos, MCP y complementos del ordenador</string>
+    <string name="cs_lead">Estos ajustes se guardan en el ordenador. Los cambios se aplican allí al instante.</string>
+    <string name="cs_loading">Leyendo del ordenador…</string>
+    <string name="cs_offline">No se puede conectar con el ordenador. Abre Poem allí e inicia sesión.</string>
+    <string name="cs_retry">Reintentar</string>
+    <string name="cs_group_basic">Básicos</string>
+    <string name="cs_workdir">Directorio de trabajo</string>
+    <string name="cs_workdir_sub">Del último chat del ordenador que abriste</string>
+    <string name="cs_model">Modelo</string>
+    <string name="cs_memory">Modo de memoria</string>
+    <string name="cs_group_perm">Modo de permisos</string>
+    <string name="cs_perm_full">Acceso completo</string>
+    <string name="cs_perm_full_sub">Ejecutar herramientas sin preguntar</string>
+    <string name="cs_perm_ask">Preguntar para acceder al exterior</string>
+    <string name="cs_perm_ask_sub">Preguntar antes de acceder fuera del espacio de trabajo</string>
+    <string name="cs_perm_risk">Preguntar ante riesgos</string>
+    <string name="cs_perm_risk_sub">Preguntar solo por acciones arriesgadas</string>
+    <string name="cs_perm_unset">Predeterminado del ordenador</string>
+    <string name="cs_group_mcp">Servidores MCP</string>
+    <string name="cs_mcp_none">No hay servidores MCP configurados en el ordenador.</string>
+    <string name="cs_group_plugins">Complementos</string>
+    <string name="cs_plugins_none">No hay complementos en el ordenador.</string>
+    <string name="cs_on">Activado</string>
+    <string name="cs_off">Desactivado</string>
+    <string name="cs_workdir_title">Directorio de trabajo</string>
+    <string name="cs_workdir_hint">Ruta absoluta en el ordenador</string>
+    <string name="cs_save">Guardar</string>
+    <string name="cs_cancel">Cancelar</string>
+    <string name="cs_pick_chat">Abre primero un chat del ordenador</string>
+    <string name="cs_done">Aplicado en el ordenador</string>
+    <string name="cs_failed">Error: %1$s</string>
+</resources>

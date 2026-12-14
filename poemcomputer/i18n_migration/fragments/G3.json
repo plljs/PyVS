@@ -1,0 +1,18 @@
+{
+  "en": {
+    "cli.plugin.commitManagedImport": "commit managed import",
+    "cli.plugin.rollbackManagedImport": "rollback managed import",
+    "cli.plugin.restoreUpdateAfterIndexFailure": "restore update after index failure",
+    "cli.plugin.restoreRemovalAfterIndexFailure": "restore removal after index failure",
+    "cli.issue.listFailClosed": "issue list is fail-closed: TS /issue is a hidden disabled stub in this build, and external auto-run issue helpers do not enable it. Rust CLI will not fabricate an empty GitHub issue list or tracker connection for workspace={workspace}",
+    "cli.issue.createFailClosed": "issue create is fail-closed: TS /issue is a hidden disabled stub in this build, while related feedback/reporting flows live in /feedback and FeedbackSurvey runtime. Rust CLI will not fabricate GitHub issue creation for title={title}; workspace={workspace}"
+  },
+  "zh": {
+    "cli.plugin.commitManagedImport": "提交托管导入",
+    "cli.plugin.rollbackManagedImport": "回滚托管导入",
+    "cli.plugin.restoreUpdateAfterIndexFailure": "索引失败后恢复更新",
+    "cli.plugin.restoreRemovalAfterIndexFailure": "索引失败后恢复移除",
+    "cli.issue.listFailClosed": "issue list 已按失败关闭处理：本构建中的 /issue 是被隐藏并禁用的占位命令，外部自动运行的 issue 辅助工具也不会启用它。Rust CLI 不会为 workspace={workspace} 伪造空的 GitHub issue 列表或问题跟踪器连接",
+    "cli.issue.createFailClosed": "issue create 已按失败关闭处理：本构建中的 /issue 是被隐藏并禁用的占位命令，相关的反馈/上报流程在 /feedback 与 FeedbackSurvey 运行时中。Rust CLI 不会为 title={title}；workspace={workspace} 伪造 GitHub issue 的创建"
+  }
+}

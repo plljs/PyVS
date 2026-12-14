@@ -1,0 +1,17 @@
+{
+  "id": "msg_test_001",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "你好！我是 PoemAI，一个 AI 助手。我可以帮你编写代码、回答问题、进行文件操作等。"
+    }
+  ],
+  "model": "claude-sonnet-4",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 42,
+    "output_tokens": 56
+  }
+}

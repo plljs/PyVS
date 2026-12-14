@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">Сгенерировать заново</string>
+    <string name="chat_regenerate_failed">Не удалось сгенерировать заново. Повторите попытку.</string>
+    <string name="chat_regenerate_reattach">Снова добавьте недостающие вложения или снимок экрана и отправьте восстановленное сообщение.</string>
+    <string name="chat_regenerate_not_sent">Сообщение готово. Проверьте условия и отправьте его ещё раз.</string>
+    <string name="chat_action_failed">Не удалось выполнить действие: %1$s</string>
+    <string name="message_select_all">Выбрать всё</string>
+    <string name="message_copy_selection">Копировать выделенное</string>
+    <string name="message_selection_close">Закрыть выделение текста</string>
+    <string name="message_selection_hint">Перетащите маркеры, чтобы выбрать текст. Длинные сообщения можно прокручивать.</string>
+</resources>

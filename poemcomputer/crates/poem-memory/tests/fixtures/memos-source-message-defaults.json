@@ -1,0 +1,13 @@
+{
+  "source": "src/memos/memories/textual/item.py",
+  "defaults": {
+    "type": "chat",
+    "role": null,
+    "chat_time": null,
+    "message_id": null,
+    "content": null,
+    "doc_path": null,
+    "file_info": null,
+    "image_info": null
+  }
+}

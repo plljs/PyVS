@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Computer Use</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1f2430; --muted:#5b6475; --line:#d6dae3; --card:#f6f7fa; --warn:#b45309; --danger:#c0392b; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e8ee; --muted:#9aa3b5; --line:#3a4050; --card:#232734; --warn:#f59e0b; --danger:#f87171; --accent:#60a5fa; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 13px/1.5 system-ui, "Segoe UI", sans-serif; color: var(--fg); background: transparent; }
+  h3 { margin: 0 0 4px; font-size: 16px; }
+  p { margin: 4px 0; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .warn { color: var(--warn); font-size: 12px; font-weight: 600; }
+  .card { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 12px; margin-top: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .row + .row { margin-top: 14px; }
+  .row.danger-on .label { color: var(--warn); }
+  .label { font-weight: 600; }
+  select, button { font: inherit; color: inherit; }
+  select { width: 100%; margin-top: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; }
+  button { width: 100%; text-align: left; padding: 8px 12px; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; cursor: pointer; }
+  button:disabled, select:disabled, input:disabled { opacity: .55; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--danger); }
+  button small { display: block; opacity: .85; font-size: 11px; }
+  .switch { position: relative; flex: none; width: 44px; height: 24px; }
+  .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .switch span { position: absolute; inset: 0; border-radius: 12px; background: #9ca3af; transition: background .15s; }
+  .switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .switch input:checked + span { background: var(--accent); }
+  .switch input:checked + span::after { transform: translateX(20px); }
+  .switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #status { min-height: 18px; margin-top: 10px; font-size: 12px; }
+  #status.error { color: var(--danger); }
+  .detail { max-height: 96px; overflow: auto; padding: 8px; border-radius: 6px; background: rgba(127,127,127,.12); font-size: 12px; word-break: break-word; white-space: pre-wrap; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: rgba(127,127,127,.2); }
+  .pill.ok { background: rgba(34,197,94,.2); color: #16a34a; }
+  .pill.bad { background: rgba(239,68,68,.18); color: var(--danger); }
+  .kv { display: grid; grid-template-columns: 9em 1fr; gap: 4px 12px; margin-top: 8px; font-size: 12px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; word-break: break-word; }
+  ul.list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; } ul.list li.fail { color: var(--danger); }
+  .welcome { border-color: var(--accent); }
+  .welcome h3 { font-size: 18px; }
+  .prompt { display: flex; gap: 8px; align-items: stretch; margin-top: 6px; }
+  .prompt code { flex: 1; padding: 8px 10px; border-radius: 6px; background: rgba(127,127,127,.15); font: inherit; user-select: all; }
+  .prompt button { width: auto; margin: 0; white-space: nowrap; }
+  details.adv { margin-top: 14px; }
+  details.adv > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(() => {
+  // 语言包：每种语言一份。新增语言只需要在 DICTIONARIES 里加一项（缺的键自动回退到英文）。
+  const DICTIONARIES = {};
+  DICTIONARIES.zh = {
+    title: 'Computer Use 设置',
+    description: '让智能体通过本插件的 computer-use 服务操作应用。设置保存在插件自己的数据目录，模型无法修改。',
+    restart: '修改后需重启 Poem 才生效。',
+    loading: '正在加载设置…',
+    loadFailed: '无法读取设置：',
+    saved: '已保存。重启 Poem 后生效。',
+    saveFailed: '保存失败：',
+    enabled: '启用 Computer Use',
+    enabledDesc: '高风险。开启后智能体可查看并操控应用，仅在需要时开启。',
+    scope: '允许桌面范围',
+    scopeDesc: '高风险。允许操作真实桌面，智能体可能在已授权窗口之外点击和输入。除非确有需要，请保持关闭。',
+    isolation: '隔离模式',
+    isolationDesc: 'hidden-desktop 在私有桌面上运行应用；window 仅在你的桌面上对已授权窗口操作。',
+    hidden: '私有隐藏桌面（默认）',
+    window: '窗口级（仅已授权窗口）',
+    isolationWarning: '切换为窗口级后，智能体会在你可见的桌面上、仅针对已授权窗口操作。',
+    shot: '截图内容',
+    shotDesc: '当前 API 不支持图片时选“仅文本”：智能体会拿到界面控件列表和点击坐标，而不是截图。',
+    shotBoth: '图片 + 控件列表（默认）',
+    shotImage: '仅图片',
+    shotText: '仅文本（API 不支持图片）',
+    promptTitle: 'Computer Use 无法在私有桌面启动该应用',
+    promptBody: 'Windows 打包（UWP）应用（如计算器）无法在私有桌面上启动。请选择如何继续：',
+    toWindow: '切换到窗口模式',
+    toWindowDesc: '应用将运行在真实桌面上，Computer Use 仍仅限已授权窗口。需重启 Poem 生效。',
+    disable: '关闭 Computer Use',
+    disableDesc: '将禁用 Computer Use。需重启 Poem 生效。',
+    keep: '保持当前模式',
+    keepDesc: '不做任何更改，该应用仍不可用。',
+    restartNow: '重启 Poem 以生效。',
+    savedLive: '已保存，立即生效。',
+    savedRestart: '已保存。此项需重启 Poem 后生效。',
+    stTitle: '运行状态',
+    stRunning: '运行中', stOff: '已关闭', stStopped: '未运行', stNever: '尚未启动',
+    stOffHint: 'Computer Use 已关闭，智能体无法操作桌面。',
+    stNeverHint: '还没有收到服务端状态。开启后在对话里使用一次，或重启 Poem。',
+    stStale: '服务端已超过 30 秒没有更新，可能已退出。',
+    stMode: '当前隔离模式', stShot: '当前截图内容', stApps: '本次会话已授权应用', stNoApps: '暂无（智能体请求时会在 Poem 中询问你）',
+    stRecent: '最近操作', stNoRecent: '暂无',
+    stRestartNeeded: '设置里的隔离模式与正在运行的不同，需重启 Poem 才生效。',
+    stop: '紧急停止', stopDesc: '立即关闭 Computer Use，智能体的下一步操作会被拒绝。再次打开开关即可恢复。',
+    stopped: '已停止：Computer Use 已关闭。',
+    check: '一键自检', checkDesc: '检查驱动文件、隐藏桌面与当前设置，不会操作你的桌面。', checkRun: '检查中…',
+    okMark: '正常', badMark: '需处理',
+    ckEnabled: '总开关', ckEnabledOn: '已开启', ckEnabledOff: '已关闭（开启后才可使用）',
+    ckServer: '服务端', ckServerOk: '正在运行', ckServerNo: '没有运行状态：开启后在对话里使用一次，或重启 Poem',
+    ckIso: '隔离模式', ckIsoHidden: '私有隐藏桌面：不会占用你的鼠标和键盘；打包应用（如计算器、画图）无法在其中启动', ckIsoWindow: '窗口级：在你的桌面上仅操作已授权窗口，会与你的操作互相影响',
+    ckScope: '桌面范围', ckScopeOn: '已开启（高风险）：可操作已授权窗口之外的真实桌面', ckScopeOff: '已关闭（推荐）',
+    ckShot: '截图', ckShotText: '仅文本：需要模型能读取控件列表', ckShotOther: '包含图片：需要模型/API 支持图片',
+    ckApi: '提示', ckApiHint: '若你的 API 不支持图片，请把“截图内容”设为“仅文本”。',
+    helpTitle: '怎么用',
+    welcomeTitle: '欢迎使用 Computer Use',
+    welcomeBody: '让智能体在后台替你操作 Windows 应用（打开记事本、点按钮、输入文字……）。它运行在你看不见的“隐藏桌面”里，不会抢你的鼠标和键盘。',
+    welcomeSafe: '安全：默认关闭；每个应用都要你在 Poem 弹窗里点“允许”；随时可一键停止。',
+    welcomeStart: '开启并开始使用', welcomeStarting: '正在开启…',
+    welcomeTry: '开启后，复制下面这句话发给智能体试试：',
+    welcomePrompt: '请打开记事本，输入“你好，Computer Use”，然后告诉我屏幕上显示了什么。',
+    welcomeCopy: '复制', welcomeCopied: '已复制',
+    welcomeLimits: '先了解：计算器、画图这类“商店应用”无法在隐藏桌面运行；Ctrl+A 这类组合键、按住 Shift 点击、鼠标滚轮在部分应用里不可用。详见下方“已知限制”。',
+    advanced: '高级设置',
+    limitsTitle: '已知限制（隐藏桌面）',
+    limit1: '计算器、画图等打包（商店）应用无法启动。可把隔离模式改为“窗口级”，但会与你自己的操作互相影响。',
+    limit2: '新版记事本等应用会拒绝 Ctrl+A、Ctrl+S 等组合键；请让智能体改点菜单或按钮。',
+    limit3: '不支持 Shift/Ctrl+点击和真正的鼠标滚轮；滚动用应用自带的滚动控件或方向键完成。',
+    limit4: '读写剪贴板、Alt+F4 等系统快捷键需要额外授权，智能体申请时会在 Poem 弹窗里问你。',
+    limit5: '如果智能体说“没有图片”，请把“截图内容”设为“仅文本”。',
+    help1: '1. 打开上面的总开关。', help2: '2. 在对话里让智能体操作应用，例如“打开记事本并输入…”。', help3: '3. 智能体请求应用时，Poem 会弹窗问你，选择允许即可，本次会话内不再重复询问。', help4: '4. 随时可点“紧急停止”。',
+  };
+  DICTIONARIES.en = {
+    title: 'Computer use',
+    description: 'Let the agent operate apps through this plugin’s computer-use server. Settings live in the plugin’s own data folder and cannot be changed by the model.',
+    restart: 'Changes take effect after you restart Poem.',
+    loading: 'Loading settings...',
+    loadFailed: 'Failed to load settings: ',
+    saved: 'Saved. Restart Poem to apply.',
+    saveFailed: 'Failed to save: ',
+    enabled: 'Enable computer use',
+    enabledDesc: 'High risk. When on, the agent can see and control applications. Turn it on only when you need it.',
+    scope: 'Allow desktop scope',
+    scopeDesc: 'High risk. Allows operating your real desktop, so the agent may click and type outside the approved windows. Keep it off unless you explicitly need it.',
+    isolation: 'Isolation mode',
+    isolationDesc: 'hidden-desktop runs apps on a private desktop. window limits operations to approved windows on your desktop.',
+    hidden: 'Hidden desktop (default, private desktop)',
+    window: 'Window (approved windows only)',
+    isolationWarning: 'Switching to window mode lets the agent act on your visible desktop, within approved windows.',
+    shot: 'Screenshot content',
+    shotDesc: 'Pick Text only if your API cannot take images: the agent then gets a list of UI elements with click coordinates instead of a picture.',
+    shotBoth: 'Image + element list (default)',
+    shotImage: 'Image only',
+    shotText: 'Text only (API has no image support)',
+    promptTitle: 'Computer Use can’t start this app in the private desktop',
+    promptBody: 'Packaged Windows (UWP) apps such as Calculator cannot be launched on the private desktop. Choose how to continue:',
+    toWindow: 'Switch to window mode',
+    toWindowDesc: 'Runs on your real desktop; Computer Use stays limited to approved windows. Takes effect after a Poem restart.',
+    disable: 'Turn off Computer Use',
+    disableDesc: 'Computer Use will be disabled. Takes effect after a Poem restart.',
+    keep: 'Keep current mode',
+    keepDesc: 'Nothing changes; this app stays unavailable.',
+    restartNow: 'Restart Poem to apply.',
+    savedLive: 'Saved. Takes effect immediately.',
+    savedRestart: 'Saved. This setting applies after you restart Poem.',
+    stTitle: 'Status',
+    stRunning: 'Running', stOff: 'Off', stStopped: 'Not running', stNever: 'Not started yet',
+    stOffHint: 'Computer Use is off, so the agent cannot operate the desktop.',
+    stNeverHint: 'No status from the server yet. After turning it on, use it once in a chat, or restart Poem.',
+    stStale: 'The server has not updated for over 30 seconds and may have exited.',
+    stMode: 'Isolation in effect', stShot: 'Screenshot content in effect', stApps: 'Apps approved this session', stNoApps: 'None yet (Poem asks you when the agent requests one)',
+    stRecent: 'Recent actions', stNoRecent: 'None',
+    stRestartNeeded: 'The isolation mode saved here differs from the running one; restart Poem to apply it.',
+    stop: 'Emergency stop', stopDesc: 'Turns Computer Use off now; the agent’s next action is refused. Turn the switch on again to resume. The global hotkey Ctrl+Alt+Esc does the same from any window.',
+    stopped: 'Stopped: Computer Use is off.',
+    check: 'Run self-check', checkDesc: 'Checks the driver, the hidden desktop and the current settings. It does not touch your desktop.', checkRun: 'Checking…',
+    okMark: 'OK', badMark: 'Needs attention',
+    ckEnabled: 'Main switch', ckEnabledOn: 'On', ckEnabledOff: 'Off (turn it on to use it)',
+    ckServer: 'Server', ckServerOk: 'Running', ckServerNo: 'No running status: use it once in a chat after turning it on, or restart Poem',
+    ckIso: 'Isolation', ckIsoHidden: 'Private hidden desktop: does not take your mouse or keyboard; packaged apps (Calculator, Paint) cannot start there', ckIsoWindow: 'Window: acts on approved windows on your desktop and can interfere with your own input',
+    ckScope: 'Desktop scope', ckScopeOn: 'On (high risk): can act on the real desktop outside approved windows', ckScopeOff: 'Off (recommended)',
+    ckShot: 'Screenshots', ckShotText: 'Text only: the model must read the element list', ckShotOther: 'Includes images: your model/API must support images',
+    ckApi: 'Tip', ckApiHint: 'If your API cannot take images, set “Screenshot content” to “Text only”.',
+    helpTitle: 'How to use it',
+    welcomeTitle: 'Welcome to Computer Use',
+    welcomeBody: 'Lets the agent operate Windows apps for you in the background (open Notepad, click buttons, type text…). It runs on a hidden desktop you cannot see, so it does not take your mouse or keyboard.',
+    welcomeSafe: 'Safe by design: off by default; every app needs your OK in a Poem dialog; one click stops it.',
+    welcomeStart: 'Turn on and get started', welcomeStarting: 'Turning on…',
+    welcomeTry: 'After it is on, copy this and send it to the agent:',
+    welcomePrompt: 'Please open Notepad, type “Hello, Computer Use”, then tell me what is on the screen.',
+    welcomeCopy: 'Copy', welcomeCopied: 'Copied',
+    welcomeLimits: 'Good to know: Store apps like Calculator and Paint cannot run on the hidden desktop; shortcuts like Ctrl+A, Shift+click and the mouse wheel are unavailable in some apps. See “Known limits” below.',
+    advanced: 'Advanced settings',
+    limitsTitle: 'Known limits (hidden desktop)',
+    limit1: 'Packaged (Store) apps such as Calculator and Paint cannot start. You can switch isolation to “Window”, but then it shares your desktop with you.',
+    limit2: 'Modern Notepad and similar apps refuse shortcuts like Ctrl+A and Ctrl+S; the agent should use the menu or buttons instead.',
+    limit3: 'Shift/Ctrl+click and a true mouse wheel are unsupported; scrolling uses the app’s scroll controls or arrow keys.',
+    limit4: 'Clipboard access and system shortcuts such as Alt+F4 need extra approval; the agent asks in a Poem dialog.',
+    limit5: 'If the agent says it cannot see images, set “Screenshot content” to “Text only”.',
+    help1: '1. Turn on the main switch above.', help2: '2. Ask the agent in a chat to use an app, e.g. “open Notepad and type …”.', help3: '3. When the agent asks for an app, Poem shows a dialog. Allow it; you are not asked again this session.', help4: '4. Use Emergency stop at any time.',
+  };
+
+  // 取语言：优先用 Poem 告诉我们的应用语言（PoemHost.context.locale），没有才看浏览器语言。
+  // 精确匹配 → 同语种 → 英文；单个键缺失时只回退那一个键，所以翻译可以是不完整的。
+  const hostApi = window.PoemHost;
+  const pickDictionary = tag => {
+    const wanted = String(tag || '').replace(/_/g, '-').toLowerCase();
+    const language = wanted.split('-')[0];
+    const exact = DICTIONARIES[wanted];
+    const sameLanguage = DICTIONARIES[language];
+    return { ...DICTIONARIES.en, ...(sameLanguage || {}), ...(exact || {}) };
+  };
+  const initialLocale = (hostApi && hostApi.context && hostApi.context.locale) || navigator.language || 'en';
+  let T = pickDictionary(initialLocale);
+
+  const DEFAULTS = { enabled: false, allowDesktopScope: false, isolation: 'hidden-desktop', screenshotMode: 'both' };
+  const host = window.PoemHost;
+  const placement = (host && host.context && host.context.placement) || 'page';
+  const app = document.getElementById('app');
+  let values = { ...DEFAULTS };
+  let serverStatus = null;
+  let checkReport = null;
+  let busy = false;
+  let timer = null;
+
+  const el = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else if (value === true) node.setAttribute(key, '');
+      else if (value !== false && value != null) node.setAttribute(key, value);
+    }
+    for (const child of children) if (child) node.append(child);
+    return node;
+  };
+  const status = (message, error = false) => {
+    const node = document.getElementById('status');
+    if (!node) return;
+    node.textContent = message;
+    node.className = error ? 'error' : '';
+  };
+  const errorText = reason => (reason && reason.message) || String(reason);
+
+  async function load() {
+    const result = await host.pluginSettings.read();
+    const stored = (result && result.values) || {};
+    values = {
+      enabled: stored.enabled === true,
+      allowDesktopScope: stored.allowDesktopScope === true,
+      isolation: stored.isolation === 'window' ? 'window' : 'hidden-desktop',
+      screenshotMode: ['both', 'image', 'text'].includes(stored.screenshotMode) ? stored.screenshotMode : 'both',
+    };
+    serverStatus = stored.status && typeof stored.status === 'object' ? stored.status : null;
+  }
+
+  async function save(patch, quiet = false) {
+    const previous = values;
+    busy = true;
+    values = { ...values, ...patch };
+    render();
+    try {
+      await host.pluginSettings.write(patch);
+      busy = false;
+      render();
+      if (!quiet) status('enabled' in patch ? T.savedLive : T.savedRestart);
+    } catch (reason) {
+      values = previous;
+      busy = false;
+      render();
+      status(T.saveFailed + errorText(reason), true);
+      throw reason;
+    }
+  }
+
+  const switchRow = (key, label, desc, danger) => {
+    const input = el('input', { type: 'checkbox', 'aria-label': label, disabled: busy });
+    input.checked = values[key];
+    input.addEventListener('change', () => { void save({ [key]: input.checked }).catch(() => {}); });
+    return el('div', { class: 'row' + (danger && values[key] ? ' danger-on' : '') },
+      el('div', {}, el('p', { class: 'label', text: label }), el('p', { class: 'muted', text: desc })),
+      el('label', { class: 'switch' }, input, el('span')));
+  };
+
+  function renderSettings() {
+    const select = el('select', { id: 'isolation', disabled: busy },
+      el('option', { value: 'hidden-desktop', text: T.hidden }),
+      el('option', { value: 'window', text: T.window }));
+    select.value = values.isolation;
+    select.addEventListener('change', () => { void save({ isolation: select.value }).catch(() => {}); });
+    const shot = el('select', { id: 'screenshotMode', disabled: busy },
+      el('option', { value: 'both', text: T.shotBoth }),
+      el('option', { value: 'image', text: T.shotImage }),
+      el('option', { value: 'text', text: T.shotText }));
+    shot.value = values.screenshotMode;
+    shot.addEventListener('change', () => { void save({ screenshotMode: shot.value }).catch(() => {}); });
+    const firstRun = !values.enabled && !serverStatus;
+    const advancedCards = [
+      el('div', { class: 'card' },
+        switchRow('enabled', T.enabled, T.enabledDesc, true),
+        switchRow('allowDesktopScope', T.scope, T.scopeDesc, true)),
+      el('div', { class: 'card' },
+        el('label', { class: 'label', for: 'isolation', text: T.isolation }),
+        el('p', { class: 'muted', text: T.isolationDesc }),
+        select,
+        el('p', { class: 'warn', text: T.isolationWarning })),
+      el('div', { class: 'card' },
+        el('label', { class: 'label', for: 'screenshotMode', text: T.shot }),
+        el('p', { class: 'muted', text: T.shotDesc }),
+        shot),
+      el('div', { class: 'card' },
+        el('p', { class: 'label', text: T.stop }),
+        el('p', { class: 'muted', text: T.stopDesc }),
+        el('button', { class: 'danger', disabled: busy || !values.enabled, onclick: () => { void save({ enabled: false }, true).then(() => status(T.stopped)).catch(() => {}); } }, T.stop)),
+      el('div', { class: 'card' },
+        el('p', { class: 'label', text: T.check }),
+        el('p', { class: 'muted', text: T.checkDesc }),
+        el('button', { disabled: busy, onclick: () => { runCheck(); } }, T.check),
+        checkReport ? checkList() : null),
+      el('div', { class: 'card' },
+        el('p', { class: 'label', text: T.helpTitle }),
+        el('p', { class: 'muted', style: 'white-space:pre-line', text: [T.help1, T.help2, T.help3, T.help4].join('\n') })),
+    ];
+    app.replaceChildren(
+      el('h3', { text: firstRun ? T.welcomeTitle : T.title }),
+      firstRun ? welcomeCard() : el('p', { class: 'muted', text: T.description }),
+      ...(firstRun ? [] : [statusCard()]),
+      firstRun ? advancedWrapped(advancedCards) : el('div', {}, ...advancedCards),
+      limitsCard(),
+      el('div', { id: 'status', role: 'status' }));
+  }
+
+  function welcomeCard() {
+    const copy = el('button', { class: 'inline', onclick: async ev => {
+      try { await navigator.clipboard.writeText(T.welcomePrompt); ev.target.textContent = T.welcomeCopied; setTimeout(() => { ev.target.textContent = T.welcomeCopy; }, 1500); } catch (e) { /* the text is selectable */ }
+    } }, T.welcomeCopy);
+    return el('div', { class: 'card welcome' },
+      el('p', { text: T.welcomeBody }),
+      el('p', { class: 'muted', text: T.welcomeSafe }),
+      el('button', { class: 'primary', disabled: busy, onclick: () => { void save({ enabled: true }, true).then(() => status(T.savedLive)).catch(() => {}); } },
+        busy ? T.welcomeStarting : T.welcomeStart),
+      el('p', { class: 'muted', text: T.welcomeTry }),
+      el('div', { class: 'prompt' }, el('code', { text: T.welcomePrompt }), copy),
+      el('p', { class: 'warn', text: T.welcomeLimits }));
+  }
+
+  function advancedWrapped(cards) {
+    return el('details', { class: 'adv' }, el('summary', { text: T.advanced }), ...cards);
+  }
+
+  function limitsCard() {
+    return el('div', { class: 'card' },
+      el('p', { class: 'label', text: T.limitsTitle }),
+      el('ul', { class: 'list' }, ...[T.limit1, T.limit2, T.limit3, T.limit4, T.limit5].map(t => el('li', { text: t }))));
+  }
+
+  const ago = ms => { const sec = Math.max(0, Math.round((Date.now() - ms) / 1000)); return sec < 60 ? sec + 's' : Math.round(sec / 60) + 'min'; };
+  const isFresh = () => !!(serverStatus && serverStatus.updatedAt && Date.now() - serverStatus.updatedAt < 30000);
+
+  function statusCard() {
+    const st = serverStatus;
+    let pill, hint = null;
+    if (!values.enabled) { pill = el('span', { class: 'pill', text: T.stOff }); hint = T.stOffHint; }
+    else if (!st) { pill = el('span', { class: 'pill', text: T.stNever }); hint = T.stNeverHint; }
+    else if (!isFresh()) { pill = el('span', { class: 'pill bad', text: T.stStopped }); hint = T.stStale; }
+    else { pill = el('span', { class: 'pill ok', text: T.stRunning }); }
+    const children = [el('p', { class: 'label' }, T.stTitle + ' ', pill)];
+    if (hint) children.push(el('p', { class: 'muted', text: hint }));
+    if (st && values.enabled) {
+      const apps = (st.apps || []).map(a => a.name + ' (' + a.tier + ')').join(', ') || T.stNoApps;
+      const recent = (st.recent || []).slice(0, 6);
+      children.push(el('dl', { class: 'kv' },
+        el('dt', { text: T.stMode }), el('dd', { text: st.isolation || '-' }),
+        el('dt', { text: T.stShot }), el('dd', { text: st.screenshotMode || '-' }),
+        el('dt', { text: T.stApps }), el('dd', { text: apps })));
+      if (st.isolation && st.isolation !== values.isolation) children.push(el('p', { class: 'warn', text: T.stRestartNeeded }));
+      children.push(el('p', { class: 'muted', text: T.stRecent + (recent.length ? '' : '：' + T.stNoRecent) }));
+      if (recent.length) children.push(el('ul', { class: 'list' }, ...recent.map(r =>
+        el('li', { class: r.ok ? '' : 'fail', text: r.tool + (r.ok ? '' : ' ✗') + '  ·  ' + ago(r.at) }))));
+    }
+    return el('div', { class: 'card' }, ...children);
+  }
+
+  function runCheck() {
+    const item = (name, ok, text) => ({ name, ok, text });
+    const live = values.enabled && isFresh();
+    checkReport = [
+      item(T.ckEnabled, values.enabled, values.enabled ? T.ckEnabledOn : T.ckEnabledOff),
+      item(T.ckServer, live, live ? T.ckServerOk : T.ckServerNo),
+      item(T.ckIso, true, values.isolation === 'window' ? T.ckIsoWindow : T.ckIsoHidden),
+      item(T.ckScope, !values.allowDesktopScope, values.allowDesktopScope ? T.ckScopeOn : T.ckScopeOff),
+      item(T.ckShot, true, values.screenshotMode === 'text' ? T.ckShotText : T.ckShotOther),
+      item(T.ckApi, true, T.ckApiHint),
+    ];
+    render();
+  }
+
+  function checkList() {
+    return el('ul', { class: 'list' }, ...checkReport.map(r =>
+      el('li', { class: r.ok ? '' : 'fail', text: (r.ok ? '✓ ' : '✗ ') + r.name + '：' + r.text })));
+  }
+
+  // The server republishes its status while it works; re-read it so the card stays current.
+  async function refresh() {
+    if (busy || document.hidden) return;
+    try { await load(); render(); } catch (e) { /* keep the last view */ }
+  }
+
+  function renderDialog() {
+    const choose = patch => { void save(patch, true).then(() => status(T.restartNow)).catch(() => {}); };
+    app.replaceChildren(
+      el('h3', { text: T.promptTitle }),
+      el('p', { class: 'muted', text: T.promptBody }),
+      el('button', { class: 'primary', disabled: busy, onclick: () => choose({ isolation: 'window' }) },
+        T.toWindow, el('small', { text: T.toWindowDesc })),
+      el('button', { class: 'danger', disabled: busy, onclick: () => choose({ enabled: false }) },
+        T.disable, el('small', { text: T.disableDesc })),
+      el('button', { disabled: busy, onclick: () => { try { host.openSettings('plugins'); } catch (e) {} } },
+        T.title),
+      el('div', { id: 'status', role: 'status' }));
+  }
+
+  function render() {
+    if (placement === 'dialog') renderDialog(); else renderSettings();
+  }
+
+  async function start() {
+    if (!host || !host.pluginSettings) {
+      app.replaceChildren(el('p', { class: 'muted', text: 'This page must run inside Poem.' }));
+      return;
+    }
+    app.replaceChildren(el('p', { class: 'muted', text: T.loading }));
+    try {
+      await load();
+    } catch (reason) {
+      app.replaceChildren(el('p', { class: 'error', text: T.loadFailed + errorText(reason) }));
+      return;
+    }
+    render();
+    // 应用语言切换：Poem 推一条 locale 事件，原地换语言包并重画（保留页面当前的开关状态，不重新加载）
+    if (host.on) {
+      const off = host.on((event, data) => {
+        if (event !== 'locale' || !data || !data.locale) return;
+        T = pickDictionary(data.locale);
+        document.title = T.title;
+        render();
+      });
+      if (host.lifecycle && host.lifecycle.add && typeof off === 'function') host.lifecycle.add(off);
+    }
+    timer = setInterval(() => { void refresh(); }, 4000);
+    if (host.lifecycle && host.lifecycle.add) host.lifecycle.add(() => clearInterval(timer));
+  }
+  void start();
+})();
+</script>
+</body>
+</html>

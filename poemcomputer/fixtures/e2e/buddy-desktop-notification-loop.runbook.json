@@ -1,0 +1,148 @@
+{
+  "scenario": "buddy_desktop_notification_loop",
+  "purpose": "External execution runbook for the real OS notification runner. This file is not passing evidence.",
+  "not_evidence": true,
+  "contract": "fixtures/e2e/buddy-desktop-notification-loop.probe-contract.json",
+  "template": "fixtures/e2e/buddy-desktop-notification-loop.template.json",
+  "schema_example": "fixtures/e2e/buddy-desktop-notification-loop.schema-example.json",
+  "plan_command": "cargo run -p xtask -- buddy-desktop-notification-probe-plan <plan.json>",
+  "windows_toast_runner_kit_command": "cargo run -p xtask -- buddy-desktop-notification-windows-toast-runner-kit <dir>",
+  "final_gate_env": "fixtures/e2e/buddy-desktop-notification-final-gate.env.ps1",
+  "preflight_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/buddy-desktop-notification-final-gate.preflight.ps1 -OutputPath <preflight.json>",
+  "runner_command": "cargo run -p xtask -- buddy-desktop-notification-probe <evidence.json>",
+  "verifier_command": "cargo run -p xtask -- external-migration-verify-evidence buddy_desktop_notification_loop <evidence.json>",
+  "final_gate_env_vars": [
+    "POEM_E2E_BUDDY_DESKTOP_NOTIFICATION_LOOP",
+    "POEM_E2E_BUDDY_DESKTOP_NOTIFICATION_LOOP_EVIDENCE_JSON"
+  ],
+  "runner_env_vars": [
+    "POEM_BUDDY_NOTIFICATION_RUN_ID",
+    "POEM_BUDDY_NOTIFICATION_RUST_BINARY_SHA256",
+    "POEM_BUDDY_NOTIFICATION_BACKEND_NAME",
+    "POEM_BUDDY_NOTIFICATION_ID",
+    "POEM_BUDDY_NOTIFICATION_DELIVER_COMMAND",
+    "POEM_BUDDY_NOTIFICATION_CALLBACK_COMMAND",
+    "POEM_BUDDY_NOTIFICATION_STATE_RESTORE_COMMAND"
+  ],
+  "windows_toast_proof_env_vars": [
+    "POEM_BUDDY_WINDOWS_TOAST_CALLBACK_PROOF_JSON",
+    "POEM_BUDDY_WINDOWS_TOAST_STATE_PROOF_JSON"
+  ],
+  "windows_toast_kit_files": [
+    "deliver-toast.ps1",
+    "verify-callback-proof.ps1",
+    "verify-state-restore-proof.ps1",
+    "windows-toast.env.ps1",
+    "callback-proof.schema.json",
+    "state-restore-proof.schema.json",
+    "contract.json",
+    "README.md"
+  ],
+  "blocked_outputs": {
+    "missing_or_invalid_preflight": {
+      "exit_code": 1,
+      "stdout_or_stderr_contains": "buddy_final_gate_preflight=blocked",
+      "report_fields": [
+        "scenario=buddy_desktop_notification_loop",
+        "blocked=true",
+        "ready=false",
+        "blockers[]"
+      ]
+    },
+    "missing_runner_env": {
+      "exit_code": 1,
+      "stderr_contains": "Buddy 桌面通知外部 E2E 阻塞",
+      "blocked_report_fields": [
+        "scenario=buddy_desktop_notification_loop",
+        "blocked=true",
+        "required_env[]",
+        "platform_probe_plan"
+      ]
+    },
+    "windows_missing_real_proof": {
+      "exit_code": 1,
+      "expected_blockers": [
+        "missing_file:POEM_BUDDY_WINDOWS_TOAST_CALLBACK_PROOF_JSON=<path>",
+        "missing_file:POEM_BUDDY_WINDOWS_TOAST_STATE_PROOF_JSON=<path>"
+      ]
+    },
+    "fake_probe_command": {
+      "exit_code": 1,
+      "expected_blockers_or_error": [
+        "obvious_fake_probe_command:POEM_BUDDY_NOTIFICATION_DELIVER_COMMAND",
+        "Buddy 桌面通知探针 deliver_command 是明显伪命令"
+      ]
+    }
+  },
+  "ok_outputs": {
+    "preflight": {
+      "exit_code": 0,
+      "stdout_contains": "buddy_final_gate_preflight=ok",
+      "report_fields": [
+        "scenario=buddy_desktop_notification_loop",
+        "ready=true",
+        "blocked=false"
+      ]
+    },
+    "runner": {
+      "exit_code": 0,
+      "stdout_contains": "notification_loop=ok",
+      "evidence_fields": [
+        "scenario=buddy_desktop_notification_loop",
+        "marker=notification_loop=ok",
+        "evidence_runner=poem-buddy-desktop-notification-probe",
+        "evidence_runner_version=1",
+        "desktop_notification_backend=true",
+        "notification_delivered=true",
+        "callback_or_ack_received=true",
+        "state_restored=true",
+        "delivered_event.notification_id == notification_id",
+        "callback_event.notification_id == notification_id",
+        "state_snapshot.notification_id == notification_id",
+        "state_restored_notification_id == notification_id",
+        "diagnostics is non-empty"
+      ]
+    },
+    "verifier": {
+      "exit_code": 0,
+      "stdout_contains": "desktop_notification_evidence=ok"
+    }
+  },
+  "migration_jsonl_ok_requires": [
+    "notification_loop=ok",
+    "evidence_json=ok",
+    "desktop_notification_evidence=ok"
+  ],
+  "proof_schema_summary": {
+    "callback_proof": {
+      "fixture_schema_file": "fixtures/e2e/buddy-windows-toast-callback-proof.schema.json",
+      "generated_kit_schema_file": "callback-proof.schema.json",
+      "required_fields": [
+        "notification_id",
+        "observed=true",
+        "source in activate|click|action|ack|timeout|event-log|toast-history|external-watcher",
+        "probe",
+        "diagnostics[]"
+      ]
+    },
+    "state_restore_proof": {
+      "fixture_schema_file": "fixtures/e2e/buddy-windows-toast-state-restore-proof.schema.json",
+      "generated_kit_schema_file": "state-restore-proof.schema.json",
+      "required_fields": [
+        "notification_id",
+        "restored=true",
+        "source",
+        "probe",
+        "diagnostics[]"
+      ]
+    }
+  },
+  "forbidden_substitutes": [
+    "commands that only echo notification_id=<id>",
+    "manual proof JSON without real watcher/checker output",
+    "local poem-buddy state tests",
+    "TUI notification queue tests",
+    "schema example or template JSON as passing evidence",
+    "generic evidence_json=ok without desktop_notification_evidence=ok"
+  ]
+}

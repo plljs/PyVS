@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">再生成</string>
+    <string name="chat_regenerate_failed">再生成できませんでした。もう一度お試しください。</string>
+    <string name="chat_regenerate_reattach">不足している添付ファイルまたはスクリーンショットを追加してから、復元したメッセージを送信してください。</string>
+    <string name="chat_regenerate_not_sent">メッセージの準備ができました。条件を確認してからもう一度送信してください。</string>
+    <string name="chat_action_failed">操作に失敗しました: %1$s</string>
+    <string name="message_select_all">すべて選択</string>
+    <string name="message_copy_selection">選択範囲をコピー</string>
+    <string name="message_selection_close">テキスト選択を閉じる</string>
+    <string name="message_selection_hint">選択ハンドルをドラッグして範囲を調整します。長いメッセージはスクロールできます。</string>
+</resources>

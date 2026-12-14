@@ -1,0 +1,6 @@
+{
+  "name": "file_read",
+  "input": {
+    "path": "src/main.rs"
+  }
+}

@@ -1,0 +1,113 @@
+[package]
+default-run = "poem-cli-app"
+name = "poem-cli"
+version = "1.5.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_System_Console", "Win32_Foundation"] }
+
+[lib]
+name = "poem_cli"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "poem-cli-app"
+path = "src/main.rs"
+
+[dependencies]
+poem-agent = { path = "../poem-agent", features = ["mcp"] }
+poem-api = { path = "../poem-api" }
+poem-apply-patch = { path = "../poem-apply-patch" }
+poem-archive = { path = "../poem-archive" }
+poem-buddy = { path = "../poem-buddy" }
+poem-bridge = { path = "../poem-bridge" }
+poem-cache = { path = "../poem-cache" }
+poem-chrome = { path = "../poem-chrome" }
+poem-config = { path = "../poem-config" }
+poem-config-center = { path = "../poem-config-center" }
+poem-core = { path = "../poem-core", features = ["exec-policy", "config-integration"] }
+poem-cron = { path = "../poem-cron" }
+poem-db = { path = "../poem-db" }
+poem-doctor = { path = "../poem-doctor" }
+poem-event-bus = { path = "../poem-event-bus" }
+poem-guardian = { path = "../poem-guardian" }
+poem-hardening = { path = "../poem-hardening" }
+poem-highlight = { path = "../poem-highlight" }
+poem-hooks = { path = "../poem-hooks" }
+poem-i18n = { path = "../poem-i18n" }
+poem-keybindings = { path = "../poem-keybindings" }
+poem-maintenance = { path = "../poem-maintenance" }
+poem-memory = { path = "../poem-memory" }
+poem-mcp = { path = "../poem-mcp" }
+poem-metrics = { path = "../poem-metrics" }
+poem-migration = { path = "../poem-migration" }
+# poem-perf 曾在此声明但源码零引用，已移除。
+poem-permission = { path = "../poem-permission" }
+poem-permission-profile = { path = "../poem-permission-profile" }
+poem-platform = { path = "../poem-platform" }
+poem-plugins = { path = "../poem-plugins" }
+poem-protocol = { path = "../poem-protocol" }
+poem-rate-limit = { path = "../poem-rate-limit" }
+poem-release = { path = "../poem-release" }
+poem-remote = { path = "../poem-remote" }
+poem-sandbox = { path = "../poem-sandbox" }
+poem-secrets = { path = "../poem-secrets" }
+poem-session = { path = "../poem-session" }
+poem-shell = { path = "../poem-shell" }
+poem-services = { path = "../poem-services" }
+# Remote cube operations use the bounded git subprocess transport. Do not
+# enable the unused libgit2 loader here: workspace feature unification would
+# link its Windows crypto/HTTP DLLs into the zero-network plugin worker.
+poem-skills = { path = "../poem-skills" }
+poem-slash = { path = "../poem-slash" }
+syntect = { path = "../poem-syntect" }
+poem-task = { path = "../poem-task" }
+poem-telemetry = { path = "../poem-telemetry" }
+poem-tool-registry = { path = "../poem-tool-registry" }
+poem-tools = { path = "../poem-tools" }
+poem-lsp = { path = "../poem-lsp" }
+poem-tui = { path = "../poem-tui" }
+poem-upstreamproxy = { path = "../poem-upstreamproxy" }
+poem-utils = { path = "../poem-utils" }
+poem-voice = { path = "../poem-voice" }
+poem-workflow = { path = "../poem-workflow" }
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+pulldown-cmark = { version = "0.12", default-features = false }
+reqwest = { version = "0.12", features = ["blocking", "rustls-tls"], default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt", "time"] }
+ctrlc = "3"
+tracing = "0.1"
+url = "2"
+uuid = { version = "1", features = ["v4", "v5", "v7"] }
+unicode-normalization = "0.1"
+# OAuth dependencies
+base64 = "0.22"
+sha2 = "0.10"
+rand = "0.8"
+urlencoding = "2.1"
+dirs = "5"
+tempfile = "3"
+
+[dev-dependencies]
+ctor = "0.2"
+ring = "0.17"
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite"], default-features = false }
+poem-testkit = { path = "../poem-testkit" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+wiremock = "0.6"

@@ -1,0 +1,11 @@
+{
+  "$schema": "./.poemrc.schema.json",
+  "language": "zh",
+  "api": {
+    "model": "claude-sonnet-4"
+  },
+  "unknown_field": "should_be_ignored",
+  "another_unknown": {
+    "nested": true
+  }
+}

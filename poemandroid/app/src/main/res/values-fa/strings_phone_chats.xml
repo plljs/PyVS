@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">چت‌های گوشی</string>
+    <string name="phone_chats_open">فهرست چت‌ها</string>
+    <string name="phone_chats_more">قابلیت‌های بیشتر</string>
+    <string name="phone_chats_reload">به‌روزرسانی چت‌ها</string>
+    <string name="phone_chats_count">%1$d چت</string>
+    <string name="phone_chats_loading">در حال بارگیری چت‌ها…</string>
+    <string name="phone_chats_empty">هنوز چتی وجود ندارد. برای شروع، دکمهٔ چت جدید بالا را بزنید.</string>
+    <string name="phone_chats_load_failed">چت‌ها بارگیری نشدند. برای تلاش دوباره ضربه بزنید.</string>
+    <string name="phone_chats_create_failed">چت ساخته نشد. چت‌های موجود تغییری نکرده‌اند.</string>
+</resources>

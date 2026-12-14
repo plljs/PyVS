@@ -1,0 +1,6 @@
+{
+  "rule_type": "allow",
+  "tool_name": "file_read",
+  "pattern": "src/**",
+  "description": "允许读取 src 目录下的所有文件"
+}

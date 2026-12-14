@@ -1,0 +1,9 @@
+{
+  "type": "tool_use",
+  "id": "tool-1",
+  "name": "Read",
+  "input": {
+    "file_path": "README.md"
+  }
+}
+

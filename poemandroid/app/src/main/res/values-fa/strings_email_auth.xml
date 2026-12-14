@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">کد تأیید ایمیل</string>
+    <string name="email_auth_old_code">کد تأیید ایمیل فعلی</string>
+    <string name="email_auth_send">ارسال کد تأیید</string>
+    <string name="email_auth_sending">در حال ارسال…</string>
+    <string name="email_auth_resend">ارسال مجدد تا %1$d ثانیه دیگر</string>
+    <string name="email_auth_forgot">گذرواژه را فراموش کرده‌اید؟</string>
+    <string name="email_auth_reset">بازنشانی گذرواژه</string>
+    <string name="email_auth_reset_hint">برای بازنشانی گذرواژه از ایمیل تأییدشدهٔ خود استفاده کنید. گفتگوها و تنظیمات شما حفظ می‌شود. از ۸ تا ۶۴ نویسه شامل حروف و عدد استفاده کنید.</string>
+    <string name="email_auth_reset_done">گذرواژه بازنشانی شد. با گذرواژهٔ جدید وارد شوید.</string>
+    <string name="email_auth_bind">تأیید و اتصال ایمیل</string>
+    <string name="email_auth_verified">تأییدشده</string>
+    <string name="email_auth_unverified">پیش از تغییر تنظیمات امنیتی، ایمیل خود را تأیید کنید.</string>
+    <string name="email_auth_hint">صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید. کد را با کسی به اشتراک نگذارید.</string>
+    <string name="email_auth_password_rules">از ۸ تا ۶۴ نویسه شامل حروف و عدد و بدون فاصله استفاده کنید.</string>
+    <string name="email_auth_sent">اگر نشانی واجد شرایط باشد، کدی ارسال می‌شود. صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید.</string>
+    <string name="email_auth_expired">کد منقضی شده است. کد جدیدی درخواست کنید.</string>
+    <string name="email_auth_invalid_email">یک نشانی ایمیل معتبر وارد کنید.</string>
+    <string name="email_auth_invalid_code">کد ایمیل نادرست است یا منقضی شده است. کد جدیدی درخواست کنید.</string>
+    <string name="email_auth_email_taken">این ایمیل متعلق به حساب دیگری است. از ایمیل دیگری استفاده کنید.</string>
+    <string name="email_auth_unavailable">سرویس ایمیل پیکربندی نشده است. با مدیر تماس بگیرید.</string>
+    <string name="email_auth_send_failed">ارسال کد ممکن نشد. بعداً دوباره امتحان کنید.</string>
+    <string name="email_auth_rate_limited">درخواست‌های کد بیش از حد است. بعداً دوباره امتحان کنید.</string>
+</resources>

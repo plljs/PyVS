@@ -1,0 +1,1185 @@
+{
+  "source": "C:\\Users\\ljs\\Downloads\\MemOS-main\\src\\memos\\mem_cube\\general.py",
+  "adapter": "Original BaseConfig/GeneralMemCubeConfig/naive/GeneralMemCube methods executed; unused backends omitted, external LLM construction inert; Python3.9 unions adapted.",
+  "pydantic": "2.11.7",
+  "default_cube_id_shared": true,
+  "cases": [
+    {
+      "input": {
+        "user_id": "alice",
+        "cube_id": "one"
+      },
+      "config": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "one",
+        "text_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "memory": null
+    },
+    {
+      "input": {
+        "user_id": "alice",
+        "cube_id": "one",
+        "text_mem": {
+          "backend": "naive_text",
+          "config": {
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "extractor"
+              }
+            }
+          }
+        }
+      },
+      "config": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "one",
+        "text_mem": {
+          "backend": "naive_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "extractor",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            }
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "memory": [
+        {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "memory": "user likes tea",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": null,
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": null,
+            "key": null,
+            "confidence": null,
+            "source": null,
+            "tags": null,
+            "visibility": null,
+            "updated_at": "2026-10-14T12:34:56.123456",
+            "info": {
+              "keep": null
+            },
+            "internal_info": null,
+            "covered_history": null
+          }
+        }
+      ]
+    },
+    {
+      "input": {
+        "user_id": "alice",
+        "cube_id": "one",
+        "config_filename": "cube.json",
+        "text_mem": {
+          "backend": "naive_text",
+          "config": {
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "extractor"
+              }
+            },
+            "memory_filename": "facts.json"
+          }
+        }
+      },
+      "config": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "cube.json",
+        "user_id": "alice",
+        "cube_id": "one",
+        "text_mem": {
+          "backend": "naive_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "facts.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "extractor",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            }
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "memory": [
+        {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "memory": "user likes tea",
+          "metadata": {
+            "user_id": "alice",
+            "session_id": null,
+            "status": "activated",
+            "is_fast": null,
+            "evolve_to": [],
+            "version": 1,
+            "history": [],
+            "working_binding": null,
+            "type": null,
+            "key": null,
+            "confidence": null,
+            "source": null,
+            "tags": null,
+            "visibility": null,
+            "updated_at": "2026-10-14T12:34:56.123456",
+            "info": {
+              "keep": null
+            },
+            "internal_info": null,
+            "covered_history": null
+          }
+        }
+      ]
+    }
+  ],
+  "merge": {
+    "existing": {
+      "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+      "config_filename": "config.json",
+      "user_id": "alice",
+      "cube_id": "one",
+      "text_mem": {
+        "backend": "naive_text",
+        "config": {
+          "cube_id": null,
+          "memory_filename": "textual_memory.json",
+          "extractor_llm": {
+            "backend": "ollama",
+            "config": {
+              "model_name_or_path": "extractor",
+              "temperature": 0.7,
+              "max_tokens": 8192,
+              "top_p": 0.95,
+              "top_k": 50,
+              "remove_think_prefix": false,
+              "default_headers": null,
+              "api_base": "http://localhost:11434",
+              "enable_thinking": false
+            }
+          }
+        }
+      },
+      "act_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      },
+      "para_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      },
+      "pref_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      }
+    },
+    "default": {
+      "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+      "config_filename": "config.json",
+      "user_id": "bob",
+      "cube_id": "other",
+      "text_mem": {
+        "backend": "naive_text",
+        "config": {
+          "cube_id": null,
+          "memory_filename": "textual_memory.json",
+          "extractor_llm": {
+            "backend": "ollama",
+            "config": {
+              "model_name_or_path": "new-extractor",
+              "temperature": 0.7,
+              "max_tokens": 8192,
+              "top_p": 0.95,
+              "top_k": 50,
+              "remove_think_prefix": false,
+              "default_headers": null,
+              "api_base": "http://localhost:11434",
+              "enable_thinking": false
+            }
+          }
+        }
+      },
+      "act_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      },
+      "para_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      },
+      "pref_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      }
+    },
+    "expected": {
+      "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+      "config_filename": "config.json",
+      "user_id": "alice",
+      "cube_id": "one",
+      "text_mem": {
+        "backend": "naive_text",
+        "config": {
+          "cube_id": null,
+          "memory_filename": "textual_memory.json",
+          "extractor_llm": {
+            "backend": "ollama",
+            "config": {
+              "model_name_or_path": "new-extractor",
+              "temperature": 0.7,
+              "max_tokens": 8192,
+              "top_p": 0.95,
+              "top_k": 50,
+              "remove_think_prefix": false,
+              "default_headers": null,
+              "api_base": "http://localhost:11434",
+              "enable_thinking": false
+            }
+          }
+        }
+      },
+      "act_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      },
+      "para_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      },
+      "pref_mem": {
+        "backend": "uninitialized",
+        "config": {
+          "cube_id": null
+        }
+      }
+    }
+  },
+  "graph_merges": [
+    {
+      "existing": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "old-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://old",
+                "user": "old-user",
+                "password": "old-password",
+                "db_name": "alice-db",
+                "auto_create": true,
+                "use_multi_db": true,
+                "user_name": "alice",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "default": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "bob",
+        "cube_id": "new-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://new",
+                "user": "new-user",
+                "password": "new-password",
+                "db_name": "shared-db",
+                "auto_create": false,
+                "use_multi_db": false,
+                "user_name": "default",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "expected": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "old-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://new",
+                "user": "new-user",
+                "password": "new-password",
+                "db_name": "shared-db",
+                "auto_create": true,
+                "use_multi_db": false,
+                "user_name": "shared-db",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      }
+    },
+    {
+      "existing": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "old-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://old",
+                "user": "old-user",
+                "password": "old-password",
+                "db_name": "alice-db",
+                "auto_create": true,
+                "use_multi_db": true,
+                "user_name": "alice",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "default": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "bob",
+        "cube_id": "new-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://new",
+                "user": "new-user",
+                "password": "new-password",
+                "db_name": "default-db",
+                "auto_create": false,
+                "use_multi_db": true,
+                "user_name": "default",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "expected": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "old-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://new",
+                "user": "new-user",
+                "password": "new-password",
+                "db_name": "default-db",
+                "auto_create": true,
+                "use_multi_db": true,
+                "user_name": "alice",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      }
+    },
+    {
+      "existing": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "old-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://old",
+                "user": "old-user",
+                "password": "old-password",
+                "db_name": "alice-db",
+                "auto_create": true,
+                "use_multi_db": true,
+                "user_name": "alice",
+                "embedding_dimension": 768
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "default": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "bob",
+        "cube_id": "new-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "polardb",
+              "config": {
+                "host": "postgres",
+                "port": 5432,
+                "user": "new-user",
+                "password": "new-password",
+                "db_name": "new-db",
+                "user_name": "default",
+                "auto_create": false,
+                "use_multi_db": false,
+                "embedding_dimension": 1024,
+                "maxconn": 100,
+                "connection_wait_timeout": 30,
+                "skip_connection_health_check": false,
+                "warm_up_on_startup_by_full": true,
+                "warm_up_on_startup_by_all": false
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      },
+      "expected": {
+        "model_schema": "memos.configs.mem_cube.GeneralMemCubeConfig",
+        "config_filename": "config.json",
+        "user_id": "alice",
+        "cube_id": "old-cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "cube_id": null,
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "model",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "dispatcher",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "top_p": 0.95,
+                "top_k": 50,
+                "remove_think_prefix": false,
+                "default_headers": null,
+                "api_base": "http://localhost:11434",
+                "enable_thinking": false
+              }
+            },
+            "embedder": {
+              "backend": "ollama",
+              "config": {
+                "model_name_or_path": "embed",
+                "embedding_dims": null,
+                "max_tokens": 8192,
+                "headers_extra": null,
+                "api_base": "http://localhost:11434"
+              }
+            },
+            "reranker": null,
+            "graph_db": {
+              "backend": "polardb",
+              "config": {
+                "host": "postgres",
+                "port": 5432,
+                "user": "new-user",
+                "password": "new-password",
+                "db_name": "new-db",
+                "user_name": "alice",
+                "auto_create": true,
+                "use_multi_db": true,
+                "embedding_dimension": 1024,
+                "maxconn": 100,
+                "connection_wait_timeout": 30,
+                "skip_connection_health_check": false,
+                "warm_up_on_startup_by_full": true,
+                "warm_up_on_startup_by_all": false
+              }
+            },
+            "internet_retriever": null,
+            "reorganize": false,
+            "memory_size": null,
+            "search_strategy": null,
+            "mode": "sync",
+            "include_embedding": false
+          }
+        },
+        "act_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "para_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        },
+        "pref_mem": {
+          "backend": "uninitialized",
+          "config": {
+            "cube_id": null
+          }
+        }
+      }
+    }
+  ]
+}

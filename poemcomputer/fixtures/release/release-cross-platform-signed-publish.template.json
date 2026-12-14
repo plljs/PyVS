@@ -1,0 +1,67 @@
+{
+  "template": true,
+  "scenario": "release_cross_platform_signed_publish",
+  "marker": "publish=ok",
+  "migration_audit_summary_token": "release_publish_evidence=ok",
+  "evidence_runner_command": "cargo run -p xtask -- release-signed-publish-evidence-from-reports <evidence.json>",
+  "final_gate_env_template": "fixtures/release/release-signed-publish-final-gate.env.ps1",
+  "final_gate_preflight": "fixtures/release/release-signed-publish-final-gate.preflight.ps1",
+  "run_id": "fill-real-run-id",
+  "evidence_runner": "fill-real-release-e2e-runner",
+  "evidence_runner_version": "fill-real-runner-version-or-commit",
+  "release_version": "fill-real-release-version",
+  "commit_sha": "fill-real-commit-sha",
+  "artifact_manifest_sha256": "fill-real-artifact-manifest-sha256",
+  "artifact_manifest_path": "fill-real-artifact-manifest-url-or-path",
+  "publish_channel": "fill-real-channel",
+  "publish_destination": "fill-real-release-url-or-registry",
+  "targets": ["windows", "macos", "linux"],
+  "artifacts": [
+    {
+      "target": "windows",
+      "name": "fill-windows-artifact-name",
+      "sha256": "fill-windows-artifact-sha256",
+      "signature": "fill-windows-signature-digest-or-bundle",
+      "signature_verifier": "fill-signtool-or-cosign-command",
+      "manifest_sha256": "fill-windows-manifest-sha256",
+      "download_url": "fill-windows-release-download-url",
+      "install_smoke": "fill-windows-install-smoke-command"
+    },
+    {
+      "target": "macos",
+      "name": "fill-macos-artifact-name",
+      "sha256": "fill-macos-artifact-sha256",
+      "signature": "fill-macos-signature-or-notary-ticket",
+      "signature_verifier": "fill-codesign-notarytool-or-cosign-command",
+      "manifest_sha256": "fill-macos-manifest-sha256",
+      "download_url": "fill-macos-release-download-url",
+      "install_smoke": "fill-macos-install-smoke-command"
+    },
+    {
+      "target": "linux",
+      "name": "fill-linux-artifact-name",
+      "sha256": "fill-linux-artifact-sha256",
+      "signature": "fill-linux-signature-digest-or-bundle",
+      "signature_verifier": "fill-gpg-or-cosign-command",
+      "manifest_sha256": "fill-linux-manifest-sha256",
+      "download_url": "fill-linux-release-download-url",
+      "install_smoke": "fill-linux-install-smoke-command"
+    }
+  ],
+  "signatures_verified": true,
+  "manifest_verified": true,
+  "checksums_verified": true,
+  "upload_verified": true,
+  "publish_verified": true,
+  "install_smoke_passed": true,
+  "rollback_metadata_verified": true,
+  "changelog_verified": true,
+  "diagnostics": [
+    "fill-real Windows/macOS/Linux build, signing, upload, download and install smoke diagnostics"
+  ],
+  "migration_jsonl_ok_requires": [
+    "publish=ok",
+    "evidence_json=ok",
+    "release_publish_evidence=ok"
+  ]
+}

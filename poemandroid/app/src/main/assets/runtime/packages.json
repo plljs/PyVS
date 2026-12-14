@@ -1,0 +1,924 @@
+{
+ "version": "3.22.7-ff09bba95be8",
+ "alpine": "3.22.7",
+ "packages": [
+  {
+   "name": "ada-libs",
+   "version": "2.9.2-r4",
+   "license": "( Apache-2.0 OR MIT ) AND MPL-2.0",
+   "origin": "ada",
+   "url": "https://ada-url.github.io/ada",
+   "repo": "main",
+   "commit": "7a81e7ec2d2c790b4f6ab3d901b209c9df630995"
+  },
+  {
+   "name": "alpine-baselayout",
+   "version": "3.7.0-r0",
+   "license": "GPL-2.0-only",
+   "origin": "alpine-baselayout",
+   "url": "https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout",
+   "repo": "main",
+   "commit": "540d8477019887cc6534152e92c3b12676e35d7b"
+  },
+  {
+   "name": "alpine-baselayout-data",
+   "version": "3.7.0-r0",
+   "license": "GPL-2.0-only",
+   "origin": "alpine-baselayout",
+   "url": "https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout",
+   "repo": "main",
+   "commit": "540d8477019887cc6534152e92c3b12676e35d7b"
+  },
+  {
+   "name": "alpine-keys",
+   "version": "2.5-r0",
+   "license": "MIT",
+   "origin": "alpine-keys",
+   "url": "https://alpinelinux.org",
+   "repo": "main",
+   "commit": "6d473fb38effb2389f567b29fb7eb27039b3a279"
+  },
+  {
+   "name": "alpine-release",
+   "version": "3.22.7-r0",
+   "license": "MIT",
+   "origin": "alpine-base",
+   "url": "https://alpinelinux.org",
+   "repo": "main",
+   "commit": "d5ce2bfde5b90c0ee710a4bd0323a74671b2983b"
+  },
+  {
+   "name": "apk-tools",
+   "version": "2.14.12-r0",
+   "license": "GPL-2.0-only",
+   "origin": "apk-tools",
+   "url": "https://gitlab.alpinelinux.org/alpine/apk-tools",
+   "repo": "main",
+   "commit": "a53adea12086d36717300ea195ede9ad75f98e1f"
+  },
+  {
+   "name": "brotli-libs",
+   "version": "1.1.1-r0",
+   "license": "MIT",
+   "origin": "brotli",
+   "url": "https://github.com/google/brotli",
+   "repo": "main",
+   "commit": "0b8db0af6fbe8b8bc7e50e5f64b2f88bc0d6aa16"
+  },
+  {
+   "name": "busybox",
+   "version": "1.37.0-r20",
+   "license": "GPL-2.0-only",
+   "origin": "busybox",
+   "url": "https://busybox.net/",
+   "repo": "main",
+   "commit": "2e97d754a30d558f15524b8e422303c8a96832df"
+  },
+  {
+   "name": "busybox-binsh",
+   "version": "1.37.0-r20",
+   "license": "GPL-2.0-only",
+   "origin": "busybox",
+   "url": "https://busybox.net/",
+   "repo": "main",
+   "commit": "2e97d754a30d558f15524b8e422303c8a96832df"
+  },
+  {
+   "name": "c-ares",
+   "version": "1.34.9-r0",
+   "license": "MIT",
+   "origin": "c-ares",
+   "url": "https://c-ares.org/",
+   "repo": "main",
+   "commit": "2abc7d1defd146f59390a22caf74efe85e5130d9"
+  },
+  {
+   "name": "ca-certificates",
+   "version": "20261020-r0",
+   "license": "MPL-2.0 AND MIT",
+   "origin": "ca-certificates",
+   "url": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/",
+   "repo": "main",
+   "commit": "ce7bff87478cd936f5b7031ce822b02d4fdd313a"
+  },
+  {
+   "name": "ca-certificates-bundle",
+   "version": "20261020-r0",
+   "license": "MPL-2.0 AND MIT",
+   "origin": "ca-certificates",
+   "url": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/",
+   "repo": "main",
+   "commit": "ce7bff87478cd936f5b7031ce822b02d4fdd313a"
+  },
+  {
+   "name": "cairo",
+   "version": "1.18.4-r0",
+   "license": "LGPL-2.1-or-later OR MPL-1.1",
+   "origin": "cairo",
+   "url": "https://cairographics.org/",
+   "repo": "main",
+   "commit": "7fe77742880d49da1db854abd16e78073d538983"
+  },
+  {
+   "name": "curl",
+   "version": "8.14.1-r4",
+   "license": "curl",
+   "origin": "curl",
+   "url": "https://curl.se/",
+   "repo": "main",
+   "commit": "d1a2a43ff0517fffb947e767cdaeee61e7376cf2"
+  },
+  {
+   "name": "font-wqy-zenhei",
+   "version": "0.9.45-r4",
+   "license": "GPL-2.0",
+   "origin": "font-wqy-zenhei",
+   "url": "http://wenq.org/wqy2/index.cgi?ZenHei",
+   "repo": "community",
+   "commit": "59420f440b2e664f7be1a6e135a3175aab56cd51"
+  },
+  {
+   "name": "fontconfig",
+   "version": "2.15.0-r3",
+   "license": "MIT",
+   "origin": "fontconfig",
+   "url": "https://www.freedesktop.org/wiki/Software/fontconfig",
+   "repo": "main",
+   "commit": "51e91d4ddc3af0a24206dad5e43d71a6863f90ba"
+  },
+  {
+   "name": "freetype",
+   "version": "2.13.3-r0",
+   "license": "FTL OR GPL-2.0-or-later",
+   "origin": "freetype",
+   "url": "https://www.freetype.org/",
+   "repo": "main",
+   "commit": "2d656868790548d7f0d43f6caf59c2b2e43eb251"
+  },
+  {
+   "name": "gdbm",
+   "version": "1.24-r0",
+   "license": "GPL-3.0-or-later",
+   "origin": "gdbm",
+   "url": "https://www.gnu.org/software/gdbm/",
+   "repo": "main",
+   "commit": "cf76e1b436494c60e0c188400007dbf78bbff5f0"
+  },
+  {
+   "name": "git",
+   "version": "2.49.1-r0",
+   "license": "GPL-2.0-only",
+   "origin": "git",
+   "url": "https://www.git-scm.com/",
+   "repo": "main",
+   "commit": "d896b70b77339c50bea678a19895df6331872d82"
+  },
+  {
+   "name": "git-init-template",
+   "version": "2.49.1-r0",
+   "license": "GPL-2.0-only",
+   "origin": "git",
+   "url": "https://www.git-scm.com/",
+   "repo": "main",
+   "commit": "d896b70b77339c50bea678a19895df6331872d82"
+  },
+  {
+   "name": "icu-data-en",
+   "version": "76.1-r1",
+   "license": "ICU",
+   "origin": "icu",
+   "url": "https://icu.unicode.org/",
+   "repo": "main",
+   "commit": "e62b56b09ba0bed460d61072fffd977992d936bc"
+  },
+  {
+   "name": "icu-libs",
+   "version": "76.1-r1",
+   "license": "ICU",
+   "origin": "icu",
+   "url": "https://icu.unicode.org/",
+   "repo": "main",
+   "commit": "e62b56b09ba0bed460d61072fffd977992d936bc"
+  },
+  {
+   "name": "jq",
+   "version": "1.8.2-r0",
+   "license": "MIT",
+   "origin": "jq",
+   "url": "https://jqlang.github.io/jq/",
+   "repo": "main",
+   "commit": "cda909a29acb0a49ec6666ddb546b3e04b89effa"
+  },
+  {
+   "name": "lcms2",
+   "version": "2.19-r0",
+   "license": "MIT",
+   "origin": "lcms2",
+   "url": "https://www.littlecms.com",
+   "repo": "main",
+   "commit": "c18abc13b5191e9d886a47526415c5db490df195"
+  },
+  {
+   "name": "libapk2",
+   "version": "2.14.12-r0",
+   "license": "GPL-2.0-only",
+   "origin": "apk-tools",
+   "url": "https://gitlab.alpinelinux.org/alpine/apk-tools",
+   "repo": "main",
+   "commit": "a53adea12086d36717300ea195ede9ad75f98e1f"
+  },
+  {
+   "name": "libbsd",
+   "version": "0.12.2-r0",
+   "license": "BSD-3-Clause",
+   "origin": "libbsd",
+   "url": "https://libbsd.freedesktop.org/",
+   "repo": "main",
+   "commit": "02365e78d654a7beb23fd35d7d69f4a649009ede"
+  },
+  {
+   "name": "libbz2",
+   "version": "1.0.8-r6",
+   "license": "bzip2-1.0.6",
+   "origin": "bzip2",
+   "url": "https://sourceware.org/bzip2/",
+   "repo": "main",
+   "commit": "33283848034c9885d984c8e8697c645c57324938"
+  },
+  {
+   "name": "libcrypto3",
+   "version": "3.5.9-r0",
+   "license": "Apache-2.0",
+   "origin": "openssl",
+   "url": "https://www.openssl.org/",
+   "repo": "main",
+   "commit": "b6d0d5c5639c0034e9073c39e9ff139e28e71818"
+  },
+  {
+   "name": "libcurl",
+   "version": "8.14.1-r4",
+   "license": "curl",
+   "origin": "curl",
+   "url": "https://curl.se/",
+   "repo": "main",
+   "commit": "d1a2a43ff0517fffb947e767cdaeee61e7376cf2"
+  },
+  {
+   "name": "libexpat",
+   "version": "2.11.0-r0",
+   "license": "MIT",
+   "origin": "expat",
+   "url": "https://libexpat.github.io/",
+   "repo": "main",
+   "commit": "e984628726a69f707a8fa20cfa26f40ac602b5de"
+  },
+  {
+   "name": "libffi",
+   "version": "3.8.2-r0",
+   "license": "MIT",
+   "origin": "libffi",
+   "url": "https://sourceware.org/libffi/",
+   "repo": "main",
+   "commit": "f73c6229447708df01a75a6af4b7f7433d3e528a"
+  },
+  {
+   "name": "libfontenc",
+   "version": "1.1.10-r0",
+   "license": "MIT",
+   "origin": "libfontenc",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "d9e6181698136a165741c3b0b73332959dbf2ac4"
+  },
+  {
+   "name": "libgcc",
+   "version": "14.2.0-r6",
+   "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+   "origin": "gcc",
+   "url": "https://gcc.gnu.org",
+   "repo": "main",
+   "commit": "fbf60319be3bbaf6dd32ef55cc6fb7189e05c266"
+  },
+  {
+   "name": "libidn2",
+   "version": "2.3.7-r0",
+   "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+   "origin": "libidn2",
+   "url": "https://www.gnu.org/software/libidn#libidn2",
+   "repo": "main",
+   "commit": "1cdcdd0eccbee1f60078417a7aaf83f92f6e6754"
+  },
+  {
+   "name": "libimagequant",
+   "version": "4.2.2-r0",
+   "license": "GPL-3.0-or-later",
+   "origin": "libimagequant",
+   "url": "https://pngquant.org/lib/",
+   "repo": "community",
+   "commit": "064cfcfe13de2d00d9425e472a8ac9a78aed9766"
+  },
+  {
+   "name": "libintl",
+   "version": "0.24.1-r0",
+   "license": "LGPL-2.1-or-later",
+   "origin": "gettext",
+   "url": "https://www.gnu.org/software/gettext/gettext.html",
+   "repo": "main",
+   "commit": "215a26431d1b09c56cb2a9ffe10175feb9518fd8"
+  },
+  {
+   "name": "libjpeg-turbo",
+   "version": "3.1.0-r0",
+   "license": "BSD-3-Clause AND IJG AND Zlib",
+   "origin": "libjpeg-turbo",
+   "url": "https://libjpeg-turbo.org/",
+   "repo": "main",
+   "commit": "a78c772b57d3dd6b70cdfd239493112b396a0485"
+  },
+  {
+   "name": "libmd",
+   "version": "1.1.0-r0",
+   "license": "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain",
+   "origin": "libmd",
+   "url": "https://www.hadrons.org/software/libmd/",
+   "repo": "main",
+   "commit": "73e716067b9edc32c4cc7818cb7d206e57fdde15"
+  },
+  {
+   "name": "libncursesw",
+   "version": "6.5_p20250503-r0",
+   "license": "X11",
+   "origin": "ncurses",
+   "url": "https://invisible-island.net/ncurses/",
+   "repo": "main",
+   "commit": "3fefbe8dda8b3e85458edb190e2f3a69ad16035c"
+  },
+  {
+   "name": "libpanelw",
+   "version": "6.5_p20250503-r0",
+   "license": "X11",
+   "origin": "ncurses",
+   "url": "https://invisible-island.net/ncurses/",
+   "repo": "main",
+   "commit": "3fefbe8dda8b3e85458edb190e2f3a69ad16035c"
+  },
+  {
+   "name": "libpng",
+   "version": "1.6.59-r0",
+   "license": "Libpng",
+   "origin": "libpng",
+   "url": "http://www.libpng.org",
+   "repo": "main",
+   "commit": "e95748873fa2f7e0e54cf27557fe0deff27b6c80"
+  },
+  {
+   "name": "libpsl",
+   "version": "0.21.5-r3",
+   "license": "MIT",
+   "origin": "libpsl",
+   "url": "https://rockdaboot.github.io/libpsl",
+   "repo": "main",
+   "commit": "4cf07ce428e77d8bca8e45258ba1937db8b18661"
+  },
+  {
+   "name": "libsharpyuv",
+   "version": "1.5.0-r0",
+   "license": "BSD-3-Clause",
+   "origin": "libwebp",
+   "url": "https://developers.google.com/speed/webp",
+   "repo": "main",
+   "commit": "5494fdecea7831c01f277cf8ca80719d02f47771"
+  },
+  {
+   "name": "libssl3",
+   "version": "3.5.9-r0",
+   "license": "Apache-2.0",
+   "origin": "openssl",
+   "url": "https://www.openssl.org/",
+   "repo": "main",
+   "commit": "b6d0d5c5639c0034e9073c39e9ff139e28e71818"
+  },
+  {
+   "name": "libstdc++",
+   "version": "14.2.0-r6",
+   "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+   "origin": "gcc",
+   "url": "https://gcc.gnu.org",
+   "repo": "main",
+   "commit": "fbf60319be3bbaf6dd32ef55cc6fb7189e05c266"
+  },
+  {
+   "name": "libunistring",
+   "version": "1.3-r0",
+   "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+   "origin": "libunistring",
+   "url": "https://www.gnu.org/software/libunistring/",
+   "repo": "main",
+   "commit": "22200a467cea998010743cc288889dbde0496d4a"
+  },
+  {
+   "name": "libwebp",
+   "version": "1.5.0-r0",
+   "license": "BSD-3-Clause",
+   "origin": "libwebp",
+   "url": "https://developers.google.com/speed/webp",
+   "repo": "main",
+   "commit": "5494fdecea7831c01f277cf8ca80719d02f47771"
+  },
+  {
+   "name": "libwebpdemux",
+   "version": "1.5.0-r0",
+   "license": "BSD-3-Clause",
+   "origin": "libwebp",
+   "url": "https://developers.google.com/speed/webp",
+   "repo": "main",
+   "commit": "5494fdecea7831c01f277cf8ca80719d02f47771"
+  },
+  {
+   "name": "libwebpmux",
+   "version": "1.5.0-r0",
+   "license": "BSD-3-Clause",
+   "origin": "libwebp",
+   "url": "https://developers.google.com/speed/webp",
+   "repo": "main",
+   "commit": "5494fdecea7831c01f277cf8ca80719d02f47771"
+  },
+  {
+   "name": "libx11",
+   "version": "1.8.11-r0",
+   "license": "X11",
+   "origin": "libx11",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "857ef3b9553dcb3927c61119359520902fd2f710"
+  },
+  {
+   "name": "libxau",
+   "version": "1.0.12-r0",
+   "license": "MIT",
+   "origin": "libxau",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "c911b00ecb8f42c3281d4be61ce9acb4fe985a14"
+  },
+  {
+   "name": "libxcb",
+   "version": "1.17.0-r0",
+   "license": "MIT",
+   "origin": "libxcb",
+   "url": "https://xcb.freedesktop.org/",
+   "repo": "main",
+   "commit": "56abd9107430e190174cbc368cf4d9faa6bdd758"
+  },
+  {
+   "name": "libxdmcp",
+   "version": "1.1.5-r1",
+   "license": "MIT",
+   "origin": "libxdmcp",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "614e9166706cec427fc3d907b8d981390a42e088"
+  },
+  {
+   "name": "libxext",
+   "version": "1.3.6-r2",
+   "license": "MIT",
+   "origin": "libxext",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "614e9166706cec427fc3d907b8d981390a42e088"
+  },
+  {
+   "name": "libxrender",
+   "version": "0.9.12-r0",
+   "license": "MIT",
+   "origin": "libxrender",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "74030d4140b68e8d4d36a357751f156ab31840c2"
+  },
+  {
+   "name": "mkfontscale",
+   "version": "1.2.3-r1",
+   "license": "MIT",
+   "origin": "mkfontscale",
+   "url": "https://xorg.freedesktop.org/",
+   "repo": "main",
+   "commit": "d3b558e1b8572decb53ac74fe4f3a5393fdb2eb9"
+  },
+  {
+   "name": "mpdecimal",
+   "version": "4.0.1-r0",
+   "license": "BSD-2-Clause",
+   "origin": "mpdecimal",
+   "url": "https://www.bytereef.org/mpdecimal/index.html",
+   "repo": "main",
+   "commit": "c0519b85456e9b838e3142e1d233aab0b433b476"
+  },
+  {
+   "name": "musl",
+   "version": "1.2.5-r13",
+   "license": "MIT",
+   "origin": "musl",
+   "url": "https://musl.libc.org/",
+   "repo": "main",
+   "commit": "ddaf59b84bc6983a37d6e24d2210c2c4791642bb"
+  },
+  {
+   "name": "musl-utils",
+   "version": "1.2.5-r13",
+   "license": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+   "origin": "musl",
+   "url": "https://musl.libc.org/",
+   "repo": "main",
+   "commit": "ddaf59b84bc6983a37d6e24d2210c2c4791642bb"
+  },
+  {
+   "name": "ncurses-terminfo-base",
+   "version": "6.5_p20250503-r0",
+   "license": "X11",
+   "origin": "ncurses",
+   "url": "https://invisible-island.net/ncurses/",
+   "repo": "main",
+   "commit": "3fefbe8dda8b3e85458edb190e2f3a69ad16035c"
+  },
+  {
+   "name": "nghttp2-libs",
+   "version": "1.69.0-r0",
+   "license": "MIT",
+   "origin": "nghttp2",
+   "url": "https://nghttp2.org",
+   "repo": "main",
+   "commit": "87de39802b2c34c9a7c62a52b3e39e05af1c974e"
+  },
+  {
+   "name": "nodejs",
+   "version": "22.23.5-r0",
+   "license": "MIT",
+   "origin": "nodejs",
+   "url": "https://nodejs.org/",
+   "repo": "main",
+   "commit": "5aeb78766d5b0beae6b10b667e0e7eaed2bfaaf8"
+  },
+  {
+   "name": "npm",
+   "version": "11.6.4-r0",
+   "license": "Artistic-2.0",
+   "origin": "npm",
+   "url": "https://www.npmjs.com/",
+   "repo": "community",
+   "commit": "c7dadb49129003d37706e485d1010db681baf9f1"
+  },
+  {
+   "name": "nspr",
+   "version": "4.36-r0",
+   "license": "MPL-2.0",
+   "origin": "nspr",
+   "url": "https://www.mozilla.org/projects/nspr/",
+   "repo": "main",
+   "commit": "391778dff632ee3dd46af147f3d6c3f60672375e"
+  },
+  {
+   "name": "nss",
+   "version": "3.114-r0",
+   "license": "MPL-2.0",
+   "origin": "nss",
+   "url": "https://developer.mozilla.org/docs/Mozilla/Projects/NSS",
+   "repo": "main",
+   "commit": "5b1a79380a4a5e98f259ad98bff2c7e8563b19c4"
+  },
+  {
+   "name": "oniguruma",
+   "version": "6.9.10-r0",
+   "license": "BSD-2-Clause",
+   "origin": "oniguruma",
+   "url": "https://github.com/kkos/oniguruma",
+   "repo": "main",
+   "commit": "31082e89063dfb6b02af0b38c46af803a118137a"
+  },
+  {
+   "name": "openjpeg",
+   "version": "2.5.4-r1",
+   "license": "BSD-2-Clause",
+   "origin": "openjpeg",
+   "url": "https://www.openjpeg.org/",
+   "repo": "main",
+   "commit": "0b2a1af84c14676f5b4551eabf8f843d267255e6"
+  },
+  {
+   "name": "pcre2",
+   "version": "10.46-r1",
+   "license": "BSD-3-Clause",
+   "origin": "pcre2",
+   "url": "https://pcre.org/",
+   "repo": "main",
+   "commit": "f5ca111ded52f3c1f4298b09e118af54fba80aa1"
+  },
+  {
+   "name": "pixman",
+   "version": "0.46.4-r0",
+   "license": "MIT",
+   "origin": "pixman",
+   "url": "https://gitlab.freedesktop.org/pixman",
+   "repo": "main",
+   "commit": "43db2f639237fba90ef09320e83f847561d9b0fc"
+  },
+  {
+   "name": "poppler",
+   "version": "25.04.0-r0",
+   "license": "GPL-2.0-or-later",
+   "origin": "poppler",
+   "url": "https://poppler.freedesktop.org/",
+   "repo": "main",
+   "commit": "7f2647c94270f874bfe0571d8ce967367c876c1f"
+  },
+  {
+   "name": "poppler-utils",
+   "version": "25.04.0-r0",
+   "license": "GPL-2.0-or-later",
+   "origin": "poppler",
+   "url": "https://poppler.freedesktop.org/",
+   "repo": "main",
+   "commit": "7f2647c94270f874bfe0571d8ce967367c876c1f"
+  },
+  {
+   "name": "py3-packaging",
+   "version": "25.0-r0",
+   "license": "Apache-2.0 AND BSD-2-Clause",
+   "origin": "py3-packaging",
+   "url": "https://pypi.org/project/packaging",
+   "repo": "main",
+   "commit": "f3e57d51d0c40088cf27a4fbb880277dd3eef3b9"
+  },
+  {
+   "name": "py3-packaging-pyc",
+   "version": "25.0-r0",
+   "license": "Apache-2.0 AND BSD-2-Clause",
+   "origin": "py3-packaging",
+   "url": "https://pypi.org/project/packaging",
+   "repo": "main",
+   "commit": "f3e57d51d0c40088cf27a4fbb880277dd3eef3b9"
+  },
+  {
+   "name": "py3-parsing",
+   "version": "3.2.5-r0",
+   "license": "MIT",
+   "origin": "py3-parsing",
+   "url": "https://github.com/pyparsing/pyparsing",
+   "repo": "main",
+   "commit": "dbfc8e6956a05763f768733b21ae898e43e36145"
+  },
+  {
+   "name": "py3-parsing-pyc",
+   "version": "3.2.5-r0",
+   "license": "MIT",
+   "origin": "py3-parsing",
+   "url": "https://github.com/pyparsing/pyparsing",
+   "repo": "main",
+   "commit": "dbfc8e6956a05763f768733b21ae898e43e36145"
+  },
+  {
+   "name": "py3-pillow",
+   "version": "11.2.1-r0",
+   "license": "custom:PIL",
+   "origin": "py3-pillow",
+   "url": "https://python-pillow.org/",
+   "repo": "community",
+   "commit": "3bcc2aa819fe987f15a068a58c044159df647cb5"
+  },
+  {
+   "name": "py3-pillow-pyc",
+   "version": "11.2.1-r0",
+   "license": "custom:PIL",
+   "origin": "py3-pillow",
+   "url": "https://python-pillow.org/",
+   "repo": "community",
+   "commit": "3bcc2aa819fe987f15a068a58c044159df647cb5"
+  },
+  {
+   "name": "py3-pip",
+   "version": "25.1.1-r0",
+   "license": "MIT",
+   "origin": "py3-pip",
+   "url": "https://pip.pypa.io",
+   "repo": "community",
+   "commit": "a95a1940cd7d65cb929a4e76ee58ac7a1a2a5e8d"
+  },
+  {
+   "name": "py3-pip-pyc",
+   "version": "25.1.1-r0",
+   "license": "MIT",
+   "origin": "py3-pip",
+   "url": "https://pip.pypa.io",
+   "repo": "community",
+   "commit": "a95a1940cd7d65cb929a4e76ee58ac7a1a2a5e8d"
+  },
+  {
+   "name": "py3-pypdf",
+   "version": "5.3.1-r0",
+   "license": "BSD-3-Clause",
+   "origin": "py3-pypdf",
+   "url": "https://github.com/py-pdf/pypdf",
+   "repo": "community",
+   "commit": "f75f036ac9e025237ff7c99a153e7bf2cf275575"
+  },
+  {
+   "name": "py3-pypdf-pyc",
+   "version": "5.3.1-r0",
+   "license": "BSD-3-Clause",
+   "origin": "py3-pypdf",
+   "url": "https://github.com/py-pdf/pypdf",
+   "repo": "community",
+   "commit": "f75f036ac9e025237ff7c99a153e7bf2cf275575"
+  },
+  {
+   "name": "py3-setuptools",
+   "version": "80.9.0-r0",
+   "license": "MIT",
+   "origin": "py3-setuptools",
+   "url": "https://pypi.org/project/setuptools",
+   "repo": "main",
+   "commit": "4e9a4a7ecb4455f78f46259d109736c96f9a8d81"
+  },
+  {
+   "name": "py3-setuptools-pyc",
+   "version": "80.9.0-r0",
+   "license": "MIT",
+   "origin": "py3-setuptools",
+   "url": "https://pypi.org/project/setuptools",
+   "repo": "main",
+   "commit": "4e9a4a7ecb4455f78f46259d109736c96f9a8d81"
+  },
+  {
+   "name": "py3-wheel",
+   "version": "0.46.3-r0",
+   "license": "MIT",
+   "origin": "py3-wheel",
+   "url": "https://github.com/pypa/wheel",
+   "repo": "main",
+   "commit": "7c8ac8eaa70767981bc26f95b891ccfdf0042f0d"
+  },
+  {
+   "name": "py3-wheel-pyc",
+   "version": "0.46.3-r0",
+   "license": "MIT",
+   "origin": "py3-wheel",
+   "url": "https://github.com/pypa/wheel",
+   "repo": "main",
+   "commit": "7c8ac8eaa70767981bc26f95b891ccfdf0042f0d"
+  },
+  {
+   "name": "pyc",
+   "version": "3.12.16-r0",
+   "license": "PSF-2.0",
+   "origin": "python3",
+   "url": "https://www.python.org/",
+   "repo": "main",
+   "commit": "712199df117586aee4a5a8138360636deafcae27"
+  },
+  {
+   "name": "python3",
+   "version": "3.12.16-r0",
+   "license": "PSF-2.0",
+   "origin": "python3",
+   "url": "https://www.python.org/",
+   "repo": "main",
+   "commit": "712199df117586aee4a5a8138360636deafcae27"
+  },
+  {
+   "name": "python3-pyc",
+   "version": "3.12.16-r0",
+   "license": "PSF-2.0",
+   "origin": "python3",
+   "url": "https://www.python.org/",
+   "repo": "main",
+   "commit": "712199df117586aee4a5a8138360636deafcae27"
+  },
+  {
+   "name": "python3-pycache-pyc0",
+   "version": "3.12.16-r0",
+   "license": "PSF-2.0",
+   "origin": "python3",
+   "url": "https://www.python.org/",
+   "repo": "main",
+   "commit": "712199df117586aee4a5a8138360636deafcae27"
+  },
+  {
+   "name": "readline",
+   "version": "8.2.13-r1",
+   "license": "GPL-3.0-or-later",
+   "origin": "readline",
+   "url": "https://tiswww.cwru.edu/php/chet/readline/rltop.html",
+   "repo": "main",
+   "commit": "be0833caee3020f089f02c5d7223e971a9a11ffb"
+  },
+  {
+   "name": "scanelf",
+   "version": "1.3.8-r1",
+   "license": "GPL-2.0-only",
+   "origin": "pax-utils",
+   "url": "https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities",
+   "repo": "main",
+   "commit": "9818c555f344e3085d0dd1f3d917d8e23e244cb1"
+  },
+  {
+   "name": "simdjson",
+   "version": "3.12.0-r0",
+   "license": "Apache-2.0 OR MIT",
+   "origin": "simdjson",
+   "url": "https://simdjson.org/",
+   "repo": "main",
+   "commit": "2b5e2732388d9b1f35e9bcb835aa26b51607fe98"
+  },
+  {
+   "name": "simdutf",
+   "version": "7.2.1-r0",
+   "license": "Apache-2.0 OR MIT",
+   "origin": "simdutf",
+   "url": "https://simdutf.github.io/simdutf/",
+   "repo": "main",
+   "commit": "9d7ccba8d72623b0d62c39fdb2958c01fa7413fc"
+  },
+  {
+   "name": "sqlite-libs",
+   "version": "3.49.2-r1",
+   "license": "blessing",
+   "origin": "sqlite",
+   "url": "https://www.sqlite.org/",
+   "repo": "main",
+   "commit": "dac9cea7503a4e9b84d647aab2492d733ac4ac8c"
+  },
+  {
+   "name": "ssl_client",
+   "version": "1.37.0-r20",
+   "license": "GPL-2.0-only",
+   "origin": "busybox",
+   "url": "https://busybox.net/",
+   "repo": "main",
+   "commit": "2e97d754a30d558f15524b8e422303c8a96832df"
+  },
+  {
+   "name": "tiff",
+   "version": "4.7.2-r0",
+   "license": "libtiff",
+   "origin": "tiff",
+   "url": "https://gitlab.com/libtiff/libtiff",
+   "repo": "main",
+   "commit": "a19ba329cabf74e010b845cae4368898ba6dbc03"
+  },
+  {
+   "name": "tzdata",
+   "version": "2026f-r0",
+   "license": "Public-Domain",
+   "origin": "tzdata",
+   "url": "https://www.iana.org/time-zones",
+   "repo": "main",
+   "commit": "ab5f4cab3da6422f90c404a16df1415092ef632e"
+  },
+  {
+   "name": "unzip",
+   "version": "6.0-r15",
+   "license": "custom",
+   "origin": "unzip",
+   "url": "http://www.info-zip.org/UnZip.html",
+   "repo": "main",
+   "commit": "7fb0462fc2d9b15d8a2b21d4e81e58ca5fffcd01"
+  },
+  {
+   "name": "xz-libs",
+   "version": "5.8.5-r0",
+   "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+   "origin": "xz",
+   "url": "https://tukaani.org/xz/",
+   "repo": "main",
+   "commit": "289357ec7195af033bf305dd199f2a414d8d264a"
+  },
+  {
+   "name": "zip",
+   "version": "3.0-r13",
+   "license": "Info-ZIP",
+   "origin": "zip",
+   "url": "http://www.info-zip.org/pub/infozip/Zip.html",
+   "repo": "main",
+   "commit": "14226268fa7d58f8faa74d8971ce1503959b8345"
+  },
+  {
+   "name": "zlib",
+   "version": "1.3.2-r1",
+   "license": "Zlib",
+   "origin": "zlib",
+   "url": "https://zlib.net/",
+   "repo": "main",
+   "commit": "121fc97db0e7c59db704891b6d7ef83ae5df2cc2"
+  },
+  {
+   "name": "zstd-libs",
+   "version": "1.6.0-r1",
+   "license": "BSD-3-Clause OR GPL-2.0-or-later",
+   "origin": "zstd",
+   "url": "https://facebook.github.io/zstd/",
+   "repo": "main",
+   "commit": "6976715f48fa7f64eff750fa550f4047844b521a"
+  }
+ ]
+}

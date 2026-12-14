@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">Código de verificación del correo</string>
+    <string name="email_auth_old_code">Código de verificación del correo actual</string>
+    <string name="email_auth_send">Enviar código de verificación</string>
+    <string name="email_auth_sending">Enviando…</string>
+    <string name="email_auth_resend">Reenviar en %1$d s</string>
+    <string name="email_auth_forgot">¿Olvidaste tu contraseña?</string>
+    <string name="email_auth_reset">Restablecer contraseña</string>
+    <string name="email_auth_reset_hint">Usa tu correo verificado para restablecer la contraseña. Tus conversaciones y ajustes se conservan. Usa de 8 a 64 caracteres, con letras y números.</string>
+    <string name="email_auth_reset_done">Contraseña restablecida. Inicia sesión con la nueva contraseña.</string>
+    <string name="email_auth_bind">Verificar y vincular correo</string>
+    <string name="email_auth_verified">Verificado</string>
+    <string name="email_auth_unverified">Verifica tu correo antes de cambiar los ajustes de seguridad.</string>
+    <string name="email_auth_hint">Revisa tu bandeja de entrada y la carpeta de spam. No compartas el código.</string>
+    <string name="email_auth_password_rules">Usa de 8 a 64 caracteres, con letras y números y sin espacios.</string>
+    <string name="email_auth_sent">Si la dirección es válida, recibirás un código. Revisa tu bandeja de entrada y la carpeta de spam.</string>
+    <string name="email_auth_expired">El código ha caducado. Solicita uno nuevo.</string>
+    <string name="email_auth_invalid_email">Introduce una dirección de correo válida.</string>
+    <string name="email_auth_invalid_code">El código del correo es incorrecto o ha caducado. Solicita uno nuevo.</string>
+    <string name="email_auth_email_taken">Este correo pertenece a otra cuenta. Usa un correo diferente.</string>
+    <string name="email_auth_unavailable">El servicio de correo no está configurado. Contacta con el administrador.</string>
+    <string name="email_auth_send_failed">No se pudo enviar el código. Inténtalo de nuevo más tarde.</string>
+    <string name="email_auth_rate_limited">Demasiadas solicitudes de código. Inténtalo de nuevo más tarde.</string>
+</resources>

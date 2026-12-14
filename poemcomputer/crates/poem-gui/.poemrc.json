@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cad-mcp": {
+      "disabled": false
+    },
+    "kicad": {
+      "disabled": true
+    }
+  }
+}

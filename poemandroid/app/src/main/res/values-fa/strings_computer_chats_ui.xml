@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">چت‌های رایانه</string>
+    <string name="computer_chats_online">آنلاین</string>
+    <string name="computer_chats_refreshing">در حال به‌روزرسانی…</string>
+    <string name="computer_chats_loaded_count">%1$d چت بارگیری شد</string>
+</resources>

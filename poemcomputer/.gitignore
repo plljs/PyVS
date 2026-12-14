@@ -1,0 +1,46 @@
+# 排除指定的大文件/目录
+crates/poem-gui/.poemai/
+.poemai/
+crates.zip
+target/
+dist/
+.claude/
+docs/
+target/
+.github/
+.poem/
+artifacts/
+
+# Node.js 依赖（各 crate 可能有）
+node_modules/
+package-lock.json
+
+# Rust 构建产物
+**/*.rs.bk
+
+# IDE/编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 操作系统生成文件
+.DS_Store
+Thumbs.db
+
+# login 版本单独维护的 3 个文件（仓库根目录精确匹配）
+# 注意：忽略规则对所有分支生效；已跟踪文件仍会被提交，无法仅靠此文件阻止推送到 main。
+/.memos-services/windows/manifest.json
+/artifacts/tauri-build.log
+/crates/poem-gui/ui/dist/index.html
+
+# Generated release copies and packaging output.
+/artifacts/
+__pycache__/
+*.rs.backup
+
+
+
+# GUI frontend build output and local probe file (rebuilt by `npm run build` before packaging)
+/crates/poem-gui/ui/dist/
+/crates/poem-gui/.probe-write.txt

@@ -1,0 +1,81 @@
+== agent_runtime.rs: 6 remaining
+  630: subagent transcript not found for agent {}: {}
+  1250: background agent worker panicked: {}
+  1455: No live worker found for agent {agent_id}
+  1596: cancelled agent task {} is already {}
+  3345: Agent cwd {} is outside the parent workspace; requested root {}, allowed root {}
+  3739: agent definition not found: {agent_type}
+== agents.rs: 1 remaining
+  242: agent not found: {agent_id}
+== args.rs: 5 remaining
+  177: usage [explain]
+  197: usage: memory events [after>=0] [limit=1..1000]
+  445: plugin repair-apply <review-token> --confirm-keep-current
+  472: plugin package <source> [output.pvix]
+  483: plugin package-mcp <id> <version> <config.json> [output.pvix]
+== auth.rs: 1 remaining
+  161: api_key_creation=skipped ({e})
+== compact.rs: 2 remaining
+  25: fixed compact summary runtime does not create providers
+  36: compact summarize: empty transcript
+== computer.rs: 1 remaining
+  259: busy (controller in use)
+== config_assist.rs: 1 remaining
+  172: supplied settings overlay
+== context_state.rs: 1 remaining
+  161: refusing to overwrite an existing compact context state with empty history
+== copy.rs: 1 remaining
+  166: clipboard process stdin unavailable
+== keybindings.rs: 1 remaining
+  34: keybindings requires a TS config home path; set POEM_CONFIG_DIR / CLAUDE_CONFIG_DIR or load user settings so Rust can create keybindings.jso
+== mcp.rs: 1 remaining
+  1050: outcome_unknown: {method}; automatic replay disabled; {reason}
+== mcp_failure_supervisor.rs: 3 remaining
+  51: MCP supervisor host budget is full; preserve isolated hosts and explicitly reset or remove unused state
+  51: MCP supervisor metadata quota exceeded
+  76: budget is full
+== mcp_oauth_broker.rs: 2 remaining
+  718: MCP OAuth discovery HTTP {status}
+  745: MCP OAuth resource metadata HTTP {status}
+== memos_dream_signals.rs: 1 remaining
+  76: Cube memories were committed, but Dream ADD signals could not be persisted: {error}
+== memos_general_vectors.rs: 5 remaining
+  178: invalid logical filter
+  183: metadata filter must be an object
+  255: general text payload missing
+  256: general text memory missing
+  257: general text metadata missing
+== memos_postgres_runtime.rs: 1 remaining
+  122: configured PostgreSQL Cube scope does not match current principal
+== memos_rabbitmq_runtime.rs: 3 remaining
+  83: AMQP config serialization failed
+  95: AMQP cache identity failed
+  106: invalid AMQP port
+== memos_skill_oss.rs: 1 remaining
+  424: intent storage failed
+== permission_updates.rs: 1 remaining
+  186: permission update destination {} has no writable resolved settings source
+== plugin_commands.rs: 8 remaining
+  86: Command name exceeds 64 bytes
+  174: Runtime command registry exceeds 512 KiB
+  187: Runtime command registry exceeds 512 KiB
+  305: Runtime command count exceeds 64
+  317: Runtime command registry exceeds 512 KiB
+  404: Invalid runtime command prefix
+  409: Missing runtime command binding
+  413: Missing runtime command source
+== plugin_group_transaction.rs: 1 remaining
+  45: committed_recovery_pending: {error}
+== plugin_plan_source.rs: 1 remaining
+  25: create read-only inspection staging
+== plugin_repair_fence.rs: 1 remaining
+  51: repair_in_progress: explicit repair review is required; recovery evidence preserved
+== plugin_tools.rs: 2 remaining
+  940: exposed plugin tool name exceeds 128 bytes: {name}
+  1050: plugin tool permission denied: {tool_name}
+== plugin_transaction.rs: 1 remaining
+  321: injected recovery I/O failure
+== session_agent_state.rs: 2 remaining
+  187: WaitAgent accepts agent_id and optional timeout_ms
+  190: WaitAgent requires agent_id:string
+TOTAL remaining (scan2): 54

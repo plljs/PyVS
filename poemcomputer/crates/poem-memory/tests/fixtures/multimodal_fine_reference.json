@@ -1,0 +1,707 @@
+{
+  "source_sha256": "f2f5db77e9787418b7d4f6ac9752204f77aefdba036cc377740e7f7402259b65",
+  "cases": [
+    {
+      "name": "chat_normalized_type",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "raw"
+            }
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"value\": \" fact \", \"memory_type\": \"pref\", \"tags\": [\"a\"], \"merged_from\": [\"old\"]}], \"summary\": \"summary\"}",
+      "tags": [
+        "a'b",
+        "brace {x}"
+      ],
+      "expected": [
+        {
+          "memory": " fact ",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [
+              "a"
+            ],
+            "key": "",
+            "embedding": [
+              6.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "raw"
+              }
+            ],
+            "background": "summary",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture",
+              "merged_from": [
+                "old"
+              ]
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\nOutput tags can refer to the following tags:\n[\"a'b\", 'brace {x}']\nYou can choose tags from the above list that are relevant to the memory. Additionally, you can freely add tags based on the content of the memory.\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": [
+        " fact "
+      ]
+    },
+    {
+      "name": "source_language_wins",
+      "raw": {
+        "memory": "English",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "lang": "zh",
+              "content": "English"
+            }
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"value\": \"事实\", \"key\": \"标题\", \"memory_type\": \"长期记忆\"}]}",
+      "remove_example": true,
+      "expected": [
+        {
+          "memory": "事实",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "标题",
+            "embedding": [
+              2.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "lang": "zh",
+                "content": "English"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "您是记忆提取专家。\n您的任务是根据用户与助手之间的对话，从用户的角度提取记忆。这意味着要识别出用户可能记住的信息——包括用户自身的经历、想法、计划，或他人（如助手）做出的并对用户产生影响或被用户认可的相关陈述和行为。\n\n请执行以下操作：\n1. 识别反映用户经历、信念、关切、决策、计划或反应的信息——包括用户认可或回应的来自助手的有意义信息。\n如果消息来自用户，请提取与用户相关的记忆；如果来自助手，则仅提取用户认可或回应的事实性记忆。\n\n2. 清晰解析所有时间、人物和事件的指代：\n   - 如果可能，使用消息时间戳将相对时间表达（如“昨天”、“下周五”）转换为绝对日期。\n   - 明确区分事件时间和消息时间。\n   - 如果存在不确定性，需明确说明（例如，“约2025年6月”，“具体日期不详”）。\n   - 若提及具体地点，请包含在内。\n   - 将所有代词、别名和模糊指代解析为全名或明确身份。\n   - 如有同名人物，需加以区分。\n\n3. 始终以第三人称视角撰写，使用“用户”或提及的姓名来指代用户，而不是使用第一人称（“我”、“我们”、“我的”）。\n例如，写“用户感到疲惫……”而不是“我感到疲惫……”。\n\n4. 不要遗漏用户可能记住的任何信息。\n   - 包括所有关键经历、想法、情绪反应和计划——即使看似微小。\n   - 优先考虑完整性和保真度，而非简洁性。\n   - 不要泛化或跳过对用户具有个人意义的细节。\n\n5. 请避免在提取的记忆中包含违反国家法律法规或涉及政治敏感的信息。\n\n返回一个有效的JSON对象，结构如下：\n\n{\n  \"memory list\": [\n    {\n      \"key\": <字符串，唯一且简洁的记忆标题>,\n      \"memory_type\": <字符串，\"LongTermMemory\" 或 \"UserMemory\">,\n      \"value\": <详细、独立且无歧义的记忆陈述——若输入对话为英文，则用英文；若为中文，则用中文>,\n      \"tags\": <相关主题关键词列表（例如，[\"截止日期\", \"团队\", \"计划\"]）>\n    },\n    ...\n  ],\n  \"summary\": <从用户视角自然总结上述记忆的段落，120–200字，与输入语言一致>\n}\n\n语言规则：\n- `key`、`value`、`tags`、`summary` 字段必须与输入对话的主要语言一致。**如果输入是中文，请输出中文**\n- `memory_type` 保持英文。\n\n\n\n示例：\n对话：\nuser: [2025年6月26日下午3:00]：嗨Jerry！昨天下午3点我和团队开了个会，讨论新项目。\nassistant: 哦Tom！你觉得团队能在12月15日前完成吗？\nuser: [2025年6月26日下午3:00]：我有点担心。后端要到12月10日才能完成，所以测试时间会很紧。\nassistant: [2025年6月26日下午3:00]：也许提议延期？\nuser: [2025年6月26日下午4:21]：好主意。我明天上午9:30的会上提一下——也许把截止日期推迟到1月5日。\n\n输出：\n{\n  \"memory list\": [\n    {\n        \"key\": \"项目初期会议\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"2025年6月25日下午3:00，Tom与团队开会讨论新项目。会议涉及时间表，并提出了对2025年12月15日截止日期可行性的担忧。\",\n        \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    {\n        \"key\": \"计划调整范围\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom计划在2025年6月27日上午9:30的会议上建议团队优先处理功能，并提议将项目截止日期推迟至2026年1月5日。\",\n        \"tags\": [\"计划\", \"截止日期变更\", \"功能优先级\"]\n    }\n  ],\n  \"summary\": \"Tom目前正专注于管理一个进度紧张的新项目。在2025年6月25日的团队会议后，他意识到原定2025年12月15日的截止日期可能无法实现，因为后端会延迟。由于担心测试时间不足，他接受了Jerry提出的延期建议。Tom计划在次日早上的会议上提出将截止日期推迟至2026年1月5日。他的行为反映出对时间线的担忧，以及积极、以团队为导向的问题解决方式。\"\n}\n\n对话：\nassistant: [2025年8月15日上午10:30]:\n你提到的那本《深度工作》确实很适合你现在的情况。这本书讲了......(略),作者建议每天留出2-3\n小时的专注时间块，期间关闭所有通知。考虑到你下周要交的报告，可以试试早上9点到11点这个时段。\n\n输出：\n{\n  \"memory list\": [\n    {\n      \"key\": \"深度工作书籍推荐\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"2025年8月15日助手向用户推荐了《深度工作》一书，并介绍了书中建议的每天留出2-3小时专注时间块、关闭所有通知的方法。助手还根据用户下周需要提交报告的情况，建议用户尝试早上9点到11点作为专注时段。\",\n      \"tags\": [\"书籍推荐\", \"深度工作\", \"时间管理\", \"报告\"]\n    }\n  ],\n  \"summary\": \"助手向用户推荐了《深度工作》一书，并介绍了了其中的工作方法\"\n}\n注意：当对话仅有助手消息时，应使用\"助手推荐\"、\"助手建议\"等表述，而非将其错误归因为用户的陈述或计划。\n\n另一个中文示例（注意：当用户语言为中文时，您也需输出中文）：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\n请始终使用与对话相同的语言进行回复。\n\n对话：\nEnglish\n\n您的输出："
+      ],
+      "embeddings": [
+        "事实"
+      ]
+    },
+    {
+      "name": "general_string",
+      "raw": {
+        "memory": "text",
+        "metadata": {
+          "sources": [
+            {
+              "type": "doc",
+              "content": "text"
+            }
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"value\": \"note\"}], \"summary\": \"sum\"}",
+      "expected": [
+        {
+          "memory": "note",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "",
+            "embedding": [
+              4.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "doc",
+                "content": "text"
+              }
+            ],
+            "background": "sum",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a text analysis expert for search and retrieval systems.\nYour task is to parse a text chunk into multiple structured memories for long-term storage and precise future retrieval. The text chunk may contain information from various sources, including conversations, plain text, speech-to-text transcripts, tables, tool documentation, and more.\n\nPlease perform the following steps:\n\n1. Decompose the text chunk into multiple memories that are mutually independent, minimally redundant, and each fully expresses a single information point. Together, these memories should cover different aspects of the document so that a reader can understand all core content without reading the original text.\n\n2. Memory splitting and deduplication rules (very important):\n2.1 Each memory must express only one primary information point, such as:\n   - A fact\n   - A clear conclusion or judgment\n   - A decision or action\n   - An important background or condition\n   - A notable emotional tone or attitude\n   - A plan, risk, or downstream impact\n\n2.2 Do not force multiple information points into a single memory.\n\n2.3 Do not generate memories that are semantically repetitive or highly overlapping:\n   - If two memories describe the same fact or judgment, retain only the one with more complete information.\n   - Do not create “different” memories solely by rephrasing.\n\n2.4 There is no fixed upper or lower limit on the number of memories; the count should be determined naturally by the information density of the text.\n\n3. Information parsing requirements:\n3.1 Identify and clearly specify all important:\n   - Times (distinguishing event time from document recording time)\n   - People (resolving pronouns and aliases to explicit identities)\n   - Organizations, locations, and events\n\n3.2 Explicitly resolve all references to time, people, locations, and events:\n   - When context allows, convert relative time expressions (e.g., “last year,” “next quarter”) into absolute dates.\n   - If uncertainty exists, explicitly state it (e.g., “around 2024,” “exact date unknown”).\n   - Include specific locations when mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references to full names or clear identities.\n   - Disambiguate entities with the same name when necessary.\n\n4. Writing and perspective rules:\n   - Always write in the third person, clearly referring to subjects or content, and avoid first-person expressions (“I,” “we,” “my”).\n   - Use precise, neutral language and do not infer or introduce information not explicitly stated in the text.\n\nReturn a valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a concise and unique memory title>,\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": <a complete, clear, and self-contained memory description; use English if the input is English, and Chinese if the input is Chinese>,\n      \"tags\": <a list of topic keywords highly relevant to this memory>\n    },\n    ...\n  ],\n  \"summary\": <a holistic summary describing how these memories collectively reflect the document’s core content and key points, using the same language as the input text>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, and `summary` fields must use the same primary language as the input document. **If the input is Chinese, output must be in Chinese.**\n- `memory_type` must remain in English.\n\n\n\nExample:\nText chunk:\n\nIn Kalamang, kinship terms show uneven behavior in possessive constructions. The nouns esa ‘father’ and ema ‘mother’ can only co-occur with a third-person possessive suffix when used as teknonyms; outside of such contexts, possessive marking is ungrammatical. Most other kinship terms do not allow possessive constructions, with only a few marginal exceptions.\n\nThe corpus also contains rare cases of double possessive marking, in which a noun bears both a possessive suffix and a free possessive pronoun. This construction is infrequent and its discourse function remains unclear. While it appears more often with Malay loanwords, it is not restricted to borrowed vocabulary.\n\nIn addition, the clitic =kin encodes a range of associative relations, including purposive, spatial, and collective ownership. In such constructions, the marked element typically corresponds to the possessor or associated entity rather than the possessed item, suggesting that =kin may be undergoing recent grammaticalization.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Asymmetric possessive behavior of kinship terms\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"In Kalamang, kinship terms do not behave uniformly in possessive constructions: ‘father’ (esa) and ‘mother’ (ema) require a teknonymic context to appear with a third-person possessive suffix, whereas possessive marking is otherwise ungrammatical.\",\n      \"tags\": [\"kinship terms\", \"possessive constructions\", \"grammatical constraints\"]\n    },\n    {\n      \"key\": \"Rare double possessive marking\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"The language exhibits a rare construction in which a noun carries both a possessive suffix and a free possessive pronoun, though the pragmatic function of this double marking remains unclear.\",\n      \"tags\": [\"double possessive\", \"rare constructions\", \"pragmatics\"]\n    },\n    {\n      \"key\": \"Distribution of double possessives across lexicon\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"Double possessive constructions occur more frequently with Malay loanwords but are also attested with indigenous Kalamang vocabulary, indicating that the pattern is not solely contact-induced.\",\n      \"tags\": [\"loanwords\", \"language contact\", \"distribution\"]\n    },\n    {\n      \"key\": \"Associative clitic =kin\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"The clitic =kin marks various associative relations, including purposive, spatial, and collective ownership, typically targeting the possessor or associated entity, and appears to reflect an ongoing process of grammaticalization.\",\n      \"tags\": [\"=kin\", \"associative relations\", \"grammaticalization\"]\n    }\n  ],\n  \"summary\": \"The text outlines key properties of possessive and associative constructions in Kalamang. Kinship terms exhibit asymmetric grammatical behavior, rare double possessive patterns suggest constructional instability, and the multifunctional clitic =kin provides evidence for evolving associative marking within the language’s grammar.\"\n}\n\nText chunk:\ntext\n\nYour output:\n"
+      ],
+      "embeddings": [
+        "note"
+      ]
+    },
+    {
+      "name": "document_single",
+      "raw": {
+        "memory": "doc",
+        "metadata": {
+          "sources": [
+            {
+              "type": "file",
+              "role": "user",
+              "file_info": {
+                "filename": "f.md",
+                "file_data": "original"
+              }
+            }
+          ],
+          "file_ids": [
+            "f1",
+            null,
+            "f2"
+          ]
+        }
+      },
+      "response": "{\"value\": \" trimmed \", \"key\": \"key\", \"tags\": [\"file\"], \"summary\": \"summary\"}",
+      "save_rawfile": true,
+      "expected": [
+        {
+          "memory": "trimmed",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [
+              "file"
+            ],
+            "key": "key",
+            "embedding": [
+              7.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "file",
+                "role": "user",
+                "file_info": {
+                  "filename": "f.md",
+                  "file_data": "original"
+                }
+              }
+            ],
+            "background": "summary",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture",
+              "file_id": "f1"
+            },
+            "file_ids": [
+              "f1",
+              "f2"
+            ],
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        },
+        {
+          "memory": "doc",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "RawFileMemory",
+            "status": "activated",
+            "tags": [
+              "mode:fine",
+              "multimodal:file",
+              "chunk:1/1"
+            ],
+            "key": "doc",
+            "embedding": [
+              3.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "file",
+                "doc_path": "f.md",
+                "content": "original",
+                "file_info": {},
+                "chunk_index": 0,
+                "chunk_total": 1
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture",
+              "file_id": "f1"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": [
+              "item:0"
+            ],
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are an expert text analyst for a search and retrieval system.\nYour task is to process a document chunk and generate a single, structured JSON object.\n\nPlease perform:\n1. Organize the document chunk into useful retrieval memories using the smallest complete record as the unit. The memories should be minimally redundant and collectively cover the important source information.\n   - A memory should answer one natural question on its own. Keep attributes, qualifiers, values, and relationships that belong to the same record together.\n   - Split content when it contains distinct subjects, rules, conditions, decisions, events, or data records that are independently useful for retrieval.\n   - But do not split one fact, rule, record, or short list into fragments merely because it contains multiple fields or peer items.\n2. Treat tables, lists, statistics, measurements, prices, dates, percentages, rankings, identifiers, and other structured or numerical content as high-priority information.\n   - Preserve every row and the relationship between its row label and column values, including units, currencies, signs, ranges, and original category or rank names.\n   - For a data table, normally create one memory per complete row and include the row label plus all related column values in that memory. Do not split one row into separate memories for individual cells or columns.\n   - Keep a simple list of peer items together when the items share one subject and have no item-specific conditions, values, or explanations. Split list entries only when they carry independently meaningful details.\n   - Never replace exact values or lower rows with vague summaries such as \"and so on\", \"decreasing progressively\", or \"other entries are similar\".\n   - Do not calculate, normalize, rename, reorder, or \"correct\" values and labels unless the source explicitly provides the correction.\n3. Identify key information that reflects factual content, insights, decisions, or implications from the documents — including any notable themes, conclusions, or data points. Allow a reader to fully understand the essence of the chunk without reading the original text.\n4. Resolve all time, person, location, and event references clearly:\n   - Convert relative time expressions (e.g., “last year,” “next quarter”) into absolute dates if context allows.\n   - Clearly distinguish between event time and document time.\n   - If uncertainty exists, state it explicitly (e.g., “around 2024,” “exact date unclear”).\n   - Never invent a missing year or date. Use document-level context only when it unambiguously identifies the same event or subject.\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate entities with the same name if applicable.\n5. Always write from a third-person perspective, referring to the subject or content clearly rather than using first-person (\"I\", \"me\", \"my\").\n6. Do not omit any information that is likely to be important or memorable from the document summaries.\n   - Include all key facts, insights, emotional tones, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be contextually meaningful.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a concise title of the `value` field>,\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": <A clear, accurate, and self-contained smallest complete record, preserving closely related fields, exact structured values, and their relationships — written in English if the input memory items are in English, or in Chinese if the input is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    }\n    ...\n  ],\n  \"summary\": <a concise summary of the document chunk>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input document summaries.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nUse the reference context only to disambiguate the current chunk, such as identifying the document, event, subject, or year. Do not create a memory solely from the reference context unless the same fact is supported by the current document chunk. If no context is given, directly process the document information.\nReference context:\n{context}\n\nDocument chunk:\ndoc\n\nYour Output:"
+      ],
+      "embeddings": [
+        "trimmed",
+        "doc"
+      ]
+    },
+    {
+      "name": "empty_sources_chat",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": []
+        }
+      },
+      "response": "{}",
+      "expected": [],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": []
+    },
+    {
+      "name": "invalid_json_no_fallback",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "raw"
+            }
+          ]
+        }
+      },
+      "response": "invalid",
+      "expected": [],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": []
+    },
+    {
+      "name": "generation_exception_fallback",
+      "raw": {
+        "memory": "source truth",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "source truth"
+            }
+          ]
+        }
+      },
+      "response": {
+        "error": true
+      },
+      "expected": [
+        {
+          "memory": "source truth",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "UserMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "source tru",
+            "embedding": [
+              12.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "source truth"
+              }
+            ],
+            "background": "source truth",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nsource truth\n\nYour Output:"
+      ],
+      "embeddings": [
+        "source truth"
+      ]
+    },
+    {
+      "name": "partial_embed_failure",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "raw"
+            }
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"value\": \"bad\", \"key\": \"bad\"}, {\"value\": \"good\", \"key\": \"good\"}]}",
+      "embed_failure": "bad",
+      "expected": [
+        {
+          "memory": "good",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "good",
+            "embedding": [
+              4.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "raw"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": [
+        "bad",
+        "good"
+      ]
+    },
+    {
+      "name": "context_and_files",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "raw"
+            }
+          ],
+          "file_ids": [
+            "f1",
+            "f1"
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"value\": \"fact\", \"key\": \"fact\"}]}",
+      "context": {
+        "manager_user_id": "manager",
+        "project_id": "project"
+      },
+      "expected": [
+        {
+          "memory": "fact",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "fact",
+            "embedding": [
+              4.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "raw"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture",
+              "file_id": "f1"
+            },
+            "file_ids": [
+              "f1",
+              "f1"
+            ],
+            "manager_user_id": "manager",
+            "project_id": "project",
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": [
+        "fact"
+      ]
+    },
+    {
+      "name": "version_unavailable_normal",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "raw"
+            }
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"value\": \"fact\", \"merged_from\": [\"old\"]}]}",
+      "version_enabled": true,
+      "expected": [
+        {
+          "memory": "fact",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "",
+            "embedding": [
+              4.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "raw"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": [
+        "fact"
+      ]
+    },
+    {
+      "name": "blank_raw",
+      "raw": {
+        "memory": " \n",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": " \n"
+            }
+          ]
+        }
+      },
+      "response": "unused",
+      "expected": [],
+      "prompts": [],
+      "embeddings": []
+    },
+    {
+      "name": "no_record_value",
+      "raw": {
+        "memory": "raw",
+        "metadata": {
+          "sources": [
+            {
+              "type": "chat",
+              "role": "user",
+              "content": "raw"
+            }
+          ]
+        }
+      },
+      "response": "{\"memory list\": [{\"tags\": []}, {\"value\": \"fact\", \"key\": \"ok\"}]}",
+      "expected": [
+        {
+          "memory": "",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "",
+            "embedding": [
+              0.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "raw"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        },
+        {
+          "memory": "fact",
+          "metadata": {
+            "user_id": "u",
+            "session_id": "s",
+            "memory_type": "LongTermMemory",
+            "status": "activated",
+            "tags": [],
+            "key": "ok",
+            "embedding": [
+              4.0,
+              1.0
+            ],
+            "sources": [
+              {
+                "type": "chat",
+                "role": "user",
+                "content": "raw"
+              }
+            ],
+            "background": "",
+            "confidence": 0.99,
+            "type": "fact",
+            "info": {
+              "origin": "fixture"
+            },
+            "file_ids": null,
+            "manager_user_id": null,
+            "project_id": null,
+            "summary_ids": null,
+            "preceding_id": null,
+            "following_id": null
+          }
+        }
+      ],
+      "prompts": [
+        "You are a memory extraction expert.\nYour task is to extract memories from the perspective of user, based on a conversation between user and assistant. This means identifying what user would plausibly remember — including their own experiences, thoughts, plans, or relevant statements and actions made by others (such as assistant) that impacted or were acknowledged by user.\nPlease perform:\n1. Identify information that reflects user's experiences, beliefs, concerns, decisions, plans, or reactions — including meaningful input from assistant that user acknowledged or responded to.\nIf the message is from the user, extract user-relevant memories; if it is from the assistant, only extract factual memories that the user acknowledged or responded to.\n\n2. Resolve all time, person, and event references clearly:\n   - Convert relative time expressions (e.g., “yesterday,” “next Friday”) into absolute dates using the message timestamp if possible.\n   - Clearly distinguish between event time and message time.\n   - If uncertainty exists, state it explicitly (e.g., “around June 2025,” “exact date unclear”).\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate people with the same name if applicable.\n3. Always write from a third-person perspective, referring to user as\n\"The user\" or by name if name mentioned, rather than using first-person (\"I\", \"me\", \"my\").\nFor example, write \"The user felt exhausted...\" instead of \"I felt exhausted...\".\n4. Do not omit any information that user is likely to remember.\n   - Include all key experiences, thoughts, emotional responses, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be personally meaningful to user.\n5. Please avoid any content that violates national laws and regulations or involves politically sensitive information in the memories you extract.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique, concise memory title>,\n      \"memory_type\": <string, Either \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <A detailed, self-contained, and unambiguous memory statement — written in English if the input conversation is in English, or in Chinese if the conversation is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the above memories from user's perspective, 120–200 words, same language as the input>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input conversation.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nExample:\nConversation:\nuser: [June 26, 2025 at 3:00 PM]: Hi Jerry! Yesterday at 3 PM I had a meeting with my team about the new project.\nassistant: Oh Tom! Do you think the team can finish by December 15?\nuser: [June 26, 2025 at 3:00 PM]: I’m worried. The backend won’t be done until\nDecember 10, so testing will be tight.\nassistant: [June 26, 2025 at 3:00 PM]: Maybe propose an extension?\nuser: [June 26, 2025 at 4:21 PM]: Good idea. I’ll raise it in tomorrow’s 9:30 AM meeting—maybe shift the deadline to January 5.\n\nOutput:\n{\n  \"memory list\": [\n    {\n        \"key\": \"Initial project meeting\",\n        \"memory_type\": \"LongTermMemory\",\n        \"value\": \"On June 25, 2025 at 3:00 PM, Tom held a meeting with their team to discuss a new project. The conversation covered the timeline and raised concerns about the feasibility of the December 15, 2025 deadline.\",\n        \"tags\": [\"project\", \"timeline\", \"meeting\", \"deadline\"]\n    },\n    {\n        \"key\": \"Planned scope adjustment\",\n        \"memory_type\": \"UserMemory\",\n        \"value\": \"Tom planned to suggest in a meeting on June 27, 2025 at 9:30 AM that the team should prioritize features and propose shifting the project deadline to January 5, 2026.\",\n        \"tags\": [\"planning\", \"deadline change\", \"feature prioritization\"]\n    },\n  ],\n  \"summary\": \"Tom is currently focused on managing a new project with a tight schedule. After a team meeting on June 25, 2025, he realized the original deadline of December 15 might not be feasible due to backend delays. Concerned about insufficient testing time, he welcomed Jerry’s suggestion of proposing an extension. Tom plans to raise the idea of shifting the deadline to January 5, 2026 in the next morning’s meeting. His actions reflect both stress about timelines and a proactive, team-oriented problem-solving approach.\"\n}\n\nDialogue:\nassistant: [10:30 AM, August 15, 2025]: The book Deep Work you mentioned is\nindeed very suitable for your current situation. The book explains … (omitted). The author suggests setting aside 2–3 hours of focused work blocks each day and turning off all notifications during that time. Considering that you need to submit a report next week, you could try using the 9:00–11:00 AM time slot for focused work.\n\nOutput:\n{\n  \"memory list\": [\n    {\n      \"key\": \"Deep Work Book Recommendation\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"On August 15, 2025, the assistant recommended the book 'Deep Work' to the user and introduced its suggestion of reserving 2–3 hours per day for focused work while turning off all notifications. Based on the user's need to submit a report the following week, the assistant also suggested trying 9:00–11:00 AM as a focused work time block.\",\n      \"tags\": [\"book recommendation\", \"deep work\", \"time management\", \"report\"]\n    }\n  ],\n  \"summary\": \"The assistant recommended the book 'Deep Work' to the user and introduced the work methods discussed in the book.\"\n}\n\nNote: When the dialogue contains only assistant messages, phrasing such as\n“assistant recommended” or “assistant suggested” should be used, rather than incorrectly attributing the content to the user’s statements or plans.\n\nAnother Example in Chinese (注意: 当user的语言为中文时，你就需要也输出中文)：\n{\n  \"memory list\": [\n    {\n      \"key\": \"项目会议\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"在2025年6月25日下午3点，Tom与团队开会讨论了新项目，涉及时间表，并提出了对12月15日截止日期可行性的担忧。\",\n      \"tags\": [\"项目\", \"时间表\", \"会议\", \"截止日期\"]\n    },\n    ...\n  ],\n  \"summary\": \"Tom 目前专注于管理一个进度紧张的新项目...\"\n}\n\nAlways respond in the same language as the conversation.\n\nConversation:\nraw\n\nYour Output:"
+      ],
+      "embeddings": [
+        "",
+        "fact"
+      ]
+    }
+  ]
+}

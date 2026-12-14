@@ -1,0 +1,6 @@
+{
+  "rule_type": "ask",
+  "tool_name": "file_write",
+  "pattern": "**/*",
+  "description": "写入任何文件前需要用户确认"
+}

@@ -1,0 +1,49 @@
+[package]
+name = "poem-Android"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "PoemAI native Happy client protocol (phone relay). Compatible with Happy dataKey (V2) protocol."
+
+[lib]
+name = "poem_android"
+path = "src/lib.rs"
+
+# 可执行文件只在启用 `cli` 特性时构建：它依赖 poem-gui-core（查询运行时），
+# 库本身保持轻量，单测不必编译整棵依赖树。
+#   cargo build -p poem-Android --features cli
+[[bin]]
+name = "poem-android"
+path = "src/bin/poem_android.rs"
+required-features = ["cli"]
+
+[features]
+default = []
+cli = ["dep:poem-gui-core", "dep:poem-config", "dep:poem-hardening"]
+
+[dependencies]
+poem-protocol = { path = "../poem-protocol" }
+poem-gui-core = { path = "../poem-gui-core", optional = true }
+poem-config = { path = "../poem-config", optional = true }
+poem-hardening = { path = "../poem-hardening", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+aes-gcm = "0.10"
+crypto_box = "0.9"
+ed25519-dalek = "2"
+base64 = "0.22"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+hmac = "0.12"
+sha2 = "0.10"
+rand = "0.8"
+thiserror = "1"
+tokio = { version = "1", features = ["sync", "time", "rt", "rt-multi-thread", "macros", "signal"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+url = "2"
+dirs = "5"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["sync", "macros", "rt", "net", "io-util"] }

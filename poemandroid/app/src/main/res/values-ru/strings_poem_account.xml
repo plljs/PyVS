@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Аккаунт Poem</string>
+    <string name="poem_account_sign_in">Войти в Poem</string>
+    <string name="poem_account_sign_in_hint">Войдите или зарегистрируйтесь для синхронизации моделей и диалогов компьютера</string>
+    <string name="poem_account_mine">Мой аккаунт Poem</string>
+    <string name="poem_account_signed_in_hint">Вход выполнен · Управление аккаунтом и устройствами</string>
+    <string name="poem_account_settings_subtitle">Вход, профиль, пароль и устройства</string>
+    <string name="poem_account_subtitle">Войдите или зарегистрируйтесь в Poem. Используйте один аккаунт на телефоне и компьютере для доступа к облачным моделям и диалогам компьютера.</string>
+</resources>

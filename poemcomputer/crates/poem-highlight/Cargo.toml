@@ -1,0 +1,19 @@
+[package]
+name = "poem-highlight"
+version = "2.6.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "poem_highlight"
+path = "src/lib.rs"
+
+[dependencies]
+syntect = { path = "../poem-syntect", optional = true, default-features = false, features = [
+    "default-syntaxes", "default-themes", "parsing", "regex-onig"
+] }
+
+[features]
+default = ["syntect-backend"]
+syntect-backend = ["dep:syntect"]

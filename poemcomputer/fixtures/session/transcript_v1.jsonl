@@ -1,0 +1,5 @@
+{"type":"started","session_id":"session-test-001","timestamp":"2026-05-30T10:00:00Z"}
+{"type":"message","role":"user","content":"你好","timestamp":"2026-05-30T10:00:01Z"}
+{"type":"message","role":"assistant","content":"你好！有什么可以帮助你的吗？","timestamp":"2026-05-30T10:00:02Z"}
+{"type":"usage","input_tokens":42,"output_tokens":18,"timestamp":"2026-05-30T10:00:03Z"}
+{"type":"finished","session_id":"session-test-001","timestamp":"2026-05-30T10:00:04Z"}

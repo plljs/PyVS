@@ -1,0 +1,1 @@
+Open a file from this task's workspace in Poem's built-in viewer (HTML, Markdown, PDF, images, text). Use it to show the user a report, screenshot, or downloaded document you produced. The path must be under /workspace. The viewer is read-only and does not change the file. In the background Poem posts a notification instead of opening it.

@@ -1,0 +1,26 @@
+{
+  "en": {
+    "cli.tui.statusAlwaysAllowSession": "{mode} · Always allow this session",
+    "cli.tui.sandboxRequested": "Sandbox permission requested for {host}",
+    "cli.tui.sandboxRequestedViaWorker": "Sandbox permission requested for {host} via worker {worker}",
+    "cli.tui.toolCreateTeam": "create team: {name}",
+    "cli.tui.toolCleanupTeam": "cleanup team: current",
+    "cli.tui.toolUpdatedPlan": "Updated plan",
+    "cli.tui.toolReadAgentOutput": "Read agent output",
+    "cli.tui.toolReadingPlan": "Reading Plan",
+    "cli.tui.sandboxAllowed": "Sandbox permission allow for {host} (persist={persist})",
+    "cli.tui.sandboxDenied": "Sandbox permission deny for {host} (persist={persist})"
+  },
+  "zh": {
+    "cli.tui.statusAlwaysAllowSession": "{mode} · 本会话始终同意",
+    "cli.tui.sandboxRequested": "已请求 {host} 的沙箱权限",
+    "cli.tui.sandboxRequestedViaWorker": "已通过工作进程 {worker} 请求 {host} 的沙箱权限",
+    "cli.tui.toolCreateTeam": "创建团队：{name}",
+    "cli.tui.toolCleanupTeam": "清理团队：当前",
+    "cli.tui.toolUpdatedPlan": "已更新计划",
+    "cli.tui.toolReadAgentOutput": "读取智能体输出",
+    "cli.tui.toolReadingPlan": "读取计划",
+    "cli.tui.sandboxAllowed": "已允许 {host} 的沙箱权限（persist={persist}）",
+    "cli.tui.sandboxDenied": "已拒绝 {host} 的沙箱权限（persist={persist}）"
+  }
+}

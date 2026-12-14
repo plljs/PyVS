@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem plugin tool request and result envelopes",
+  "description": "No permission is granted. Tool input and advertised input/output schemas are opaque JSON supplied by the registered tool. structuredOutput is arbitrary JSON, including scalars, arrays and null. Context effects have not been applied. Native UTF-8 and global request budgets remain authoritative.",
+  "$defs": {
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "status",
+        "type",
+        "source_path",
+        "detail",
+        "command",
+        "url",
+        "disabled",
+        "tool_count",
+        "resource_count"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "null"
+        },
+        "command": {
+          "type": "null"
+        },
+        "url": {
+          "type": "null"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "tool_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resource_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "describe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Exact nonblank tool name or session ID; native UTF-8 limits and authorization remain authoritative."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Exact nonblank tool name or session ID; native UTF-8 limits and authorization remain authoritative."
+        },
+        "input": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sessionId",
+        "name"
+      ]
+    },
+    "listResult": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "input_schema": {},
+          "title": {
+            "type": "string"
+          },
+          "output_schema": {}
+        },
+        "required": [
+          "name",
+          "description",
+          "input_schema"
+        ]
+      }
+    },
+    "describeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "discoveryState": {
+          "enum": [
+            "connected_catalog",
+            "on_demand_servers_not_discovered"
+          ]
+        },
+        "servers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/server"
+          }
+        },
+        "listMethod": {
+          "const": "tools.list"
+        },
+        "discoverMethod": {
+          "const": "mcp.connect"
+        }
+      },
+      "required": [
+        "complete",
+        "discoveryState",
+        "servers",
+        "listMethod",
+        "discoverMethod"
+      ]
+    },
+    "callResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structuredOutput": {},
+        "content": {
+          "type": "string"
+        },
+        "isError": {
+          "type": "boolean"
+        },
+        "toolUseId": {
+          "type": "string"
+        },
+        "requiresContextApplication": {
+          "type": "boolean"
+        },
+        "contextEffects": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "applied": {
+              "const": false
+            },
+            "modelMessages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "user",
+                      "assistant",
+                      "system"
+                    ]
+                  },
+                  "content": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "isMeta": {
+                    "type": "boolean"
+                  },
+                  "skillContext": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "schema_version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "catalog_revision": {
+                          "type": "string"
+                        },
+                        "expanded_content_revision": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "schema_version",
+                        "name",
+                        "catalog_revision",
+                        "expanded_content_revision"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "role",
+                  "content",
+                  "isMeta",
+                  "skillContext"
+                ]
+              }
+            },
+            "allowedTools": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "effort": {
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "applied",
+            "modelMessages",
+            "allowedTools",
+            "model",
+            "effort"
+          ]
+        }
+      },
+      "required": [
+        "structuredOutput",
+        "content",
+        "isError",
+        "toolUseId",
+        "requiresContextApplication",
+        "contextEffects"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "tools.list"
+        },
+        "params": {
+          "$ref": "#/$defs/list"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "tools.describe"
+        },
+        "params": {
+          "$ref": "#/$defs/describe"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "tools.call"
+        },
+        "params": {
+          "$ref": "#/$defs/call"
+        }
+      }
+    }
+  ]
+}

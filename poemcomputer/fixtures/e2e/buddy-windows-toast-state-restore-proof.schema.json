@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PoemAI Buddy Windows Toast state restore proof",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notification_id",
+    "restored",
+    "source",
+    "probe",
+    "diagnostics"
+  ],
+  "properties": {
+    "notification_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Must match POEM_BUDDY_NOTIFICATION_ID."
+    },
+    "restored": {
+      "const": true,
+      "description": "True only when a real Buddy restore checker reloads or inspects persisted Buddy state."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Expected source is a real Buddy state restore checker, for example buddy-state-restore-check."
+    },
+    "probe": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Restore checker summary proving the same notification_id."
+    },
+    "diagnostics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[project]
+name = "cae-agent-hub-runtime"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastmcp>=2.0,<3",
+    "python-dotenv>=1.0,<2",
+    "ansys-fluent-core>=0.38",
+    "ansys-mechanical-core>=0.13,<0.14",
+    "ansys-workbench-core>=0.14,<0.15",
+    "mcp>=1.0",
+    "pyaedt==1.5.0",
+    "psutil>=5.9,<8",
+]
+
+[tool.uv]
+package = false

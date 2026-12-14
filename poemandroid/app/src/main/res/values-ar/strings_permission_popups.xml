@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">يوجد %1$d طلبًا آخر في الانتظار بعد هذا الطلب</string>
+    <string name="perm_allow_once">السماح مرة واحدة</string>
+    <string name="perm_allow_session">السماح لهذه الجلسة</string>
+    <string name="perm_allow_global_session">السماح لكل الجلسات</string>
+    <string name="perm_apply_suggestions">تطبيق القواعد المقترحة</string>
+    <string name="perm_always_allow">السماح دائمًا</string>
+    <string name="perm_title">الأذونات</string>
+    <string name="perm_loading">جارٍ القراءة من الكمبيوتر…</string>
+    <string name="perm_offline">تعذر الاتصال بالكمبيوتر.</string>
+    <string name="perm_ask_external">السؤال عن الوصول الخارجي</string>
+    <string name="perm_ask_external_sub">السؤال قبل الوصول خارج مساحة العمل أو إلى الشبكة</string>
+    <string name="perm_risk_only">السؤال عن الإجراءات الخطرة</string>
+    <string name="perm_risk_only_sub">السؤال عن الإجراءات الخطرة فقط</string>
+    <string name="perm_full_access">وصول كامل</string>
+    <string name="perm_full_access_sub">تشغيل كل شيء دون سؤال. استخدمه بحذر.</string>
+    <string name="perm_unset">إعداد الكمبيوتر الافتراضي</string>
+    <string name="perm_changed">تم تغيير الأذونات على الكمبيوتر</string>
+    <string name="perm_confirm_full">هل تريد تفعيل الوصول الكامل؟ سيتوقف الكمبيوتر عن طلب التأكيد قبل تشغيل الأدوات.</string>
+    <string name="perm_confirm">تبديل</string>
+    <string name="perm_cancel">إلغاء</string>
+    <string name="perm_btn">الأذونات</string>
+    <string name="model_btn">النموذج</string>
+    <string name="computer_refresh">تحديث المحادثات</string>
+</resources>

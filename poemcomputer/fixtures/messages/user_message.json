@@ -1,0 +1,9 @@
+{
+  "role": "user",
+  "content": [
+    {
+      "type": "text",
+      "text": "帮我写一个 Rust 函数，计算斐波那契数列。"
+    }
+  ]
+}

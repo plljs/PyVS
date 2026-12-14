@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ansys-aedt": {
+      "type": "stdio",
+      "command": "./runtime/uv.exe",
+      "args": ["run", "--project", "${PLUGIN_ROOT}/runtime", "--locked", "python", "mcp_server.py"],
+      "cwd": "${PLUGIN_ROOT}/runtime/aedt",
+      "env": {
+        "PYTHONPATH": "${PLUGIN_ROOT}/runtime",
+        "UV_PROJECT_ENVIRONMENT": "${PLUGIN_DATA}/venv/ansys",
+        "UV_CACHE_DIR": "${PLUGIN_DATA}/cache/uv",
+        "UV_PYTHON_INSTALL_DIR": "${PLUGIN_DATA}/python",
+        "UV_PYTHON": "3.12",
+        "UV_PYTHON_DOWNLOADS": "automatic",
+        "AEDT_WORKER_TIMEOUT": "60",
+        "AEDT_LAUNCH_TIMEOUT": "120",
+        "AEDT_LOG_DIR": "${PLUGIN_DATA}/logs/aedt"
+      }
+    }
+  }
+}

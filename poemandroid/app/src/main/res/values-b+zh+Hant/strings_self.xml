@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">允許 Poem 操作自己的介面</string>
+    <string name="settings_self_operate_sub">開啟瀏覽器連結前仍會先問你。</string>
+    <string name="settings_pip_operate">直接操作小畫面</string>
+    <string name="settings_pip_operate_sub">在小窗裡點、滑，直接控制螢幕</string>
+    <string name="settings_external_schedule">允許指令碼建立排程任務</string>
+    <string name="settings_external_schedule_sub">其他 App 可經廣播提交任務，頻率受限並標記來源。</string>
+    <string name="self_notify_channel">Poem 的操作</string>
+    <string name="self_notify_channel_desc">Poem 開啟或讓你看的內容</string>
+    <string name="self_notify_open">查看</string>
+    <string name="self_screen_notice">Poem 想讓你看 %1$s</string>
+    <string name="self_file_notice">Poem 有個檔案給你看</string>
+    <string name="self_file_failed">打不開這個檔案</string>
+    <string name="self_consent_open">Poem 想在你的瀏覽器裡開啟這個連結。允許嗎？\n%1$s</string>
+    <string name="self_consent_search">Poem 想在你的瀏覽器裡搜尋「%1$s」。允許嗎？</string>
+    <string name="self_consent_login">Poem 想開啟 %1$s，讓你登入。允許嗎？</string>
+    <string name="self_consent_replace">這會替換你目前開啟的頁面。</string>
+    <string name="self_consent_allow">開啟</string>
+    <string name="self_consent_deny">不開啟</string>
+    <string name="self_browser_notice">點一下在瀏覽器中開啟 %1$s</string>
+    <string name="self_browser_failed">打不開這個網頁</string>
+</resources>

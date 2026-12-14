@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">이 요청 뒤에 %1$d개 대기 중</string>
+    <string name="perm_allow_once">한 번만 허용</string>
+    <string name="perm_allow_session">이 세션에서 허용</string>
+    <string name="perm_allow_global_session">모든 세션에서 허용</string>
+    <string name="perm_apply_suggestions">제안된 규칙 적용</string>
+    <string name="perm_always_allow">항상 허용</string>
+    <string name="perm_title">권한</string>
+    <string name="perm_loading">컴퓨터에서 불러오는 중…</string>
+    <string name="perm_offline">컴퓨터에 연결할 수 없습니다.</string>
+    <string name="perm_ask_external">작업 공간 외부 접근 시 확인</string>
+    <string name="perm_ask_external_sub">작업 공간 밖이나 네트워크에 접근하기 전에 확인</string>
+    <string name="perm_risk_only">위험한 작업 시 확인</string>
+    <string name="perm_risk_only_sub">위험한 작업만 확인</string>
+    <string name="perm_full_access">전체 접근</string>
+    <string name="perm_full_access_sub">확인 없이 모든 작업을 실행합니다. 주의해서 사용하세요.</string>
+    <string name="perm_unset">컴퓨터 기본값</string>
+    <string name="perm_changed">컴퓨터의 권한이 변경되었습니다</string>
+    <string name="perm_confirm_full">전체 접근으로 전환할까요? 컴퓨터가 도구 실행 전에 확인하지 않게 됩니다.</string>
+    <string name="perm_confirm">전환</string>
+    <string name="perm_cancel">취소</string>
+    <string name="perm_btn">권한</string>
+    <string name="model_btn">모델</string>
+    <string name="computer_refresh">대화 새로 고침</string>
+</resources>

@@ -1,0 +1,2 @@
+{"en":{"cli.tui.r4.permissionBridgeLockPoisoned":"Permission bridge lock was poisoned","cli.tui.r4.resolvedByChannelServer":"resolved by Channel server {server}","cli.tui.r4.memoryContextRemoved":"TUI memory context removed","cli.tui.r4.memoryContextLockPoisoned":"TUI memory context lock poisoned"},
+"zh":{"cli.tui.r4.permissionBridgeLockPoisoned":"权限桥接锁已损坏","cli.tui.r4.resolvedByChannelServer":"已由 Channel 服务器 {server} 处理","cli.tui.r4.memoryContextRemoved":"TUI 记忆上下文已被移除","cli.tui.r4.memoryContextLockPoisoned":"TUI 记忆上下文锁已损坏"}}

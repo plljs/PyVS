@@ -1,0 +1,10 @@
+{
+  "en": {
+    "cli.permissionBrowser.title": "Permissions",
+    "cli.permissionBrowser.subtitle": "Presets and this project's terminal rules"
+  },
+  "zh": {
+    "cli.permissionBrowser.title": "权限",
+    "cli.permissionBrowser.subtitle": "权限预设与当前项目的终端命令规则"
+  }
+}

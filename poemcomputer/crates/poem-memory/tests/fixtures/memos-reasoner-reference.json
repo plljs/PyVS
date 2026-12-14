@@ -1,0 +1,68 @@
+{
+  "upstream_sha256": "e5cb281a3be215b37d449f1d9b707a923be80bcc5b3c3f143221aeb1e7c769fd",
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "memory": "memory 0",
+      "metadata": {
+        "key": "key"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "memory": "memory 1",
+      "metadata": {
+        "key": null
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "memory": "memory 2",
+      "metadata": {
+        "key": "key"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "response": "{\"selected_ids\": [\"00000000-0000-4000-8000-000000000003\", \"00000000-0000-4000-8000-000000000001\", \"00000000-0000-4000-8000-000000000001\", \"missing\"]}",
+      "prompt": "\nYou are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.\n\nTask: query $task\n\nMemory cards (with metadata):\n[00000000-0000-4000-8000-000000000001] key: memory 0\n[00000000-0000-4000-8000-000000000002] None: memory 1\n[00000000-0000-4000-8000-000000000003] key: memory 2\n\nPlease perform:\n1. Clustering by theme (topic/concept/fact)\n2. Identify useful chains or connections\n3. Return a curated list of memory card IDs with reasons.\n\nOutput in JSON:\n{\n  \"selected_ids\": [...],\n  \"explanation\": \"...\"\n}\n",
+      "expected": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000003"
+      ]
+    },
+    {
+      "response": "{\"selected_ids\": []}",
+      "prompt": "\nYou are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.\n\nTask: query $task\n\nMemory cards (with metadata):\n[00000000-0000-4000-8000-000000000001] key: memory 0\n[00000000-0000-4000-8000-000000000002] None: memory 1\n[00000000-0000-4000-8000-000000000003] key: memory 2\n\nPlease perform:\n1. Clustering by theme (topic/concept/fact)\n2. Identify useful chains or connections\n3. Return a curated list of memory card IDs with reasons.\n\nOutput in JSON:\n{\n  \"selected_ids\": [...],\n  \"explanation\": \"...\"\n}\n",
+      "expected": []
+    },
+    {
+      "response": "choose 00000000-0000-4000-8000-000000000002 and 00000000-0000-4000-8000-000000000001",
+      "prompt": "\nYou are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.\n\nTask: query $task\n\nMemory cards (with metadata):\n[00000000-0000-4000-8000-000000000001] key: memory 0\n[00000000-0000-4000-8000-000000000002] None: memory 1\n[00000000-0000-4000-8000-000000000003] key: memory 2\n\nPlease perform:\n1. Clustering by theme (topic/concept/fact)\n2. Identify useful chains or connections\n3. Return a curated list of memory card IDs with reasons.\n\nOutput in JSON:\n{\n  \"selected_ids\": [...],\n  \"explanation\": \"...\"\n}\n",
+      "expected": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002"
+      ]
+    },
+    {
+      "response": "```json\n{\"selected_ids\":[\"00000000-0000-4000-8000-000000000003\"]}\n```",
+      "prompt": "\nYou are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.\n\nTask: query $task\n\nMemory cards (with metadata):\n[00000000-0000-4000-8000-000000000001] key: memory 0\n[00000000-0000-4000-8000-000000000002] None: memory 1\n[00000000-0000-4000-8000-000000000003] key: memory 2\n\nPlease perform:\n1. Clustering by theme (topic/concept/fact)\n2. Identify useful chains or connections\n3. Return a curated list of memory card IDs with reasons.\n\nOutput in JSON:\n{\n  \"selected_ids\": [...],\n  \"explanation\": \"...\"\n}\n",
+      "expected": [
+        "00000000-0000-4000-8000-000000000003"
+      ]
+    },
+    {
+      "response": "invalid",
+      "prompt": "\nYou are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.\n\nTask: query $task\n\nMemory cards (with metadata):\n[00000000-0000-4000-8000-000000000001] key: memory 0\n[00000000-0000-4000-8000-000000000002] None: memory 1\n[00000000-0000-4000-8000-000000000003] key: memory 2\n\nPlease perform:\n1. Clustering by theme (topic/concept/fact)\n2. Identify useful chains or connections\n3. Return a curated list of memory card IDs with reasons.\n\nOutput in JSON:\n{\n  \"selected_ids\": [...],\n  \"explanation\": \"...\"\n}\n",
+      "expected": []
+    },
+    {
+      "response": "{\"other\": \"00000000-0000-4000-8000-000000000001\"}",
+      "prompt": "\nYou are a reasoning agent working with a memory system. You will synthesize knowledge from multiple memory cards to construct a meaningful response to the task below.\n\nTask: query $task\n\nMemory cards (with metadata):\n[00000000-0000-4000-8000-000000000001] key: memory 0\n[00000000-0000-4000-8000-000000000002] None: memory 1\n[00000000-0000-4000-8000-000000000003] key: memory 2\n\nPlease perform:\n1. Clustering by theme (topic/concept/fact)\n2. Identify useful chains or connections\n3. Return a curated list of memory card IDs with reasons.\n\nOutput in JSON:\n{\n  \"selected_ids\": [...],\n  \"explanation\": \"...\"\n}\n",
+      "expected": [
+        "00000000-0000-4000-8000-000000000001"
+      ]
+    }
+  ]
+}

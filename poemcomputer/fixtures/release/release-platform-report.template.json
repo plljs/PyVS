@@ -1,0 +1,38 @@
+{
+  "template": true,
+  "runner": "cargo run -p xtask -- release-platform-report-from-env <report.json>",
+  "runner_env": {
+    "POEM_RELEASE_RUN_ID": "fill-real-release-run-id",
+    "POEM_RELEASE_PLATFORM_TARGET": "fill-one-of-windows-macos-linux",
+    "POEM_RELEASE_PLATFORM_ARTIFACT_PATH": "fill-real-local-artifact-path",
+    "POEM_RELEASE_PLATFORM_ARTIFACT_NAME": "optional-fill-real-artifact-file-name",
+    "POEM_RELEASE_PLATFORM_SIGNATURE": "fill-real-signature-digest-bundle-or-ticket",
+    "POEM_RELEASE_PLATFORM_SIGNATURE_VERIFIER": "fill-real-signtool-codesign-notarytool-gpg-or-cosign-command",
+    "POEM_RELEASE_PLATFORM_MANIFEST_SHA256": "fill-real-platform-manifest-sha256",
+    "POEM_RELEASE_PLATFORM_DOWNLOAD_URL": "fill-real-post-publish-download-url",
+    "POEM_RELEASE_PLATFORM_INSTALL_SMOKE": "fill-real-download-and-install-smoke-command",
+    "POEM_RELEASE_PLATFORM_SIGNATURE_VERIFY_COMMAND": "fill-real-signature-verifier-command",
+    "POEM_RELEASE_PLATFORM_MANIFEST_VERIFY_COMMAND": "fill-real-manifest-verifier-command",
+    "POEM_RELEASE_PLATFORM_CHECKSUM_VERIFY_COMMAND": "fill-real-checksum-verifier-command",
+    "POEM_RELEASE_PLATFORM_UPLOAD_VERIFY_COMMAND": "fill-real-upload-verifier-command",
+    "POEM_RELEASE_PLATFORM_PUBLISH_VERIFY_COMMAND": "fill-real-publish-verifier-command",
+    "POEM_RELEASE_PLATFORM_INSTALL_SMOKE_COMMAND": "fill-real-download-and-install-smoke-command"
+  },
+  "target": "fill-one-of-windows-macos-linux",
+  "name": "fill-real-artifact-file-name",
+  "sha256": "fill-real-artifact-sha256",
+  "signature": "fill-real-signature-digest-bundle-or-ticket",
+  "signature_verifier": "fill-real-signtool-codesign-notarytool-gpg-or-cosign-command",
+  "manifest_sha256": "fill-real-platform-manifest-sha256",
+  "download_url": "fill-real-post-publish-download-url",
+  "install_smoke": "fill-real-download-and-install-smoke-command",
+  "signatures_verified": true,
+  "manifest_verified": true,
+  "checksums_verified": true,
+  "upload_verified": true,
+  "publish_verified": true,
+  "install_smoke_passed": true,
+  "diagnostics": [
+    "fill-real platform build, signing, upload, download and install smoke diagnostics"
+  ]
+}

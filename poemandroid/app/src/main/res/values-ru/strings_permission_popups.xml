@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">После этого запроса ожидают ещё %1$d</string>
+    <string name="perm_allow_once">Разрешить один раз</string>
+    <string name="perm_allow_session">Разрешить в этом сеансе</string>
+    <string name="perm_allow_global_session">Разрешить во всех сеансах</string>
+    <string name="perm_apply_suggestions">Применить предложенные правила</string>
+    <string name="perm_always_allow">Всегда разрешать</string>
+    <string name="perm_title">Разрешения</string>
+    <string name="perm_loading">Чтение с компьютера…</string>
+    <string name="perm_offline">Нет связи с компьютером.</string>
+    <string name="perm_ask_external">Спрашивать о внешнем доступе</string>
+    <string name="perm_ask_external_sub">Спрашивать перед доступом за пределы рабочей области или к сети</string>
+    <string name="perm_risk_only">Спрашивать о рисках</string>
+    <string name="perm_risk_only_sub">Спрашивать только об опасных действиях</string>
+    <string name="perm_full_access">Полный доступ</string>
+    <string name="perm_full_access_sub">Выполнять всё без запросов. Используйте осторожно.</string>
+    <string name="perm_unset">По умолчанию на компьютере</string>
+    <string name="perm_changed">Разрешение изменено на компьютере</string>
+    <string name="perm_confirm_full">Включить полный доступ? Компьютер перестанет запрашивать подтверждение перед запуском инструментов.</string>
+    <string name="perm_confirm">Переключить</string>
+    <string name="perm_cancel">Отмена</string>
+    <string name="perm_btn">Разрешения</string>
+    <string name="model_btn">Модель</string>
+    <string name="computer_refresh">Обновить чаты</string>
+</resources>

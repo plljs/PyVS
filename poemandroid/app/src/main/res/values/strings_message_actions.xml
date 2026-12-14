@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">Regenerate</string>
+    <string name="chat_regenerate_failed">Unable to regenerate. Please try again.</string>
+    <string name="chat_regenerate_reattach">Re-add the missing attachments or screenshot, then send the restored message.</string>
+    <string name="chat_regenerate_not_sent">The message is ready. Check the requirements and send again.</string>
+    <string name="chat_action_failed">Operation failed: %1$s</string>
+    <string name="message_select_all">Select all</string>
+    <string name="message_copy_selection">Copy selection</string>
+    <string name="message_selection_close">Close text selection</string>
+    <string name="message_selection_hint">Drag the selection handles to choose text. Long messages can be scrolled.</string>
+</resources>

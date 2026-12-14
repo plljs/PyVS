@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">Chats del ordenador</string>
+    <string name="computer_chats_online">En línea</string>
+    <string name="computer_chats_refreshing">Actualizando…</string>
+    <string name="computer_chats_loaded_count">%1$d chats cargados</string>
+</resources>

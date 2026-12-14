@@ -1,0 +1,112 @@
+{
+  "scenario": "release_platform_report",
+  "runner": "cargo run -p xtask -- release-platform-report-from-env <report.json>",
+  "runbook": "fixtures/release/release-cross-platform-signed-publish.runbook.md",
+  "final_gate_env_template": "fixtures/release/release-signed-publish-final-gate.env.ps1",
+  "final_gate_preflight": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/release/release-signed-publish-final-gate.preflight.ps1",
+  "platform_report_template": "fixtures/release/release-platform-report.template.json",
+  "final_evidence_template": "fixtures/release/release-cross-platform-signed-publish.template.json",
+  "verifier": "cargo run -p xtask -- external-migration-verify-evidence release_cross_platform_signed_publish <evidence.json>",
+  "final_gate_command_env": "POEM_E2E_RELEASE_CROSS_PLATFORM_SIGNED_PUBLISH",
+  "final_gate_evidence_env": "POEM_E2E_RELEASE_CROSS_PLATFORM_SIGNED_PUBLISH_EVIDENCE_JSON",
+  "purpose": "Generate one real Windows/macOS/Linux platform report for release_cross_platform_signed_publish aggregation.",
+  "does_not_prove_cross_platform_publish_by_itself": true,
+  "required_env": [
+    "POEM_RELEASE_PLATFORM_TARGET",
+    "POEM_RELEASE_PLATFORM_ARTIFACT_PATH",
+    "POEM_RELEASE_PLATFORM_SIGNATURE",
+    "POEM_RELEASE_PLATFORM_SIGNATURE_VERIFIER",
+    "POEM_RELEASE_PLATFORM_MANIFEST_SHA256",
+    "POEM_RELEASE_PLATFORM_DOWNLOAD_URL",
+    "POEM_RELEASE_PLATFORM_INSTALL_SMOKE",
+    "POEM_RELEASE_PLATFORM_SIGNATURE_VERIFY_COMMAND",
+    "POEM_RELEASE_PLATFORM_MANIFEST_VERIFY_COMMAND",
+    "POEM_RELEASE_PLATFORM_CHECKSUM_VERIFY_COMMAND",
+    "POEM_RELEASE_PLATFORM_UPLOAD_VERIFY_COMMAND",
+    "POEM_RELEASE_PLATFORM_PUBLISH_VERIFY_COMMAND",
+    "POEM_RELEASE_PLATFORM_INSTALL_SMOKE_COMMAND"
+  ],
+  "valid_targets": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "required_gates": [
+    "artifact file exists and sha256 is computed from real bytes",
+    "signature verification command exits successfully",
+    "manifest verification command exits successfully",
+    "checksum verification command exits successfully",
+    "upload verification command exits successfully",
+    "publish verification command exits successfully",
+    "downloaded install smoke command exits successfully",
+    "generated report passes poem_release::ReleasePublishPlatformReport::from_json",
+    "generated report does not contain template:true"
+  ],
+  "ok_output": {
+    "platform_report": "publish_platform_report=ok",
+    "final_preflight": "release_final_gate_preflight=ok",
+    "final_evidence": "publish=ok"
+  },
+  "blocked_output": {
+    "platform_report": "publish=blocked",
+    "final_preflight": "release_final_gate_preflight=blocked",
+    "final_evidence": "publish=blocked"
+  },
+  "proof_schema": {
+    "scenario": "release_cross_platform_signed_publish",
+    "marker": "publish=ok",
+    "required_targets": ["windows", "macos", "linux"],
+    "required_artifact_fields": [
+      "target",
+      "name",
+      "sha256",
+      "signature",
+      "signature_verifier",
+      "manifest_sha256",
+      "download_url",
+      "install_smoke"
+    ],
+    "required_true_gates": [
+      "signatures_verified",
+      "manifest_verified",
+      "checksums_verified",
+      "upload_verified",
+      "publish_verified",
+      "install_smoke_passed",
+      "rollback_metadata_verified",
+      "changelog_verified"
+    ],
+    "diagnostics": "non-empty array"
+  },
+  "aggregation": {
+    "runner": "cargo run -p xtask -- release-signed-publish-evidence-from-reports <evidence.json>",
+    "requires_reports": [
+      "POEM_RELEASE_WINDOWS_REPORT_JSON",
+      "POEM_RELEASE_MACOS_REPORT_JSON",
+      "POEM_RELEASE_LINUX_REPORT_JSON"
+    ],
+    "report_target_slots": {
+      "POEM_RELEASE_WINDOWS_REPORT_JSON": "windows",
+      "POEM_RELEASE_MACOS_REPORT_JSON": "macos",
+      "POEM_RELEASE_LINUX_REPORT_JSON": "linux"
+    },
+    "report_target_slot_must_match": true,
+    "final_gate_wiring": ". fixtures/release/release-signed-publish-final-gate.env.ps1",
+    "preflight_must_pass": "fixtures/release/release-signed-publish-final-gate.preflight.ps1 returns release_final_gate_preflight=ok"
+  },
+  "fail_closed": {
+    "missing_env": "writes publish=blocked report and exits non-zero",
+    "missing_artifact": "writes publish=blocked report and exits non-zero",
+    "failed_gate_command": "writes publish=blocked report and exits non-zero",
+    "non_external_url": "final preflight rejects example.invalid, localhost, 127.0.0.1, and file:// URLs before aggregation",
+    "target_signature_verifier_mismatch": "final preflight rejects platform reports whose signature_verifier does not match windows=signtool, macos=codesign, linux=gpg",
+    "placeholder_sha256": "final preflight rejects repeated-character sha256 values before the strict verifier"
+  },
+  "forbidden_substitutes": [
+    "short checksum strings",
+    "template:true platform report",
+    "unsigned artifacts",
+    "local build-only artifact without publish/download/install smoke",
+    "single-platform report used as cross-platform publish evidence"
+  ]
+}

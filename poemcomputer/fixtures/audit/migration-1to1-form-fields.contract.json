@@ -1,0 +1,59 @@
+{
+  "contract": "migration_1to1_form_fields",
+  "source_plan": "D:/Desktop/PoemAI/poemcli/plan/Rust全量复刻总计划书.md",
+  "plan_section": "1.5",
+  "machine_audited_by": "cargo run -p xtask -- audit",
+  "feature_required_fields": [
+    "功能名称",
+    "旧实现路径",
+    "Rust 实现路径",
+    "旧输入",
+    "Rust 输入",
+    "旧输出",
+    "Rust 输出",
+    "旧 UI 状态",
+    "Rust UI 状态",
+    "旧错误行为",
+    "Rust 错误行为",
+    "旧快捷键",
+    "Rust 快捷键",
+    "是否 1:1",
+    "差异说明",
+    "负责人确认"
+  ],
+  "ui_required_fields": [
+    "UI 名称",
+    "旧实现路径",
+    "Rust 实现路径",
+    "截图/快照 fixture",
+    "布局是否一致",
+    "文案是否一致",
+    "颜色是否一致",
+    "边框是否一致",
+    "滚动行为是否一致",
+    "键盘行为是否一致",
+    "鼠标行为是否一致",
+    "加载态是否一致",
+    "空状态是否一致",
+    "错误状态是否一致",
+    "权限弹窗是否一致",
+    "是否 1:1",
+    "差异说明",
+    "负责人确认"
+  ],
+  "tui_gate_mapping": {
+    "布局是否一致": ["gate.layout_marker", "gate.side_by_side_sizing_snapshot"],
+    "文案是否一致": ["gate.footer_hint_fixture", "gate.sandbox_wording_snapshot"],
+    "颜色是否一致": ["gate.color_palette_snapshot", "gate.syntax_color_snapshot"],
+    "键盘行为是否一致": ["gate.keyboard_flow_fixture", "gate.shortcut_snapshot", "gate.vim_mode_fixture"],
+    "加载态是否一致": ["gate.streaming_state_fixture", "gate.reconnect_state_fixture"],
+    "空状态是否一致": ["gate.completion_fixture", "gate.full_catalog_fixture"],
+    "错误状态是否一致": ["gate.validation_error_fixture", "gate.error_state_fixture"],
+    "权限弹窗是否一致": ["gate.dialog_marker", "gate.approval_flow_fixture", "gate.per_tool_variant_fixtures"]
+  },
+  "fail_closed": true,
+  "notes": [
+    "xtask audit validates that this contract preserves every plan section 1.5 feature/UI form field.",
+    "The TUI markdown fixture is still allowed to be partial, but every missing/manual/blocked gate must carry a blocker."
+  ]
+}

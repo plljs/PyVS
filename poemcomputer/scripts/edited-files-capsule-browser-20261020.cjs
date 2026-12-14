@@ -1,0 +1,42 @@
+const {chromium}=require('C:/Users/ljs/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+  try {
+    const page=await browser.newPage({viewport:{width:1360,height:900}}), errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('http://127.0.0.1:5173/edited-files-capsule-regression.html');
+    const capsule=page.locator('.edited-files-capsule'); await capsule.waitFor();
+    assert.equal(await page.locator('.edited-files-card').count(),0);
+    assert.equal(await page.getByRole('complementary',{name:'文件变更详情'}).count(),0);
+    assert.match(await capsule.innerText(),/1 个文件已更改/);
+    await capsule.click();
+    const panel=page.getByRole('complementary',{name:'文件变更详情'});
+    await panel.waitFor(); assert.equal(await panel.locator('.file-diff-view').count(),0);
+    await panel.getByRole('button',{name:/alpha.rs.*次/}).click();
+    await page.getByLabel('D:/fixture/alpha.rs 文件差异').waitFor();
+    assert.match(await panel.innerText(),/old/); assert.match(await panel.innerText(),/extra/);
+    await page.evaluate(()=>window.capsuleFixture.append());
+    await page.getByRole('button',{name:'查看 2 个已更改文件'}).waitFor();
+    await panel.locator('section[data-file-path="D:/fixture/beta.ts"]').waitFor();
+    assert.equal(await page.getByLabel('D:/fixture/alpha.rs 文件差异').isVisible(),true);
+    assert.equal(await page.getByLabel('D:/fixture/beta.ts 文件差异').count(),0);
+    await page.evaluate(()=>window.capsuleFixture.foreign()); assert.equal(await panel.locator('section[data-file-path]').count(),2);
+    await panel.getByRole('button',{name:'用 VS Code 打开文件'}).first().click();
+    await panel.getByRole('button',{name:'在文件资源管理器中显示'}).first().click();
+    const calls=await page.evaluate(()=>window.capsuleFixture.actionCalls);
+    assert.deepEqual(calls.filter(c=>c.command==='open_changed_file').map(c=>c.args.action),['vscode','reveal']);
+    await page.evaluate(()=>{window.resourceEvent=null;window.addEventListener('poemai:open-resource',e=>window.resourceEvent=e.detail,{once:true});});
+    await panel.getByRole('button',{name:'打开文件',exact:true}).first().click();
+    assert.equal((await page.evaluate(()=>window.resourceEvent)).sessionId,'owner-session');
+    await page.screenshot({path:'artifacts/edited-files-streaming-20261020.png',fullPage:true});
+    await page.evaluate(()=>window.capsuleFixture.finish());
+    await page.locator('.edited-files-card').waitFor(); assert.equal(await capsule.count(),0);
+    assert.match(await page.locator('.edited-files-card').innerText(),/已编辑 2 个文件/);
+    await page.screenshot({path:'artifacts/edited-files-complete-20261020.png',fullPage:true});
+    await page.setViewportSize({width:760,height:900});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    assert.deepEqual(errors,[]);
+    console.log('PASS streaming capsule, opt-in sidebar, diff, live updates, owner isolation, file actions, completion card and narrow layout');
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="install_check">端末を確認中</string>
+    <string name="install_extract">展開中</string>
+    <string name="install_configure">設定中</string>
+    <string name="install_skills">スキルのスクリプトを同期中</string>
+    <string name="install_interrupted">セットアップが中断されました。もう一度お試しください</string>
+    <string name="install_checksum">ファイルのチェックサムが一致しません</string>
+    <string name="install_unpack_failed">環境を展開できませんでした。Poem をインストールし直してください: %1$s</string>
+    <string name="install_unsupported">この端末は対応していません(arm64 が必要です)</string>
+    <string name="install_no_space">空き容量が足りません: %1$d MB が必要です(空き %2$d MB)</string>
+    <string name="install_cannot_start">環境を起動できません: %1$s</string>
+    <string name="install_exit_code">終了コード %1$d</string>
+    <string name="install_no_client">poem コマンドがありません(パッケージが不完全です)</string>
+    <string name="sandbox_resetting">リセット中</string>
+    <string name="sandbox_reset_failed">リセットに失敗しました: %1$s</string>
+    <string name="sandbox_incomplete">環境のファイルが不完全です。「設定 → 詳細設定」でリセットできます</string>
+    <string name="sandbox_not_finished">セットアップが完了しませんでした。もう一度お試しください</string>
+    <string name="sandbox_network">スクリプトのネットワーク接続を許可</string>
+    <string name="sandbox_network_sub">デフォルトではオン</string>
+    <string name="sandbox_network_explain">デフォルトでは、Poem はファイルの操作とスクリプトの実行をオンラインで行います。これをオンにすると、スクリプトがネットワークを使えるようになり(論文や地図の検索など)、チャット内のファイルを外部に送信することもできてしまいます。</string>
+    <string name="sandbox_isolation_unavailable">この端末では、スクリプトをオフラインに保てません。Poem がファイルの操作やスクリプトの実行をするには、「スクリプトのネットワーク接続を許可」をオンにする必要があります</string>
+    <string name="sandbox_reset_title">環境をリセットしますか？</string>
+    <string name="sandbox_reset_body">Poem がファイルとスクリプトに使う環境と、各チャットで作成されたファイル(添付したものを含む)を削除し、自動で設定し直します。チャットと設定には影響しません。</string>
+    <string name="sandbox_broken">セットアップが完了しませんでした: %1$s</string>
+    <string name="sandbox_reset_sub">不具合があるときに: 削除して設定し直します</string>
+    <string name="sandbox_reset">環境をリセット</string>
+    <string name="reset">リセット</string>
+</resources>

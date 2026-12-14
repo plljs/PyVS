@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">Komputer offline</string>
+    <string name="computer_presence_note">Buka Poem di komputer Anda dan masuk dengan akun yang sama. Tindakan jarak jauh dijeda; obrolan yang tersimpan tetap tersedia. Saat offline, pemeriksaan koneksi dilakukan lebih jarang.</string>
+    <string name="computer_presence_checking">Memeriksa ketersediaan komputer…</string>
+    <string name="computer_presence_retry">Periksa lagi</string>
+</resources>

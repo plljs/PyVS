@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_logout_partial">Puede que queden algunas sesiones iniciadas; usa “Cerrar todas las sesiones” para borrarlo todo.</string>
+    <string name="web_challenged_note">Hace poco Poem se topó con un CAPTCHA o un bloqueo de acceso en este sitio. Si sigue pasando, borra los datos de este sitio (cookies y almacenamiento web) e inicia sesión de nuevo.</string>
+    <string name="web_data_note">Los datos de inicio de sesión de los sitios web se guardan solo en la carpeta privada de Poem en este teléfono, sin cifrado adicional: la misma protección que el navegador del sistema.</string>
+    <string name="web_none">Aún no se ha visitado ningún sitio</string>
+    <string name="web_none_sub">Los sitios aparecen aquí cuando Poem trabaja en ellos o inicias sesión desde aquí</string>
+    <string name="web_signed_in_by_you">Sesión iniciada en Poem</string>
+    <string name="web_challenged">Se topó con una verificación o un bloqueo</string>
+    <string name="web_last_visit">Última visita %1$s</string>
+    <string name="web_manage">Gestionar</string>
+    <string name="web_logout_all_title">Cerrar todas las sesiones y borrar los datos web</string>
+    <string name="web_you_signed_in">Iniciaste sesión en este sitio desde Poem.</string>
+    <string name="web_poem_visited">Poem ha visitado este sitio.</string>
+    <string name="web_open_login">Abrir inicio de sesión</string>
+    <string name="web_cleared">Se borraron las cookies y el almacenamiento web de %1$s; tendrás que iniciar sesión de nuevo. Puede que queden algunos datos; usa “Cerrar todas las sesiones” para borrarlo todo.</string>
+    <string name="web_signed_out">Sesión cerrada en %1$s. %2$s</string>
+    <string name="web_clear_site">Borrar los datos de este sitio</string>
+    <string name="web_sign_out_site">Cerrar sesión en este sitio</string>
+    <string name="web_logout_all_q">¿Cerrar todas las sesiones y borrar los datos web?</string>
+    <string name="web_logout_all_body">Cierra la sesión en todos los sitios del navegador integrado y borra sus datos web guardados en Poem. Poem tendrá que iniciar sesión de nuevo cuando use esos sitios.</string>
+    <string name="web_logged_out_all">Se cerraron todas las sesiones y se borraron los datos web.</string>
+    <string name="web_logout_all">Cerrar todas las sesiones</string>
+    <string name="date_pattern_md_compact">d MMM</string>
+    <string name="web_takeover_login">Inicia sesión en el navegador de Poem y luego toca “Listo”</string>
+    <string name="web_takeover_waiting">Poem te está esperando: %1$s</string>
+    <string name="web_reason_security">Verificación de seguridad</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">Página web en ejecución en segundo plano</string>
+    <string name="kept_row_detail">%1$s · se cierra en %2$s</string>
+    <string name="kept_close">Cerrar página</string>
+    <string name="kept_open_chat">Abrir chat</string>
+    <string name="kept_row_title">Esta página sigue en ejecución en segundo plano</string>
+    <string name="kept_row_close">Cerrar</string>
+    <string name="kept_closed_note">Página en segundo plano cerrada (%1$s)</string>
+    <string name="kept_closed_plain">Página en segundo plano cerrada</string>
+    <string name="kept_reason_expired">se acabó el tiempo</string>
+    <string name="kept_reason_memory">el sistema la liberó por falta de memoria</string>
+    <string name="kept_reason_crashed">la página se bloqueó</string>
+    <string name="kept_reason_user">la cerraste tú</string>
+    <string name="kept_reason_replaced">se conservó otra página</string>
+    <string name="kept_reason_app_exit">Poem se cerró</string>
+    <string name="kept_chat_sub">1 página web en ejecución en segundo plano</string>
+    <string name="kept_capsule">Página en segundo plano en ejecución</string>
+    <string name="kept_card_title">Página en segundo plano</string>
+    <string name="kept_card_left">Quedan %1$s</string>
+    <string name="kept_card_from">Del chat “%1$s”</string>
+    <string name="kept_card_live">Vista en directo</string>
+    <string name="kept_hm">%1$d h %2$d min</string>
+    <string name="kept_h">%1$d h</string>
+    <string name="kept_m">%1$d min</string>
+</resources>

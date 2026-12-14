@@ -1,0 +1,97 @@
+[package]
+default-run = "poem-gui-app"
+name = "poem-gui"
+version = "0.9.1"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description.workspace = true
+repository.workspace = true
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+poem-app-server = { path = "../poem-app-server" }
+poem-services = { path = "../poem-services" }
+poem-agent-bridge = { path = "../poem-agent-bridge" }
+async-trait = "0.1"
+# Tauri
+tauri = { workspace = true }
+tauri-plugin-shell = { workspace = true }
+tauri-plugin-single-instance = { workspace = true }
+tauri-plugin-dialog = { workspace = true }
+tauri-plugin-updater = { workspace = true }
+tauri-plugin-process = { workspace = true }
+arboard = "3.6"
+
+# Async runtime
+tokio = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Concurrency
+parking_lot = { workspace = true }
+once_cell = "1"
+
+# UUID and time
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# File system
+dirs = "5"
+reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls"], default-features = false }
+sha2 = "0.10"
+base64 = "0.22"
+ring = "0.17"
+tempfile = "3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+url = "2"
+
+# PoemAI GUI Core
+poem-gui-core = { path = "../poem-gui-core" }
+poem-Android = { path = "../poem-Android" }
+poem-i18n = { path = "../poem-i18n" }
+poem-protocol = { path = "../poem-protocol" }
+poem-session = { path = "../poem-session" }
+poem-agent = { path = "../poem-agent", features = ["mcp"] }
+poem-api = { path = "../poem-api" }
+poem-cli = { path = "../poem-cli" }
+poem-hardening = { path = "../poem-hardening" }
+poem-plugins = { path = "../poem-plugins" }
+poem-config = { path = "../poem-config" }
+poem-memory = { path = "../poem-memory" }
+poem-mcp = { path = "../poem-mcp" }
+poem-permission = { path = "../poem-permission" }
+poem-skills = { path = "../poem-skills" }
+poem-task = { path = "../poem-task" }
+poem-telemetry = { path = "../poem-telemetry" }
+poem-tools = { path = "../poem-tools" }
+poem-shell = { path = "../poem-shell" }
+poem-utils = { path = "../poem-utils" }
+poem-voice = { path = "../poem-voice" }
+
+[dev-dependencies]
+ctor = "0.2"
+poem-e2e = { path = "../poem-e2e" }
+poem-session = { path = "../poem-session" }
+poem-tui = { path = "../poem-tui" }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com-sys = "0.38"
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[lib]
+name = "poem_gui"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "poem-gui-app"
+path = "src/main.rs"

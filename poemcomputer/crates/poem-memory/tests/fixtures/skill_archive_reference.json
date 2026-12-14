@@ -1,0 +1,113 @@
+{
+  "source_sha256": {
+    "process_skill_memory.py": "f44e65a3b04460fb9bb72f0d5152364a72a5db0f2e3914522936883d9534a8ba",
+    "upload_skill_memory.py": "6b53c504c68987a0d9dcae521d6b4464c88cd5e85ec7a432b594f2c2217149cc"
+  },
+  "cases": [
+    {
+      "name": "full",
+      "skill": {
+        "name": "My Skill",
+        "description": "A detailed skill description remains untruncated.",
+        "trigger": "A trigger containing more than twenty characters",
+        "procedure": "one two three four five six seven",
+        "experience": [
+          "first experience that is very long",
+          "second"
+        ],
+        "preference": [
+          "prefer a long and precise answer"
+        ],
+        "examples": [
+          "example text"
+        ],
+        "scripts": {
+          "run": "print(\"hello\")\n"
+        },
+        "tool": "invoke the tool carefully and completely",
+        "others": {
+          "detail": "inline lost by original any-heading parser",
+          "guide.md": "A reference document that is very long"
+        }
+      },
+      "files": {
+        "SKILL.md": "---\nname: my_skill\ndescription: A detailed skill description remains untruncated.\n---\n\n## Trigger\nA trigger containing more than twenty characters\n\n## Procedure\none two three four five six seven\n\n## Experience\n1. first experience that is very long\n2. second\n\n## User Preferences\n- prefer a long and precise answer\n\n## Examples\n\n### Example 1\n```markdown\nexample text\n```\n\n## Scripts\nThis skill includes the following executable scripts:\n\n- `./scripts/run`\n\n## Tool Usage\ninvoke the tool carefully and completely\n\n## Additional Information\n\n### detail\ninline lost by original any-heading parser\n\nSee also:\n- [guide.md](./reference/guide.md)\n",
+        "reference/guide.md": "A reference document that is very long",
+        "scripts/run.py": "print(\"hello\")\n"
+      },
+      "normalized_name": "my_skill",
+      "parsed": {
+        "name": "my_skill",
+        "description": "A detailed skill description remains untruncated.",
+        "tags": [
+          "A trigger containing"
+        ],
+        "procedure": "one two three four f",
+        "experience": [
+          "first experience tha",
+          "second"
+        ],
+        "preference": [
+          "prefer a long and pr"
+        ],
+        "examples": [],
+        "tool": "invoke the tool care",
+        "scripts": {
+          "run.py": "print(\"hello\")\n"
+        },
+        "others": {
+          "guide.md": "A reference document"
+        },
+        "trigger": "A trigger containing"
+      }
+    },
+    {
+      "name": "minimal",
+      "skill": {
+        "name": "空白 技能",
+        "description": "中文描述"
+      },
+      "files": {
+        "SKILL.md": "---\nname: 空白_技能\ndescription: 中文描述\n---\n"
+      },
+      "normalized_name": "空白_技能",
+      "parsed": {
+        "name": "空白_技能",
+        "description": "中文描述",
+        "tags": [],
+        "procedure": "",
+        "experience": [],
+        "preference": [],
+        "examples": [],
+        "tool": null,
+        "scripts": null,
+        "others": null
+      }
+    },
+    {
+      "name": "whitespace",
+      "skill": {
+        "name": "Whitespace",
+        "procedure": " \n ",
+        "experience": [],
+        "others": {}
+      },
+      "files": {
+        "SKILL.md": "---\nname: whitespace\ndescription: \n---\n"
+      },
+      "normalized_name": "whitespace",
+      "parsed": {
+        "name": "whitespace",
+        "description": "",
+        "tags": [],
+        "procedure": "",
+        "experience": [],
+        "preference": [],
+        "examples": [],
+        "tool": null,
+        "scripts": null,
+        "others": null
+      }
+    }
+  ]
+}

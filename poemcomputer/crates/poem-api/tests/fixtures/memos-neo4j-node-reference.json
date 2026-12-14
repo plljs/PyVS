@@ -1,0 +1,660 @@
+{
+  "upstream_sha256": "b873514db754380f0ff1a87e0c1e6acfdcc1ef8068dab21a44cf862105a80b3c",
+  "now": "2026-10-16T00:00:00.123456",
+  "cases": [
+    {
+      "single": true,
+      "metadata": {},
+      "expected": {
+        "id": "node-0",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "sources": []
+      },
+      "expected": {
+        "id": "node-1",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": [],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "sources": null
+      },
+      "expected": {
+        "id": "node-2",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": null,
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "embedding": [
+          "1.5",
+          true,
+          2
+        ]
+      },
+      "expected": {
+        "id": "node-3",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "embedding": [
+            1.5,
+            1.0,
+            2.0
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "info": {
+          "key": "nested",
+          "details": {
+            "z": 1,
+            "a": "中文"
+          }
+        }
+      },
+      "expected": {
+        "id": "node-4",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "user_name": "tenant",
+          "key": "nested",
+          "details": "{\"a\": \"中文\", \"z\": 1}",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "key": "outer",
+        "info": {
+          "key": "inner",
+          "extra": 5
+        }
+      },
+      "expected": {
+        "id": "node-5",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "key": "outer",
+          "user_name": "tenant",
+          "extra": 5,
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "sources": [
+          {
+            "text": "中文😀",
+            "title": "a\nb"
+          },
+          "quoted",
+          null
+        ]
+      },
+      "expected": {
+        "id": "node-6",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": [
+            "\"{\\\"text\\\": \\\"\\\\u4e2d\\\\u6587\\\\ud83d\\\\ude00\\\", \\\"title\\\": \\\"a\\\\nb\\\"}\"",
+            "\"\\\"quoted\\\"\"",
+            "\"null\""
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "mixed": [
+          {
+            "x": 1
+          },
+          null,
+          true,
+          [
+            1,
+            "中文"
+          ]
+        ]
+      },
+      "expected": {
+        "id": "node-7",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "mixed": [
+            "{\"x\": 1}",
+            "None",
+            "True",
+            "[1, \"中文\"]"
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "created_at": null,
+        "updated_at": "2025-01-01T00:00:00",
+        "delete_time": null
+      },
+      "expected": {
+        "id": "node-8",
+        "memory": "记忆",
+        "created_at": null,
+        "updated_at": "2025-01-01T00:00:00",
+        "metadata": {
+          "delete_time": null,
+          "user_name": "tenant",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "info": {
+          "sources": [
+            {
+              "z": "中文",
+              "a": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "id": "node-9",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "user_name": "tenant",
+          "sources": [
+            "\"{\\\"z\\\": \\\"\\u4e2d\\u6587\\\", \\\"a\\\": 1}\""
+          ],
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "scalar_list": [
+          null,
+          true,
+          1,
+          "中"
+        ],
+        "object": {
+          "z": 0,
+          "a": {
+            "z": 1,
+            "a": 2
+          }
+        }
+      },
+      "expected": {
+        "id": "node-10",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "scalar_list": [
+            null,
+            true,
+            1,
+            "中"
+          ],
+          "object": "{\"a\": {\"a\": 2, \"z\": 1}, \"z\": 0}",
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "sources": [
+          {
+            "small": 1e-07,
+            "large": 1e+20
+          }
+        ]
+      },
+      "expected": {
+        "id": "node-11",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": [
+            "\"{\\\"small\\\": 1e-07, \\\"large\\\": 1e+20}\""
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": true,
+      "metadata": {
+        "mixed": [
+          {},
+          1e-07,
+          1e+20
+        ]
+      },
+      "expected": {
+        "id": "node-12",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "mixed": [
+            "{}",
+            "1e-07",
+            "1e+20"
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {},
+      "expected": {
+        "id": "node-0",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "sources": []
+      },
+      "expected": {
+        "id": "node-1",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": [],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "sources": null
+      },
+      "expected": {
+        "id": "node-2",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": null,
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "embedding": [
+          "1.5",
+          true,
+          2
+        ]
+      },
+      "expected": {
+        "id": "node-3",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "embedding": [
+            1.5,
+            1.0,
+            2.0
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "info": {
+          "key": "nested",
+          "details": {
+            "z": 1,
+            "a": "中文"
+          }
+        }
+      },
+      "expected": {
+        "id": "node-4",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "user_name": "tenant",
+          "key": "nested",
+          "details": {
+            "z": 1,
+            "a": "中文"
+          },
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "key": "outer",
+        "info": {
+          "key": "inner",
+          "extra": 5
+        }
+      },
+      "expected": {
+        "id": "node-5",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "key": "outer",
+          "user_name": "tenant",
+          "extra": 5,
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "sources": [
+          {
+            "text": "中文😀",
+            "title": "a\nb"
+          },
+          "quoted",
+          null
+        ]
+      },
+      "expected": {
+        "id": "node-6",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": [
+            "\"{\\\"text\\\": \\\"\\\\u4e2d\\\\u6587\\\\ud83d\\\\ude00\\\", \\\"title\\\": \\\"a\\\\nb\\\"}\"",
+            "\"\\\"quoted\\\"\"",
+            "\"null\""
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "mixed": [
+          {
+            "x": 1
+          },
+          null,
+          true,
+          [
+            1,
+            "中文"
+          ]
+        ]
+      },
+      "expected": {
+        "id": "node-7",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "mixed": [
+            {
+              "x": 1
+            },
+            null,
+            true,
+            [
+              1,
+              "中文"
+            ]
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "created_at": null,
+        "updated_at": "2025-01-01T00:00:00",
+        "delete_time": null
+      },
+      "expected": {
+        "id": "node-8",
+        "memory": "记忆",
+        "created_at": null,
+        "updated_at": "2025-01-01T00:00:00",
+        "metadata": {
+          "delete_time": null,
+          "user_name": "tenant",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "info": {
+          "sources": [
+            {
+              "z": "中文",
+              "a": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "id": "node-9",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "user_name": "tenant",
+          "sources": [
+            "{\"z\": \"\\u4e2d\\u6587\", \"a\": 1}"
+          ],
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "scalar_list": [
+          null,
+          true,
+          1,
+          "中"
+        ],
+        "object": {
+          "z": 0,
+          "a": {
+            "z": 1,
+            "a": 2
+          }
+        }
+      },
+      "expected": {
+        "id": "node-10",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "scalar_list": [
+            null,
+            true,
+            1,
+            "中"
+          ],
+          "object": {
+            "z": 0,
+            "a": {
+              "z": 1,
+              "a": 2
+            }
+          },
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "sources": [
+          {
+            "small": 1e-07,
+            "large": 1e+20
+          }
+        ]
+      },
+      "expected": {
+        "id": "node-11",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "sources": [
+            "\"{\\\"small\\\": 1e-07, \\\"large\\\": 1e+20}\""
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    },
+    {
+      "single": false,
+      "metadata": {
+        "mixed": [
+          {},
+          1e-07,
+          1e+20
+        ]
+      },
+      "expected": {
+        "id": "node-12",
+        "memory": "记忆",
+        "created_at": "2026-10-16T00:00:00.123456",
+        "updated_at": "2026-10-16T00:00:00.123456",
+        "metadata": {
+          "mixed": [
+            {},
+            1e-07,
+            1e+20
+          ],
+          "user_name": "tenant",
+          "delete_time": "",
+          "delete_record_id": ""
+        }
+      }
+    }
+  ]
+}

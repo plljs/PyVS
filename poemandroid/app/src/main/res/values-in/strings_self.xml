@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">Izinkan Poem mengoperasikan layarnya sendiri</string>
+    <string name="settings_self_operate_sub">Tetap bertanya sebelum membuka tautan di browser Anda.</string>
+    <string name="settings_pip_operate">Operasikan tampilan kecil secara langsung</string>
+    <string name="settings_pip_operate_sub">Ketuk dan geser di jendela kecil untuk mengontrol layar</string>
+    <string name="settings_external_schedule">Izinkan skrip membuat tugas terjadwal</string>
+    <string name="settings_external_schedule_sub">Aplikasi lain dapat mengirim tugas lewat broadcast, dibatasi laju dan ditandai dibuat skrip.</string>
+    <string name="self_notify_channel">Tindakan Poem</string>
+    <string name="self_notify_channel_desc">Apa yang dibuka Poem atau diminta Anda lihat</string>
+    <string name="self_notify_open">Lihat</string>
+    <string name="self_screen_notice">Poem ingin menunjukkan %1$s</string>
+    <string name="self_file_notice">Poem punya file untuk Anda lihat</string>
+    <string name="self_file_failed">Tidak dapat membuka file itu</string>
+    <string name="self_consent_open">Poem ingin membuka halaman ini di browser Anda. Izinkan?\n%1$s</string>
+    <string name="self_consent_search">Poem ingin mencari “%1$s” di browser Anda. Izinkan?</string>
+    <string name="self_consent_login">Poem ingin membuka %1$s agar Anda dapat masuk. Izinkan?</string>
+    <string name="self_consent_replace">Ini akan menggantikan halaman yang sedang Anda buka.</string>
+    <string name="self_consent_allow">Buka</string>
+    <string name="self_consent_deny">Jangan buka</string>
+    <string name="self_browser_notice">Ketuk untuk membuka %1$s di browser</string>
+    <string name="self_browser_failed">Tidak dapat membuka halaman itu</string>
+</resources>

@@ -1,0 +1,9 @@
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "这是一个计算斐波那契数列的 Rust 函数：\n\n```rust\nfn fibonacci(n: u64) -> u64 {\n    match n {\n        0 => 0,\n        1 => 1,\n        _ => fibonacci(n - 1) + fibonacci(n - 2),\n    }\n}\n```"
+    }
+  ]
+}

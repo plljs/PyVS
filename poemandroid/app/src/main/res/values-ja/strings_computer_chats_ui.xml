@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">パソコンのチャット</string>
+    <string name="computer_chats_online">オンライン</string>
+    <string name="computer_chats_refreshing">更新中…</string>
+    <string name="computer_chats_loaded_count">%1$d 件のチャットを読み込み済み</string>
+</resources>

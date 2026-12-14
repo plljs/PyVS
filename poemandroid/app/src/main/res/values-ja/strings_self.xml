@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">Poem 自身の画面を操作できるようにする</string>
+    <string name="settings_self_operate_sub">ブラウザでリンクを開く前に確認します。</string>
+    <string name="settings_pip_operate">小さな表示を直接操作する</string>
+    <string name="settings_pip_operate_sub">小さなウィンドウでタップ・スワイプして画面を操作する</string>
+    <string name="settings_external_schedule">スクリプトによる予約タスク作成を許可</string>
+    <string name="settings_external_schedule_sub">他のアプリはブロードキャストでタスクを送信できます。頻度制限され、スクリプト作成と表示されます。</string>
+    <string name="self_notify_channel">Poem の操作</string>
+    <string name="self_notify_channel_desc">Poem が開いたもの、見せたいもの</string>
+    <string name="self_notify_open">表示</string>
+    <string name="self_screen_notice">Poem が %1$s を見せたがっています</string>
+    <string name="self_file_notice">Poem に見せたいファイルがあります</string>
+    <string name="self_file_failed">そのファイルを開けませんでした</string>
+    <string name="self_consent_open">Poem がこのページをブラウザで開こうとしています。許可しますか？\n%1$s</string>
+    <string name="self_consent_search">Poem がブラウザで「%1$s」を検索しようとしています。許可しますか？</string>
+    <string name="self_consent_login">Poem が %1$s を開いてログインを求めています。許可しますか？</string>
+    <string name="self_consent_replace">現在開いているページが置き換わります。</string>
+    <string name="self_consent_allow">開く</string>
+    <string name="self_consent_deny">開かない</string>
+    <string name="self_browser_notice">タップして %1$s をブラウザで開く</string>
+    <string name="self_browser_failed">そのページを開けませんでした</string>
+</resources>

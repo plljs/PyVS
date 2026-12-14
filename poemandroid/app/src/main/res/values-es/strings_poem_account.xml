@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Cuenta de Poem</string>
+    <string name="poem_account_sign_in">Iniciar sesión en Poem</string>
+    <string name="poem_account_sign_in_hint">Inicia sesión o regístrate para sincronizar modelos y conversaciones del ordenador</string>
+    <string name="poem_account_mine">Mi cuenta de Poem</string>
+    <string name="poem_account_signed_in_hint">Sesión iniciada · Gestionar cuenta y dispositivos</string>
+    <string name="poem_account_settings_subtitle">Inicio de sesión, perfil, contraseña y dispositivos</string>
+    <string name="poem_account_subtitle">Inicia sesión o regístrate en Poem. Usa la misma cuenta en el teléfono y el ordenador para acceder a modelos en la nube y conversaciones del ordenador.</string>
+</resources>

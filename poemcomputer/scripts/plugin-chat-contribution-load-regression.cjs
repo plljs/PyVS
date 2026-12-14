@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ui=path.resolve(__dirname,'../crates/poem-gui/ui'),ts=require(path.join(ui,'node_modules/typescript'));
+let active=0,peak=0;const requests=[];
+const invoke=(command,params)=>{assert.equal(command,'load_plugin_chat_workspace');active++;peak=Math.max(peak,active);return new Promise((resolve,reject)=>requests.push({params,resolve:value=>{active--;resolve(value);},reject:error=>{active--;reject(error);}}));};
+const moduleValue={exports:{}};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(ui,'src/utils/pluginChatContributions.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:moduleValue,exports:moduleValue.exports,require:name=>name==='@tauri-apps/api/core'?{invoke}:{sameWorkspace:(a,b)=>a===b}});
+const load=moduleValue.exports.loadPluginChatContributions,tick=()=>new Promise(setImmediate);
+const value=(id,extra={})=>({pluginId:id,workspace:'D:/work',sessionId:'session',revision:'r',cards:[],panels:[],...extra});
+(async()=>{
+ let current=true;const blocked=new Set(['g']);
+ const first=load(['a','b','c','d','e','f','g','a'],'session','D:/work',()=>current,id=>blocked.has(id));
+ assert.equal(requests.length,4);assert.equal(peak,4);
+ requests[3].resolve(value('d'));await tick();assert.equal(requests.length,5);
+ requests[1].reject(new Error('private credentials'));await tick();assert.equal(requests.length,6);
+ requests[2].resolve(value('c',{workspace:'D:/other'}));await tick();assert.equal(requests.length,6,'blocked queued owner must not load');
+ requests[0].resolve(value('a'));requests[4].resolve(value('e',{sessionId:'other'}));requests[5].resolve(value('f',{cards:[null]}));
+ const restored=await first;
+ assert.deepEqual(Array.from(restored.items,item=>item.pluginId),['a','d']);assert.deepEqual(Array.from(restored.unavailable),['b','c','e','f']);assert.equal(peak,4);
+ const offset=requests.length;
+ const cancelled=load(Array.from({length:10},(_,i)=>'queued'+i),'session','D:/work',()=>current,()=>false);
+ assert.equal(requests.length-offset,4);current=false;
+ for(const item of requests.slice(offset))item.resolve(value(item.params.pluginId));
+ const discarded=await cancelled;assert.equal(discarded.items.length,0);assert.equal(discarded.unavailable.length,0);assert.equal(requests.length-offset,4);
+ current=true;
+ const revoked=load(['revoked'],'session','D:/work',()=>current,id=>blocked.has(id));blocked.add('revoked');requests.at(-1).resolve(value('revoked'));
+ const hidden=await revoked;assert.equal(hidden.items.length,0);assert.equal(hidden.unavailable.length,0);assert.equal(active,0);
+ console.log('PASS: four-load concurrency limit, stable ordering/deduplication, isolated failures, wrong workspace/session and malformed record rejection, queued cancellation and in-flight revocation. No actual WebView verification.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

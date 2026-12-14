@@ -1,0 +1,68 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cae-agent-hub",
+  "version": "0.2.7",
+  "description": "CAE 智能规划插件：先按场景检索可用 MCP 与 Skills，再选择单服务或多服务工作流。",
+  "author": {
+    "name": "CAE Agent Hub contributors"
+  },
+  "keywords": [
+    "cae",
+    "fea",
+    "cfd",
+    "simulation",
+    "engineering",
+    "windows-poem",
+    "ansys",
+    "fluent",
+    "mechanical",
+    "aedt",
+    "mcp"
+  ],
+  "license": "Non-commercial; see ../LICENSE",
+  "extensions": {
+    "com.poem": {
+      "apiVersion": "1",
+      "minHostVersion": "1.1.0",
+      "type": "software",
+      "permissions": [],
+      "commands": {
+        "cae": {
+          "description": {
+            "zh-CN": "根据任务规划 CAE 工作流，并选择适用的 MCP 与技能。",
+            "en-US": "Plan a CAE workflow for the task and select suitable MCP servers and skills."
+          },
+          "argumentHint": {
+            "zh-CN": "[分析任务]",
+            "en-US": "[analysis task]"
+          },
+          "activateMcp": [
+            "ansys-aedt",
+            "ansys-fluent",
+            "ansys-workbench"
+          ],
+          "content": "先调用并遵循 `cae-initializer` 初始化 Skill，再处理任务：$ARGUMENTS。初始化时基于用户目标、物理场、输入文件、目标软件和期望交付，规划一个或多个 MCP、一个或多个 Skills、调用顺序、数据交接和验收证据。先通过 `ToolSearch` 检索与任务相关的实际工具；通过 `ListConnectors` 检查当前会话可见的已配置 MCP，并用 `SearchSkills` / `Skill` 查找和读取适用 Skill。优先复用当前已连接、适配度最高的能力，不要要求用户指定服务名。需要跨物理场传递、工作流依赖或独立校核时才组合多个 MCP，并分阶段验证数据交接；单领域任务只选一个主服务。执行中若出现新子任务或当前方案受阻，重新检索工具、连接器和 Skills 并调整路由。若发现适合的 MCP 已配置但尚未连接，检查宿主当前暴露的启动/连接工具并尝试按宿主流程连接；若仅能通过已配置的 MCP 工具按需调用，则使用真实暴露的工具。不得把仓库源码目录或连接器目录当成已安装、已配置或已运行的服务。该插件静态声明的只有 Fluent、Workbench/Mechanical、AEDT 三个 MCP；全量仓库 Skills 随包提供，但其他 MCP 源码不是注册项。宿主的 `ListConnectors` 只列出当前允许范围内的已配置连接器，不会发现云端目录、安装或连接服务；如果宿主未暴露目标服务或合法连接能力，明确指出缺失项和可继续部分，不得声称自动启动成功。先核对目标产品、会话和许可；需要确认的 PID/端口、多个 GUI 会话或覆盖风险时先确认。使用独立输出目录，运行前检查模型、单位、材料、边界和验收标准，求解后核验日志、收敛和物理平衡。最终报告路由理由、实际调用的 MCP/Skill、产品版本、数据交接、结果单位、证据、限制与失败项；不得声称未实际执行的分析已成功。"
+        }
+      },
+      "mcpServers": [
+        "./mcp/ansys-aedt.json",
+        "./mcp/ansys-fluent.json",
+        "./mcp/ansys-workbench.json"
+      ],
+      "skills": [
+        "./skills/ansys",
+        "./skills/cae-initializer"
+      ],
+      "i18n": {
+        "zh-CN": {
+          "name": "CAE Agent Hub",
+          "description": "输入 /cae 描述 CAE 任务，先规划 MCP 与 Skills，再按需执行。"
+        },
+        "en-US": {
+          "name": "CAE Agent Hub",
+          "description": "Describe a CAE task after /cae; the agent plans and routes across available MCP tools and skills."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+app/src/main/assets/sandbox/poem text eol=lf
+# Native artifact verification hashes these source files byte for byte.
+app/src/main/cpp/poemrun/poemrun.c text eol=lf
+app/src/main/cpp/poemfs/poemfs.c text eol=lf

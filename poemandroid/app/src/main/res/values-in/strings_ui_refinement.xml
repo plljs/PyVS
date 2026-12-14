@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">Tindakan tidak dapat diselesaikan. Coba lagi.</string>
+    <string name="login_connection_options">Opsi koneksi</string>
+    <string name="security_disable_totp_hint">Untuk mematikan verifikasi dua langkah, masukkan kode enam digit saat ini dari aplikasi autentikator.</string>
+    <string name="settings_group_models">Model dan komputer</string>
+    <string name="settings_group_devices">Perangkat dan otomatisasi</string>
+    <string name="settings_group_voice">Suara dan aktivasi</string>
+    <string name="settings_group_appearance">Tampilan dan notifikasi</string>
+    <string name="settings_group_data">Percakapan dan data</string>
+    <string name="settings_group_privacy">Privasi dan izin</string>
+    <string name="settings_group_system">Sistem dan pemeliharaan</string>
+    <string name="models_api_setup">Konfigurasi API</string>
+    <string name="models_official_login">Masuk dengan akun resmi</string>
+    <string name="models_connection_method">Koneksi model</string>
+    <string name="models_api_method_note">Atur penyedia dan kunci API. Mendukung impor pengaturan API komputer.</string>
+    <string name="models_official_local_note">Login akun resmi hanya digunakan di ponsel ini. Login komputer dan sinkronisasi kredensial tersebut belum didukung.</string>
+    <string name="models_api_sync">API komputer</string>
+    <string name="models_api_sync_note">Segarkan pengaturan API komputer, lalu impor ke ponsel bila diperlukan. Kredensial akun resmi tidak disertakan.</string>
+    <string name="wake_group_activation">Aktivasi</string>
+    <string name="wake_enable">Aktivasi suara</string>
+    <string name="wake_local_privacy">Kata pemicu dideteksi di perangkat. Izin mikrofon diperlukan; perintah menggunakan layanan suara yang dikonfigurasi.</string>
+    <string name="wake_phrase_title">Frasa pemicu</string>
+    <string name="wake_phrase_hint">Gunakan 2–12 karakter Mandarin. Disarankan 4–6 karakter untuk mengurangi aktivasi tidak sengaja. Berlaku setelah disimpan.</string>
+    <string name="wake_phrase_invalid">Model bawaan tidak mendukung frasa ini. Pilih frasa Mandarin lain.</string>
+    <string name="wake_group_display">Status mengambang</string>
+    <string name="wake_show_waiting">Selalu tampilkan gelembung tunggu</string>
+    <string name="wake_show_waiting_note">Saat dimatikan, hanya indikator menunggu yang disembunyikan. Perekaman, tugas, dan kesalahan tetap ditampilkan.</string>
+    <string name="wake_paused">Dijeda saat layar mati</string>
+    <string name="wake_group_power">Hemat baterai</string>
+    <string name="wake_pause_screen_off">Jeda saat layar mati</string>
+    <string name="wake_pause_screen_off_note">Melepas mikrofon dan berhenti mendengarkan saat layar mati, lalu melanjutkan saat menyala. Paling hemat baterai, tetapi aktivasi suara tidak berfungsi saat layar mati.</string>
+    <string name="wake_group_speed">Kecepatan aktivasi</string>
+    <string name="wake_speed_fast">Cepat (100 md)</string>
+    <string name="wake_speed_medium">Sedang (200 md)</string>
+    <string name="wake_speed_slow">Lambat (300 md)</string>
+    <string name="wake_speed_note">Audio mikrofon diproses dalam potongan sepanjang ini. Cepat merespons paling awal tetapi paling sering membangunkan CPU; lambat paling hemat baterai dan mungkin merespons hingga 0,2 dtk lebih lama.</string>
+</resources>

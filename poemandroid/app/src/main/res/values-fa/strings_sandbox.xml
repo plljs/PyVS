@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="install_check">در حال بررسی دستگاه</string>
+    <string name="install_extract">در حال استخراج</string>
+    <string name="install_configure">در حال پیکربندی</string>
+    <string name="install_skills">در حال همگام‌سازی اسکریپت‌های مهارت</string>
+    <string name="install_interrupted">راه‌اندازی قطع شد؛ می‌توانید دوباره تلاش کنید</string>
+    <string name="install_checksum">مجموع کنترلی فایل مطابقت ندارد</string>
+    <string name="install_unpack_failed">استخراج محیط ناموفق بود؛ لطفاً Poem را دوباره نصب کنید: %1$s</string>
+    <string name="install_unsupported">در این دستگاه پشتیبانی نمی‌شود (به arm64 نیاز دارد)</string>
+    <string name="install_no_space">فضای کافی وجود ندارد: به %1$d مگابایت نیاز است (%2$d مگابایت آزاد)</string>
+    <string name="install_cannot_start">محیط اجرا نمی‌شود: %1$s</string>
+    <string name="install_exit_code">کد خروج %1$d</string>
+    <string name="install_no_client">دستور poem وجود ندارد (بسته ناقص است)</string>
+    <string name="sandbox_resetting">در حال بازنشانی</string>
+    <string name="sandbox_reset_failed">بازنشانی ناموفق بود: %1$s</string>
+    <string name="sandbox_incomplete">فایل‌های محیط ناقص هستند؛ می‌توانید در تنظیمات ← پیشرفته آن را بازنشانی کنید</string>
+    <string name="sandbox_not_finished">راه‌اندازی کامل نشد؛ می‌توانید دوباره تلاش کنید</string>
+    <string name="sandbox_network">اجازهٔ دسترسی اسکریپت‌ها به اینترنت</string>
+    <string name="sandbox_network_sub">به‌طور پیش‌فرض روشن است</string>
+    <string name="sandbox_network_explain">به‌طور پیش‌فرض Poem با فایل‌ها کار می‌کند و اسکریپت‌ها را آنلاین اجرا می‌کند. با روشن کردن این گزینه، اسکریپت‌ها می‌توانند از شبکه استفاده کنند (مثلاً برای جست‌وجوی مقاله یا نقشه) و همچنین ممکن است فایل‌های گفتگو را به بیرون ارسال کنند.</string>
+    <string name="sandbox_isolation_unavailable">این دستگاه نمی‌تواند اسکریپت‌ها را آفلاین نگه دارد: Poem فقط زمانی می‌تواند با فایل‌ها کار کند و اسکریپت‌ها را اجرا کند که «اجازهٔ دسترسی اسکریپت‌ها به اینترنت» روشن باشد</string>
+    <string name="sandbox_reset_title">محیط بازنشانی شود؟</string>
+    <string name="sandbox_reset_body">محیطی را که Poem برای فایل‌ها و اسکریپت‌ها استفاده می‌کند، همراه با فایل‌های ساخته‌شده در هر گفتگو (از جمله فایل‌های پیوست‌شدهٔ شما) حذف می‌کند و سپس آن را به‌طور خودکار دوباره راه‌اندازی می‌کند. گفتگوها و تنظیمات تغییر نمی‌کنند.</string>
+    <string name="sandbox_broken">راه‌اندازی کامل نشد: %1$s</string>
+    <string name="sandbox_reset_sub">برای رفع مشکل: محیط را حذف و دوباره راه‌اندازی می‌کند</string>
+    <string name="sandbox_reset">بازنشانی محیط</string>
+    <string name="reset">بازنشانی</string>
+</resources>

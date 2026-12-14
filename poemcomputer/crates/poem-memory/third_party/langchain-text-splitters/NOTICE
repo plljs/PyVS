@@ -1,0 +1,1 @@
+MarkdownHeaderSplitter adapts MarkdownHeaderTextSplitter from langchain-text-splitters 1.0.0, distributed under the MIT license. Source inspected from the versioned PyPI wheel. Original copyright and license are retained in LICENSE. MemOS MarkdownChunker wrapper and hierarchy correction derive from the separately attributed MemOS source.

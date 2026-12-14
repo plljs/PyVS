@@ -1,0 +1,182 @@
+{
+  "scenario": "chrome_native_host_browser_loop",
+  "contract_version": 1,
+  "runner_kind": "real_chrome_extension_native_host_trace",
+  "observer": "scripts/chrome-browser-loop-observer.mjs",
+  "final_gate_wrapper": "scripts/chrome-browser-loop-final-gate.ps1",
+  "final_gate_preflight": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/chrome-native-host-browser-loop-final-gate.preflight.ps1",
+  "runbook": "fixtures/e2e/chrome-native-host-browser-loop.runbook.md",
+  "purpose": "Launch or connect to real Chrome/Chromium, load the real Poem in Chrome extension, wait for extension/native-host/MCP instrumentation trace, and write observed-events JSON for xtask chrome-native-host-browser-loop-runner.",
+  "does_not_prove_success_by_itself": true,
+  "final_gate_env": {
+    "POEM_E2E_CHROME_NATIVE_HOST_BROWSER_LOOP": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/chrome-browser-loop-final-gate.ps1",
+    "POEM_E2E_CHROME_NATIVE_HOST_BROWSER_LOOP_EVIDENCE_JSON": "target/chrome-browser-loop-real.json"
+  },
+  "required_env": [
+    "POEM_CHROME_RUST_BINARY",
+    "POEM_CHROME_BROWSER_BINARY",
+    "POEM_CHROME_EXTENSION_DIR",
+    "POEM_CHROME_BROWSER_LOOP_TRACE_JSONL",
+    "POEM_CHROME_BROWSER_LOOP_OBSERVED_EVENTS_JSON"
+  ],
+  "preflight_output_contract": {
+    "ok": {
+      "stdout_contains": "chrome_browser_loop_preflight=ok",
+      "exit_code": 0,
+      "report_ready": true,
+      "does_not_create_passing_evidence": true
+    },
+    "blocked": {
+      "stderr_contains": "chrome_browser_loop_preflight=blocked",
+      "exit_code": "non-zero",
+      "report_ready": false,
+      "report_blocked": true
+    }
+  },
+  "verifier_commands": {
+    "final_evidence": "cargo run -p xtask -- external-migration-verify-evidence chrome_native_host_browser_loop <evidence.json>",
+    "full_evidence": "cargo run -p xtask -- full-migration-evidence .poemai/audit-evidence/full-migration-evidence-real.jsonl",
+    "audit": "cargo run -p xtask -- audit-migration .poemai/audit-evidence/full-migration-evidence-real.jsonl"
+  },
+  "process_output_contract": {
+    "blocked": {
+      "stdout_or_stderr_contains": "browser_loop=blocked",
+      "exit_code": "non-zero",
+      "evidence_marker": "browser_loop=blocked",
+      "evidence_template": true,
+      "evidence_blocked": true
+    },
+    "ok": {
+      "stdout_contains": "browser_loop=ok",
+      "exit_code": 0,
+      "evidence_marker": "browser_loop=ok",
+      "evidence_template": false,
+      "must_pass_verifier": "cargo run -p xtask -- external-migration-verify-evidence chrome_native_host_browser_loop <evidence.json>"
+    }
+  },
+  "optional_env": [
+    "POEM_CHROME_BROWSER_LOOP_RUN_ID",
+    "POEM_CHROME_USER_DATA_DIR",
+    "POEM_CHROME_REMOTE_DEBUGGING_PORT",
+    "POEM_CHROME_BROWSER_LOOP_TIMEOUT_MS",
+    "POEM_CHROME_BROWSER_LOOP_POLL_MS",
+    "POEM_CHROME_EXTENSION_ID",
+    "POEM_CHROME_BROWSER_ARGS",
+    "POEM_CHROME_KEEP_BROWSER_OPEN"
+  ],
+  "required_trace_events": [
+    "browser_process",
+    "extension_connected",
+    "native_host_connected",
+    "mcp_connected",
+    "tabs_context",
+    "tool_request",
+    "tool_response",
+    "notification",
+    "mcp_disconnected"
+  ],
+  "trace_event_contract": {
+    "jsonl": true,
+    "each_line": "one JSON object emitted by real extension/native-host instrumentation",
+    "minimum_event_count": 9,
+    "event_field_aliases": [
+      "event",
+      "type",
+      "name"
+    ],
+    "common_required_fields": [
+      "event|type|name"
+    ],
+    "recommended_fields": [
+      "ts|timestamp|time"
+    ],
+    "browser_process": {
+      "required_fields": [
+        "browser_process=true",
+        "browser_name",
+        "browser_version"
+      ]
+    },
+    "extension_connected": {
+      "required_fields": [
+        "extension_connected=true",
+        "extension_id"
+      ]
+    },
+    "native_host_connected": {
+      "required_fields": [
+        "native_host_connected=true"
+      ]
+    },
+    "mcp_connected": {
+      "required_fields": [
+        "mcp_connected=true|mcp_connected_event=true"
+      ]
+    },
+    "tabs_context": {
+      "required_fields": [
+        "tabs_context_received=true",
+        "tabs_context_count>=1"
+      ]
+    },
+    "tool_request": {
+      "method": "tabs_context_mcp",
+      "request_id_required": true,
+      "request_id_must_not_be_placeholder": true,
+      "id_fields": [
+        "tool_request_id",
+        "request_id",
+        "id"
+      ]
+    },
+    "tool_response": {
+      "request_id_required": true,
+      "id_must_equal_tool_request_id": true,
+      "request_id_must_not_be_placeholder": true,
+      "id_fields": [
+        "tool_response_id",
+        "request_id",
+        "id"
+      ]
+    },
+    "notification": {
+      "required_method_fields": [
+        "notification_method",
+        "method"
+      ]
+    }
+  },
+  "observed_events_contract": {
+    "contract_version": 1,
+    "runner_kind": "real_chrome_extension_native_host_trace",
+    "real_chrome_process": true,
+    "verifier_command": "cargo run -p xtask -- external-migration-verify-evidence chrome_native_host_browser_loop <evidence.json>",
+    "observer_name": "scripts/chrome-browser-loop-observer.mjs",
+    "trace_path": "non-empty path to the real extension/native-host trace JSONL",
+    "trace_event_count_minimum": 9,
+    "required_trace_events_observed": true
+  },
+  "runner_command_example": "node scripts/chrome-browser-loop-observer.mjs target/chrome-observed-events.json",
+  "xtask_integration_example": {
+    "POEM_CHROME_BROWSER_LOOP_RUNNER_COMMAND": "node scripts/chrome-browser-loop-observer.mjs target/chrome-observed-events.json",
+    "POEM_CHROME_BROWSER_LOOP_OBSERVED_EVENTS_JSON": "target/chrome-observed-events.json",
+    "runner_command": "cargo run -p xtask -- chrome-native-host-browser-loop-runner target/chrome-browser-loop-real.json",
+    "final_gate_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/chrome-browser-loop-final-gate.ps1"
+  },
+  "fail_closed": {
+    "standalone_preflight": "fixtures/e2e/chrome-native-host-browser-loop-final-gate.preflight.ps1 writes ready=false blockers before the final gate runner is invoked",
+    "wrapper_preflight": "scripts/chrome-browser-loop-final-gate.ps1 writes template:true browser_loop=blocked evidence and exits non-zero before full-migration-evidence can accept it",
+    "missing_browser_binary": "writes template:true browser_loop=blocked report and exits non-zero",
+    "missing_rust_binary": "writes template:true browser_loop=blocked report and exits non-zero",
+    "missing_extension_dir": "writes template:true browser_loop=blocked report and exits non-zero",
+    "missing_trace": "writes template:true browser_loop=blocked report and exits non-zero",
+    "incomplete_trace": "writes template:true browser_loop=blocked report and exits non-zero",
+    "invalid_request_response_ids": "writes template:true browser_loop=blocked report and exits non-zero"
+  },
+  "forbidden_substitutes": [
+    "scripted frame-loop",
+    "manifest-only check",
+    "mock observed-events JSON",
+    "browser_loop=ok echo without Chrome extension/native-host trace"
+  ]
+}

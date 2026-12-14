@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">Computer offline</string>
+    <string name="computer_presence_note">Start Poem on your computer and sign in to the same account. Remote actions are paused; saved chats remain available. Connection checks run less often while offline.</string>
+    <string name="computer_presence_checking">Checking computer availability…</string>
+    <string name="computer_presence_retry">Check again</string>
+</resources>

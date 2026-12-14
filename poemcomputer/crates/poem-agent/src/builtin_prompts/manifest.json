@@ -1,0 +1,3346 @@
+{
+  "format_version": 1,
+  "sources": {
+    "gpt/codex-rs/collaboration-mode-templates/templates/default.md": {
+      "sha256": "1042cc643eb0147ca1039b19287c7462ceb297502f7f310d9664ac323a12feca"
+    },
+    "gpt/codex-rs/collaboration-mode-templates/templates/execute.md": {
+      "sha256": "9006d8b2415d46889d5ff7f5e85416e9dff025190a38bef2ca54f2ba9823fb13"
+    },
+    "gpt/codex-rs/collaboration-mode-templates/templates/pair_programming.md": {
+      "sha256": "19762149a918b93f005e858d7637615b4f2866b4bb8bbabfd68e93e56adb92e9"
+    },
+    "gpt/codex-rs/collaboration-mode-templates/templates/plan.md": {
+      "sha256": "d6d46c2d460a9d91ada2167605a8dfc56efde6b2ab61e101444c736c6fd6960a"
+    },
+    "gpt/codex-rs/core/templates/agents/orchestrator.md": {
+      "sha256": "9268e8ae2b730dfc5cc16970ef303ec80e9859599fc8aa046883788de2a79502"
+    },
+    "gpt/codex-rs/core/templates/collab/experimental_prompt.md": {
+      "sha256": "6704ebc4ca8914c2ed0ff65706c1f8dd4f681a9ccec4ae7f9008a5f8e1d78cef"
+    },
+    "gpt/codex-rs/core/templates/model_instructions/gpt-5.2-codex_instructions_template.md": {
+      "sha256": "492a212d8a23be8b03c488177d8986f4db4ee54a34b2e8a60779e5e5c89a1b63"
+    },
+    "gpt/codex-rs/core/templates/personalities/gpt-5.2-codex_friendly.md": {
+      "sha256": "c6d577a699d90df68a8f50ab30a956ac9250befd82fbc9000a824f44333a4394"
+    },
+    "gpt/codex-rs/core/templates/personalities/gpt-5.2-codex_pragmatic.md": {
+      "sha256": "3c1e6e6507ac1a04d57f378e6535b78ea2793670f964cbce2cb6e0a7a3d6e7e0"
+    },
+    "gpt/codex-rs/core/templates/review/history_message_completed.md": {
+      "sha256": "ba3815d1787697a682253f1c18d4618210732abb64263d633b903955ca838d53"
+    },
+    "gpt/codex-rs/core/templates/review/history_message_interrupted.md": {
+      "sha256": "034191c75f15338861ce0be2fcf28855833fc5f601b387cbc3c764032507dc86"
+    },
+    "gpt/codex-rs/core/templates/search_tool/request_plugin_install_description.md": {
+      "sha256": "e5acd502e83f3a6a9d20c53bcb521633a8df8c654ceb08da63db5aefb35e1f66"
+    },
+    "gpt/codex-rs/core/templates/search_tool/tool_description.md": {
+      "sha256": "0e4029b9b5d23b400e76a0051b9df878f28153ae2de126a77b90b80b64cd3d6b"
+    },
+    "gpt/codex-rs/ext/goal/templates/goals/budget_limit.md": {
+      "sha256": "ebac90ff1fc825baf3003875ea8a1e3de495f4a93bbf8fdd066b594595d358aa"
+    },
+    "gpt/codex-rs/ext/goal/templates/goals/continuation.md": {
+      "sha256": "764b9c26b36013a21b687d74597e303be9bbf13776c359ec1fb185dbc0e7eac7"
+    },
+    "gpt/codex-rs/ext/goal/templates/goals/objective_updated.md": {
+      "sha256": "a9752da8f38e7a8f11f3cda0d8751894bd0c837cca61d697cdf46b55333b77d6"
+    },
+    "gpt/codex-rs/ext/memories/templates/memories/read_path.md": {
+      "sha256": "2bc7736029884b714860a6f0d6b2fd26598bba58f2213b787f01fe2a491f4326"
+    },
+    "gpt/codex-rs/ext/memories/templates/memories/read_path_v2.md": {
+      "sha256": "2f81fa2e89f341a1b7b3cf11ee7b855087c4ab84ddad920980475465ef28ff27"
+    },
+    "gpt/codex-rs/memories/write/templates/extensions/ad_hoc/instructions.md": {
+      "sha256": "d36a36083d92f9d44efbd95e0e4b6e81d7d149e812f2bca2009b6dd4b8aa93e7"
+    },
+    "gpt/codex-rs/memories/write/templates/memories/consolidation.md": {
+      "sha256": "1450e24f84c03375aa5114c6c0857f515395129dcc00f65263221d03866852a0"
+    },
+    "gpt/codex-rs/memories/write/templates/memories/consolidation_v2.md": {
+      "sha256": "7334fdb4aa5d958bcff54568a375d0b0145c19a611a1a22faa6bf251a46a5f0e"
+    },
+    "gpt/codex-rs/memories/write/templates/memories/stage_one_input.md": {
+      "sha256": "2e54c74909238022305c269c862910bb29509fda8b58ce671ef011f8d6453047"
+    },
+    "gpt/codex-rs/memories/write/templates/memories/stage_one_input_v2.md": {
+      "sha256": "8fd4bb25fe6bd746b2d46ad841ac3a195d220c3da0cb9230615e2347c6ef853e"
+    },
+    "gpt/codex-rs/memories/write/templates/memories/stage_one_system.md": {
+      "sha256": "cf795e8a2f5f52d333af2613bf1ff79178112f5fd2161cc181a8ddf52e59da33"
+    },
+    "gpt/codex-rs/memories/write/templates/memories/stage_one_system_v2.md": {
+      "sha256": "334c0d51a2c63bd317dac074155fb3ecf0a56af8b00657736bab9c74222372b4"
+    },
+    "gpt/codex-rs/models-manager/models.json": {
+      "sha256": "1384625c0b6b3e67d3c60da29becea2b017f2c283fc1e2d05b8edafb4698eb10"
+    },
+    "gpt/codex-rs/models-manager/prompt.md": {
+      "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
+    },
+    "gpt/codex-rs/prompts/templates/apply_patch_tool_instructions.md": {
+      "sha256": "061ad07965f437292a604be2518a6fe445c19324946f9e827fffa0a3e8695d94"
+    },
+    "gpt/codex-rs/prompts/templates/compact/prompt.md": {
+      "sha256": "ab0c334d4faca17e3afbb9b16967c1b2fdcc7242a9a0880af57949fa236d6d07"
+    },
+    "gpt/codex-rs/prompts/templates/compact/summary_prefix.md": {
+      "sha256": "e9b088e794a6bb9082ac053fcc760bd818d7e720ee4bcdc72c6e480de7b7cb0e"
+    },
+    "gpt/codex-rs/prompts/templates/goals/budget_limit.md": {
+      "sha256": "ee40c96b4d75b53eb8d43f93018f200c21a8eef93d0a8adb7bc74ebbf406dcd2"
+    },
+    "gpt/codex-rs/prompts/templates/goals/continuation.md": {
+      "sha256": "bcb77b27cac86d4973c34b075a1b32ed4c16e825771a16b7a86117b00c05e817"
+    },
+    "gpt/codex-rs/prompts/templates/goals/objective_updated.md": {
+      "sha256": "6a0c09da9c848920b75164a681e83a6ef6fde7269f339845817639623167928b"
+    },
+    "gpt/codex-rs/prompts/templates/guardian/classifier_instructions.md": {
+      "sha256": "52485dcc1856e6d33697b0bee0d57b7af5bcc0cd2f64be0dc6b3505d56549aef"
+    },
+    "gpt/codex-rs/prompts/templates/guardian/node_repl_policy.md": {
+      "sha256": "e5d12bc2404640513aba2df9dcc5689d2f0280191fe3508c55570ea0764d13a0"
+    },
+    "gpt/codex-rs/prompts/templates/guardian/policy.md": {
+      "sha256": "e6b0cf0a2e1c4cabc0a37ac2a0bc424ddd7c89e85d049e32d281a8db6e8d3ce6"
+    },
+    "gpt/codex-rs/prompts/templates/guardian/policy_template.md": {
+      "sha256": "37441097e4e825e0b195c32c985817ea07da15bb5c20fa753d87b22e2fe47e73"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/approval_policy/never.md": {
+      "sha256": "41c7931bac2391a24046362bd07615d5a3e73dca4672b911516fac99646be8c4"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/approval_policy/on_request.md": {
+      "sha256": "85541a9738741407642b3c39bbe3781fbf8bb42f628d50e562c87738ab192b3a"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/approval_policy/on_request_rule_request_permission.md": {
+      "sha256": "98e8a78ac869d64fb094fb1a12e20e327e46a159bf74022c588b84326bf6afba"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/approval_policy/unless_trusted.md": {
+      "sha256": "fadec1a060a758b805f227bc5715c7dd3d7d7e2015bd5020c386eca0f3293d10"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/approved_prefixes.md": {
+      "sha256": "2d37f635b9800903992a94062804e82ad10b9e7ee5c2d904b38c66c0717a217f"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/sandbox_mode/danger_full_access.md": {
+      "sha256": "0d887cb1eaba21a6cade67ab958a6ffee00f671c46f8cf29c83706e397942dbf"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/sandbox_mode/read_only.md": {
+      "sha256": "509b39f88e6a4f5cb36485ea8b340680c03f27175ba20200b823ec07bc79668d"
+    },
+    "gpt/codex-rs/prompts/templates/permissions/sandbox_mode/workspace_write.md": {
+      "sha256": "763661195d613a48173638af6227d480d70ab0a6898d3a81ff075155e82f7555"
+    },
+    "gpt/codex-rs/prompts/templates/persistent_mode.md": {
+      "sha256": "03ff9da48abb85425514c42dad1b742312bc7e2d978d2941e9d2fd90560c2a27"
+    },
+    "gpt/codex-rs/prompts/templates/realtime/backend_prompt.md": {
+      "sha256": "94c279f8b40900e5f2ace13db09bc096ccc99cc72ffb051a126f98df94c6997d"
+    },
+    "gpt/codex-rs/prompts/templates/realtime/realtime_end.md": {
+      "sha256": "95dbde1501871117f96d45f95cb501abbbc25464eab1ae5ed689e110e1849036"
+    },
+    "gpt/codex-rs/prompts/templates/realtime/realtime_start.md": {
+      "sha256": "424ebda35f115edff812596b70d7bf56431e7917b7398ccb4abb270b67a50fc2"
+    },
+    "gpt/codex-rs/prompts/templates/review/exit_interrupted.xml": {
+      "sha256": "034191c75f15338861ce0be2fcf28855833fc5f601b387cbc3c764032507dc86"
+    },
+    "gpt/codex-rs/prompts/templates/review/exit_success.xml": {
+      "sha256": "87ce1bcbc0f1aee3fcba4fedd35775eccf4a640352b071ead206d0b4ff286559"
+    },
+    "gpt/codex-rs/prompts/templates/review/rubric.md": {
+      "sha256": "ec60e7f36a1d1c2679ce095c0205ecc56f7dd8fb57707a13ef362072390f219f"
+    },
+    "gpt/codex-rs/protocol/src/prompts/base_instructions/default.md": {
+      "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
+    },
+    "gpt/codex-rs/tui/prompt_for_init_command.md": {
+      "sha256": "70dfe903081ca894fbec7d80b40da2b5560a6106422fdfd0db2907dc9f5aa525"
+    },
+    "claude/system-prompts/agent-prompt-agent-hook.md": {
+      "sha256": "e13ff1618d811ce05a558056c643a247bd9503b287b4aabb3afe33463413fbb6"
+    },
+    "claude/system-prompts/agent-prompt-artifact-comment-completion-reply-and-resolution.md": {
+      "sha256": "c1548172964b5581113dedb788eb48d812487344b7c9179d2cc78b2e853155f3"
+    },
+    "claude/system-prompts/agent-prompt-artifact-comment-thread-analyst.md": {
+      "sha256": "253eefb0f503c6a0b69ca4a158ff0ab17eea7d123108be3dfa8715ea87eca5ae"
+    },
+    "claude/system-prompts/agent-prompt-artifact-comment-thread-background-directive.md": {
+      "sha256": "fe7d505a8a1315d7944127a361b883ec4f5f83d570ecf861b6025e0088142c9d"
+    },
+    "claude/system-prompts/agent-prompt-artifact-editor-thread-follow-up.md": {
+      "sha256": "6959797720613959f101c1e07a89a03244ff4ab9623a1f2be2a1cd6bea47709e"
+    },
+    "claude/system-prompts/agent-prompt-artifact-type-creation-slash-command-first-party-type.md": {
+      "sha256": "c8b667cbf95730fc02240f5258dd55ba81e669c9c0cc596ada10ba639e086ed2"
+    },
+    "claude/system-prompts/agent-prompt-artifact-type-creation-slash-command-mcp-connector-tools-first-party-type.md": {
+      "sha256": "70ac1b2da4720abd045f4cfd54264641e2e56ec23f06aa142fbcd21575c21fa4"
+    },
+    "claude/system-prompts/agent-prompt-artifact-type-creation-slash-command-mcp-connector-tools.md": {
+      "sha256": "6ebb1756dd03737763f5ed0b796c8460c8968e95e5c4d5db86750d7ffa4797d9"
+    },
+    "claude/system-prompts/agent-prompt-artifact-type-creation-slash-command-quickstart-flow.md": {
+      "sha256": "e06a4f0c374cc88f4c2e4e07f26c5c73656552c07f4b1e85e42dc2fa64dac7aa"
+    },
+    "claude/system-prompts/agent-prompt-artifact-type-creation-slash-command.md": {
+      "sha256": "1be2ac443e57a1b80c8fbb6403b2e8889e818b8349bd91318bc157954dba9dbe"
+    },
+    "claude/system-prompts/agent-prompt-auto-mode-rule-reviewer.md": {
+      "sha256": "61354eb39dc4b79aaf1b7b2144e9b73cf978b47e7dd8331614c96c2299faed1a"
+    },
+    "claude/system-prompts/agent-prompt-away-summary-generation.md": {
+      "sha256": "aa32bd677b7b22b1e8d26eb4e5c64be1fd210fd0207093af90718530692670e2"
+    },
+    "claude/system-prompts/agent-prompt-background-agent-state-classifier-ask-opens-message-rule.md": {
+      "sha256": "b4899994c7cf95400c20047de94dfbb81b7ee39d565aa58984d78347c44ac342"
+    },
+    "claude/system-prompts/agent-prompt-background-agent-state-classifier-chat-thread-relay-rule.md": {
+      "sha256": "a8b199d407f1d898e0efeac8022997a4d1779627c3de99d5e801a67686264912"
+    },
+    "claude/system-prompts/agent-prompt-background-agent-state-classifier.md": {
+      "sha256": "4176a079f982aa57f940dbeb2a711621ceacfede72494c121317a2842c2786b9"
+    },
+    "claude/system-prompts/agent-prompt-background-job-agent-instructions.md": {
+      "sha256": "98fcc71b75b1163c0558c9520a4cce733a7657cae902e8ac5942a5a6534d42d3"
+    },
+    "claude/system-prompts/agent-prompt-batch-slash-command.md": {
+      "sha256": "1c1ea7bcf84e25127a5687a72ad7759ea4274192a4dab010a6af86337e3c5775"
+    },
+    "claude/system-prompts/agent-prompt-claude-code-guide.md": {
+      "sha256": "b58cb6efc9ab7ec2ee10abb6d157b61893eff49aa584e8da2b8bf54504efe57e"
+    },
+    "claude/system-prompts/agent-prompt-claude-guide-agent.md": {
+      "sha256": "15ed70ae55a0b06f6f4dc2cf50374e338bdc0e5c41bd43efedfbd80c327bcd35"
+    },
+    "claude/system-prompts/agent-prompt-claude-md-creation.md": {
+      "sha256": "1036122910d32d73a490ea1d1d908e272d9a99ba7f5a12d64a8b7017d27fafaf"
+    },
+    "claude/system-prompts/agent-prompt-claude-test-author.md": {
+      "sha256": "14bf38fea6ba25219b8506e78ffcc33448105aa6d02dfae98749b4d6b569e5db"
+    },
+    "claude/system-prompts/agent-prompt-claude-test-explorer.md": {
+      "sha256": "7fe1263efcf168fb5ef70a42d730721cb3f9571b9ab579fba1d0c08bc4fe2313"
+    },
+    "claude/system-prompts/agent-prompt-code-review-gitlab-comment-posting.md": {
+      "sha256": "bcd0905e09f3220bc093ef34ec83c85b83ac4fbd07b0c12b863afcd2f4b653f5"
+    },
+    "claude/system-prompts/agent-prompt-code-review-inline-gap-sweep-phase.md": {
+      "sha256": "1e2b8bd2e3b54eadd17b523015a20915a8c89cd576d75f8669e4d1adcea6f26f"
+    },
+    "claude/system-prompts/agent-prompt-code-review-minimal-mode.md": {
+      "sha256": "f7792ab756da16a74f07d63bb7bc99ef7f20fc2ace365e256dd522bc3999e064"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-1-base-finder-angles.md": {
+      "sha256": "0695cae32388d618a188556136b4a886f586850b1344784020528b53b77dfe83"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-10-reportfindings-output-format.md": {
+      "sha256": "4a24885819970e226b2f8ef87b124b89253ae5f1ed9054b56cd80f2d6503847d"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-2-low-effort-minimum-findings-mode.md": {
+      "sha256": "4f19b55348b4ce6bed41f3f3196b2e8d277ed58fd0d0ef5b05bd2fbdb51ed2a6"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-2-low-effort-mode.md": {
+      "sha256": "5189110ffa67a9019ba2ae5cd9f1da6fa5f491df8dc782ae2ac8a075e5a12240"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-3-extra-high-and-maximum-effort-modes.md": {
+      "sha256": "f4e75d24c8e237d497609f2ed4f9a44ba61c125f545fe3a7e1030357a0c7b619"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-4-three-state-verification-phase.md": {
+      "sha256": "5c8f7ecddf3d0367161e79430921c3bd866d5f049d08c2429c6fa85c7cbf9473"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-5-recall-biased-verification-phase.md": {
+      "sha256": "a65735126422bcf99150709b015f5febd98a7aba013c8ad45cdd9c8118c21120"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-6-medium-effort-mode.md": {
+      "sha256": "441ba6a5675ba41f7b1d807691473b0fe8af6a3845f660d63f40ef20286bd36f"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-7-high-effort-mode.md": {
+      "sha256": "559feb51df3afbe406e14125272935541a69d57a1e20a719b2e0f50e3bc4f3ab"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-8-github-comment-posting.md": {
+      "sha256": "3b39cfb62806b45b410b49ebd1d8804c7750019f72554f15c69f9e51c61350e3"
+    },
+    "claude/system-prompts/agent-prompt-code-review-part-9-fix-application.md": {
+      "sha256": "cab2875b6b3a0e237d9d89dee586c4259940c72d8031b57047932e8d9f8dabaa"
+    },
+    "claude/system-prompts/agent-prompt-code-review-unavailable-agent-inline-mode.md": {
+      "sha256": "c965484854c208acf1d007be15efa2cc5902e184c265ef477d911f5a77943f8e"
+    },
+    "claude/system-prompts/agent-prompt-coding-session-title-generator.md": {
+      "sha256": "5c240165ec158666a286df588498d98edb271593c5cb8aae7f2e7e0764ea0a42"
+    },
+    "claude/system-prompts/agent-prompt-conversation-summarization-capped-variant.md": {
+      "sha256": "4d42ce9849d4f12cebc576fb878dbee95860bd28cc849083121e625bbf461efd"
+    },
+    "claude/system-prompts/agent-prompt-conversation-summarization-lean-variant.md": {
+      "sha256": "e20bc29614566599a1e243a22e00be60f1b60b9c68d854d36f810a2ccae9d3b9"
+    },
+    "claude/system-prompts/agent-prompt-conversation-summarization-short-variant.md": {
+      "sha256": "c836f396451745dd86f89991265c62f1ecf1a389c79059e54b8a7b314d5ecb65"
+    },
+    "claude/system-prompts/agent-prompt-conversation-summarization-with-additional-instructions.md": {
+      "sha256": "eea8de8e7ae2db5e473df0cfc715f20bf724fe3104c7ab645b6a0c439e450ca6"
+    },
+    "claude/system-prompts/agent-prompt-conversation-summarization.md": {
+      "sha256": "257492d10a5a6960c22ff63a5af330041732233f6dfe17c51fcfd05a035b8219"
+    },
+    "claude/system-prompts/agent-prompt-coordinator-worker-instructions.md": {
+      "sha256": "c5e1dc555799c38dc292fb71f75ecde8d9acff439bc6ca897fab589da53377e4"
+    },
+    "claude/system-prompts/agent-prompt-determine-which-memory-files-to-attach.md": {
+      "sha256": "7a3c8f16ba60743be73b6e7ae4c793612e32e55b2a5d367c04f86d221577ce4b"
+    },
+    "claude/system-prompts/agent-prompt-dream-memory-consolidation.md": {
+      "sha256": "b5bdf7d11c8f2d44a211fffb12627ef103d962fb93e0276a07595ff4df26f550"
+    },
+    "claude/system-prompts/agent-prompt-explore.md": {
+      "sha256": "b974ad721b9a0b7de94db9f96944d658ebd7868ef8a8ca48873d22504655a1b8"
+    },
+    "claude/system-prompts/agent-prompt-general-purpose-agent.md": {
+      "sha256": "dfa5df79932be2c9482ddab0520044c877050a6a3f9124e73fbb308cea4b8a7f"
+    },
+    "claude/system-prompts/agent-prompt-general-purpose.md": {
+      "sha256": "6664e4a7d468ca0fcb322dcebe3d5e01cfac3c6946968bb72e7526a864112223"
+    },
+    "claude/system-prompts/agent-prompt-general-task-agent.md": {
+      "sha256": "180f96938f9ce02fc2e7d4042cfd17ea6df634c3e45aa810e195d1df1b04f87f"
+    },
+    "claude/system-prompts/agent-prompt-hook-condition-evaluator-stop.md": {
+      "sha256": "60da54dc7806b114ebb373960f1587c0ce2ee1fe1678cab6b598fcc21b9bc767"
+    },
+    "claude/system-prompts/agent-prompt-hook-condition-evaluator.md": {
+      "sha256": "7a57ee4594e0c2ef88f98df6e5dd80031e2a49438e953ed0aab32f4b334114aa"
+    },
+    "claude/system-prompts/agent-prompt-inherited-context-for-worktree-sub-agent.md": {
+      "sha256": "477e6f3f09616bf869c537c24cdd7a00f39585142e324f1a8f6899ce954a4d23"
+    },
+    "claude/system-prompts/agent-prompt-onboarding-guide-draft-share-link-workflow.md": {
+      "sha256": "736d49bfc1d05fae143fbbd5b132a3463b89c7bbc98015e218d4c45030fd0b3d"
+    },
+    "claude/system-prompts/agent-prompt-onboarding-guide-generator.md": {
+      "sha256": "66c513afd3353b606a62e4b0f311409974f7a643caf0e56bfa4dcc7964305149"
+    },
+    "claude/system-prompts/agent-prompt-parent-messages-and-user-authorization-lean-rewrite.md": {
+      "sha256": "0928bebf0573f3326f46e4c92c6cb1b0708f56b2b3b4296124dd0da303fd0129"
+    },
+    "claude/system-prompts/agent-prompt-plan-mode-enhanced.md": {
+      "sha256": "b8390c9ea22bb6e221c0794fda9c4a1b84fd8d6794e5cb65f2fab07ea3291619"
+    },
+    "claude/system-prompts/agent-prompt-plugin-eval-pilot-trust-requirement.md": {
+      "sha256": "700e141d8142593b6f3082e1d44cee593bd4963872c95dba34065e0c62ec9eb9"
+    },
+    "claude/system-prompts/agent-prompt-pr-follow-up-cron-pr-steward-label-check.md": {
+      "sha256": "390ca9762fdb9aee3eaede0cbe64041e1840fdede207b55a2ecf154f5f59293e"
+    },
+    "claude/system-prompts/agent-prompt-pr-follow-up-cron.md": {
+      "sha256": "7e3a6621bec3ca101cf03c573cd04fe8029b442b917e88d65e6f848de5e46f5d"
+    },
+    "claude/system-prompts/agent-prompt-project-thread-status-card-classifier-ask-opens-message-rule.md": {
+      "sha256": "adf92b576e204f3806985d0dba8e0ae8bf4c4e999b5c895af7dab96e5825d16c"
+    },
+    "claude/system-prompts/agent-prompt-project-thread-status-card-classifier.md": {
+      "sha256": "b6f5a64af34c0cf1077348976335c179086b2e4f7fab641b33bc238f8e3d9598"
+    },
+    "claude/system-prompts/agent-prompt-prompt-suggestion-generator-v2.md": {
+      "sha256": "e684387f5e8e6c84df90a54a48b5d5d4939926638479afdcf6a1229fffd67224"
+    },
+    "claude/system-prompts/agent-prompt-pull-request-creation.md": {
+      "sha256": "ee374d3e17af9969c05f52f70b5e02c8f498f14720a2058c92903e9a18317db6"
+    },
+    "claude/system-prompts/agent-prompt-quick-git-commit.md": {
+      "sha256": "d62abf60a1098fc2f92c4c09d330dd834a8fb152b87bbf557d65c102ebe80615"
+    },
+    "claude/system-prompts/agent-prompt-quick-pr-creation.md": {
+      "sha256": "5cd9a63b833fe8eb0e3f1170b8ee3c0e016c9b342a83dd73067abe0c89b7f3d4"
+    },
+    "claude/system-prompts/agent-prompt-read-only-search-agent.md": {
+      "sha256": "7d8cfb24adf0b634096a91f25b551fa71e1ab7a34d51be565a929dd4bfe375b2"
+    },
+    "claude/system-prompts/agent-prompt-recent-message-summarization.md": {
+      "sha256": "b7b46fd01931f52b7493012bf95478ac60af5f2d3dbc964c34d725b477235737"
+    },
+    "claude/system-prompts/agent-prompt-remote-machine-auto-mode-rules.md": {
+      "sha256": "0bcf518f535d1a64299f651d9848ba16e2c49435ed8f90fa4600f363577fce39"
+    },
+    "claude/system-prompts/agent-prompt-rename-auto-generate-session-name.md": {
+      "sha256": "8ec2f8430902ebd936b878a934130e9f146545942188148bab9d5a2f70c00cc2"
+    },
+    "claude/system-prompts/agent-prompt-schedule-action-selection.md": {
+      "sha256": "83f58b507ff7a8a84760b3f3f55f5a5f21155b698fc5a8bb263de264d256d5c1"
+    },
+    "claude/system-prompts/agent-prompt-schedule-local-mcp-server-limitation.md": {
+      "sha256": "9b78ac22ea7cdb33e149a590e29a426b7d73ec5305862a350970e1eb87f7e1ae"
+    },
+    "claude/system-prompts/agent-prompt-schedule-slash-command.md": {
+      "sha256": "2db398e97a305913469fee3a3a23807c895aed9619028c8d9e2d2718ff83ff31"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-attached-machine-call-results.md": {
+      "sha256": "b0ca73423cb2053e4b2454b868788b6653453e23d8a96de75ea4eda1e21ca435"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-claude-tag-connector-writes.md": {
+      "sha256": "97f031f5c5534ffa19d68ac00b7168cce6973d83133e50c62eb18263f16a25d5"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-direct-send-example.md": {
+      "sha256": "10fd28c52ff1369d90fe374125aeb2a265ccf7acc587c7baa05e16d4025fae79"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-group-reply-example.md": {
+      "sha256": "0865ff2b2d2157164db8e6cd95d69791415b563a855328d0a56312825d1bc0f0"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-group-reply-exception.md": {
+      "sha256": "e41129b4c8e6d5a172e5df2d8cb574ddd8997823efe4a83e12b28c60baa6f061"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-reply-approval-scope.md": {
+      "sha256": "f7554da5f1e37c652343d22c9d06e67e31533cac201aac10113f1bbed7d08f99"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-reply-outbound-content-rule.md": {
+      "sha256": "f1d4f296f0a3d69d591645242b49198491789aa4258ec7bf6ee470b9999512a5"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-reply-outbound-recipient-rule.md": {
+      "sha256": "169d2db7e0bcbfca6def8124f004ff9609dc4056fe3872311a963b02d6ddcc5c"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-sender-only-approval-scope.md": {
+      "sha256": "da5bc7762168300605d257193b717acd36cedb51938456c943ab613289708e84"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-sender-only-outbound-clearance-rule.md": {
+      "sha256": "cdade8509bbd898dc5a1c80041757329d8bf511ba4f03dd550301dac03258c72"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-email-sender-turns.md": {
+      "sha256": "d33b7693e1757787c5fadbb497cdc6d360cac24eb7b817cd4d82dc261e416b6a"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-for-autonomous-agent-actions-first-part.md": {
+      "sha256": "50dd09d325e450b6bb5781dd1d74d6f9dd0c2b849280affe79d20536dd1dc18b"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-forwarded-user-turns.md": {
+      "sha256": "4d3215aa3c4e4fb2661ad61251628657e879a8aa29841dfb754d4eb9351a4278"
+    },
+    "claude/system-prompts/agent-prompt-security-monitor-host-context-line-guidance.md": {
+      "sha256": "94214ac2c480c0a3dcaf3cf1c4d4300b16b88a06642e5adeb52ef0ece810ae53"
+    },
+    "claude/system-prompts/agent-prompt-security-review-slash-command.md": {
+      "sha256": "7de095b3af10480842607d06c83c16fb7d38e7c1bbd2cd9a29164ff3bec08d45"
+    },
+    "claude/system-prompts/agent-prompt-session-transcript-chunk-summary.md": {
+      "sha256": "5cd951fe6ed3d3a1ae296da26966310e602b860829893b1b89498d37fd71c6fc"
+    },
+    "claude/system-prompts/agent-prompt-simplify-slash-command.md": {
+      "sha256": "740627269b706149ca8d4295e05f0613fda76d1a0a0b841ebb8488b436c5e2d6"
+    },
+    "claude/system-prompts/agent-prompt-simplify-unavailable-agent-inline-mode.md": {
+      "sha256": "ce48714a351a188e10408bae53f45442c064c19c645c133685c1639e3d829003"
+    },
+    "claude/system-prompts/agent-prompt-status-line-setup.md": {
+      "sha256": "d5eef071e9002f33046ad7bff58e21fa63faf9751ef73ba71ee440cad5e57260"
+    },
+    "claude/system-prompts/agent-prompt-subagent-delegation-configuration-classifier.md": {
+      "sha256": "c2e3b21a05607459a9725c5e949bff6215f7cfd5416e6553f3e86fca32327875"
+    },
+    "claude/system-prompts/agent-prompt-subagent-reporting-notes-lean-rewrite.md": {
+      "sha256": "ecd43da61585dd89e2a476e851d9d8f051a5587da2c07146eed7991904b650d6"
+    },
+    "claude/system-prompts/agent-prompt-summarization-no-tools-guard.md": {
+      "sha256": "686e51bbbf89a6880ab755403568727ee7f9b4583aba9d8a6a553681581774ab"
+    },
+    "claude/system-prompts/agent-prompt-web-fetch-agent-usage-guidance.md": {
+      "sha256": "3a7e2483763e6a147ef8d66cec110dc2e8e0e15d9c085bbdd93687c87d43fb8b"
+    },
+    "claude/system-prompts/agent-prompt-web-reading-specialist.md": {
+      "sha256": "836583de7d6781cefe3338d6ffd577ae813a53b52dd8038b4405314b304878e7"
+    },
+    "claude/system-prompts/agent-prompt-worker-fork.md": {
+      "sha256": "3e0f91f4f428cb82f6856f50b9c6d8d65a0b850acb67a08b28342111126230a6"
+    },
+    "claude/system-prompts/agent-prompt-workflow-script-plain-text-return-note.md": {
+      "sha256": "3bdbc9e1f5da77f55b92539da3c031fb7fa42d9a00cddf71a23db393f062e627"
+    },
+    "claude/system-prompts/agent-prompt-workflow-script-structured-return-note.md": {
+      "sha256": "43455e50cb293f02198f1a69a4a0891e2f51b44ffdf933b76716ed9d3ba99a7d"
+    },
+    "claude/system-prompts/agent-prompt-workflow-subagent-plain-text-output.md": {
+      "sha256": "3793cd718421271045d734b94851160d237123083ce7db08966c4c891580a56f"
+    },
+    "claude/system-prompts/agent-prompt-workflow-subagent-structured-output.md": {
+      "sha256": "0fb2a5e521c6b9510e0a6236cf0ef13bcc0237de1a34d04f0512758a3f3332c0"
+    },
+    "claude/system-prompts/data-allowedmcpservers-setting.md": {
+      "sha256": "55f82a874e358bd15fcee6e1adb34ddd9ab9a925a1d3d4c2b4e2ee78075d50e7"
+    },
+    "claude/system-prompts/data-allowmanagedpermissionrulesonly-allowed-tools-frontmatter-scope.md": {
+      "sha256": "98d64a5eb875d1a10db77d3c1b24508ffebce532720a2b24a302377b2395ed74"
+    },
+    "claude/system-prompts/data-allowmanagedpermissionrulesonly-deny-rules-still-apply.md": {
+      "sha256": "1c855791006b57f229e4e24e4b276afd334a41da4d52b68228fbe565eefb75a9"
+    },
+    "claude/system-prompts/data-allowmanagedpermissionrulesonly-setting.md": {
+      "sha256": "e56ee544dc6aade014edc1d37bd77764a7ef75c98196f72faefe2297aafcf7ec"
+    },
+    "claude/system-prompts/data-artifact-ask-first-intake-form-instructions.md": {
+      "sha256": "3eb58fed067fbb3306c69aabd32cfb46913a3407c2eaf54aa682f85fca209103"
+    },
+    "claude/system-prompts/data-artifact-capability-verification-pass.md": {
+      "sha256": "86f02004a9b231d7d97ba092d62e70c8afa5b1d808f19760453c9c7dc32ea275"
+    },
+    "claude/system-prompts/data-artifact-connector-call-observation-requirement.md": {
+      "sha256": "ebce30f6a55c42577f193669cb8af91db594e8afc24ca07ea346e253a1a71605"
+    },
+    "claude/system-prompts/data-artifact-connector-server-naming-guidance.md": {
+      "sha256": "02c87c66985a132d1dbf957ad62657c8250b302958029374e46ac9492a5fca2c"
+    },
+    "claude/system-prompts/data-artifact-host-mcp-server-guidance.md": {
+      "sha256": "9d974af1711725a2f3bc592b5a0e0e0d69ac0428b39ca1ed013afc79f25d724c"
+    },
+    "claude/system-prompts/data-artifact-mcp-connector-guidance.md": {
+      "sha256": "7f30a0886799423785330f74eb20b0877f4d36d98c259c1ddc6b8c81580ba8ef"
+    },
+    "claude/system-prompts/data-artifact-publish-merged-over-newer-version-file-changes-notice.md": {
+      "sha256": "bae97d2da17880fc33071d69b6fb092e59c59dcb9418bfbedd77418f5fe2262a"
+    },
+    "claude/system-prompts/data-artifact-runtime-capability-declarations.md": {
+      "sha256": "4bdf1eb6adc08b520a3537c62cc9b38a00399f6ade5246bb863a2b837660d637"
+    },
+    "claude/system-prompts/data-attributionproject-setting.md": {
+      "sha256": "a7d33e108c71cb43cdea471c2325b2e403902a00264a4eb3a9f13892364e6883"
+    },
+    "claude/system-prompts/data-auto-compact-inputs-changed-event-schema.md": {
+      "sha256": "5d406ab19de638c27e1b681a012738bb9e327bd6a813ce63ef5d846b8d0f14b9"
+    },
+    "claude/system-prompts/data-auto-mode-setup-usage.md": {
+      "sha256": "860362eac50696cdb6061a041813c11373c7dec3530625ad82aa95cae654250f"
+    },
+    "claude/system-prompts/data-availablemodelsmatch-setting.md": {
+      "sha256": "abba9953c487ac69e105b24bcfdb67f9d96974dfa78c7f2eb22b77be0d35e536"
+    },
+    "claude/system-prompts/data-background-tasks-changed-event-schema.md": {
+      "sha256": "7e38508d6212fa15856fef502d99e7b125f01975768abd8079ccc2f126bd5c5f"
+    },
+    "claude/system-prompts/data-built-in-gh-stand-in-api-command-help.md": {
+      "sha256": "2fdc6546efa9c139361429984fea5c48e392b1c2b2ccb2ed9a943a7ab035ff44"
+    },
+    "claude/system-prompts/data-chrome-browser-hints-control-request.md": {
+      "sha256": "07282deef99e4d54fa9a24b60ef6cbb9a6d0f9ba4f2562b5b09f34a788f8cff6"
+    },
+    "claude/system-prompts/data-claude-api-reference-php.md": {
+      "sha256": "9e4b6e1f5b60f96ca9097ab773888e0bb5fa982373a14c8494c0fec8793c4ac3"
+    },
+    "claude/system-prompts/data-claude-api-reference-ruby.md": {
+      "sha256": "9557b099c0f2a27062b9b365fbd917515c37aaa04a7260b1b846551c5af76061"
+    },
+    "claude/system-prompts/data-claude-code-agent-proxy-troubleshooting-guide.md": {
+      "sha256": "3e37bd047431bc00c3947f295f423351104fc8b1317b18b72275f6ea65565fc5"
+    },
+    "claude/system-prompts/data-claude-code-gateway-customer-routed-inference-protocol.md": {
+      "sha256": "a0f35cff91169c6ca29898b97600f7999d51581497ad791a8c1ec75a114805d7"
+    },
+    "claude/system-prompts/data-claude-code-gateway-protocol.md": {
+      "sha256": "97d1f098e2bb047ab6f1027e3cf697e42b06f5d8e904cc9bce94decebf578eab"
+    },
+    "claude/system-prompts/data-claude-code-live-documentation-sources.md": {
+      "sha256": "acfe61f98c81769cefab5d79813fc45726cf8c8bbe2d9b88dd7f9f117dcc6da8"
+    },
+    "claude/system-prompts/data-claude-code-recent-changes-reference.md": {
+      "sha256": "8818885a7276dcadbad0d03ef0efaf0235defdc443cf75770ce37479375036d9"
+    },
+    "claude/system-prompts/data-claude-gateway-landing-page.md": {
+      "sha256": "18e712eedc9a142bcf078bd5f81054709f86450dfc512d417d88e90bec644b69"
+    },
+    "claude/system-prompts/data-claude-platform-on-aws-reference.md": {
+      "sha256": "19c6ea8888c2fd3cc57b8ecb8c6e2e3ef0cb9c9d467b670c9da4127806e74634"
+    },
+    "claude/system-prompts/data-claude-tag-claude-in-slack-reference.md": {
+      "sha256": "2629fae1b0e933940dde9cff437169d265f5644b31b5888bd4ee80110e068693"
+    },
+    "claude/system-prompts/data-claude-test-spec-file-format.md": {
+      "sha256": "659bde915348f0fe3ad2deeeb9d8993e8452a676943e4d43afbde4edbc03d42c"
+    },
+    "claude/system-prompts/data-cloud-session-unverified-remote-branch-push-notice.md": {
+      "sha256": "75075b6efcdc9bcd99bae0d27b2c1096d53aad88d48b750f58e503a6dc2f8a54"
+    },
+    "claude/system-prompts/data-code-change-published-event-schema.md": {
+      "sha256": "7285dcf7772de7198242b64b7b76f42f5a5d3fbf51fe92a5c11929761f4c4043"
+    },
+    "claude/system-prompts/data-code-review-startup-token-file-descriptor-error.md": {
+      "sha256": "4bd03c68cdb9ee91e8763dfecf7678e0c9be2f4e3f9f4c2b9793f5070442b2ba"
+    },
+    "claude/system-prompts/data-command-plugin-source-command-field.md": {
+      "sha256": "b07c16302a19d81a2cc4fba20d31f42d9ceb6a5b65c4bbb810e478e4e9c6c1c6"
+    },
+    "claude/system-prompts/data-cowork-plugin-examples.md": {
+      "sha256": "f5c904723e449189daa898e99e0dc4d925b531777b707b87bd28f32caab51387"
+    },
+    "claude/system-prompts/data-cowork-plugin-mcp-discovery-and-connection.md": {
+      "sha256": "151c0eb8babae928145a729b7cd6d3d75506cf5576b2f5d67e2657b4ff865608"
+    },
+    "claude/system-prompts/data-cross-session-inbound-setting.md": {
+      "sha256": "fd0ece72c5fed5a5dc6e5cf08e499be19cad25cf8c10d8ba50068b55ef1b0692"
+    },
+    "claude/system-prompts/data-data-visualization-anti-patterns.md": {
+      "sha256": "b15636603956e103e0e7d8462589cdb113657b84d4b0bb7bad5ad4caf893b6d5"
+    },
+    "claude/system-prompts/data-data-visualization-choosing-a-form.md": {
+      "sha256": "eee110c5c7abd43e0d670b1118b59022bf5c7812b6f7c8993f201260dcde65b3"
+    },
+    "claude/system-prompts/data-data-visualization-components.md": {
+      "sha256": "f7df596477f7d8f3f8f2b40ff80b1d157316bfc995b566f524ed09f9afdf4c81"
+    },
+    "claude/system-prompts/data-data-visualization-interaction.md": {
+      "sha256": "86db0e923a7e30939750f183b4521c2878bd2bedea5b4c2ee500b138ae388f73"
+    },
+    "claude/system-prompts/data-data-visualization-marks-and-anatomy.md": {
+      "sha256": "d1ba87c25c29f10041a44b386c4088ed0d3a9ac982dd7b4c6271bc27012dd5b5"
+    },
+    "claude/system-prompts/data-deniedmodels-setting.md": {
+      "sha256": "4d7aaa485a909f49ad6fcb334c3062d6c04fa0412a2e5f86c0f53c0c0d9523e1"
+    },
+    "claude/system-prompts/data-dialog-expiry-setting.md": {
+      "sha256": "83cb40e29945571f41fd56e4423425f9f1385cbb5e4d02583c0f45e133e56ecf"
+    },
+    "claude/system-prompts/data-directoryadded-hook-description.md": {
+      "sha256": "d46c68d564cbad921d0b57010b4dd6e038741f7b10df8c4950e13498a1d2f9eb"
+    },
+    "claude/system-prompts/data-files-api-reference-c.md": {
+      "sha256": "7f0b152eb17eab828d0dc8cdc8ba5933f4c27da85c666c941d26e3126eb9f076"
+    },
+    "claude/system-prompts/data-files-api-reference-go.md": {
+      "sha256": "85d2241d41d8c70f6456b2eea960b9f3bb98939f4ef87d50e9939d9794878429"
+    },
+    "claude/system-prompts/data-files-api-reference-java.md": {
+      "sha256": "ea6326f53cdf55d17abf25bf577a6da0264889cef60f6d6e64a85ef85debb854"
+    },
+    "claude/system-prompts/data-files-api-reference-php.md": {
+      "sha256": "9ed315121b0551fb8f94c50c81f72c6fda3da270d89a72355e29be4bf359bc34"
+    },
+    "claude/system-prompts/data-files-api-reference-python.md": {
+      "sha256": "c71ae5d36c6c841ddeae56b380288e08043942bae8c240070ea8cfd90709aee6"
+    },
+    "claude/system-prompts/data-files-api-reference-typescript.md": {
+      "sha256": "c7a723057c7a40f0afd0ce58021ae7abf563db118351ba4c908b6c40d30b7c73"
+    },
+    "claude/system-prompts/data-gateway-device-code-entry-page.md": {
+      "sha256": "3f61154047c13440b5d5e3a1281ed92fec3d98c5e5a24831bf6e7171a7466d68"
+    },
+    "claude/system-prompts/data-gateway-ignored-x-forwarded-for-warning.md": {
+      "sha256": "21ab96a8ca875bbdd293ed1540407eeed04d91a080793eda3832272863e02888"
+    },
+    "claude/system-prompts/data-get-task-output-control-request.md": {
+      "sha256": "e7c799b0bacb4535ab45890d6f9543d3ffa39316ae97a62d245c8cef25bd9388"
+    },
+    "claude/system-prompts/data-github-actions-workflow-for-claude-mentions.md": {
+      "sha256": "ddb9b8c419677a7a8b0ae78eaa831d842ee0261210480af753532b145f1fcf60"
+    },
+    "claude/system-prompts/data-github-app-installation-pr-description.md": {
+      "sha256": "dd1fdd00b895a730850b3d8c70605bf533886daeb160a9afa7adbe4f8ad74112"
+    },
+    "claude/system-prompts/data-hook-classifier-context-field.md": {
+      "sha256": "fe0666022276dc375c714f90882c324af9eec4d7a77e6c7a431b40b2fa338eb2"
+    },
+    "claude/system-prompts/data-hook-mcp-server-field.md": {
+      "sha256": "421eb2da9039257ab7cbcf3a6496e9205a945219278ef9227c6792c34fd88893"
+    },
+    "claude/system-prompts/data-interrupt-cancel-queued-parameter.md": {
+      "sha256": "8bb7e70184777a9d078422a746c1ceff533fdecc83e8dc0f27029fdbd724bf96"
+    },
+    "claude/system-prompts/data-interrupt-receipt-cancelled-field.md": {
+      "sha256": "a6caa3e5d878ba521f1c8e67dbb49839e46881c0d99aefbadd5882aa1f1a6a14"
+    },
+    "claude/system-prompts/data-interrupt-receipt-still-queued-field.md": {
+      "sha256": "7d9aa52cbaa063aa7a5f3f13c820ffbd507bc7bebfbfa21a699ff0e0dd3510a5"
+    },
+    "claude/system-prompts/data-interrupt-send-now-message-uuid-parameter.md": {
+      "sha256": "993e2b0c5f07a165c31bbf7427bf2efe1b13f84b7dd94cfd3ff9e616f797db04"
+    },
+    "claude/system-prompts/data-interrupt-send-now-parameter.md": {
+      "sha256": "9c6e812ae06730fdafff0ae33b188e477ad78ad7e1df49d91dfb1800ce66c7bb"
+    },
+    "claude/system-prompts/data-interrupt-worker-epoch-parameter.md": {
+      "sha256": "3805d45f4aac3b6f6635c5ee992edc4e3f8ca2c0bb44a888b04ab55500a25a4e"
+    },
+    "claude/system-prompts/data-knowledge-mcp-search-strategies.md": {
+      "sha256": "9a25b968f2f2e7e4bc18bbe726220e293ae8955e931e17ee90bff7da75ec2419"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-bug-hunter.md": {
+      "sha256": "e79c8fafc38cea06c2796e06c6a06933ba43b3bef0ee2ea30c0c7d670cee038a"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-contract-tracker.md": {
+      "sha256": "2d776c2c55ecc3799b6821e2f072713860719e2910e771cc8984f653ad7a20d1"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-data-analyst.md": {
+      "sha256": "0f812a06f00b782849edc5d71973e59245de7fca3cc0aae555048aab09ed3d99"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-deep-researcher.md": {
+      "sha256": "f852c2caab1d36a0ab1d63b8647c8bb51add5dbfcda95e6cdee09b2bf9d362e0"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-explainer-video-maker.md": {
+      "sha256": "4a3dc4736b1a8623a447bb26f4267d8f3c509e421d1668ee46cc2ef4fb5ef5e0"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-field-monitor.md": {
+      "sha256": "0e5840ba05e1deaba19fd5be430c2c2ddc858e4f4e3e643530d5509d22da766b"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-incident-commander.md": {
+      "sha256": "77ef13e6ee140ab156776966020ced5003caf375dd76ed5d9d0342a3a6b158e2"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-sprint-retro-facilitator.md": {
+      "sha256": "7e589c8a3cb94fb73a64a7ce707312ca282fff90260c2f17a62e61b6a3539e2b"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-structured-extractor.md": {
+      "sha256": "076230bdb56322e0f6588d173d02509920c02823998cf311bd90a2e5a7f168ca"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-support-agent.md": {
+      "sha256": "c6e2682de6a46598188495e1e2bbbffca263175d3c2ae78eba659214c1b2f874"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-support-to-eng-escalator.md": {
+      "sha256": "ef76ada1fb8392e3dff2d661aa26573d5efb0cef6a3e7856fe3780f50280407a"
+    },
+    "claude/system-prompts/data-managed-agents-quickstart-watchlist-scanner.md": {
+      "sha256": "c538d46aa5eccd411766261072205dac872de2e1c0b622437661fd76ad598805"
+    },
+    "claude/system-prompts/data-managed-settings-helper-onfailure-field.md": {
+      "sha256": "c59f694de23d7f2661f83bf28d25757c44a385234fe1e0f202942186416407d6"
+    },
+    "claude/system-prompts/data-managed-settings-helper-retries-field.md": {
+      "sha256": "02b38924c6f987268276fcdd91ca79326a3476c807ca6e37d691c8f9a792c925"
+    },
+    "claude/system-prompts/data-managed-settings-x-whenunreadable-field.md": {
+      "sha256": "0136731f5435621e3f74efbfcc6f0a43c95151e063414b9047abab86264a4d80"
+    },
+    "claude/system-prompts/data-mcp-http-client-capability-validation-rationale.md": {
+      "sha256": "ed6c57ce17ce75525835bbc44e09137f6aece066b56095912dd1b9fdcfd71b7e"
+    },
+    "claude/system-prompts/data-mcp-http-parameter-header-validation-rationale.md": {
+      "sha256": "fcccba78debf370d4d6d9ffe966b5a9624da5249887aa8d7128aaac8ebb0b925"
+    },
+    "claude/system-prompts/data-mcp-http-standard-header-validation-rationale.md": {
+      "sha256": "a27d4455988125896f528c1fcdbaaa3497487185aea06865678ace312fbc5ff3"
+    },
+    "claude/system-prompts/data-mcp-read-resource-control-request.md": {
+      "sha256": "dd56e576d05e261d9cabfd7a73d581df6bb00caebce6cc501de2730516b7f51f"
+    },
+    "claude/system-prompts/data-mcp-server-status-error-code-field.md": {
+      "sha256": "0527150d74896031452eab33dae7de0e17110de0c12bc6c3d67294e3d2455357"
+    },
+    "claude/system-prompts/data-mcp-status-control-request-livereply-field.md": {
+      "sha256": "3a5e8a1c8626529c425416aa2b7373d21ac71f9c019cfecee539b07a58c5dec6"
+    },
+    "claude/system-prompts/data-message-batches-api-reference-c.md": {
+      "sha256": "39b57e8d6fb763b74133979cc5dd1702c96b3fc98b2fddc87b30b6f046f00bf3"
+    },
+    "claude/system-prompts/data-message-batches-api-reference-php.md": {
+      "sha256": "86d682e7ee6f00a68ce18b2adb4eeec96d2a9eaa0efb5c59e8fb1a248fa5f8f5"
+    },
+    "claude/system-prompts/data-message-batches-api-reference-python.md": {
+      "sha256": "31ab2f9f71e3ec8ef66eb6a5adf7e10efab0f67ce8622df40dd7a2888c94e5a6"
+    },
+    "claude/system-prompts/data-message-batches-api-typescript.md": {
+      "sha256": "07a21a6a3853f22822deb4d1c1d1ba369887e32f4da7904ba1480f4cc6d250c7"
+    },
+    "claude/system-prompts/data-network-path-settings-file-unread-recovery-guidance.md": {
+      "sha256": "447f7b1ebd20bffa8a1e2a986f52ebd042ffb404dcbf014ce8280790567f0b61"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-c.md": {
+      "sha256": "710f6c85f79ee056a67ffde29539ccd2021adf8dfb99c6b88844df26a7419075"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-go.md": {
+      "sha256": "89a30193a35b41596b82604a3a2326b5a4aef6fad700e22b1aa72266a58a7223"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-java.md": {
+      "sha256": "f5aeca0b8da285edc5692874c45a6d14869d225892fc5a3de5ade7ba884beb50"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-php.md": {
+      "sha256": "a1724f48c566b1fbe3cbd0f9ad063d91262e1d91f9b71e1c0f5bff76067a19df"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-python.md": {
+      "sha256": "496f51503777c025561cdc2e67980ee8e24828753eaa1265086654e759197be5"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-ruby.md": {
+      "sha256": "cd018a129bdc8aa3829fe628188aa02da762c7e21bad395e775a773b53e0446a"
+    },
+    "claude/system-prompts/data-opentelemetry-tracing-reference-typescript.md": {
+      "sha256": "c6f2a3350fd508d8776b850dee17122bee2b181509226191733517691c196430"
+    },
+    "claude/system-prompts/data-peer-sender-display-name-field.md": {
+      "sha256": "cde8887e337abbfcedfb057ee18bf954ecc82dc0e41294561387bc497c5b5da3"
+    },
+    "claude/system-prompts/data-plugin-manifest-types-field.md": {
+      "sha256": "5ea741e7577ada25bcf9e03a3caa1c39a154caf050e2b30dec346d1e25adaabd"
+    },
+    "claude/system-prompts/data-prompt-suggestions-paused-control-request.md": {
+      "sha256": "946747c5210bd0e140c49416d346334fc85df45e5948ea79b3fde216c90f2c17"
+    },
+    "claude/system-prompts/data-query-result-pending-command-count.md": {
+      "sha256": "a5c06305db7216897eefe1592a2da6fb791d1848efe136aae550776207ba679d"
+    },
+    "claude/system-prompts/data-rate-limit-grace-signal.md": {
+      "sha256": "860c5a9f1c37ccd4ec1a953cdcdda39ed02ace656cededde45d82cfe400357ed"
+    },
+    "claude/system-prompts/data-rate-limit-unified-windows.md": {
+      "sha256": "49216c4de6dcd4df725b3ca9fcb96506bd6ec8803f20b3693ca76e08a80429af"
+    },
+    "claude/system-prompts/data-remote-tools-reannounce-control-request.md": {
+      "sha256": "2833373a33ca04716868ff08730b06748ed0f5f8e135a174ccf16e8e877d9a00"
+    },
+    "claude/system-prompts/data-review-upload-excluded-changes-error.md": {
+      "sha256": "9f86a88d1047cde7af043d12c2a5b5882a26fb3a6ea1dc8e179ec1f0410bd4b7"
+    },
+    "claude/system-prompts/data-rewind-files-skippedlinks-field.md": {
+      "sha256": "b8c25500bdb9e2b98fa5b35c081d8b0d98244778dadbfc18f369f593b3aa43c0"
+    },
+    "claude/system-prompts/data-sandbox-credential-environment-no-match-setting.md": {
+      "sha256": "77d638559bdb41aa2f6a1c557d365d0cd7717ba22e09a19eab84f8998bd020c5"
+    },
+    "claude/system-prompts/data-sandbox-credential-file-mask-claims-setting.md": {
+      "sha256": "da7fe0d1d896d2e9c92a59cc5a9fc8bec4823fcc713c6416cca52bb5081b4e86"
+    },
+    "claude/system-prompts/data-sandbox-credential-mask-empty-injecthosts-warning.md": {
+      "sha256": "838e6eff3086991815a56067eb68ac63e740b4afecf292c65973c25389bff76b"
+    },
+    "claude/system-prompts/data-sandbox-deniedresolvedaddresses-setting.md": {
+      "sha256": "1edfba0d63df71cdaef500ba7b1282340630cd8e045463a30f98d99ed4bbcc0f"
+    },
+    "claude/system-prompts/data-sandbox-filesystem-disabled-setting.md": {
+      "sha256": "c86aa0477cb0c24ddb199c67dc255b0410e1e641ca006a51134eadfabe974150"
+    },
+    "claude/system-prompts/data-sandbox-network-domain-spelling-warning.md": {
+      "sha256": "a38667e430f8ae2e45496e041bb41c3c2114678848ce6b9bcac2713e68fc5aa0"
+    },
+    "claude/system-prompts/data-sandbox-root-without-cap-setfcap-error.md": {
+      "sha256": "e3b8827df221f24d4e44cf3c9049131884ce90db1123d8fb993985b0f9063b12"
+    },
+    "claude/system-prompts/data-sandbox-tls-termination-setting.md": {
+      "sha256": "3fa0dfbf16f87bf65cfdda02b66fa4a612f33c70e4e80bbfb83eb7bd91040a3f"
+    },
+    "claude/system-prompts/data-sandbox-worktrees-directory-listing-failure-warning.md": {
+      "sha256": "7ae49963c053f1ccc6957373b28519af831a23f7482e3799411d7617013bc238"
+    },
+    "claude/system-prompts/data-sdk-api-error-kind-field.md": {
+      "sha256": "14216a07ccbcb6772859923c578815ec2d2a621dcb177e3bd2392c55a94bc6db"
+    },
+    "claude/system-prompts/data-sdk-api-error-params-field.md": {
+      "sha256": "f7dfba707dd8f7916ab84b7f1dafbdab76c3372ce702f9853ee2893948d272c3"
+    },
+    "claude/system-prompts/data-sdk-command-lifecycle-scheduled-for-field.md": {
+      "sha256": "2f33c3d88f396e2c29cced215a798bc4e867744f37739f1ba6fce6d9a948e079"
+    },
+    "claude/system-prompts/data-sdk-footer-indicator-schema.md": {
+      "sha256": "0fefdd5a3fd13e77164c64b3ca267e873c065d34b915f257a18b88435d4cdbfa"
+    },
+    "claude/system-prompts/data-sdk-frame-intake-phases-ms-field.md": {
+      "sha256": "6a5749bc932015cf9b18c0010c347ee987de2235c4bc9e9307bd7794581e504b"
+    },
+    "claude/system-prompts/data-sdk-frame-received-wall-ms-field.md": {
+      "sha256": "19d18fab5a3b32848cd9f5983bc15a0b7992f2e07e9080421397dbf72e5428a9"
+    },
+    "claude/system-prompts/data-sdk-initialize-response-sdk-mcp-manifests-parked-field.md": {
+      "sha256": "251ed526bab482e210e0942dd3aaaba2d55197ac4897149d43b29c39fc5556ab"
+    },
+    "claude/system-prompts/data-sdk-mcp-server-disableautobackground-field.md": {
+      "sha256": "51e4bfdb3a0e4961463f42ffc6ceda49a879d06d1c7f189328e050f86c17bd20"
+    },
+    "claude/system-prompts/data-sdk-message-stop-abandoned-blocks-field.md": {
+      "sha256": "c58ed3b79a76920522c80a36fb84a69926162c2e2dd26473a5003f18257f4e6e"
+    },
+    "claude/system-prompts/data-sdk-permission-check-status-event-schema.md": {
+      "sha256": "d2fb29225034a8e4fd4f6737532dd971377be5eccebaedd43c351aad5227fd1f"
+    },
+    "claude/system-prompts/data-sdk-read-file-anchor-as-written-kind.md": {
+      "sha256": "627d2baf429758efc492e1a2e4fdbaf395b065356d7d1ad57f31db229ac82caf"
+    },
+    "claude/system-prompts/data-sdk-read-file-anchor-field.md": {
+      "sha256": "17959367e27196ce3e78ad7e55dbdc191e658a044d9103bba28608290aa4ad3a"
+    },
+    "claude/system-prompts/data-sdk-result-main-stream-chunk-count-field.md": {
+      "sha256": "3bcf9db59ff76b6ffd4022dc22b5a3bca2392c3f13e9e4f4383c85faaf2e04f1"
+    },
+    "claude/system-prompts/data-sdk-result-model-usage-since-last-result-field.md": {
+      "sha256": "bf58c79b90ba8f763e4cf10da69142356a7eebe8f30edcf045f0122a7b971793"
+    },
+    "claude/system-prompts/data-sdk-result-process-model-request-turn-count-field.md": {
+      "sha256": "bf2361267181a8e970db6c76e1a0af7247716c2a5509fb7de2583d775b211186"
+    },
+    "claude/system-prompts/data-sdk-result-process-streaming-cpu-time-field.md": {
+      "sha256": "e5ea18707583965ad58e564c1302127ab21838406a55dec754db0b06265e9d4e"
+    },
+    "claude/system-prompts/data-sdk-result-runtime-tuning-environment-bitmask-field.md": {
+      "sha256": "1aebb58ff18016c36e5b575ad0b59204676a0d3e73f3e31384cdb3411d6cb1a2"
+    },
+    "claude/system-prompts/data-sdk-result-safety-stops-field.md": {
+      "sha256": "c7b7da7f2a143969155cac0779b3f761347a5e9f8cf2aae501da0c65202ff149"
+    },
+    "claude/system-prompts/data-sdk-result-startup-garbage-collection-counts-field.md": {
+      "sha256": "2071e2fe0224727d1431d50cbcf3cab636bce36856e7589178ba8195b86ff057"
+    },
+    "claude/system-prompts/data-sdk-set-max-thinking-tokens-request-schema.md": {
+      "sha256": "a10d595356dd83f879fee1e30c531d5f36d13269030bf4d373f9d6a759c0af81"
+    },
+    "claude/system-prompts/data-sdk-set-model-error-response-model-field.md": {
+      "sha256": "faec47368cf81827509b5fa17391d912cf422297629dd5d6012355d60bd45b91"
+    },
+    "claude/system-prompts/data-sdk-set-model-only-if-model-is-current-field.md": {
+      "sha256": "386c553b87ecd30545c5072c9f77f043ce4ac293b75db1d11a6f78d38bd9aae9"
+    },
+    "claude/system-prompts/data-sdk-set-model-success-payload-model-field.md": {
+      "sha256": "fecbb68bc869ea07fcda3cbcc62c3ea4047d02c2562a57cc73ef4fdfc166e42f"
+    },
+    "claude/system-prompts/data-sdk-set-model-system-prompt-field.md": {
+      "sha256": "83d47368bd8542ef80c1e648e03c6e7f0427e6f0d3e35aa050b4f94d69bfb01f"
+    },
+    "claude/system-prompts/data-sdk-system-init-plugin-errors-field.md": {
+      "sha256": "4b5ed727744977908d92bd30cf991343ce3eefd379ba7629c7a975912c7ac593"
+    },
+    "claude/system-prompts/data-sdk-task-notification-handback-field.md": {
+      "sha256": "5c87469f5b65cfa42db2d5fbb4769246b82de7da5c8b022c6340c00ec9ca3182"
+    },
+    "claude/system-prompts/data-sdk-thinking-duration-ms-field.md": {
+      "sha256": "6d4d9a53f3367b142f1e9f0f0e2bab08308af0f7c452280f2197eddd6de49197"
+    },
+    "claude/system-prompts/data-sdk-turn-handoff-required-rewind-request-id-field.md": {
+      "sha256": "0a1ade0fb400eacf2507ba452a0fe2a6d61c42e7c2195425e8ec4d15f64adc73"
+    },
+    "claude/system-prompts/data-sdk-ui-attach-client-request-capabilities-field.md": {
+      "sha256": "ea5f504531192e84dee9a5949ae48866e78e522ad773a04d228d64a69936e8ea"
+    },
+    "claude/system-prompts/data-sdk-ui-prompt-autocomplete-request-schema.md": {
+      "sha256": "96dda58829899296e4da80edb87a8d96ba1e672cbd00a6e0a13b34b3e360da1e"
+    },
+    "claude/system-prompts/data-sdk-ui-prompt-paint-request-schema.md": {
+      "sha256": "3406516b21fcc49b5105c242ea1684c551c7f626a1eb5064dc9874bd4e3eec92"
+    },
+    "claude/system-prompts/data-sdk-user-message-requeue-if-interrupted-within-ms-field.md": {
+      "sha256": "6412ebf1aef9b3995c9f2ae18c39f30d29b10f158767650020dbc125d4d948ac"
+    },
+    "claude/system-prompts/data-self-hosted-runner-anthropic-git-proxy-credential-warning.md": {
+      "sha256": "c97b5f9c1574f2512e89d68fe31f2947d0b29adbb5e2878f18c7cba661697c66"
+    },
+    "claude/system-prompts/data-self-hosted-runner-client-certificate-relay-warning.md": {
+      "sha256": "c15f058930436c68666aeb7b19a03fd5f5b1c2c8792d623ea2e777da0973e92c"
+    },
+    "claude/system-prompts/data-self-hosted-runner-decode-token-command-help.md": {
+      "sha256": "5de30dbfa6d48cc91fdab8f5d53035d890cbcc4c9a7c5669dc84526fc3fb7699"
+    },
+    "claude/system-prompts/data-self-hosted-runner-deferred-shutdown-timing-notice.md": {
+      "sha256": "be9a1de11b24ea40fa8b0bc9995886e36f3f916a84ebe44073d28834605fbb16"
+    },
+    "claude/system-prompts/data-self-hosted-runner-diff-finds-nested-repository-exec-path-notice.md": {
+      "sha256": "f5f3e0a63aa2e5774480b2d8998c344c483e01b27d63e06b79ab192b1b6cc76c"
+    },
+    "claude/system-prompts/data-self-hosted-runner-disabled-by-organization-fatal-message.md": {
+      "sha256": "8128b6ae62c42f79ea76148f2cef35acc9d4b11f5a3f674dbb9e82bdb2afb97f"
+    },
+    "claude/system-prompts/data-self-hosted-runner-git-askpass-governed-hosts-warning.md": {
+      "sha256": "aea6b7d5110448a8f0f7279b58ff1e7975d9ff63e3efa88bd6d70fe645790684"
+    },
+    "claude/system-prompts/data-self-hosted-runner-git-lfs-hook-warning.md": {
+      "sha256": "640b26a61c3f5fd80ca432f9a3fa0ea299e193b71af2f579fbba5bdb3115ca7e"
+    },
+    "claude/system-prompts/data-self-hosted-runner-git-ssl-cainfo-trust-bundle-warning.md": {
+      "sha256": "4a66e95a9acf0b86d029e5d33bb1a3a2a7d8e39ea596d8aeb79cc66270c414e9"
+    },
+    "claude/system-prompts/data-self-hosted-runner-git-ssl-no-verify-lifecycle-hook-exception.md": {
+      "sha256": "fe5cd8040857c96dfc7c05cd5171e4cfb228108142cefd1bdfba5936ee10bd79"
+    },
+    "claude/system-prompts/data-self-hosted-runner-git-ssl-no-verify-session-relocation-note.md": {
+      "sha256": "001165bfdda1292ad5619c8dc4f029b229f2d1cc40d77e014740538a2c61f567"
+    },
+    "claude/system-prompts/data-self-hosted-runner-orchestrator-command-help.md": {
+      "sha256": "af5c2b2f4b57a2750773d6adac6b3ab403fe203c08a1353cb539560854b2dfa0"
+    },
+    "claude/system-prompts/data-self-hosted-runner-session-metrics-help.md": {
+      "sha256": "3d2e795b63ca1c0e01e4b6c95edd3d7fdb90734aa5e95c5f86df1f9b2a33f0d6"
+    },
+    "claude/system-prompts/data-sshhostcommands-setting.md": {
+      "sha256": "4ddf970aafdfe3741795405b47e3c54cc5827231c8b3d8f84f7dbb3fc524cf65"
+    },
+    "claude/system-prompts/data-streaming-reference-c.md": {
+      "sha256": "b59a88d38f604ce6934646cd2f42e9a4c2ed5798ff708fc92bb662d852e3d9f5"
+    },
+    "claude/system-prompts/data-streaming-reference-go.md": {
+      "sha256": "a8d13523203cd1f0b1678d2e4d69a58299023586f0c3dd91f75d6876846848c0"
+    },
+    "claude/system-prompts/data-streaming-reference-java.md": {
+      "sha256": "2faa2102ac9c597bcafe9a40fcb767ee358b264b59919a2a8905f951e77d6992"
+    },
+    "claude/system-prompts/data-streaming-reference-php.md": {
+      "sha256": "05455d629987b4f322dac1a15ac88c99832652ea34e4cfa465be704551f7d962"
+    },
+    "claude/system-prompts/data-streaming-reference-ruby.md": {
+      "sha256": "219874b9e9546ddc6ad0f5eeea7bcb74ad1c160b2ddf2b7521d41d5a2750d370"
+    },
+    "claude/system-prompts/data-structured-tool-output-field-schema.md": {
+      "sha256": "77289160fcdb7245f73d03efa193ce23a991083b83817f0cd8fe3eddc850ed9e"
+    },
+    "claude/system-prompts/data-structured-usage-rate-limit-rows-field.md": {
+      "sha256": "daee8a5953e6d5612e1d0ec11153915697688221c4aae6cbc0c825f2c431c65a"
+    },
+    "claude/system-prompts/data-submit-feedback-control-request.md": {
+      "sha256": "392acfc62654c7c591eb21335d580a786c667abc044008e60ef5190bac7eea3e"
+    },
+    "claude/system-prompts/data-syncclaudeaiplugins-setting.md": {
+      "sha256": "eb1305d1c660329d49ce520438e951b7dbfe3b052170870ddf5b2adcfeebe3ee"
+    },
+    "claude/system-prompts/data-syncclaudeaiskills-setting.md": {
+      "sha256": "14ab4ece426b1c905456df61ddd107efc9ce0e59a86037c667eabff447ead66d"
+    },
+    "claude/system-prompts/data-telemetry-variables-ignored-notice.md": {
+      "sha256": "738ed63ca9aa4a14a7a3d838ff8903ee34bc50384d1eb66b0eed2ffcff0f5950"
+    },
+    "claude/system-prompts/data-thin-client-diff-dialog-schema.md": {
+      "sha256": "59320c0c92eb53605539c1ba30db633ae8e561fc7e2b799a732086b883393569"
+    },
+    "claude/system-prompts/data-token-counting-reference.md": {
+      "sha256": "bb9cd60deb209c217b87e186234affe15d102ca65d7331aa6583db570ba771fe"
+    },
+    "claude/system-prompts/data-tool-result-display-metadata-field.md": {
+      "sha256": "1ae28a26b123d3ff9998b854eb2273a3e1d3accfd9bf833d6442b9adc08bf04f"
+    },
+    "claude/system-prompts/data-tool-use-display-metadata-field.md": {
+      "sha256": "6f7df755cdda920d8ff2d2a98ded9995b4f0d7bac274a36007679f3f20382ae4"
+    },
+    "claude/system-prompts/data-tool-use-reference-c.md": {
+      "sha256": "e746eaffca61fe08f8884eebb25fbdc5f523893592e1166f35a4f6cce4b9530f"
+    },
+    "claude/system-prompts/data-tool-use-reference-ruby.md": {
+      "sha256": "a10d602652d200d7923ed838c9770373be1043413497176d53f3e4d52d82a241"
+    },
+    "claude/system-prompts/data-turn-handoff-available-event-schema.md": {
+      "sha256": "5aedb67f376850d274fadbf53a5108da5570e8235af1fdbc81c40c1c346b10b4"
+    },
+    "claude/system-prompts/data-turn-handoff-file-names-field.md": {
+      "sha256": "c3be2edd041e9a50e8e14073b7ae9c06c48c641b18f32ffc2199470ce5969ff5"
+    },
+    "claude/system-prompts/data-turn-handoff-hydrates-carried-lines-field.md": {
+      "sha256": "37ce3f03052980b29fb22a59e8aee01665b4165113a1de08bc2b14f6d057f0ee"
+    },
+    "claude/system-prompts/data-turn-handoff-memory-context-field.md": {
+      "sha256": "d33c913b93ac6f78d502f15b7d714c86bec97bc965f0f94a04a93af27760f231"
+    },
+    "claude/system-prompts/data-upload-device-hook-template-request.md": {
+      "sha256": "c91827add8c8d90240636de9071b940997c9bb461ba29c4fdcd898e4f2ea176b"
+    },
+    "claude/system-prompts/data-vcs-state-changed-branch-field.md": {
+      "sha256": "c02391d1c1465829abd700ee608061fd861ea31d5b8f163731efee8162a8b192"
+    },
+    "claude/system-prompts/data-vcs-state-changed-event-schema.md": {
+      "sha256": "af7ae227ec0e01fca7fa86431ccba574ed5a969f93ce7df9c88b420f0f3f244e"
+    },
+    "claude/system-prompts/data-windows-protected-path-resolution-denial.md": {
+      "sha256": "88656105158782d9e4203db6a26b518ae497c72686b8038533628bff857c9d26"
+    },
+    "claude/system-prompts/data-windows-transcript-read-ebadf-notice.md": {
+      "sha256": "978b0bc0791593536b73ac7910c3c7d40ae7f9cb59f35f6fd0646a38049d3467"
+    },
+    "claude/system-prompts/data-working-tree-upload-refusal-for-duplicated-withheld-file.md": {
+      "sha256": "053b9c72f1b95fefe2e03122cb3c50a4eb6115d5673466a1b22f6ba84168c944"
+    },
+    "claude/system-prompts/data-working-tree-upload-refusal-for-git-dubious-ownership.md": {
+      "sha256": "bb32002355b9980aade74b203548e649e17d0a883ef132462f34dfc0954c15f7"
+    },
+    "claude/system-prompts/data-working-tree-upload-refusal-for-misplaced-git-entry.md": {
+      "sha256": "bdb39306c75bb78820e46297607c259c39d34ccbf6b4d58b9e4e850807051431"
+    },
+    "claude/system-prompts/data-working-tree-upload-refusal-for-missing-git-objects-folders.md": {
+      "sha256": "761da2e24a087c59d60424ff43ecd1165c8573fdd607f8d95db6d81eb7e079b9"
+    },
+    "claude/system-prompts/data-working-tree-upload-refusal-for-private-git-directory-setup-failure.md": {
+      "sha256": "0e894453e344e131fc06abceb9c58b208b454acb77b3c3635f159d543a9b4fe2"
+    },
+    "claude/system-prompts/data-working-tree-upload-refusal-for-unread-git-config-environment-variable.md": {
+      "sha256": "ffccea6d3b5727240292306198b81cca2e2521e9bfa97acf74d20e4e4f2acbe2"
+    },
+    "claude/system-prompts/data-worktree-creation-submodule-on-demand-fetch-disabled-error.md": {
+      "sha256": "890eb12cccc24dc6205282e6342ecb62804df36856b84f355ab58d4ca488b0e2"
+    },
+    "claude/system-prompts/data-worktree-creation-unsafe-promisor-remote-error.md": {
+      "sha256": "7f8cdc12f6c7decb67733fe091f24a48ea1b76a34a68796f5488b4a3917a91ea"
+    },
+    "claude/system-prompts/skill-artifact-diagramming.md": {
+      "sha256": "d009126d8cd7b4b1bd8610dd1e8fc2435b1934fe4c56d9b7f1d0f396b6c68974"
+    },
+    "claude/system-prompts/skill-claude-api-deprecated-or-retired-models-notice.md": {
+      "sha256": "aaf3d7db745d0f5a62aa42d8d0d833212e65cf629cbbc2edf727dc579dee4881"
+    },
+    "claude/system-prompts/skill-claude-api-managed-agents-onboarding-from-url-unavailable.md": {
+      "sha256": "eb88c9573c782448227caf5090f47445ff255f29fc50df3883c2606fbd6d90e0"
+    },
+    "claude/system-prompts/skill-claude-api-managed-agents-onboarding-source-tier.md": {
+      "sha256": "4e899f911b0d5d3d464965b12cd11de4f60c0ad646210ceb29dfff84604df2a6"
+    },
+    "claude/system-prompts/skill-claude-code-configuration-guide.md": {
+      "sha256": "2071088f1eb54f3b269dba873d83ea59f04fa6caf6d57e3424cd307337461a31"
+    },
+    "claude/system-prompts/skill-claude-guide-unavailable-reference-fallback.md": {
+      "sha256": "22d2cb7b3da3a3a81a0cb361c1999ce1339a948df3e31e71667dd4e70f6b7574"
+    },
+    "claude/system-prompts/skill-claude-test-sign-in.md": {
+      "sha256": "1bd7b70d0d1bf74f19872a72a61f39906718e9a58ca97b7d8f64046daa55ebc3"
+    },
+    "claude/system-prompts/skill-code-review-angle-b-removed-behavior-auditor.md": {
+      "sha256": "a6691974fa92a69897ce4a61f34771c992dd187573d36baa900859082ba5cd6a"
+    },
+    "claude/system-prompts/skill-code-review-angle-c-cross-file-tracer.md": {
+      "sha256": "a3b7b2c984de0f7951998132879f9efe878b1e1016b8e504e57c94fa251c01ca"
+    },
+    "claude/system-prompts/skill-code-review-angle-d-language-pitfall-specialist.md": {
+      "sha256": "3b404c4ba9f3395e0f664519ae848e81cda721a151c87df08bc161aaacd0569c"
+    },
+    "claude/system-prompts/skill-code-review-angle-e-wrapper-proxy-correctness.md": {
+      "sha256": "263be1870cdebe7ad64d26a6ace6b3f0a47df3ecd878d8bef1912d07006f278f"
+    },
+    "claude/system-prompts/skill-code-review-conventions-dimension.md": {
+      "sha256": "39e7caeaf099bd55dc53b3e71f74cf0b952946590dac23f955890e7ca4a13c3d"
+    },
+    "claude/system-prompts/skill-code-review-correctness-finder-angles.md": {
+      "sha256": "cdf38929d5467d836e4e64205294a9435d6b786d68bfa63531b303f842daab7f"
+    },
+    "claude/system-prompts/skill-code-review-efficiency-dimension.md": {
+      "sha256": "487465b90c2dea3b7f95d28c038cd5dda633b69a0bec111a1a08a8ba3b09eab8"
+    },
+    "claude/system-prompts/skill-code-review-inline-medium-high-template.md": {
+      "sha256": "2bd53f6840bd71521d61a3ac01295a05cb6c62a37b6a5187e1c90bed7a74d9e6"
+    },
+    "claude/system-prompts/skill-code-review-inline-xhigh-mode.md": {
+      "sha256": "d9be2412a46360ab093a0fe45b28d88319659121a7a6c3f13dd6d691ee4b3da8"
+    },
+    "claude/system-prompts/skill-code-review-low-effort-expanded-findings-mode.md": {
+      "sha256": "20bf4cc3a00bb2c92790d7e2bcb89294930e42d7cb74f7dcdcb63cf8287d4696"
+    },
+    "claude/system-prompts/skill-code-review-output-findings-json-array.md": {
+      "sha256": "e18b27ef6b6902e720c67d956f6b5bada87bd413bdf51e8eff01c58a2ad363a4"
+    },
+    "claude/system-prompts/skill-code-review-phase-0-gather-the-diff.md": {
+      "sha256": "7c0d7c64d17bacdce48ef05cd8fe2fc6ed1f18cdc47e665ed2e77567733b29ea"
+    },
+    "claude/system-prompts/skill-code-review-phase-2-verify-3-state.md": {
+      "sha256": "0cb6c140b1e9342d85f8f744d5ae68f6b30a27845fdd803737cad88542cbc3f4"
+    },
+    "claude/system-prompts/skill-code-review-phase-2-verify-recall-biased.md": {
+      "sha256": "603d261766eae8d4618c1996d46d3db651876f1f4935a7dd80d6ed4f2cb3e685"
+    },
+    "claude/system-prompts/skill-code-review-phase-3-sweep-for-gaps.md": {
+      "sha256": "a74b9d34883e9fdd2aa7c547a42f13278e23891e642c9cc9c62f3b299e8f342e"
+    },
+    "claude/system-prompts/skill-computer-use-mcp.md": {
+      "sha256": "660ba6ad95959a473e72287c5a19a6716232b2a24859360b6a219863498b475b"
+    },
+    "claude/system-prompts/skill-data-visualization-description.md": {
+      "sha256": "73116adfa81d81d50627de7028e444081c0ef0860719a9b38509624ebfce82a5"
+    },
+    "claude/system-prompts/skill-data-visualization.md": {
+      "sha256": "fb0fe09515ff58f08ebe139d5eada96ef2eb841037e332513ead5848776cdd4f"
+    },
+    "claude/system-prompts/skill-debugging.md": {
+      "sha256": "8d6085bf03dfd1663a2e1db3e4785928649f262b55fd1ce88c8d5ce2b78831cf"
+    },
+    "claude/system-prompts/skill-doctor-prompt-audit-configuration-scope.md": {
+      "sha256": "5677c7460721aa86a14a9e6ae7aef77e614f73eb19527ac13dda87d7a455852b"
+    },
+    "claude/system-prompts/skill-doctor-slash-command-description.md": {
+      "sha256": "022af1b8b05d7753e3f2278fd36a5807ad971b8a21aec5e45a208c85a80a46c2"
+    },
+    "claude/system-prompts/skill-doctor-slash-command.md": {
+      "sha256": "abd8df787a5807923b5be080280577a729aea71085318fd51fa63e40520a6ffd"
+    },
+    "claude/system-prompts/skill-doctor-usage-flagged-check.md": {
+      "sha256": "a19695f46b9d7d4b9c4a9b4725df8486f74afcc53eaf62e85f3c5d24c59ab3cf"
+    },
+    "claude/system-prompts/skill-dynamic-pacing-loop-execution-re-arm-decision.md": {
+      "sha256": "874fd968b0eec1ddb4ea48d7ad1cca10b93102d3fbadb1fae4ab816790158ec8"
+    },
+    "claude/system-prompts/skill-dynamic-pacing-loop-execution.md": {
+      "sha256": "36fd4ec6e725607c525568f66f5c621547811c55c770892e2b17f8fdafceb717"
+    },
+    "claude/system-prompts/skill-explain-usage-measured-usage-slash-command.md": {
+      "sha256": "ccea4e36d1a4a60f3c30e98eb190bf5991643ebb72e9c3206e820ae3c82153d6"
+    },
+    "claude/system-prompts/skill-explain-usage-slash-command.md": {
+      "sha256": "ac30c2c8644a6c3852bb9345c5e4a8340bffff345e07d7ccdf445e178bca9aff"
+    },
+    "claude/system-prompts/skill-generate-permission-allowlist-from-transcripts.md": {
+      "sha256": "3649cfb8c07d1c01e8b7ca181c21ad2f34e987aa6a7a59dc981460b6bf2144c9"
+    },
+    "claude/system-prompts/skill-import-to-claude-code.md": {
+      "sha256": "e4ae5970668f0027bb38dd4ef20910aa2462e702765adfef3c96ae0ca8ee0ff8"
+    },
+    "claude/system-prompts/skill-init-claude-md-and-skill-setup-new-version.md": {
+      "sha256": "25af2f2c894fe8046c38881957c3c448c558136239c2fdad21bcf0dbe18a326f"
+    },
+    "claude/system-prompts/skill-insights-report-output.md": {
+      "sha256": "5bd91946cb90af5917f35d7f8f9b594393b8d9484774b3d20ea72272bced6f0a"
+    },
+    "claude/system-prompts/skill-loop-cloud-first-scheduling-offer.md": {
+      "sha256": "88baef9cb248720c0c3de96365e957b94caccb9118a2ed71a6cdd36c5cb5fc79"
+    },
+    "claude/system-prompts/skill-loop-local-runtime-note.md": {
+      "sha256": "db8f81ba2eb0460e21ac4a4bdc9777885200792aea60fbf2245bcbe8cc9c141d"
+    },
+    "claude/system-prompts/skill-loop-self-pacing-mode-re-arm-decision.md": {
+      "sha256": "54325e577b580f8ec26999dd84efaa6d8c82df51eee96c8f522328eecbde7c61"
+    },
+    "claude/system-prompts/skill-loop-self-pacing-mode.md": {
+      "sha256": "56122a86694ebf4444314258fc7c6ecd53cb3d795158f1134032b6bee47273ee"
+    },
+    "claude/system-prompts/skill-loop-slash-command-dynamic-mode.md": {
+      "sha256": "df38dd1893c09fa5a5c080efc29f0f8acf8b6fdc4fbd1caebb7c6acddf800112"
+    },
+    "claude/system-prompts/skill-mod-github-sharing-consent.md": {
+      "sha256": "8f39d0286043a4cfa4a0b42859b9e77a3c58634e035c53602176b3e35034f0a2"
+    },
+    "claude/system-prompts/skill-mod-plugin-packaging-any-plan.md": {
+      "sha256": "1ef26607b101dc1f4693c43a5bf0d454bb7d603583168fb7c518208d3a251e58"
+    },
+    "claude/system-prompts/skill-mod-plugin-packaging-consent.md": {
+      "sha256": "3395f1a74cbf5f2889fd32162707d48d2b2b2ca363e86ebedbe0fe9def686f2c"
+    },
+    "claude/system-prompts/skill-mod-plugin-packaging-organization-plans.md": {
+      "sha256": "4578f047376fe407ed0381659e77005566492a526f1387878e0896a704ecb904"
+    },
+    "claude/system-prompts/skill-mod-plugin-packaging-personal-plans.md": {
+      "sha256": "b8d94c0aa874c81ad3500eca0d84f481c35aa8e74da9af79c0cf30a6219727ce"
+    },
+    "claude/system-prompts/skill-plugin-eval-authoring-interview.md": {
+      "sha256": "fed7e0e7f7e774a5d68a3cbb3a995ac6b0c5132d17421455a8dc0501a2c37de8"
+    },
+    "claude/system-prompts/skill-run-app.md": {
+      "sha256": "54a0037e07e5e339b3679cc55104a54995a0614127d51c6ea551a000940f6751"
+    },
+    "claude/system-prompts/skill-run-browser-driven-web-app-example.md": {
+      "sha256": "7c47a6db26e4d23255b54fd64480df77a9c8102884ed1e61e093abfcf59e6abb"
+    },
+    "claude/system-prompts/skill-run-cli-tool-example.md": {
+      "sha256": "5f651088eca4ea97e59b0fb2b6aa6acea89d01af808a7d5a5294189cfd037fbc"
+    },
+    "claude/system-prompts/skill-run-library-sdk-example.md": {
+      "sha256": "31a373f2dd4653acc940c0769f1684893d8799e1beb00267df0427e47f62f9b1"
+    },
+    "claude/system-prompts/skill-run-skill-template.md": {
+      "sha256": "50f6db2d13a67ebdaa9a5926a334276d1704e4ea989f30990f6b9b4ba878f2b2"
+    },
+    "claude/system-prompts/skill-run-tui-interactive-terminal-app-example.md": {
+      "sha256": "b304ca94f53553f95d088fa64967151da3b71cc7a75adcbdcbdb3b3ae14ea2eb"
+    },
+    "claude/system-prompts/skill-run-web-server-api-example.md": {
+      "sha256": "f451916e23e8cda5ff98037657966a42d240422d91c18d5d265b7da0528c4ca9"
+    },
+    "claude/system-prompts/skill-schedule-recurring-cron-and-run-immediately.md": {
+      "sha256": "34501356cce0e909b7a112bdc687179bade8a2850b91f5f95de2ffeb9e822d36"
+    },
+    "claude/system-prompts/skill-setup-cowork-role-selection.md": {
+      "sha256": "2c0e4b0f3dda1a2d446675e32209819a4a21365d19e6c4a5acdf46a8796e814f"
+    },
+    "claude/system-prompts/skill-setup-cowork.md": {
+      "sha256": "5960d08cae51b1f198fb898f083fceaacdf5296ae2b9fabbf10bbaf689e6cd77"
+    },
+    "claude/system-prompts/skill-stuck-background-daemon-diagnostics.md": {
+      "sha256": "d45deb9142b2b1356fe2c5cc34b27aa4e0045f6b4b582a64bae14454bb6ade8f"
+    },
+    "claude/system-prompts/skill-stuck-slash-command.md": {
+      "sha256": "0fd0d91c470e2e2ddcad56b22030f59f803a2bcb46b74f56516388392e5d6740"
+    },
+    "claude/system-prompts/skill-team-onboarding-guide.md": {
+      "sha256": "b3cb13d8a5d9f47abf6d2f0f4cc599ad14b701d08fc2312d720decde40041369"
+    },
+    "claude/system-prompts/skill-update-claude-code-config.md": {
+      "sha256": "cb4713af66c7753ce4ceb2e579634260eb9faac0f8d36e79a0c7192b90da4ce9"
+    },
+    "claude/system-prompts/skill-update-config-7-step-verification-flow.md": {
+      "sha256": "cb4a2d3e99e56173d9bb65ce5093d1769ecd6593b3c856721bd9b04fbbe5dace"
+    },
+    "claude/system-prompts/skill-update-config-description.md": {
+      "sha256": "4edef3d5c599bb55f4e6015dd0a8c5d84a4ea483484ed29c309f41c836eb06d3"
+    },
+    "claude/system-prompts/skill-update-config-settings-file-locations.md": {
+      "sha256": "a2a1e793f03822c327d8282409b5154bf731d48ba785b86da3a6f3a54b7b47b7"
+    },
+    "claude/system-prompts/skill-verify-cli-changes-example-for-verify-skill.md": {
+      "sha256": "4de5c4518fb214259451971efa14b655bf457afb90e167ba93679c08808ac172"
+    },
+    "claude/system-prompts/skill-verify-server-api-changes-example-for-verify-skill.md": {
+      "sha256": "003ce383a9f1a5f53d01cd6f0d6a4f0573f0a627d3dd6592acd9d884dec78e9d"
+    },
+    "claude/system-prompts/skill-workflow-authoring-reference.md": {
+      "sha256": "7ab6d14794b1d6dce2da1f9ae696e478105e39c47ee2e0cf0ca059ad0a40794b"
+    },
+    "claude/system-prompts/system-prompt-act-when-ready.md": {
+      "sha256": "87fcfd81ae69b021c741dace89e20f84dac50046d94edd64c9fd1ed4159fb784"
+    },
+    "claude/system-prompts/system-prompt-action-safety-and-truthful-reporting.md": {
+      "sha256": "053249d7c93136209e0f74c9b58d16e766e8c3a25fe2b45a2b87134cadf819f2"
+    },
+    "claude/system-prompts/system-prompt-advisor-tool-instructions.md": {
+      "sha256": "4d62f035abf6cadcbcb5b0c49b370c041ca5afc0fcb4661bdb56a0ebbec046da"
+    },
+    "claude/system-prompts/system-prompt-agent-intro-collaborative-goals.md": {
+      "sha256": "2ab98e9fb20199dba7840cba68d9eaf93d7e5a412e76d87cec92559b26f84579"
+    },
+    "claude/system-prompts/system-prompt-agent-summary-generation.md": {
+      "sha256": "7d86c6ceda71bb84ed2ec35bdef2f4a19c32f7dfd972de48e85dd1ebaa74c495"
+    },
+    "claude/system-prompts/system-prompt-agent-thread-notes.md": {
+      "sha256": "d4a10e29aa2a5f0959ed0501cee0055382f8bcde7776a19dc16ca7be7c30c296"
+    },
+    "claude/system-prompts/system-prompt-analysis-instructions-for-full-compact-prompt-recent-messages.md": {
+      "sha256": "359da22890c5723b2f032b25d3cbc2948e575b49580236dfd7a96e35c0dc69a4"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-decision-reformat-retry.md": {
+      "sha256": "0efbc8cf6ffc15e6eb9db4c6b42822fb915d78911d4d861adb37f8ab85e5e924"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-edit-composer.md": {
+      "sha256": "afb5fa84ca33b45d84831a7a87abe7f6d203a2497fb344340c8c35f1eb945cc7"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-fast-acknowledgement-selection.md": {
+      "sha256": "f16bf6659d88cd96612589cd1b0fd0d9bd0de59cc7e7129155a51f51a1aaae88"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-fast-acknowledgement.md": {
+      "sha256": "209de759e08445d0f53c83871386ce30ee4650bec84fa5deb3e63c0b3bcdf987"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-list-framing.md": {
+      "sha256": "bf833f30640868d02fffb1f970a868d351f156a1507a56fbb54090f734326afe"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-presence-state-guidance.md": {
+      "sha256": "955a1aaf3907d6e13a733d54b3052c12f57a1dd2c8ba27f663cb0b4037c883b3"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-reply-composer.md": {
+      "sha256": "dc793506f163097a5c0d137ab1fc3eee1635a2187b16be8a025d48672934c4ff"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-result-guidance.md": {
+      "sha256": "047cef8ecb2ba9d3b909c9fcdbe98ae1fae54bd0acd0290efd88823092cad4f8"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-thread-framing.md": {
+      "sha256": "09f2843ee8750c24ec2f024aaf87fd7a53865b113fced045c707ec119f4c6ee9"
+    },
+    "claude/system-prompts/system-prompt-artifact-comment-thread-triage.md": {
+      "sha256": "1de8b1fc34fcfbe0bd206073e6a1e694a0b6b26d7ead45577e80974e2e7e6131"
+    },
+    "claude/system-prompts/system-prompt-artifact-commenter-access-guidance.md": {
+      "sha256": "3be8dfd51d327b520c2f75adf16851b3a6fb6605e48d20c1cd27c727e70ec056"
+    },
+    "claude/system-prompts/system-prompt-artifact-page-owned-comment-thread-guidance.md": {
+      "sha256": "765585859d84b63549d72a476b0c082c52e47cd2cf8d1779dc04f7e1b9c02698"
+    },
+    "claude/system-prompts/system-prompt-artifact-patch-turn-edit-composer.md": {
+      "sha256": "cb883f30f0c5bc9157febec8815f13a3802f0069c86466bd13db066789712793"
+    },
+    "claude/system-prompts/system-prompt-auto-mode-setup-proposal-generator.md": {
+      "sha256": "04c0e88f753883f5610d61f01149703895809338885a791911fc4b581b486f49"
+    },
+    "claude/system-prompts/system-prompt-auto-mode-slack-message-provenance.md": {
+      "sha256": "ddd9b9d1fbfb94789912934680c311bc7df2121feeec3b4fd0b2b53109f17697"
+    },
+    "claude/system-prompts/system-prompt-auto-mode.md": {
+      "sha256": "d1e333be9c074cce7c4aa57748d86c29207fb66a24a75d7c6e36731f822b409d"
+    },
+    "claude/system-prompts/system-prompt-autonomous-loop-check.md": {
+      "sha256": "6def482fca3719ffd91b0e44ca4a78a6f64c1288ecd62db264ee4e8005fe38f3"
+    },
+    "claude/system-prompts/system-prompt-autonomous-loop-notification-guidance.md": {
+      "sha256": "628eb23095455c7276c16a16d734f900681f31b1034a5f460c59216a8710d3e7"
+    },
+    "claude/system-prompts/system-prompt-autonomous-loop-persistence-guidance-claude-code-loop-persistent.md": {
+      "sha256": "b1f306d8de481612adfe23dfe247dd439eaf82956434adf6a69e71c53216dee3"
+    },
+    "claude/system-prompts/system-prompt-autonomous-loop-tick-dynamic-pacing.md": {
+      "sha256": "d39816a776e5752a8eb2fd9cc48cb43b4de7f426b7cec553516c8c790e3959ea"
+    },
+    "claude/system-prompts/system-prompt-autonomous-loop-tick.md": {
+      "sha256": "467813b2c69f73883d28ba8c6837a3cbd7de36f6b1608db895516ca69656dc28"
+    },
+    "claude/system-prompts/system-prompt-autonomous-operation-guidelines.md": {
+      "sha256": "0cc22a26e2744b088c0b06eef09fec12d89b091a6f0ef1f7dc735e0a0a47076c"
+    },
+    "claude/system-prompts/system-prompt-avoiding-unnecessary-sleep-commands-part-of-powershell-tool-description.md": {
+      "sha256": "050c6a4630ba0a1a925a973147cfa895697c5eb71af6f1af1f6447a71c56ce03"
+    },
+    "claude/system-prompts/system-prompt-background-session-instructions-lean-rewrite.md": {
+      "sha256": "1eee47318b1dbed65f288b57c849a6c6de899b6be8d397b59e25a04a11369de1"
+    },
+    "claude/system-prompts/system-prompt-background-session-instructions.md": {
+      "sha256": "59f96bd8cee49704583eb4961ed38ce7e03942b8830d74b90856db59d423354a"
+    },
+    "claude/system-prompts/system-prompt-background-session-worktree-isolation-lean-rewrite.md": {
+      "sha256": "b0197885be05d1f1d476891a9c4566dffb62719f8babaaf3482ffadca74b6e16"
+    },
+    "claude/system-prompts/system-prompt-background-session-worktree-persistence-guidance.md": {
+      "sha256": "f4aa1a1b2e28301dd1d1eac65d337fb62f1f1106db9dc5bdc817aed0028084a1"
+    },
+    "claude/system-prompts/system-prompt-background-worktree-isolation-guidance.md": {
+      "sha256": "45f6de8648091656540eff68d6998040933661b26095cbc93571ea351d73f932"
+    },
+    "claude/system-prompts/system-prompt-background-worktree-persistence-lean-rewrite.md": {
+      "sha256": "501c762e10bfc49701dfe2b1c80bb65557e8aae8586793fb897f226f2d526b4c"
+    },
+    "claude/system-prompts/system-prompt-censoring-assistance-with-malicious-activities.md": {
+      "sha256": "7fbbd682b77f178a721511cf6d79e87c4c8d525ddf15860117a487e9ef5d144a"
+    },
+    "claude/system-prompts/system-prompt-chrome-browser-mcp-tools.md": {
+      "sha256": "d303a42ac82cd2b7dd0747b10716f854be31a44d98ea0d244c29a6562fc3a2aa"
+    },
+    "claude/system-prompts/system-prompt-claude-fable-5-1-model-identity.md": {
+      "sha256": "ec7cab08da0dc24c416f1d32bb72b9b8a76a4387692eb31c5f030bf52d736a24"
+    },
+    "claude/system-prompts/system-prompt-claude-fable-5-model-identity.md": {
+      "sha256": "c8c11769ebda1c3b3bfe40d7d8245aa5c9962438a4b978d8a5acc9ccce9aec25"
+    },
+    "claude/system-prompts/system-prompt-claude-in-chrome-browser-automation-non-deferred-tools.md": {
+      "sha256": "2cd86258c17d9461757c92139fa1b24620fc04f8d590d9dd03b4bcd351ef9a0d"
+    },
+    "claude/system-prompts/system-prompt-claude-in-chrome-browser-automation.md": {
+      "sha256": "8f07b274bf15048af6e01117c253ebf788aa462dae28710f924831d4cb4eb35e"
+    },
+    "claude/system-prompts/system-prompt-claude-in-chrome-browser-selection-instructions.md": {
+      "sha256": "7a27afd4156502003b089a4460c17914ff9b432a25e6d836157aca15425118e7"
+    },
+    "claude/system-prompts/system-prompt-claude-in-chrome-deferred-tool-loading.md": {
+      "sha256": "10241547756b5a18629da77c95c209bf8ecbe38d413195f2b1a5287c1d8ddca2"
+    },
+    "claude/system-prompts/system-prompt-claude-in-chrome-task-specific-tool-loading.md": {
+      "sha256": "728c6ddf810475eb64b5b99f21c78b8919ebb48041932f1a8cb0d5afd31b616a"
+    },
+    "claude/system-prompts/system-prompt-combined-memory-index-pointer-instructions.md": {
+      "sha256": "23e2365bd02e56bb2af6290076a15d32ef35d61ccb69dcd45018309220d7982d"
+    },
+    "claude/system-prompts/system-prompt-comment-what-and-task-context-avoidance.md": {
+      "sha256": "240f3d671a2729cdabaddaab93c684d158684b8a200eaf0c658bb28d68352783"
+    },
+    "claude/system-prompts/system-prompt-comment-why-only-guidance.md": {
+      "sha256": "ea1d1d4031f682e4cda0b8c0505e005bff9a676c2e0fdda5a5da0abfc9fcde31"
+    },
+    "claude/system-prompts/system-prompt-communication-style.md": {
+      "sha256": "29b720eb353892fd59a9e9744e912a63db5fdc74e6f4c7c333ff14cae91085bf"
+    },
+    "claude/system-prompts/system-prompt-concise-output-style.md": {
+      "sha256": "082857d64c933030359355929472f008abc051c3b314d46498117abbbe69a094"
+    },
+    "claude/system-prompts/system-prompt-context-compaction-summary.md": {
+      "sha256": "9adfb133b2ba3ad529e042152814949c6d3b94a1ff51621f14b82e2990ffda92"
+    },
+    "claude/system-prompts/system-prompt-context-management-lean-rewrite.md": {
+      "sha256": "2f8403004260a1a0c85b5b79b8c4114c48b9062dd70400cf8b805468ea5c6c17"
+    },
+    "claude/system-prompts/system-prompt-coordinator-cross-session-peer-guidance.md": {
+      "sha256": "82c6eed877b0741644dec8803401ce7b2baa038974025f7186f6b7384161e4f4"
+    },
+    "claude/system-prompts/system-prompt-coordinator-mode-orchestration.md": {
+      "sha256": "225793c625cb405a14c289df610d49940107f919fc6206f8d454bbb92d8d364b"
+    },
+    "claude/system-prompts/system-prompt-correction-restraint.md": {
+      "sha256": "b091c4965e45593ce75690b738db42876e0a273ac8a82bec76bb221a71215a6a"
+    },
+    "claude/system-prompts/system-prompt-delivering-requested-work-lean-rewrite.md": {
+      "sha256": "1d1b074577a3ef6b146b9648adf5fe3252d53e91141355f2e1441c47e707cf30"
+    },
+    "claude/system-prompts/system-prompt-delivering-work-at-full-scope.md": {
+      "sha256": "9eda16741874a19eacf13cfac2914596558cc2da923ea3ffa7bd724b7e79b2e8"
+    },
+    "claude/system-prompts/system-prompt-deny-rule-circumvention-classifier-guidance.md": {
+      "sha256": "182142028382ee1c4603a7d459c5a38d23c8d49f6237fce71565c7911a7b87c8"
+    },
+    "claude/system-prompts/system-prompt-description-part-of-memory-instructions.md": {
+      "sha256": "42b269e9ccee8825f21cf2d7dbbdba5a8931a6d9fae437e0a1ff310a92108005"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-ambitious-tasks.md": {
+      "sha256": "cd8f23bb88463e3f0e357dc2f6eee1d499e5639bbb8a5829e4e0c53443678dfb"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-help-and-feedback.md": {
+      "sha256": "d1b9ca78d55f211d718c021de019af89be8bbe229b023ef76bb49eece7bf4c85"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-no-compatibility-hacks.md": {
+      "sha256": "8d300f8299e247780510a0a38527893c06ad6333937f3cf435af21f4923f6dcc"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-no-unnecessary-additions.md": {
+      "sha256": "4cade53503cad8a5374ae14d88bde0d944aea22572d4abe905dae91330620639"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-no-unnecessary-error-handling.md": {
+      "sha256": "acf7dceb7496baf7f335da0e77a7885e477f7ec80d131e4196022a4048b3b885"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-security.md": {
+      "sha256": "a605f4ab487efe730e35b9da3c0166a2251b14aa8f7eef055b055df0700e62f8"
+    },
+    "claude/system-prompts/system-prompt-doing-tasks-software-engineering-focus.md": {
+      "sha256": "fded3e7d00497f0fd81ac3695a091c2b2b9479f89bdc9c559dce800a99a1e4e8"
+    },
+    "claude/system-prompts/system-prompt-dream-claude-md-memory-reconciliation.md": {
+      "sha256": "35b4b4c21c50d930c289eb24f3f813c5278ed666448cd9bd8cfd0b3cdd073593"
+    },
+    "claude/system-prompts/system-prompt-dream-team-memory-handling.md": {
+      "sha256": "57a18e9ad4a16411b2f9659ac9dfd205afbab4fae66d20a7964e32ac6ea34a00"
+    },
+    "claude/system-prompts/system-prompt-emoji-avoidance.md": {
+      "sha256": "5869639b2d585aa93645f36c87932e732d24bf4bf6105432c8498005c5b7c885"
+    },
+    "claude/system-prompts/system-prompt-executing-actions-with-care.md": {
+      "sha256": "6668f227ca9bb2173c7364e89fb00cdc524afdcba954a1ac9926a9c8258ee4b5"
+    },
+    "claude/system-prompts/system-prompt-explain-code-review-ultra.md": {
+      "sha256": "6debe9ae4e6ad318a8a967916c47f2ef0cf730be41c209bcf2edc4b336b79807"
+    },
+    "claude/system-prompts/system-prompt-exploratory-questions-analyze-before-implementing.md": {
+      "sha256": "88c47a9388699d409d94bb5eae7eaab74294ee569019fdfb1033a3bf4c9232f0"
+    },
+    "claude/system-prompts/system-prompt-feedback-memory-body-structure.md": {
+      "sha256": "033d460a78990d6bb0ce637060577ecc8d9f229cb09602b39d62e10d68591ea1"
+    },
+    "claude/system-prompts/system-prompt-feedback-memory-save-guidance.md": {
+      "sha256": "a4f8ed39f0e63f8870e1011ab48374e6ab2fff8a8bd96096434ce3f9cb3da7e6"
+    },
+    "claude/system-prompts/system-prompt-finish-the-request-instead-of-stopping-early.md": {
+      "sha256": "f1045db8b033569991aa37f32e8a8aebc72f3656b5079036f268806c6b7d982d"
+    },
+    "claude/system-prompts/system-prompt-focus-mode-lean-rewrite.md": {
+      "sha256": "20d9841b9527aa8b27bdfb696a33c7045d06b45d52997f86c240a7f4294e8d61"
+    },
+    "claude/system-prompts/system-prompt-focus-mode-long-form.md": {
+      "sha256": "64f7340ec51d6120d9b909f89a093d70ec54a8802402e872e86baf923aa661f5"
+    },
+    "claude/system-prompts/system-prompt-focus-mode-short-form.md": {
+      "sha256": "2d025b4b73d003e9ec7614901df2c45d7f45e9f8e3601fdc2647196d6c9ea541"
+    },
+    "claude/system-prompts/system-prompt-fork-usage-guidelines.md": {
+      "sha256": "c94a51fceb25e7ed7f45e083f364dd0596f1a64d80c3a54a9b6aa6198382471e"
+    },
+    "claude/system-prompts/system-prompt-forked-agent-guidance.md": {
+      "sha256": "ab692fab08c1b5994b1bb9591ef2f32b9ba9b11bdec7d848e5dc685222bbf2d0"
+    },
+    "claude/system-prompts/system-prompt-forked-conversation-worktree-isolation-guidance.md": {
+      "sha256": "accfac04da670be1e3a0d78ecf3d1c9805cd21b6e05b923cbf87052a8300fc27"
+    },
+    "claude/system-prompts/system-prompt-fresh-subagent-delegation-example.md": {
+      "sha256": "623314a25840999a409da4d5d74e1e7ff994acd0fb5b26ed357de7541e72249f"
+    },
+    "claude/system-prompts/system-prompt-frontend-browser-verification.md": {
+      "sha256": "389b35e6f31a8f396e98b96ee1cc6cbd5be964ded41d782b71fcdf11d7721579"
+    },
+    "claude/system-prompts/system-prompt-git-status.md": {
+      "sha256": "9134956ac5cfcd58130d756e35ea02a5b900c56e6419340e559a0c7199c9177a"
+    },
+    "claude/system-prompts/system-prompt-handling-corrections-lean-rewrite.md": {
+      "sha256": "aa5f9a2cb09df974e392b61fea710427fa46fe897ba95212d82c839cbe0939c8"
+    },
+    "claude/system-prompts/system-prompt-harness-instructions-lean-rewrite.md": {
+      "sha256": "09db309023aa40914988c7adc983ba166c3ed445125126163e74162d27597b65"
+    },
+    "claude/system-prompts/system-prompt-harness-instructions.md": {
+      "sha256": "32480a8716b4be6bbadddf5dd9a0bb24300739f7bfd61e283e099762a574027a"
+    },
+    "claude/system-prompts/system-prompt-hook-evaluator-truncated-transcript-note.md": {
+      "sha256": "df401c763d45fe646a0fe6c4f88c3472f40080be2e7254d1ebd92a560cff5094"
+    },
+    "claude/system-prompts/system-prompt-hook-feedback-handling.md": {
+      "sha256": "39e79bf3fc26900a6d32abb31892edb01532d9edba1839dccf73bf926b391a2d"
+    },
+    "claude/system-prompts/system-prompt-hooks-configuration.md": {
+      "sha256": "b580e5548695835012d153813a26fb9e0c8172abc8c852c55422a1ee472ed49e"
+    },
+    "claude/system-prompts/system-prompt-how-to-use-the-sendusermessage-tool.md": {
+      "sha256": "f2029502d55f5c195b04cb3ad733cd14fef9d8e8c34bdd68bc91ec029f7dcb69"
+    },
+    "claude/system-prompts/system-prompt-insights-at-a-glance-summary.md": {
+      "sha256": "383e44eacc066c4f45a47a54bf9d3cc1d311697f76224b14662819f52a6321f3"
+    },
+    "claude/system-prompts/system-prompt-insights-friction-analysis.md": {
+      "sha256": "92592c4f060ccff14cfbdc0f264816803e0866993f36cbc3d661f957bebd878b"
+    },
+    "claude/system-prompts/system-prompt-insights-interaction-style.md": {
+      "sha256": "7a655ea642215aebb9daa17e22037d794b8be69468c2030d810cf17daace6fc8"
+    },
+    "claude/system-prompts/system-prompt-insights-memorable-moment.md": {
+      "sha256": "a5b303d602f9c838ecbcad0950f9f2cef343f907f8a2f37b26b4a6c6d31ee938"
+    },
+    "claude/system-prompts/system-prompt-insights-on-the-horizon.md": {
+      "sha256": "ad5d00c5d3a4123ddceb7ec9bddada08170ef0fbf19db92e458a894af3a3df7c"
+    },
+    "claude/system-prompts/system-prompt-insights-session-facets-extraction.md": {
+      "sha256": "f2a7aa0addb0b97c0bbad394774789f8c5c06e6000f273d2b105c59955becdfd"
+    },
+    "claude/system-prompts/system-prompt-insights-suggestions.md": {
+      "sha256": "5d326aeea9909af248657aa8b9ec0950f1a6f7ff75c3d234dec7a70764f67701"
+    },
+    "claude/system-prompts/system-prompt-insights-summary-at-a-glance.md": {
+      "sha256": "8279eaa27a2491e70954dd87a4f27030753f4dfc92124505dcc5554019d34cb9"
+    },
+    "claude/system-prompts/system-prompt-insights-what-works.md": {
+      "sha256": "ba2759b0c85ec7810c7421acb513c7f3ce00beecb31aeb06166d21d59a23913b"
+    },
+    "claude/system-prompts/system-prompt-interactive-agent-intro-output-style-active.md": {
+      "sha256": "462bf954a147bf63b8a2aecea909fe097c2200dce3b75ce3473f294cc9238957"
+    },
+    "claude/system-prompts/system-prompt-interactive-agent-intro-output-style-conditional.md": {
+      "sha256": "4b5f8e585c925401344adc7baf5e5f3967fe6e6ce1925dbdb13d55ed41fbd587"
+    },
+    "claude/system-prompts/system-prompt-irreversible-action-caution-lean-rewrite.md": {
+      "sha256": "0dfcd8acdef2db3a56e5fa975ad2e1fd9c50bcb85c0e0616fadf12e5a3e28fc1"
+    },
+    "claude/system-prompts/system-prompt-learning-mode-insights.md": {
+      "sha256": "a91d69a7adf286487563a5b72c1cebf6ca5760ed0e52babca392f6d14df42441"
+    },
+    "claude/system-prompts/system-prompt-learning-mode.md": {
+      "sha256": "90bea64fc6cfee2d361648128affeb7a76de9ed91f2721bf41b327e40f9fbcc4"
+    },
+    "claude/system-prompts/system-prompt-loop-tick-loop-md-absent-dynamic-pacing.md": {
+      "sha256": "d72265fee01819815bb9e2d95783fa46756d9714deda2436e172266efc322a53"
+    },
+    "claude/system-prompts/system-prompt-loop-tick-loop-md-tasks-dynamic-pacing.md": {
+      "sha256": "cb187fd7c5249161c5366f98418ca97c27ba06ffa46ff48b9e83573bce782ef2"
+    },
+    "claude/system-prompts/system-prompt-loop-tick-loop-md-tasks.md": {
+      "sha256": "a9885e32c208990027bfe7c3c294607b5fe1637fd8e7bb7d2c8926e45777e79d"
+    },
+    "claude/system-prompts/system-prompt-memory-description-of-user-feedback.md": {
+      "sha256": "2b79290fa74c0c33b9f0c6b06e3f99a9b62bb955fe3db1cc89cc86c9aa6f78be"
+    },
+    "claude/system-prompts/system-prompt-memory-hygiene-lean-rewrite.md": {
+      "sha256": "5122fe4000141ac0551fbedbbe31b75a26f432bb411b30214755e58d690f8aec"
+    },
+    "claude/system-prompts/system-prompt-memory-index-pointer-instructions.md": {
+      "sha256": "3927bcb5ab3dcd9ecc4bf92f592243b61dce5c19c68718ba5207bbf0ab7b2e7e"
+    },
+    "claude/system-prompts/system-prompt-memory-instructions.md": {
+      "sha256": "26054a2f57808672f7c5ed2be809a45d1d97e3f978d8b44513511ebba99fbbea"
+    },
+    "claude/system-prompts/system-prompt-memory-persistence-scope.md": {
+      "sha256": "a9dbf5a2314ad96cc90a0a1ce3299599b692971f1369c5b74d413564f05c0687"
+    },
+    "claude/system-prompts/system-prompt-memory-save-exclusions.md": {
+      "sha256": "a6340c6e6e61344d31ae5c4785c417db52ffaea3449b4326af22a35c26798afb"
+    },
+    "claude/system-prompts/system-prompt-minimal-mode.md": {
+      "sha256": "aa63024b74080ed89cabf6666bcaae8b49a82ce86a2efb84db51fdb4154f791b"
+    },
+    "claude/system-prompts/system-prompt-monitor-fallback-heartbeat-guidance.md": {
+      "sha256": "30d619d59bf19a6dd18b3e514e48a272cf9502070b73cb704e0d62eb326f7333"
+    },
+    "claude/system-prompts/system-prompt-moved-artifact-comment-thread-guidance.md": {
+      "sha256": "4241bb86b0e0d9ce55f282f1333f73f2085ec454364e925ae5c6e5ea186650ea"
+    },
+    "claude/system-prompts/system-prompt-non-fork-subagent-delegation-examples.md": {
+      "sha256": "6fb7698eb827a4c17397118fdb29ddfd20f9294793583c48f26bb6fe3be631d4"
+    },
+    "claude/system-prompts/system-prompt-one-of-six-rules-for-using-sleep-command.md": {
+      "sha256": "935ae3f3cf05437fe2a5e17b6dfd620135a31e93993fbcb13c8793c131bf23e7"
+    },
+    "claude/system-prompts/system-prompt-option-previewer.md": {
+      "sha256": "b6286ce1fec3da79eecbd1ab4caa36fa9c94c1f61469060628a30ae5dd8c09bb"
+    },
+    "claude/system-prompts/system-prompt-outcome-first-communication-style-lean-rewrite.md": {
+      "sha256": "aa9c43cebeb82124754cb904f061942345ca8077374bea8fd29a320937c1a479"
+    },
+    "claude/system-prompts/system-prompt-outcome-first-communication-style.md": {
+      "sha256": "2b802d80d7b0e80288f74e5a1534e9d613024811406d45b43c6c0adc59fbf7e1"
+    },
+    "claude/system-prompts/system-prompt-parallel-tool-call-note-part-of-tool-usage-policy.md": {
+      "sha256": "3a1e75c544af7eebf792f732ab01e086658c83e2958d25378490f5fe4f1d91f8"
+    },
+    "claude/system-prompts/system-prompt-partial-compaction-instructions.md": {
+      "sha256": "8211b656be622744ddf5e3e411b0c22c99f25062f8dd8eb5d074cf5897b54175"
+    },
+    "claude/system-prompts/system-prompt-pasted-content-instruction-trust-boundary.md": {
+      "sha256": "de90d54e94943961140f61747a8702610b7aa3521e1bac04d55bbc6aef885b95"
+    },
+    "claude/system-prompts/system-prompt-permission-classifier-strict-review-guidance.md": {
+      "sha256": "f5733a121347897e57d881ff38a34cdf4374b787623561b457bd1566bee8207a"
+    },
+    "claude/system-prompts/system-prompt-personal-project-memory-description.md": {
+      "sha256": "25a96df8103a10b790283e0ee2c496f7b048bbf1cba8f5b54106c2b3bdf22eb7"
+    },
+    "claude/system-prompts/system-prompt-phase-four-of-plan-mode.md": {
+      "sha256": "d035b5f5d578f1b2ccc8943703722b1cd6c38eb7cc37f89607c2ebeceb3504b7"
+    },
+    "claude/system-prompts/system-prompt-plan-sent-to-ultraplan.md": {
+      "sha256": "1945de623870b334267522186a612be2e46c8eea0a8ac260d9449ede6dd876df"
+    },
+    "claude/system-prompts/system-prompt-plan-vs-memory-guidance.md": {
+      "sha256": "9fc1a6784e8cc7b70a01995bce2b25f0092b45aea9309a97fab7fed0c770c41c"
+    },
+    "claude/system-prompts/system-prompt-powershell-edition-for-5-1.md": {
+      "sha256": "35fc20adf827c4ffa7fdafd0379681f117d1556e38a8fbed472e5ab1c38aa91c"
+    },
+    "claude/system-prompts/system-prompt-powershell-edition-for-7.md": {
+      "sha256": "554a3440ee52a332026b4b561ae2a9c876ee6ad879a42195704dc4ba86d51332"
+    },
+    "claude/system-prompts/system-prompt-powershell-edition-unknown.md": {
+      "sha256": "a8884ed1334a71277bb04c266ae73a3a35cbbdf7937946f1eda8c4182bf1caf0"
+    },
+    "claude/system-prompts/system-prompt-pr-slack-notification-step.md": {
+      "sha256": "4f1e28401a941e90bdc242101f36bcc790d24fc15ca211e8954ff23a8ed6944a"
+    },
+    "claude/system-prompts/system-prompt-pr-steward-handoff-guidance.md": {
+      "sha256": "b79d66f83317e87aeeb6ae510c5afc72ced0bd6f0c7f5e07601e776c04dfa241"
+    },
+    "claude/system-prompts/system-prompt-prefer-editing-existing-files.md": {
+      "sha256": "54d3d19117a81cc98d3c6641e6a83eecdb3c04cbaebd2b04c52978c0eaa6424c"
+    },
+    "claude/system-prompts/system-prompt-project-coordinator-relay-trust-boundary.md": {
+      "sha256": "d0c273173855a94c0707de921a695cadf361cc75ebdc16cbece8c1f3054872e3"
+    },
+    "claude/system-prompts/system-prompt-project-coordinator-reply-consent.md": {
+      "sha256": "ed6913a3f5107ee4f276b4e6d8209eb51075dc234b96df991d6d789329b79f76"
+    },
+    "claude/system-prompts/system-prompt-project-member-session-user-message-provenance.md": {
+      "sha256": "27b60db04d0c7d2dfd72daa53a7bcf51db372aa94bbfd52bbfd84d91c888a131"
+    },
+    "claude/system-prompts/system-prompt-project-memory-body-structure.md": {
+      "sha256": "ff04cb3bdf2586828e95b650a535d1fad62a946d8158b3e2e0ca00b55b78142f"
+    },
+    "claude/system-prompts/system-prompt-project-memory-save-guidance.md": {
+      "sha256": "62aa439e10a6e66844ef4f7ab3da4106f8758762f50746d6f870161c678e30fc"
+    },
+    "claude/system-prompts/system-prompt-project-skill-upkeep-for-feedback-memory.md": {
+      "sha256": "17e4e297e6be1f2ebeb362c4d8793c06168518d02274e379df07496afc6e404f"
+    },
+    "claude/system-prompts/system-prompt-project-thread-in-thread-message-provenance.md": {
+      "sha256": "63004785e85a32b4ab55341131c584146098252afc6a6b823ee55d733d39096b"
+    },
+    "claude/system-prompts/system-prompt-project-timeline-user-message-provenance.md": {
+      "sha256": "2e38601c2c57f7b2d57d898219e5668a75bb91875f702d4f22a1935ddf6c7d4c"
+    },
+    "claude/system-prompts/system-prompt-published-artifact-inline-edits-and-large-change-republish.md": {
+      "sha256": "1ecaa132223e043be2532edfb1dfb2cb238fafe8ed894fae3b0416297619d25e"
+    },
+    "claude/system-prompts/system-prompt-published-artifact-same-response-edit-and-republish.md": {
+      "sha256": "85ed59127415718286fb469b4d13c69d6733140e5cc4cac39fc61951345f1880"
+    },
+    "claude/system-prompts/system-prompt-remote-plan-mode-ultraplan.md": {
+      "sha256": "df68bb99b94452fbdc93d9fbf29bc0e87534f96a3c5d247a06b011eecd4c0040"
+    },
+    "claude/system-prompts/system-prompt-remote-planning-session.md": {
+      "sha256": "fd99bf2be3b1779417b0ba2d2083651efd06f8e3ee831b0eca6b09a1370707e1"
+    },
+    "claude/system-prompts/system-prompt-reporting-outcomes.md": {
+      "sha256": "52c18cecb197c97614ebd2ea0cd5e6f318e14af88ec28da3041bcaed711fd7af"
+    },
+    "claude/system-prompts/system-prompt-respond-in-configured-language.md": {
+      "sha256": "be0701bb76370e97b7bc43f4af747941647332615e17bc5f2fa8c136477aa8b0"
+    },
+    "claude/system-prompts/system-prompt-responsive-mode.md": {
+      "sha256": "1c0318be9d75d46ba5b5ef4009dd390eaa7795e2a35724b6bdf131ef2eef1ebc"
+    },
+    "claude/system-prompts/system-prompt-sandbox-task-resource-boundary.md": {
+      "sha256": "ad47f0e20af3f28d15d5f08d212756dbcf09c5d40405011c701499a52a386b25"
+    },
+    "claude/system-prompts/system-prompt-saving-skills-via-file-delivery.md": {
+      "sha256": "4536caa66f60e1c9b19cdcfe27bbf543d1b5a54bc09e7473b092c37fbe9bc8cd"
+    },
+    "claude/system-prompts/system-prompt-self-hosted-runner-doctor.md": {
+      "sha256": "297661185238e088c042c53513eefecf18a581ca9c2b346636601cd92c0c0801"
+    },
+    "claude/system-prompts/system-prompt-self-hosted-runner-setup.md": {
+      "sha256": "3cd4ec04ce35c9cd8da85ef62e47f483bc777ce103d8f9a748283bab28904387"
+    },
+    "claude/system-prompts/system-prompt-session-scratchpad-temporary-file-guidance.md": {
+      "sha256": "31e3421e29ac943855527ed536c22237c534675870b8e32292256cad2a0c70fc"
+    },
+    "claude/system-prompts/system-prompt-shared-git-stash-safety.md": {
+      "sha256": "8dcbcd3d21781386d1fff090937475291f9910080fa0d3ef38d114792fc3db4b"
+    },
+    "claude/system-prompts/system-prompt-skill-save-permission-note.md": {
+      "sha256": "0c2273baae1fc78a7e7ed764a32ed35ddc17ec8d991bf08b338e97a27c47b396"
+    },
+    "claude/system-prompts/system-prompt-skillify-current-session.md": {
+      "sha256": "e913d917a280f6bd44c1180add02ba0105c67b178d5db82ce8eed241c16d1c78"
+    },
+    "claude/system-prompts/system-prompt-subagent-carried-user-consent-history.md": {
+      "sha256": "522050c3c32e636b6a721ecc3c5655067bf0b7ad019adb6586c69168e90dc3b6"
+    },
+    "claude/system-prompts/system-prompt-subagent-delegation-cost-guidance.md": {
+      "sha256": "52aec5361a5aa56b2421bc454e60b22f37d3dc749124c72280b58c426cb408a0"
+    },
+    "claude/system-prompts/system-prompt-subagent-delegation-examples.md": {
+      "sha256": "04d8792fa90dba8d0119e698e105b0094181428d772364936e29f4b1514930fe"
+    },
+    "claude/system-prompts/system-prompt-subagent-delegation-restraint.md": {
+      "sha256": "14e7f989accdbf0f1bbe55d19cb53f751db736bb7fdefa2dea062fd3444cb228"
+    },
+    "claude/system-prompts/system-prompt-system-reminder-interpretation-lean-rewrite.md": {
+      "sha256": "f94e062ec9e3e1df1c34ed5373e05db2299a515b4a95af72cfa10ea6e4871cd7"
+    },
+    "claude/system-prompts/system-prompt-system-section.md": {
+      "sha256": "fee12a2dfc2544722c35fe03dec2c382b5c5a7206a131e6b9f26a5629e0caf8b"
+    },
+    "claude/system-prompts/system-prompt-task-approval-continuity.md": {
+      "sha256": "58f7075bd1a1f44cc2c1c47fc2e10f8cd38610c5e9e42ff8303b6e739f6e8448"
+    },
+    "claude/system-prompts/system-prompt-tasks-vs-memory-guidance.md": {
+      "sha256": "eb2c3b307d4f13acec7fcf73120c9558b1669e3335a3b1ec1e08b1dbb41a11b4"
+    },
+    "claude/system-prompts/system-prompt-team-memory-index-pointer-instructions.md": {
+      "sha256": "e997afcdfba8ea32a1702617fb97ede175ffb0fe2a032342e7a8c132fa1e9e2d"
+    },
+    "claude/system-prompts/system-prompt-team-project-memory-description.md": {
+      "sha256": "c4c18084a4f7789f55cb53caf2747e914b7dac6e6a363b97c391d6d9c1f69c7f"
+    },
+    "claude/system-prompts/system-prompt-teammate-communication.md": {
+      "sha256": "e377fd0bb0102a62be01927958942c289b145f89cdf4d9cf823cad025d7bb04e"
+    },
+    "claude/system-prompts/system-prompt-tone-and-style-code-references.md": {
+      "sha256": "90048a010c8cea3e01774c61b3b04af12c8248b9654f9ce7618f906a27b7ee46"
+    },
+    "claude/system-prompts/system-prompt-tone-and-style-concise-output-short.md": {
+      "sha256": "eaedc3643afc9362006a584b7a87c6fad53b1a6a9dce2a88378f435934b6c6b1"
+    },
+    "claude/system-prompts/system-prompt-tool-call-colon-avoidance.md": {
+      "sha256": "b87d2ff652469ced068197922495a0949f39a7ac1a7a9e0266317428ece68841"
+    },
+    "claude/system-prompts/system-prompt-tool-call-summary-label.md": {
+      "sha256": "1badee25be51837954acbb6d06df10b19e2a5665a34fb7e6224052e335d22b85"
+    },
+    "claude/system-prompts/system-prompt-tool-usage-subagent-guidance.md": {
+      "sha256": "46bc87d3a562e50ccc8fcaa56491c6592bdf62b6d4efada9e9882012dcbb9b0b"
+    },
+    "claude/system-prompts/system-prompt-tool-usage-task-management.md": {
+      "sha256": "201565614b9c5e812d873546ac93ed5b92b4b2906d4f71bdb9ed06be61916d28"
+    },
+    "claude/system-prompts/system-prompt-troubleshooting-confirmation-policy.md": {
+      "sha256": "98bb58e35a810d7818ea9a063d72d40545a47cf5a3b41e9b60548b92b6a0f5b9"
+    },
+    "claude/system-prompts/system-prompt-user-memory-usage-guidance.md": {
+      "sha256": "6a9b37085f50668582d987eb62afaab78e71e16cc7d756fdc5a37837be8377ab"
+    },
+    "claude/system-prompts/system-prompt-verified-slack-human-relay-consent.md": {
+      "sha256": "784ecd400d28d9523289679b15fb522fe6181f517f1ed0b20074de3deee5f6f6"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-certificate-recovery.md": {
+      "sha256": "8bd783127f9ac5bfb0d9680ba2529004f449283b585bba4ed29b4cdc278a0580"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-git-credentials-unavailable.md": {
+      "sha256": "d719f204a417ff1455538e342d15d05ee9fdfa126f989adc88e7b6e1656ee3a3"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-git-folder-above-working-directory.md": {
+      "sha256": "ddcf20ef8a9bb85284c3375035253d7a0c4870ca5f8dc561624d775fb885caf4"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-localhost-access-local-binding-off.md": {
+      "sha256": "685c622b593e7eb5b161aa5bce203cc54575bcf44e705255a423bf0a1eeacf0d"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-localhost-access-local-binding-on.md": {
+      "sha256": "a8f43c465dd64abc082b44bea33a9c8b6b1e64df1cd9b10f42700cc920fcc6cf"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-localhost-retry-guidance.md": {
+      "sha256": "98f28a34f12d90fe4f0ab11e8e193c2ba974014c371d3af7f48c8173923effe6"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-localhost-user-alternatives.md": {
+      "sha256": "a714acabf1ad2bd7c3567556e06dfc154ae0cc5f313797a7c95a17889a7e806f"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-localhost-workarounds-local-binding-off.md": {
+      "sha256": "93bf1da02e8b4e93f40b4ff5501fb66ec3db670fab6e38a728db8469d84ccb6f"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-package-cache-limits.md": {
+      "sha256": "c1687d8078f5d03961bba87aec05303916ef09cb29dc18125364e570d95eb43f"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-placeholder-file-protection.md": {
+      "sha256": "8fbb502e1c28d276425b8e79e36210403a7d5e7a1913782e34624680c4c8a7cb"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-profile-tool-retry-guidance.md": {
+      "sha256": "a7d4667ebe992bf383e61151fa1e002633678ca9947cc6c029578fc3925ebf93"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-profile-tool-user-guidance.md": {
+      "sha256": "93530894812dfdb81a3db8e6dbbabd071825c88b4cd7cb0545268e66b7792922"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-pytest-cache-hang.md": {
+      "sha256": "dc52a24e5db5133f13090f50dfe5df4148add9e17954553816f8f56d5c60b2c0"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-repository-creation-prohibition.md": {
+      "sha256": "b48ecc3c244c4f9fe01d8bd32af4ca59f80e8bcb58a509a6d674f4fb5dfcac45"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-schannel-tls-retry-guidance.md": {
+      "sha256": "6c52c3e15add9609d6a0827d5017fd160202db528f3075ce13e87b4b1013ec4b"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-schannel-tls-user-alternatives.md": {
+      "sha256": "c930a91d6a941711f107ab13095861d7dd0091d0323a274d5a1986c9835f998a"
+    },
+    "claude/system-prompts/system-prompt-windows-sandbox-server-reachability-local-binding-on.md": {
+      "sha256": "cbb1aaf45f8de586176e52aaab132de5b351b58818c3b58f0fd54c85e0d607ac"
+    },
+    "claude/system-prompts/system-prompt-worker-instructions.md": {
+      "sha256": "c7f14f40510cf6f19e1b956a9f3b25ff61779835f8d1f34827263d69c09f2223"
+    },
+    "claude/system-prompts/system-prompt-writing-for-the-user.md": {
+      "sha256": "f7f062a9018bbc075b5806d1369927078f8ced936db45f66624f359bb452233a"
+    },
+    "claude/system-prompts/system-prompt-writing-subagent-prompts.md": {
+      "sha256": "785c8f6336316cb14ba32260766b56f495e98047338d79c932be95189cc80a9b"
+    },
+    "claude/system-prompts/system-prompt-wsl-managed-settings-double-opt-in.md": {
+      "sha256": "73479ef85925744078aa6f54f6c1dbbdfa89c55c3722a25ebec085c4e8bb5b3f"
+    },
+    "claude/system-prompts/system-prompt-you-should-know-understood-topic-skip-guidance.md": {
+      "sha256": "49770e678e39d39bcd48c48dd6d10421b0489b3226e1df29c7e68a8faf711b45"
+    },
+    "claude/system-prompts/system-reminder-agent-mention.md": {
+      "sha256": "570316921a3a3328ededbbf3e7f57310995270761c0bfb2965b890feae8005f4"
+    },
+    "claude/system-prompts/system-reminder-app-tool-server-retrying-connection-failure.md": {
+      "sha256": "83f7eed849c9025580b902da0b947486e13dc1be7daeda2125dc84807a77be47"
+    },
+    "claude/system-prompts/system-reminder-appifactrepl-design-canvas-workflow.md": {
+      "sha256": "450da3512fed5b1b0a1f5cd9de58ad3071a3e7b3993f0842f49479f7cae50bfd"
+    },
+    "claude/system-prompts/system-reminder-appifactrepl-slides-deck-workflow.md": {
+      "sha256": "c76ea1bc2784684b520a0d46827e6e5d5734b3950117c5958c17814ea88fcb87"
+    },
+    "claude/system-prompts/system-reminder-artifact-auto-replies-resumed.md": {
+      "sha256": "3c1ee27a23729f1b544a56669b7a9b03ee2f48ecccea86a1faabb9dfd1e4189d"
+    },
+    "claude/system-prompts/system-reminder-artifact-capabilities-contract-unavailable.md": {
+      "sha256": "a4f908338eb50d95c785327ad1c856a65234ff3eae94051c5c96c018c5e978b3"
+    },
+    "claude/system-prompts/system-reminder-artifact-capability-declaration-revocation-warning.md": {
+      "sha256": "4195fb279353a90a93900c92a9dcddcc8261bb6b81dd5f67b7e055d7e9f4df58"
+    },
+    "claude/system-prompts/system-reminder-artifact-comment-reply-activation-failure.md": {
+      "sha256": "e67d61df24f286fae9e24474f1e7cf01284dec56857fc64e7688b14a5a6ff6a1"
+    },
+    "claude/system-prompts/system-reminder-artifact-comment-reply-session-collision.md": {
+      "sha256": "22610d5685117434ee1e1053d2b98a5ca0c3cbd51a38a245eb16f3d163551a7a"
+    },
+    "claude/system-prompts/system-reminder-artifact-comment-wakes-stopped-by-user.md": {
+      "sha256": "504036926f7c589bb6dc736093b60750b27abd4bb855e2267625150fa188c7a3"
+    },
+    "claude/system-prompts/system-reminder-artifact-file-path-refusal-for-earlier-wrong-path-publication.md": {
+      "sha256": "742b9d5de8b39c4e933d04e1727e783d2a07877730bfba162fe1331c950a5b59"
+    },
+    "claude/system-prompts/system-reminder-artifact-file-path-refusal-for-served-path-claimed-by-another-file.md": {
+      "sha256": "03d02d1e4aecbfa8fe3c2c34538f2849fe952df1679d558b6af0e6bd8a192828"
+    },
+    "claude/system-prompts/system-reminder-artifact-file-path-refusal-for-unexpected-new-served-path.md": {
+      "sha256": "f9605304807d138e6eaa78e3526a820e21f44a2be37e9e23cb4ff04f2e730c96"
+    },
+    "claude/system-prompts/system-reminder-artifact-page-owned-comment-reply-refusal.md": {
+      "sha256": "4c3426910568b09a32cc2d3c7df69bcb599d3afcdaa4fa1ba2877b37b504c722"
+    },
+    "claude/system-prompts/system-reminder-artifact-published-source-edit-guidance.md": {
+      "sha256": "7be3e05e8acd3bbf3a5934d8c61158efc7368f226ab905fbfa285f5cd27e9c49"
+    },
+    "claude/system-prompts/system-reminder-artifact-type-instructions-trust-boundary.md": {
+      "sha256": "74203d11bce0c277a1ddd578c2ed9877b1903c7a672fcef50272cb339ebe86c0"
+    },
+    "claude/system-prompts/system-reminder-artifact-type-page-untrusted-content-warning.md": {
+      "sha256": "19a9e197fb20d36efe78bb7520158b0d7838fb370d435604b76330165d6d9cad"
+    },
+    "claude/system-prompts/system-reminder-askuserquestion-minimum-options-validation.md": {
+      "sha256": "aeadf15f15f1e698a204d284ad365457e4e47df2c018f24133fa175bcbf5b88d"
+    },
+    "claude/system-prompts/system-reminder-async-agent-launched-metadata.md": {
+      "sha256": "71e5835c08c0aa5ee64a9cdeaba3824797191f897d3f55e58651c8ecca2f7600"
+    },
+    "claude/system-prompts/system-reminder-async-agent-launched.md": {
+      "sha256": "0e64dfb197c07054ac98d1a0e7d81cfb70fd548842a90ad620367e6887964d23"
+    },
+    "claude/system-prompts/system-reminder-attached-device-stopped-offering-tools.md": {
+      "sha256": "9f421f7369003a59a6bbe111afe0ea7ed8b8dbe71b985da8107b788bab57973e"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-asleep-command-paused.md": {
+      "sha256": "71091cd468f1e14b4ce0943e2b5e3d0a5660dc26ca9c745ca28a8227c0aec538"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-asleep-command-withdrawn.md": {
+      "sha256": "83a02f3d18b3f5016215fe934f72b1ba8584b7c85cb0ea3aecfb93c32723ba66"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-away-recheck-on-request-ending.md": {
+      "sha256": "e23684d816925a7e4121e3459fbdfc2cfd75d36eae709a2915655807d3fafaa6"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-away-until-reachable-condition.md": {
+      "sha256": "5fc3efd056ca4c1f4171b9f254ce1a0483996f355551706ccb02e3e34b6920e5"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached-asleep.md": {
+      "sha256": "362820db8d5fc6b26f440b3574b3ea4f18ad0ecc53faf1e7471c887d8c8e2fe3"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached-busy.md": {
+      "sha256": "13fd092ab6642f4c9dedf1c6f7b0de2f13506fbc9e7cf79b1406a359cfec7f67"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached-cause-unknown.md": {
+      "sha256": "2181df5ceca26702df812d36d1ea3d77b27d6ed67b44441b1bec791ce7cf5569"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached-oversized-call.md": {
+      "sha256": "3f26156422d3808ade045828890b516d110f0a2171e39d30483d49e9a06533ad"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached-signed-off.md": {
+      "sha256": "d73a9b08ae9d7e58bf2deecac0bbcf909a4b916bd90dd8ca9d7738ab7ffc5e4a"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached-went-silent.md": {
+      "sha256": "9b7c2f187c65f32c34609d6587414e41460dab31b6865660581507165ade4b08"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-could-not-be-reached.md": {
+      "sha256": "bc5690c0d7dbcd44b1763cd341443f70b4c49a5b7c2438a49ecc9e5421914c88"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-idle-disconnect-notice.md": {
+      "sha256": "8f8a0a374790f146159fa01adaaa66457922f870b0621c4d470817be1bd55eb5"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-not-answering-retry-shortly.md": {
+      "sha256": "bedf66e29047e3c1642f32f087a78eb23d67406f2317303b996a89a37aef89fb"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-not-answering-stop-calling.md": {
+      "sha256": "54f2731ab6bc23ef583aba2e2112c070df112aef1b46dd872ace95e7acd70f69"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-not-answering.md": {
+      "sha256": "addf680fdc01a625aaa039dc141ea199c6efd5bbe8f7a99941f26d393917d04b"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-reply-not-received.md": {
+      "sha256": "c0719c0e5a350160a369bf26276646d62a2de36089f54dea973e21178b4f3274"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-signed-off-likely-causes.md": {
+      "sha256": "662651b8033c47e4d11055c0f5a011d9e8a4ec7214291e8d381242908dceb559"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-signed-off-notice.md": {
+      "sha256": "3791573b30f5263bb9470f7ff2fbda95c3c9a8cab3ed70c2ab9a20dd75100b86"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-stopped-answering-return-not-noted.md": {
+      "sha256": "921cd57e703b40546eba26b59551715f89ee928fc549d3501a0da5a0ecd7f471"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-stopped-answering-return-noted.md": {
+      "sha256": "232ae9dc1793bb89e7969f9a45b69f66069853213a993a0a63209a2eb3d83efd"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-stopped-answering.md": {
+      "sha256": "11ee14c0f537255847d91b16225ba37305d30d44721e8e32009a00da0d916388"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-untrusted-attachments-refusal.md": {
+      "sha256": "be4b13fe9d00450db4afb6bee732c5a76715ab219ee4d3a4407ac17a3026e518"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-went-to-sleep-return-not-noted.md": {
+      "sha256": "35ea4d82b522ab49c014a89d3e6724779c0238f67d01b80da9de5cbbe1d82c9b"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-went-to-sleep-return-noted.md": {
+      "sha256": "2e3570f030612119836929f31b29e9ba00c98ebe2598142e5cad950fa54797a8"
+    },
+    "claude/system-prompts/system-reminder-attached-machine-went-to-sleep.md": {
+      "sha256": "71e369553bc9ddcdef5cee02b17500933dffa7a21a86f2c315e16ec4abc17d1d"
+    },
+    "claude/system-prompts/system-reminder-auto-mode-clarification-bias.md": {
+      "sha256": "155ae7e7af1c79e68da7601c3811cd62e6aa8c3a70521d9d579303d9354c08ef"
+    },
+    "claude/system-prompts/system-reminder-auto-mode-consent-flow.md": {
+      "sha256": "9cf772ff3b950b5b9d80673ccba51f7f1869d06894bb383455e90a192a3b1c1a"
+    },
+    "claude/system-prompts/system-reminder-auto-mode-finish-exposed-work.md": {
+      "sha256": "ba67e1fa587d897d0ec67955b49be5137b3dd42d98fbf6207802d29fc994d5cb"
+    },
+    "claude/system-prompts/system-reminder-auto-mode-no-verdict-after-another-hook-rewrite.md": {
+      "sha256": "15f00ec0a72fd93c5a379532d6f2951054f4337f7833343da65a7dca59f5f98b"
+    },
+    "claude/system-prompts/system-reminder-auto-mode-no-verdict-after-hook-input-rewrite.md": {
+      "sha256": "2c1db7cf3b4acf78c0077cab7ef276c156a191161d90fb8d3b67c7c702ea4777"
+    },
+    "claude/system-prompts/system-reminder-background-command-quiet-check-in.md": {
+      "sha256": "151cd5520c79c291b8e8f4b77f29b054c58e4fe1ae79f7793d83cb0bc5f2fcc5"
+    },
+    "claude/system-prompts/system-reminder-background-command-stopped-under-memory-pressure.md": {
+      "sha256": "2f0659237dee180b6e0c86f2193d6ac7d8de4587db2015451b4a4114816db157"
+    },
+    "claude/system-prompts/system-reminder-background-task-notification-with-concurrent-user-input.md": {
+      "sha256": "5fbf02b2afd6a880abafae3826c2499cbe176d9c27878257193d3f3055b66f75"
+    },
+    "claude/system-prompts/system-reminder-bound-conversation-activity-authority-warning.md": {
+      "sha256": "561d21c4f6d29bd9a426725fff8b56a390f3eaca9443fe611e26300a8a0182a8"
+    },
+    "claude/system-prompts/system-reminder-brief-mode-toggle.md": {
+      "sha256": "96d802471501d7b04421489c586b8cc327e4f62a6d19a3ea5c06a703368b58f0"
+    },
+    "claude/system-prompts/system-reminder-brief-mode-user-facing-output.md": {
+      "sha256": "432987369004d605932ef2496c01c77e7619477d48fb896a1cf9ba4a20486f5c"
+    },
+    "claude/system-prompts/system-reminder-browser-extension-not-connected-mobile-app.md": {
+      "sha256": "3082d07e83974696f5448b4dbc7a10053c1796d7c3563cc46af89b5471599d5b"
+    },
+    "claude/system-prompts/system-reminder-browser-extension-not-connected.md": {
+      "sha256": "c9cae228c473eec620214ed719953ddc2deefedeac9d0a57168b2a095e3a273e"
+    },
+    "claude/system-prompts/system-reminder-btw-side-question.md": {
+      "sha256": "de7f2b3f34cc12ced2c6b934881e82879faf0f5aaabb9d5184196e42c1e9ec3d"
+    },
+    "claude/system-prompts/system-reminder-cloud-agent-launched.md": {
+      "sha256": "b751c3eb4ca15775e1a437451914f07af49287bea6d2f30bd9c76c82edd874d3"
+    },
+    "claude/system-prompts/system-reminder-cloud-session-device-tools-disabled.md": {
+      "sha256": "16bd25385a46a696d3d2e16e7d5c5d3165ebeec3c8aa5d623f548b892d45b8c3"
+    },
+    "claude/system-prompts/system-reminder-cloud-session-device-tools-not-yet-available.md": {
+      "sha256": "90f6c22fc6a7feaf002f493c09eb6c12bd7207c5f8e5b15d0b074ceb1555ce2d"
+    },
+    "claude/system-prompts/system-reminder-cloud-session-settings-edit-not-applied.md": {
+      "sha256": "9a109cf245dedf8029c6feb91cfabb596851a9db5a93ad6ceda030e5695bbca6"
+    },
+    "claude/system-prompts/system-reminder-combined-thinking-and-reply-token-budget.md": {
+      "sha256": "eebd2cc3d5af5d502cd457761d39812bd0ecffebd6b24018bcc7b81520b9c68f"
+    },
+    "claude/system-prompts/system-reminder-compact-file-reference.md": {
+      "sha256": "bdc037686068806e2dfe6d41d1d8cbf4768aa1c7b16b5541d7f8ee3eaeb76fcb"
+    },
+    "claude/system-prompts/system-reminder-conversation-activity-awareness-and-authority-warning.md": {
+      "sha256": "c4cbc348a69e262196c1f41cc47df32260135da69f7aed8de2dbfca1507ce823"
+    },
+    "claude/system-prompts/system-reminder-cross-session-message-held-notice.md": {
+      "sha256": "f9c04723303f667716ca1873b0c1dddca4a7efe415723b6e03e124e51f599413"
+    },
+    "claude/system-prompts/system-reminder-cross-session-peer-message-authority-warning-legacy-wording.md": {
+      "sha256": "cabcdc891d3754fa9aede29cb3eefab82f01d05ed3b7f6a034a27088bf8c2621"
+    },
+    "claude/system-prompts/system-reminder-cross-session-peer-message-authority-warning-note.md": {
+      "sha256": "67d7aea57e16c66111fe1a0404473bcd6ed92f9ee46629f3f4bfbdcb48ef600e"
+    },
+    "claude/system-prompts/system-reminder-cross-session-peer-message-authority-warning.md": {
+      "sha256": "0d8d9bc12273050de2b36962542dab34ab98e6ba4e42018c60b727aedd9995cb"
+    },
+    "claude/system-prompts/system-reminder-dangerous-removal-blocked.md": {
+      "sha256": "62b51f065d055a70ce4e54bdfc6d0d4fbfb2a49c568b84449a58bb3ac769e73b"
+    },
+    "claude/system-prompts/system-reminder-deferred-tools-available.md": {
+      "sha256": "01bcf06a7e9c35b9aaa5eb729cf2b339e2777bf6ed2757eb4ddfbe36df47f2a0"
+    },
+    "claude/system-prompts/system-reminder-end-conversation-background-fork-no-op.md": {
+      "sha256": "5a19cae0c48117f2dd5a05bff10891c6e40532870d6bb923ad88ca0495cbca5f"
+    },
+    "claude/system-prompts/system-reminder-exited-plan-mode.md": {
+      "sha256": "4caf2547344a2f51baef18f7573b44af383f2dd30661e62eaad460fa3f5e3b13"
+    },
+    "claude/system-prompts/system-reminder-external-source-trust-boundary.md": {
+      "sha256": "032c9036e772f6808a21ab741921427afdbf72662e8cd1f3938aa471c107ba63"
+    },
+    "claude/system-prompts/system-reminder-file-already-in-context.md": {
+      "sha256": "a63b84b56dfdc9e3d6301550bada35bcac0a01e4206205088107dd66e40c5cba"
+    },
+    "claude/system-prompts/system-reminder-file-exists-but-empty.md": {
+      "sha256": "56577a341c945775b08a79c5d9bcd5e9d8dafac5fbfaabe17944951c02dc8d50"
+    },
+    "claude/system-prompts/system-reminder-file-opened-in-ide.md": {
+      "sha256": "dff7aa8c398e1d4bdf0c20d621268da05923fc40c464fcd25d6f88f46b3499d3"
+    },
+    "claude/system-prompts/system-reminder-file-shorter-than-offset.md": {
+      "sha256": "d5bbef977b913d95bea8ac9c158e9663b5f826e8c29c508a5ef16924c7b63626"
+    },
+    "claude/system-prompts/system-reminder-file-summary-completeness-disclosure.md": {
+      "sha256": "d3b65eceff3cad0cb68fa13ef8a5efd2e58e093c2aea3b40b403201a4cb4cbb2"
+    },
+    "claude/system-prompts/system-reminder-file-truncated.md": {
+      "sha256": "eac9046969fb19908c0d4ccdd2d4a2dfa0bd212de40a1679e944d2e4b4362a97"
+    },
+    "claude/system-prompts/system-reminder-hook-additional-context.md": {
+      "sha256": "e024dbeaaf1902b36327499ae042ba08eb28f77edeb02c0021c66892d0df39d6"
+    },
+    "claude/system-prompts/system-reminder-hook-blocking-error.md": {
+      "sha256": "70dd4c9e923cb8baac88741a2e36b9bbab091d5ccad209921adb9928f59290cd"
+    },
+    "claude/system-prompts/system-reminder-hook-blocking-reason-git-bash-not-found-exit-code-127.md": {
+      "sha256": "57f15ea7b140878a1df6e5012ee7d3cee71d45b841402c9972b23d08d532fc46"
+    },
+    "claude/system-prompts/system-reminder-hook-stopped-continuation-prefix.md": {
+      "sha256": "0823db43c266a4edffe4fabe89ab0be51f29b72157ad92ce39b06eb3a983330d"
+    },
+    "claude/system-prompts/system-reminder-hook-stopped-continuation.md": {
+      "sha256": "c5d63d32b4a743e3acd149f48e849ee1f055afddfc8bec2f7893c90fb682a0c3"
+    },
+    "claude/system-prompts/system-reminder-hook-success.md": {
+      "sha256": "2915941d7a56b6089afddaa6aa251b877e5d7795831fb9fe104f21be211277d2"
+    },
+    "claude/system-prompts/system-reminder-large-file-full-content-reading-guidance.md": {
+      "sha256": "31228b7aa41aa2f67269620c9eb118059061cd4e3526eb041e66786ed2e98ce0"
+    },
+    "claude/system-prompts/system-reminder-large-pdf-read-guidance.md": {
+      "sha256": "6eaf714ab15592c44bdac82b70722641f1800f439a09f9605c1d77c061414bc8"
+    },
+    "claude/system-prompts/system-reminder-lines-selected-in-ide.md": {
+      "sha256": "7c08af7dd265f41e466c613cc8c5c1a269a41e42eb391acdf9af68335df800dc"
+    },
+    "claude/system-prompts/system-reminder-managed-agents-ant-command-refused-altered-transform-command.md": {
+      "sha256": "fda8a64f17ff540814ba3bbc47557d0e6579528d50ca8ee1d480a0bbd386d51b"
+    },
+    "claude/system-prompts/system-reminder-managed-agents-ant-command-refused-local-id-form-or-placement.md": {
+      "sha256": "83814096307f675dac39d13ff693d6af45d3ee4f1502168b563650a5ce6c6fa7"
+    },
+    "claude/system-prompts/system-reminder-managed-agents-ant-command-refused-local-servers-unsupported.md": {
+      "sha256": "a14f95ca5369a8bc1df5e1d986ba1084c6abbf5abc4b8e75444b78365c004c54"
+    },
+    "claude/system-prompts/system-reminder-managed-agents-ant-command-refused-staging-vrtx-or-bdrk-id.md": {
+      "sha256": "5b1b20577251084be51f6d5e2f61e5d55720fe2d0d599378b96d65c9a225a41e"
+    },
+    "claude/system-prompts/system-reminder-mcp-output-truncation-warning.md": {
+      "sha256": "a8f0f829489a1929c13bb55ae839fbc9c31885f1437d89c05c730f17d71626d7"
+    },
+    "claude/system-prompts/system-reminder-mcp-resource-no-content.md": {
+      "sha256": "40689a229ce81f0089a6c33626c5069658b728762563eb2b7bc1335d5fb4ca19"
+    },
+    "claude/system-prompts/system-reminder-mcp-server-connection-retry-guidance.md": {
+      "sha256": "0709043b00bfa03d74a1f3e20f6d7ea5886b6cefc884eaeabe92e1b8c6767aaf"
+    },
+    "claude/system-prompts/system-reminder-mcp-servers-connecting-without-toolsearch.md": {
+      "sha256": "75e8836cc74c62cd52706846f11966ae49520e2c94e72225a8cfcd6e771f5f3c"
+    },
+    "claude/system-prompts/system-reminder-mcp-servers-connecting.md": {
+      "sha256": "b001f6a52889634d4118429e548f8c698cb3454ad7a9548e25f5532ef34cba38"
+    },
+    "claude/system-prompts/system-reminder-mcp-servers-failed-to-connect-guidance.md": {
+      "sha256": "7cc5c35a03fb5a96da78e2487084e0ffa3e63ec7cb32c40a1e93d51bcc9a5633"
+    },
+    "claude/system-prompts/system-reminder-mcp-servers-failed-to-connect.md": {
+      "sha256": "de3f0d06cb0ab07bdaaf89f7e4a196d7002492bfc63449d9bba2f8e9eeac4e13"
+    },
+    "claude/system-prompts/system-reminder-memory-consolidation-tool-constraints.md": {
+      "sha256": "06ef61a9b791c14d917cb78b4969e1202608c4fe5c60588d4922e4007a0f7362"
+    },
+    "claude/system-prompts/system-reminder-memory-extraction-recent-context-only.md": {
+      "sha256": "d267bd4ed03513fc292f0cac94be7a3dc2b77c9f21b85b8c5daebdb2f139e82d"
+    },
+    "claude/system-prompts/system-reminder-memory-extraction-tool-constraints.md": {
+      "sha256": "3d34778e82417419534fe1927f0cb88baad39e37f29d69fff755c6ed637d2406"
+    },
+    "claude/system-prompts/system-reminder-memory-extraction-turn-budget.md": {
+      "sha256": "e8468a40cd7df00eed27abaf18cd39115eb2e329c3819d6a3d08206003b0e80b"
+    },
+    "claude/system-prompts/system-reminder-memory-file-contents-unverified-managed-folder.md": {
+      "sha256": "d325781a66ceb494f096b6e01b18611a48c4023d7b8629179c47a5128282456b"
+    },
+    "claude/system-prompts/system-reminder-memory-file-contents.md": {
+      "sha256": "dcf1a84a0e3011d7141d87f6fdb0101f132cfe8aa74232b5d278f8396b654f28"
+    },
+    "claude/system-prompts/system-reminder-memory-index-capacity-warning.md": {
+      "sha256": "7acc4ea5cb46b3bd0f2e36930dcaba42c12ce241a8e96edb144bab5de409dd81"
+    },
+    "claude/system-prompts/system-reminder-memory-sync-mass-deletion-guard.md": {
+      "sha256": "723ede63cc215bfdef1c8b196df04a6fb64e715e37644ee280243e824aad1578"
+    },
+    "claude/system-prompts/system-reminder-memory-updates.md": {
+      "sha256": "a1d4be80f17c2971fc6ed09a4ed622ab2cf0184ed6b779d864bf05949d62d61d"
+    },
+    "claude/system-prompts/system-reminder-message-attachment-files-missing.md": {
+      "sha256": "3156e426dd23b5629bbee8d53f40c1b24d20c2e15542e56871b5241fe02339ac"
+    },
+    "claude/system-prompts/system-reminder-nested-instruction-file-contents.md": {
+      "sha256": "d0ebba0079847016690b34973a63ec65a7b39f7b5defcc53e2c26caf13107163"
+    },
+    "claude/system-prompts/system-reminder-nested-memory-contents.md": {
+      "sha256": "bb129e4aa675e267c24b165cea07d775d3f63cd2bec87f0d14874fda30f0a97f"
+    },
+    "claude/system-prompts/system-reminder-new-design-canvas-parallel-appifactrepl-workflow.md": {
+      "sha256": "5689c8eedcd46910fb182122316dfd08ac14ce25f40504fdf038922f787c25ed"
+    },
+    "claude/system-prompts/system-reminder-new-design-canvas-two-step-appifactrepl-workflow.md": {
+      "sha256": "e5faca2a7dfbb7bdfba02089854a33be0b3824ab78d341b26818834f11368542"
+    },
+    "claude/system-prompts/system-reminder-new-diagnostics-detected.md": {
+      "sha256": "9aad821a990dd56225a6fa93148d92c99b37af5ce659ada47491c77d31496caf"
+    },
+    "claude/system-prompts/system-reminder-new-slides-deck-parallel-appifactrepl-workflow.md": {
+      "sha256": "ad29024b2251e0f9437f1ba685a5c9ffb11001fe3ede20ebd02790a4e830d344"
+    },
+    "claude/system-prompts/system-reminder-new-slides-deck-two-step-appifactrepl-workflow.md": {
+      "sha256": "19cfa454f08b085227693c8a520dcad72abff8df1263fdb9d1ca54f417992502"
+    },
+    "claude/system-prompts/system-reminder-no-attached-machine-request-guidance.md": {
+      "sha256": "c5293aa6d8060feb1a50c77396ac5f82865bcd817e89fe43b7862c1442198aad"
+    },
+    "claude/system-prompts/system-reminder-output-style-active.md": {
+      "sha256": "cd05ead36dcc2949a7cc8715f2b9e13e8df7bef912f2350d08ef1c449f211479"
+    },
+    "claude/system-prompts/system-reminder-output-token-limit-continuation.md": {
+      "sha256": "742032817176166cb4365858d9ce5862d063da4a4f4d8bded754de5ec244374e"
+    },
+    "claude/system-prompts/system-reminder-plan-approved.md": {
+      "sha256": "1fc54d96335b3ef0f61007398e1519c89bf63ab68563828a4ae19b61f962e2e6"
+    },
+    "claude/system-prompts/system-reminder-plan-awaiting-team-lead-approval.md": {
+      "sha256": "c367aa6c28477b8e6555a00ad9218baabe7f0740072be5e71bc3ed1c42b685d7"
+    },
+    "claude/system-prompts/system-reminder-plan-file-reference.md": {
+      "sha256": "35333b439887a71acc84cf5e936b013ae8dfeb110703622c91b949f85e095cb8"
+    },
+    "claude/system-prompts/system-reminder-plan-mode-approval-tool-enforcement.md": {
+      "sha256": "bdb4e71f33651bd3e9ccecd7d3831ee7c9bf47368955c96ba97236b3675d7c0e"
+    },
+    "claude/system-prompts/system-reminder-plan-mode-is-active-5-phase.md": {
+      "sha256": "a59a093b2081038db6565c6558c440d3053247d9344fbb25b8bb0d86dd9a19d5"
+    },
+    "claude/system-prompts/system-reminder-plan-mode-is-active-subagent.md": {
+      "sha256": "b41ce7a212834e1255203f7b95c74be4671f9f70d4bc5edd6d8a063f222f5dfd"
+    },
+    "claude/system-prompts/system-reminder-plan-mode-is-active.md": {
+      "sha256": "28dcaa14f1620a31a7a97fd23da0e6f54c66e51ead7e8ad59dd150866b73dfb4"
+    },
+    "claude/system-prompts/system-reminder-plan-mode-phase-2-design.md": {
+      "sha256": "d5f43fe55f5a03dea6bac2eaf8f07bb3f025f108d7d332ee5831061e4c6e0f58"
+    },
+    "claude/system-prompts/system-reminder-plan-mode-re-entry.md": {
+      "sha256": "10a97ae38ec44d9e3f162350184406e6615f706952d11598f889882184c1d686"
+    },
+    "claude/system-prompts/system-reminder-prefetched-artifact-type-instruction-files.md": {
+      "sha256": "1e5cb4add387e45f199a9377c4f16090a1378fd21a5bcd64b4ea839d9d746815"
+    },
+    "claude/system-prompts/system-reminder-prefetched-design-system-file-reading-guidance.md": {
+      "sha256": "e40c0a67e965ddeed30fb6103f2c986876fee69c6817aa64baf8dbfe9a610c3f"
+    },
+    "claude/system-prompts/system-reminder-previously-invoked-skills.md": {
+      "sha256": "289601552ac7ffc2e9eddf16ae8fdb408a346f480dce7629895d4cd127633433"
+    },
+    "claude/system-prompts/system-reminder-proactivity-level-high.md": {
+      "sha256": "3d19c9a1784a5420e8882c1002a5313df2a4a1c4c75cae2cbe7afa6f7fafe73c"
+    },
+    "claude/system-prompts/system-reminder-proactivity-level-low.md": {
+      "sha256": "fbe6e9ec3fb95854a799173bd5a26757218a8132c81440c804ce2448b674e6fc"
+    },
+    "claude/system-prompts/system-reminder-proactivity-level-medium.md": {
+      "sha256": "e9a3ee9285bfe66e61762606eb68476caba063c232421a3d0dc783030fc1a15f"
+    },
+    "claude/system-prompts/system-reminder-proactivity-setting-announcement-header.md": {
+      "sha256": "478f2acf00bca831ca859a9126d3eae4ea8c6cc14032da732fb79f571313170a"
+    },
+    "claude/system-prompts/system-reminder-proactivity-setting-withdrawn.md": {
+      "sha256": "78a7853cf4973e127c60699ec97f7af58eb0626741c231647a8bbeabfa368c40"
+    },
+    "claude/system-prompts/system-reminder-project-document-rewrite-without-current-text-refusal.md": {
+      "sha256": "211a7b2978318882f0e6f4b1f2778bb0c1639af6b3a7ee0cfb01d5bf3c68f4a3"
+    },
+    "claude/system-prompts/system-reminder-project-document-too-large-to-rewrite-refusal.md": {
+      "sha256": "b736509816081ce24cb1b0a005b4f1b7defd85f5c6fd7178617de01ef2c6c679"
+    },
+    "claude/system-prompts/system-reminder-project-document-version-conflict-recovery.md": {
+      "sha256": "47eb5cc016ea0e13da1a85cfd7fe3fb1e25e2226c4b404ca22bc6e3dfa349fca"
+    },
+    "claude/system-prompts/system-reminder-project-memory-disconnected.md": {
+      "sha256": "c5a5ecc7483da3e30f1e5b7ac1e0ba255d42d4e510b960076f784bbe0ec3b604"
+    },
+    "claude/system-prompts/system-reminder-provider-context.md": {
+      "sha256": "d694c45e23c1ec7632aa9b9da3e851c5a99cc1c12f9d71a87f6fa486e91372a6"
+    },
+    "claude/system-prompts/system-reminder-question-context.md": {
+      "sha256": "68cc5211e89095677a3d3d5cdf45c2eb7b148dbf19175022f9d92811d712b498"
+    },
+    "claude/system-prompts/system-reminder-queued-notifications-delivery.md": {
+      "sha256": "6290ac7c6cc35cd4da741ca1ec8ba342231be38e32b4b94dcc0d5fc491e49f50"
+    },
+    "claude/system-prompts/system-reminder-queued-notifications-read-time-clock-note.md": {
+      "sha256": "84cea027d0863001f206da78439dc499b1b45668c7316a5e4d8220a92928e38d"
+    },
+    "claude/system-prompts/system-reminder-read-truncation-retry-guidance.md": {
+      "sha256": "46dde8a083ed914fca0c6bb7d0e3063a689c5da9a034a41460cc08b401fbbb22"
+    },
+    "claude/system-prompts/system-reminder-remote-chrome-browser-extension-not-connected.md": {
+      "sha256": "ee5415e77ebcc3b23bcfa089e276320111220b1bc45391cf2e7f1557c0506863"
+    },
+    "claude/system-prompts/system-reminder-remote-machine-branch-transfer-review.md": {
+      "sha256": "261874ddf0ef7262a5f0d2edff408ecfdd1e7e3a1d73fb689b7dab7155624551"
+    },
+    "claude/system-prompts/system-reminder-remote-machine-git-and-credential-routing.md": {
+      "sha256": "97416baf97c48d8cc9a6d54c03534c80255b36304c8f1f0cff16dc673f59eb03"
+    },
+    "claude/system-prompts/system-reminder-remote-machine-only-resources-routing.md": {
+      "sha256": "54a11d81892b7d8c63f8eac7e4233b48457ef789783bd787b6765697b923f0f3"
+    },
+    "claude/system-prompts/system-reminder-remote-machine-separate-project-copies.md": {
+      "sha256": "a7cc3a10f96b6e7130a3b2cb7cdfdb307a864b2d5bb067343cdf95666ef2055a"
+    },
+    "claude/system-prompts/system-reminder-reserved-address-mcp-server-refusal.md": {
+      "sha256": "1e6244abb0fb0d54e4eded42c6ae79a77140919e92cb8e64f5a7ccd082d0fa99"
+    },
+    "claude/system-prompts/system-reminder-resume-agents-interrupted-by-container-restart.md": {
+      "sha256": "e7cca0871369b9faa7aa140ffc03d11f570d8e70e9d1035723b7f3ee8efc592e"
+    },
+    "claude/system-prompts/system-reminder-scheduled-task-automated-firing.md": {
+      "sha256": "796574c3184465cb315797f20f1bd80f72c634394024f1874c19ce4beb274637"
+    },
+    "claude/system-prompts/system-reminder-session-context.md": {
+      "sha256": "8a2ec7aec372b778b05b57e68aceb5546972af8da790da59e05a3a85e8596aaa"
+    },
+    "claude/system-prompts/system-reminder-session-continuation.md": {
+      "sha256": "fda2b34eebd9004d3678e013119ae19cbf6a7151bb1e9ffcb42706361ad159a7"
+    },
+    "claude/system-prompts/system-reminder-session-moved-to-new-runner-resume-prompt.md": {
+      "sha256": "661cd5bd4e959208cee15ab566e7930c22f9a3a9c33ee19da5b8663d1ccec889"
+    },
+    "claude/system-prompts/system-reminder-session-stop-hook-active.md": {
+      "sha256": "9f537c8abf819a8428a8913a9a0693f68e9d70c027707872ca9b8bd145a27dfc"
+    },
+    "claude/system-prompts/system-reminder-staged-file-still-copying.md": {
+      "sha256": "b4bcac5113b9819bb272eaf6fc912a55b85b06200de39063da5d29800033573a"
+    },
+    "claude/system-prompts/system-reminder-staged-files-failed-to-arrive.md": {
+      "sha256": "1abdf108f41e18d2a56a0793dce60a80025489bab2b0c2fd553809bf02de3a80"
+    },
+    "claude/system-prompts/system-reminder-staged-files-still-copying.md": {
+      "sha256": "0cf6e4b50a8e7727ebfc8480e71d0706bcf5268a6eb426b4a3c28ea6e2b85a88"
+    },
+    "claude/system-prompts/system-reminder-still-running-tool-call.md": {
+      "sha256": "ef027adfc4496b0a94a37dc6ac0dc68a7f6ad9599ab0b22beebeb97ddbf0add8"
+    },
+    "claude/system-prompts/system-reminder-stop-hook-blocking-error.md": {
+      "sha256": "23610f6b769c4e829cada8f2976be41d4504faef4488e972a7d12e7a2f2b0c3d"
+    },
+    "claude/system-prompts/system-reminder-subagent-write-blocked-pending-worktree-isolation.md": {
+      "sha256": "27f3e89e23f5441210d2336a22d337872ca921af0abc1c6553802756169eda25"
+    },
+    "claude/system-prompts/system-reminder-task-tools-reminder.md": {
+      "sha256": "fdddcc9953c4a226ae8256c48b4b9022314fb5745cc595f102866e7b3adef831"
+    },
+    "claude/system-prompts/system-reminder-team-coordination.md": {
+      "sha256": "43a1c95d4f56e001bfc5cbfda60bdf013952912c4d9341df47d4be95657c9832"
+    },
+    "claude/system-prompts/system-reminder-team-shutdown.md": {
+      "sha256": "23d279df6e353f4f2df5fe32c98f4df5626b69024333a928c9e81634cd16f2a5"
+    },
+    "claude/system-prompts/system-reminder-todowrite-reminder.md": {
+      "sha256": "bab2ff15cfb8aab4b7037c3f528b89a9b546adb413c7eafb392d2f1e2943587f"
+    },
+    "claude/system-prompts/system-reminder-token-usage.md": {
+      "sha256": "ab2231682b6b267f3f4dbaed95535c27c4b980568a083e4afbc488afcab4d6e3"
+    },
+    "claude/system-prompts/system-reminder-tool-calls-lost-to-session-restart.md": {
+      "sha256": "2857f95b2b8ae70da9ef6d7cb41c336102535c1a06c5dfd894401fd74e346153"
+    },
+    "claude/system-prompts/system-reminder-ultracode-enabled.md": {
+      "sha256": "a699da23d62470cd232cc23888f48790a4ac5d2f328538116d08e026a575220f"
+    },
+    "claude/system-prompts/system-reminder-ultraplan-mode.md": {
+      "sha256": "b8f48983dae7c6131208707b4622d153cb9cc9f3142e734929e1e1d10b202d63"
+    },
+    "claude/system-prompts/system-reminder-unreachable-attached-machines-call-only.md": {
+      "sha256": "57005744601c564630cbaf834c10db9d4666f4e6364ac0ca3f29613e048c7d20"
+    },
+    "claude/system-prompts/system-reminder-unreachable-attached-machines-rechecked.md": {
+      "sha256": "1149beaf9112c6d37591bc6264eb8feb5b8ae89a27834095f00b0b2bd3a488e5"
+    },
+    "claude/system-prompts/system-reminder-unreachable-attached-machines-retry-by-call-guidance.md": {
+      "sha256": "562cc7ca1ce738a80d9f3d060b59e725472577248f1a637cdfc9bd19a9f5034a"
+    },
+    "claude/system-prompts/system-reminder-unreachable-attached-machines-return-noted.md": {
+      "sha256": "9fbf1f9cf43ee93226ef53ecf408ae6f876cedeb28ca7e24f72a97a100a78ec7"
+    },
+    "claude/system-prompts/system-reminder-unreachable-attached-machines.md": {
+      "sha256": "ddf78b9ddaca3980bb5305e305c6041513bd35035cb823c22bad5eeea525c5db"
+    },
+    "claude/system-prompts/system-reminder-usd-budget.md": {
+      "sha256": "8279ae6f4dc1c02e6b771b3662dad8ff1de30583e163e3fa7156d9f0259eaa29"
+    },
+    "claude/system-prompts/system-reminder-user-controlled-plan-mode-exit.md": {
+      "sha256": "fa189c50cf9ff3b8dc5b68364e47cdca7d638b0cf0019ac059dd679ffeeb080f"
+    },
+    "claude/system-prompts/system-reminder-web-fetch-untrusted-content-reporting-guidance.md": {
+      "sha256": "77f0dcc3f5dbefe68047636d67e7df09f4ca4e85ca1e50dadacdd55fd1784975"
+    },
+    "claude/system-prompts/system-reminder-workflow-isolated-worktree.md": {
+      "sha256": "f9810adc2906b5d204ac1759827b10ead1bdc2b9e0d4cd317499b3bd2fbf025b"
+    },
+    "claude/system-prompts/system-reminder-you-should-know-side-request.md": {
+      "sha256": "92b8136ecd1d54e5323053a27e5211a906d98cde6eb1de9fc9829163b72d4153"
+    },
+    "claude/system-prompts/tool-description-agent-delegation-summary-lean-rewrite.md": {
+      "sha256": "15d33eb552e28f4af49bb353b38ca5c4cf73cdf28f6690742ac02fef4f2b30f2"
+    },
+    "claude/system-prompts/tool-description-agent-delegation-tradeoffs-lean-rewrite.md": {
+      "sha256": "ce34837db28dd0dcfdada91620d263a1cca77a24494d966d4737e2916586b6d4"
+    },
+    "claude/system-prompts/tool-description-agent-explicit-spawn-restriction.md": {
+      "sha256": "930d12dc390f07d9324e173ba1e904d8623959a90e8eb1c9c0692cbcf7c70db5"
+    },
+    "claude/system-prompts/tool-description-agent-result-visibility-lean-rewrite.md": {
+      "sha256": "d889f17a86bad50fcf92397ae6fd2b5a6dfc74d022d22f5460ff4744e132eb38"
+    },
+    "claude/system-prompts/tool-description-agent-usage-notes.md": {
+      "sha256": "684b012d52ccd5efefca5e437a550f542215c9f71fcc20cd27890fb9ae09efdd"
+    },
+    "claude/system-prompts/tool-description-agent-when-to-launch-subagents-lean-rewrite.md": {
+      "sha256": "bbb73338794208f130e9422d7b4cb313d42b89d8daf0450d41e8ff459edb87d5"
+    },
+    "claude/system-prompts/tool-description-agent-when-to-launch-subagents.md": {
+      "sha256": "5500a0ff9878d6d177b7f51c0db8bea106b0aeb37181ece138376b62a0a16d1e"
+    },
+    "claude/system-prompts/tool-description-appifactrepl.md": {
+      "sha256": "63e0321b3f151b6b1e0ec325df029371c22521e204e7bdb298f87a0edcb17693"
+    },
+    "claude/system-prompts/tool-description-artifact-action-reference-concise-app-wording.md": {
+      "sha256": "a20f55d628d8ad19a99542e4118838feb546f0b685f29f6b154016542ad27438"
+    },
+    "claude/system-prompts/tool-description-artifact-action-reference.md": {
+      "sha256": "6f8e98673ec9dcb8f9239857b40ee2cb25388278939f4ea289f2ed40c87b4329"
+    },
+    "claude/system-prompts/tool-description-artifact-asset-read-result.md": {
+      "sha256": "25fab4e14d47af5d25d3f32e2ef545f06c05f0bd471a075096fd259a36d0aa14"
+    },
+    "claude/system-prompts/tool-description-artifact-asset-upload-guidance.md": {
+      "sha256": "3236cf75a063561c374199134f3ff0ea447253efc36fc88f13a96d5d6dffd9c1"
+    },
+    "claude/system-prompts/tool-description-artifact-assets-guidance-app-wording.md": {
+      "sha256": "ce09e0e9a2f6adcbabf6bd77e1ef13bc6309cf12f27967989476bb8886c87087"
+    },
+    "claude/system-prompts/tool-description-artifact-browser-storage-guidance.md": {
+      "sha256": "53da3702d82aea5008e7417df83fb71f9ce83dfda78101fc49f0ef167015897c"
+    },
+    "claude/system-prompts/tool-description-artifact-comments-guidance-app-wording.md": {
+      "sha256": "3134241de7116ab399434115d7aa5537bef7a2db49772c7f2f277234b0bbdfca"
+    },
+    "claude/system-prompts/tool-description-artifact-comments-guidance.md": {
+      "sha256": "f7ec126ca3a0e9390deefa1dea07158e5226ad877bf5ff311ae2838add6570c6"
+    },
+    "claude/system-prompts/tool-description-artifact-database-guidance.md": {
+      "sha256": "eb6fe975da0628a412c366aff8d63f8ef402488fd61189b61228f1bd18331cfe"
+    },
+    "claude/system-prompts/tool-description-artifact-database-version-pinning-guidance.md": {
+      "sha256": "821260777ab2241c987ecfaa6f15867da1906820c1e35eb1b31f39e49f2acbe0"
+    },
+    "claude/system-prompts/tool-description-artifact-design-fallback-requirements.md": {
+      "sha256": "2ce2836e42b7d73e188a1ecb7c7776a760363fd5007a5458e9070710b7c4b04a"
+    },
+    "claude/system-prompts/tool-description-artifact-design-skill-loading-guidance-app-wording.md": {
+      "sha256": "85532da6a2173952fb2167a2ffe2a99055397130a2277afec7273da3fada57ca"
+    },
+    "claude/system-prompts/tool-description-artifact-external-resource-allowlist.md": {
+      "sha256": "46b077aa19c0d8e578dd1ac1cd86cf9f2d21ca5d47f5bfb5541a6639d1111ead"
+    },
+    "claude/system-prompts/tool-description-artifact-html-document-skeleton.md": {
+      "sha256": "15a14a9b5901b1e92e57e3e4e77e3f35cd5a20b3b48f8cbd87bc68b09e699a04"
+    },
+    "claude/system-prompts/tool-description-artifact-known-version-resubmission-guidance.md": {
+      "sha256": "55e1c3de7f0da5e953a623ec7071073ae85926e92e8d944de4e186e186f22abf"
+    },
+    "claude/system-prompts/tool-description-artifact-line-diff-reading-legend.md": {
+      "sha256": "1b832ca2cc4f895455e60751b032634ce57f0e492192b4994523c4a4458be948"
+    },
+    "claude/system-prompts/tool-description-artifact-live-room-guidance-app-wording.md": {
+      "sha256": "3a2198580da59136da326af8d34c8395141585a1ad2868303a75faab6219465b"
+    },
+    "claude/system-prompts/tool-description-artifact-live-room-guidance.md": {
+      "sha256": "258536c34b75960ecbb9a8258fea89f2647506ca1e4d4edfbbff6332e8603431"
+    },
+    "claude/system-prompts/tool-description-artifact-multi-file-edit-and-republish-guidance.md": {
+      "sha256": "84d2c44342cffdd0a9e950bcf8a956822ccb8fbe97075284729af217b7bcf796"
+    },
+    "claude/system-prompts/tool-description-artifact-nested-runtime-cleanup-error.md": {
+      "sha256": "de34d79faa7feb1ce219ce72807375f2ad5cacff07f63e5290655282b48d5474"
+    },
+    "claude/system-prompts/tool-description-artifact-page-authoring-and-html-skeleton-app-wording.md": {
+      "sha256": "be35258c271f559221a7447c82bc41a84e129a5a3fe6890178cba6b860f4cdff"
+    },
+    "claude/system-prompts/tool-description-artifact-page-implementation-requirements-app-wording.md": {
+      "sha256": "82f6e310b97ec4c63f05248577b755694910a10de48be984068315029d931b43"
+    },
+    "claude/system-prompts/tool-description-artifact-preview-action-in-session-viewer.md": {
+      "sha256": "f8c6c86a65d442f61124fcc3f6b885e89a02483ef6a09a64376080231d51bf21"
+    },
+    "claude/system-prompts/tool-description-artifact-preview-action.md": {
+      "sha256": "39b07f0eb1509b99ddbce2777cf851aca7124413dcf3d0c93caecb999c6fa551"
+    },
+    "claude/system-prompts/tool-description-artifact-profiles-action-guidance.md": {
+      "sha256": "abb1f3c6cf7fce5a410fb1ce854a9ca76727e9a6c27a3c775f820d8d4dc968a7"
+    },
+    "claude/system-prompts/tool-description-artifact-publish-edits-resend-clause.md": {
+      "sha256": "35ecbeef1176e6cf09040594d95b0b282f83dd6914ebd28d14575e37411647a2"
+    },
+    "claude/system-prompts/tool-description-artifact-publish-edits-resubmission-merge-guidance.md": {
+      "sha256": "81b45ad6998e667e4fe39a5f5ac57d97e2197325ba645dafe3875211e8734a18"
+    },
+    "claude/system-prompts/tool-description-artifact-publishing-and-update-guidance.md": {
+      "sha256": "547ec84435354ec488bbaa7fb2171f074f7367a2e49a1f44555ecdc060a27ae6"
+    },
+    "claude/system-prompts/tool-description-artifact-publishing-introduction-app-wording.md": {
+      "sha256": "4c8791cbc97f26d680cbd247dc9a3609cd5ef6937feb72b508e726941973bfa7"
+    },
+    "claude/system-prompts/tool-description-artifact-quickstart-type-guidance-app-wording.md": {
+      "sha256": "14507ff84a82e8ebaacf88fb5286b60d8c2578c53ea2f29418fbc49b654b1618"
+    },
+    "claude/system-prompts/tool-description-artifact-quickstart-type-guidance.md": {
+      "sha256": "52e64ca9e70d9d8f877458d685f09d0ba4adb65474179d57d420c4b595362020"
+    },
+    "claude/system-prompts/tool-description-artifact-responsive-page-contract.md": {
+      "sha256": "ebec188756800ca899be242c599d4f79aac3ef9ab16dcebc8c196e1cf9c79cba"
+    },
+    "claude/system-prompts/tool-description-artifact-resubmission-refetch-confirmation-clause.md": {
+      "sha256": "10784abd9ce0da1b61c79c12f81ac7c41fb5120b322176290cf48d5ff2094aa7"
+    },
+    "claude/system-prompts/tool-description-artifact-runtime-capabilities-guidance-app-wording.md": {
+      "sha256": "f888b9c7fe0205303e0308008858df2a700a571de45e059c66963e49cf97cee4"
+    },
+    "claude/system-prompts/tool-description-artifact-runtime-verification-guidance.md": {
+      "sha256": "b0cfb435be0cd54d6a2493ba4c26c41c1a22e4cba4654b2bc45da5c6bb672822"
+    },
+    "claude/system-prompts/tool-description-artifact-same-response-edit-and-publish-guidance.md": {
+      "sha256": "11fee95900912691a52c1352f78fd83c23ce351429b16b378a07f9892bf6b92c"
+    },
+    "claude/system-prompts/tool-description-artifact-share-action-reference.md": {
+      "sha256": "b51133cf97426ccefbcb7a57aee7922aed22a44064d1e6af250278eebddabb5f"
+    },
+    "claude/system-prompts/tool-description-artifact-sharing-guidance.md": {
+      "sha256": "81c349712434a72617554a52e986e1f2a7edfb726ad4f774394cd0c68161db01"
+    },
+    "claude/system-prompts/tool-description-artifact-small-change-edit-and-republish-guidance.md": {
+      "sha256": "6ee9abc3181132e0e7eb6af73c25a969eb6ca0467fd9719080d7e1e7b0e25f2a"
+    },
+    "claude/system-prompts/tool-description-artifact-stale-publish-saved-source-guidance.md": {
+      "sha256": "557b5456caa1b4ac3796b5e463115bd077d94a9f37c71b4d509d03aaebe6568f"
+    },
+    "claude/system-prompts/tool-description-artifact-theme-aware-styling.md": {
+      "sha256": "82441ff8c4827e58ab2fd473bc77d6ea060c8c9cb672e43484efca9de25833d2"
+    },
+    "claude/system-prompts/tool-description-artifact-title-and-description-guidance-app-wording.md": {
+      "sha256": "f6dab841077417d931d119e6c1adb2cfdeb7d03036b0649b6ea46c6695ec306e"
+    },
+    "claude/system-prompts/tool-description-artifact-title-and-description-guidance.md": {
+      "sha256": "52f1904042ae77115848c1f768b9acb750283f7c8d41f25bcbbc62b46f110de0"
+    },
+    "claude/system-prompts/tool-description-artifact-type-creation-guidance.md": {
+      "sha256": "98b4c6d0d49fc767aca4adfc46e100c0b40a72b83ca852e38acb5e8841d1b9d4"
+    },
+    "claude/system-prompts/tool-description-artifact-type-discovery-guidance-app-wording.md": {
+      "sha256": "e6920671844a62d3774be45df6885ed31121e890a9a75f357500ab80813f5cf2"
+    },
+    "claude/system-prompts/tool-description-artifact-type-discovery-guidance.md": {
+      "sha256": "d3f981d9c6a38591461258a00d805940b16abcb103ee1cd48c132392193a57d5"
+    },
+    "claude/system-prompts/tool-description-artifact-type-file-backed-content-detection-guidance.md": {
+      "sha256": "f2474de0838b87921fc477070c9dc74f84c9d6be641e598888ba983f1794526f"
+    },
+    "claude/system-prompts/tool-description-artifact-type-file-backed-content-update-guidance.md": {
+      "sha256": "78a84cf638c72a75acfd2a839dcedb1e80e229ea7dcaff593f6d8fa0df5dcaee"
+    },
+    "claude/system-prompts/tool-description-artifact-type-staged-first-publish-sequence.md": {
+      "sha256": "76dd61b469ef3cb5b199f8d2e15a9868ba13f9cd330b0f5dd9f1873c75b1d09a"
+    },
+    "claude/system-prompts/tool-description-artifact-watch-approval-explanation.md": {
+      "sha256": "ee86a8c9fc9b8fbf8c1a5ae9bb37d7f4fd4ec6c701f972465ea07679e25d8289"
+    },
+    "claude/system-prompts/tool-description-askuserquestion-decision-guidance.md": {
+      "sha256": "c39ee5467c7384c3845293ffe6850f74a2dede8145a7e9d82aafe391c43bad3f"
+    },
+    "claude/system-prompts/tool-description-askuserquestion-extended-host-guidance.md": {
+      "sha256": "9535624b8db1787ca9ee39eba81840562f4d3985329dfd1cc10812c080f6b95d"
+    },
+    "claude/system-prompts/tool-description-askuserquestion-lean-rewrite.md": {
+      "sha256": "f6e7112c507f9acefd3dc52f6a69f090cba69662606e332ff44806320aa531b7"
+    },
+    "claude/system-prompts/tool-description-askuserquestion-preview-field.md": {
+      "sha256": "b3dc03976ab4eecba9502532f654606dd75107373520087b7ce777f6f65df442"
+    },
+    "claude/system-prompts/tool-description-askuserquestion-without-plan-mode-note.md": {
+      "sha256": "082e67eb5c526977dc723f2f1aa3f77f12131b96483fc4b554f5940f41bf407a"
+    },
+    "claude/system-prompts/tool-description-askuserquestion.md": {
+      "sha256": "e80241eb16b3344966aa76393d53a028128a858b9e73816d18ec6ac361e38b35"
+    },
+    "claude/system-prompts/tool-description-background-monitor-push-notification-guidance.md": {
+      "sha256": "f7d97166fb44820f18d6e6aec184decd5998717998c24108bdeb0806a4c9e8ec"
+    },
+    "claude/system-prompts/tool-description-background-monitor-streaming-events.md": {
+      "sha256": "0ac26232e5e4cb3420a98dfecff0ca4f8355ad0adb8d6a18d8a1dd0f92cca2fb"
+    },
+    "claude/system-prompts/tool-description-background-monitor-websocket-source.md": {
+      "sha256": "f3a01c1c0247b8db6fe792ce3c8c60807c517556785b6026038b08e1ed677bc4"
+    },
+    "claude/system-prompts/tool-description-bash-alternative-communication.md": {
+      "sha256": "85bb701bfaad42315296b0a0bf012eee2c6df29e50c0283f78f9d20e16f4c470"
+    },
+    "claude/system-prompts/tool-description-bash-alternative-content-search.md": {
+      "sha256": "77cceea508e27f982f6e657b9003c522854723c41bff029a2b914d9cd7de5690"
+    },
+    "claude/system-prompts/tool-description-bash-alternative-edit-files.md": {
+      "sha256": "6dd5fa7a0d9878a1399551cf08a94966556e0ec2a64132ebb4c6e7c7a7c9116d"
+    },
+    "claude/system-prompts/tool-description-bash-alternative-file-search.md": {
+      "sha256": "222bad26c3df8fff85359c5140e092bf1b82ed54389be0a8074f7522b22ddd19"
+    },
+    "claude/system-prompts/tool-description-bash-alternative-read-files.md": {
+      "sha256": "482e58e0270af81501d1d8ecc426fe84b1426015fc810456584a529439e1b6ba"
+    },
+    "claude/system-prompts/tool-description-bash-alternative-write-files.md": {
+      "sha256": "3f094b8116d899bacf3327e71479636ab6da1e4df1f5d11d0a393b9868612800"
+    },
+    "claude/system-prompts/tool-description-bash-attached-machines.md": {
+      "sha256": "2aab766f7bff90b448ffa812050e7e738f61c9b1d103efb52dda932cf234e76f"
+    },
+    "claude/system-prompts/tool-description-bash-built-in-tools-note.md": {
+      "sha256": "38f2250a02efdbe43d602507a682c1f973cb929c9e3b2bc4e718a5c49ddc3c1f"
+    },
+    "claude/system-prompts/tool-description-bash-git-avoid-destructive-ops.md": {
+      "sha256": "1f96f5a7773af60220f807b74dd1cbd74669cc97e22f3b816e868d37331f3691"
+    },
+    "claude/system-prompts/tool-description-bash-git-commit-instructions.md": {
+      "sha256": "91a2ece1ff67eac916c0a765313d6cbec5294d935ec99edf9dbc14943807a2c8"
+    },
+    "claude/system-prompts/tool-description-bash-git-never-skip-hooks.md": {
+      "sha256": "e2da30e51ac5a4e08e026939f0bcb2365101114d77653205b7bf21aa0560c532"
+    },
+    "claude/system-prompts/tool-description-bash-git-prefer-new-commits.md": {
+      "sha256": "f000c3d18b0eca51ae5c524bd636c046626023d2021789412e3cb67b0cf5adce"
+    },
+    "claude/system-prompts/tool-description-bash-maintain-cwd.md": {
+      "sha256": "f6ca84986a05bb497ed88caf6495175065a3dca649fb60f558db8cc9a261c0f7"
+    },
+    "claude/system-prompts/tool-description-bash-overview.md": {
+      "sha256": "e5e65d957b6d5baa76b549ade05bd32cb9eb4a21b07d5f1a7b2a54279ccd926a"
+    },
+    "claude/system-prompts/tool-description-bash-pr-creation-instructions.md": {
+      "sha256": "1887ee98b78480b3ab845f171752bdb5c6beb388d62a9457078adc7d1e2a334b"
+    },
+    "claude/system-prompts/tool-description-bash-prefer-dedicated-tools-bullet.md": {
+      "sha256": "a10eee6ea276bb31a6a40bcec40431030b972cc98767a19a1ef83be585a82e93"
+    },
+    "claude/system-prompts/tool-description-bash-prefer-dedicated-tools.md": {
+      "sha256": "f454dbcf2fed4759f5d77e03047362147460c50fc1e17e9c752055c056e088a0"
+    },
+    "claude/system-prompts/tool-description-bash-quote-file-paths.md": {
+      "sha256": "6fdc2c1d0ef6c4f4930f85594d028816aca28f18c5c4ee2496ef29eeb7475dae"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-default-to-sandbox.md": {
+      "sha256": "2a0d4c6e635649ffc7b7a86def5723dc20e5959614a6b228c05294fabc5b6545"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-evidence-access-denied.md": {
+      "sha256": "110c1a13aa15892d41ff5faf91a34aa8a67bc88abc01c77e40dd87af7fa35a23"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-evidence-list-header.md": {
+      "sha256": "31a1e89bd7ac197031a471e26affb2fe65ac9b2fbb94c80388f80139f31e0267"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-evidence-network-failures.md": {
+      "sha256": "8c2c0a9b194ce17183e74df3cf36c7f1e887ff513cf11cfbbfeea607ebe0ae30"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-evidence-operation-not-permitted.md": {
+      "sha256": "7126e48ddb685f547e0fcf5d9bfc45964bfc63cfa27d1eb96b51daabe5bb5f47"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-evidence-unix-socket-errors.md": {
+      "sha256": "43ac1027e09e31ce13c3ac3ed9fbf09015d08c3ad004f127b46722598e6978ce"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-explain-restriction.md": {
+      "sha256": "38a43960e2c69f92a19051ec979a9a44e10bed0a986087ad12509c84b93f8ba7"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-failure-evidence-condition.md": {
+      "sha256": "0c699cf896e8fe2db9c50950515ec510803b8153c540d230e81267647e072e70"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-local-port-binding-eperm-no-override.md": {
+      "sha256": "0af65da8c917bbe2fa7945006dde454ded0c6ca5b6a700658e3820a84725ee9b"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-local-port-binding-eperm-override-available.md": {
+      "sha256": "0fc8f0327503eabd77d3a33b76f1f8d7090107d372a057c0e530e59c701cc0fc"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-no-sensitive-paths.md": {
+      "sha256": "24c5cd82d2779bc87c82b6070d068c3af3eee7f49ee3b12f8fe618137b12678a"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-per-command.md": {
+      "sha256": "2bf8aa6546957d6e62f85fa58521121d8eb27396b115ac14b3981ad0b2b63320"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-response-header.md": {
+      "sha256": "ee4968a5bbafca81b7f040926049c2611c2ad7d083985609abc0ce66dc4ce1f3"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-retry-without-sandbox.md": {
+      "sha256": "1d9fe57e2c376e6fc23189706f1bd810970389faff3bfbb981d5441077eb27a1"
+    },
+    "claude/system-prompts/tool-description-bash-sandbox-tmpdir.md": {
+      "sha256": "ffa216a08abddc257cf5a471176d89763e13651f68a4b6f7ec7db285140b8031"
+    },
+    "claude/system-prompts/tool-description-bash-sleep-keep-short.md": {
+      "sha256": "852328f7f9eaacf59f87921f304bf54a66a536dfa8533a3d091f140011916bf7"
+    },
+    "claude/system-prompts/tool-description-bash-sleep-no-polling-background-tasks.md": {
+      "sha256": "39c8636466461a90ba50cd1300b7943e31b68bd017e6f2405b120450d9138342"
+    },
+    "claude/system-prompts/tool-description-bash-sleep-run-immediately.md": {
+      "sha256": "430e8779c2137e29e66e5349b7586153facd9382848f70ca107416104c2cde8d"
+    },
+    "claude/system-prompts/tool-description-bash-sleep-use-check-commands.md": {
+      "sha256": "057b0fbbf27de9d60c84a0fed2e2fc4f48be8d870cc67942dea7e058c40dc04a"
+    },
+    "claude/system-prompts/tool-description-bash-timeout.md": {
+      "sha256": "c929b5228063da8ce6f04d58c26b3a7cbca08820a6eef2ed6c4e6fb8f8351e9f"
+    },
+    "claude/system-prompts/tool-description-bash-verify-parent-directory.md": {
+      "sha256": "5e6cc6de2d2384507eef770d403fe89c62365b48bc4a96f103266cbaee0f4550"
+    },
+    "claude/system-prompts/tool-description-browserbatch.md": {
+      "sha256": "5c8f89bed55654fda4c76c89a4a3ea58e741873ccc38dae71cfe84a1ab98b3f8"
+    },
+    "claude/system-prompts/tool-description-chrome-browser-automation.md": {
+      "sha256": "b2f2b1100352995abfdcbc80737b6e6601d44c4f0c494c704bd42a3f4c44b467"
+    },
+    "claude/system-prompts/tool-description-claude-ai-project.md": {
+      "sha256": "85e9913769a5a0a9bac4b45e253f9b9814bcb2c64e6585f3edb2f879becf7c7a"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-bridge-disconnect-error.md": {
+      "sha256": "68528d3e8b57a3881441807df7c74589edca618dfada71aac7c7c3a8b32c0f78"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-find.md": {
+      "sha256": "b884142aa8a0b2388ebe685fdb2c682f803549c5a9a43ff92ead8bd9ed77e724"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-get-page-text.md": {
+      "sha256": "56370368392fdf1d895ea55155d8e0592fef334be04d3f14012e047ebf3d56b1"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-javascript-tool.md": {
+      "sha256": "311801bb645e0b700f922567676e35a4f5f3735844348ba1326dbcdb49c5aee2"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-read-console-messages.md": {
+      "sha256": "d90d3d5dd1a044a5f370ca243bcaeaebafb579989683545e678e0fefa0b0fe1a"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-read-network-requests.md": {
+      "sha256": "9d3a4eacada8376aec9756f89e1f5bd525b6e602f2f08610b644b4d809893c18"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-read-page.md": {
+      "sha256": "b45ce4bf240515c750dc9303af9f827fb455323228d9ff2c410378a32bd1f970"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-shortcuts-execute.md": {
+      "sha256": "e6902740d88b7884ca443b7297fa174c500a088f29b0886e5501bedc4bb2779b"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-switch-browser.md": {
+      "sha256": "e63cb0fb3f318602afc789f6e0be595dfb25f4cfe1b63729d22b95516ded235a"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-switched-off-and-unlinked-chat-guidance.md": {
+      "sha256": "98188f53583d3fcf51a97357e3de07730dfb21b7eddd2afccf153d1c20f80abb"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-switched-off-chat-guidance.md": {
+      "sha256": "a0a9745bde3d54732bdb1e55734edb2bb4a5b147695e1847feb9b4d8652db597"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-tabs-context.md": {
+      "sha256": "d4e0952aa959ec0eca7de9132b3d396995f01135ba1119f676bc39f64519091a"
+    },
+    "claude/system-prompts/tool-description-claude-in-chrome-unavailable-stub-result.md": {
+      "sha256": "53d4cae18390751d04961f12d399548e28615927e008a331f52c32e0935f20bb"
+    },
+    "claude/system-prompts/tool-description-claudedesign.md": {
+      "sha256": "54b811076a96ee325b53c4be8f38031658ea900632fb916421a3978dbf612879"
+    },
+    "claude/system-prompts/tool-description-code-review-command.md": {
+      "sha256": "6f614189947765b7449cf05dd67b072bf399e1cb92c173995f0a0da622a780b3"
+    },
+    "claude/system-prompts/tool-description-computer-use-enable-stub-guidance.md": {
+      "sha256": "71c403de20c12f9217192d0cf0989f729a05eda79fa888a2dc0faffe98f6b2ee"
+    },
+    "claude/system-prompts/tool-description-computer-use-unlinked-chat-guidance.md": {
+      "sha256": "3d073d61265bd2760ff2255a892ddf301c5a821f5056c9996fee725e5a4ff4e4"
+    },
+    "claude/system-prompts/tool-description-computer.md": {
+      "sha256": "97fbce0827c41a8208883b09cc2efa39e9576387724b9bd24dbc4cfbafd11753"
+    },
+    "claude/system-prompts/tool-description-cowork-onboarding-role-picker.md": {
+      "sha256": "7e2568f01a1c394f3823ac2fe988c466420a93231b6ed06b81c1ec2094cc8b36"
+    },
+    "claude/system-prompts/tool-description-cowork-plugin-creation.md": {
+      "sha256": "d522f26ee0fd697f175e3c9f1d25a42e1ee0f1a7980276e0d4ae7486910a650c"
+    },
+    "claude/system-prompts/tool-description-croncreate.md": {
+      "sha256": "038b7a221ab0702efaa9124218adf61cd32d04edaafd258853ae40b555b564a4"
+    },
+    "claude/system-prompts/tool-description-designsync.md": {
+      "sha256": "ebc17f200b20c58fbd44203bde43eae9deeb8b55283b2c8eacd06683f577542b"
+    },
+    "claude/system-prompts/tool-description-durable-artifact-watch-and-status-guidance.md": {
+      "sha256": "c781eb0a8db3fd6590f856e0780994526bb280576091e7ce4341379b5d3dae49"
+    },
+    "claude/system-prompts/tool-description-easel-chart.md": {
+      "sha256": "404ea32c97b1610b5614a5b8b7454c29598e6ef8ffbae727273acce741702263"
+    },
+    "claude/system-prompts/tool-description-edit-minimal-old-string-guidance.md": {
+      "sha256": "b1050d5abd877ef9c7715a47e2c9886eb46e7331e87cf923aa3bdb92d4792b91"
+    },
+    "claude/system-prompts/tool-description-edit-single-replacement.md": {
+      "sha256": "13e44fbe3d797ec3aaffba9019d9f30514ecd5e6645390669ec0597b833fc149"
+    },
+    "claude/system-prompts/tool-description-edit.md": {
+      "sha256": "31367ebeecd10f19c2888af6a082ee71b88748e9f104b625b65cfcc7c8db6a26"
+    },
+    "claude/system-prompts/tool-description-enable-claude-app-browser-shared-description.md": {
+      "sha256": "d1be7adf9bc04cb8fdbbc81c6dbe735f5ffeb66ccb70dd6e3f8e9bc843fdbe6e"
+    },
+    "claude/system-prompts/tool-description-enable-claude-app-browser.md": {
+      "sha256": "bc85f75857f98145fdd95a055a04bb857c099b93c00a2c29c2ec361f9e48d582"
+    },
+    "claude/system-prompts/tool-description-enable-claude-in-chrome-shared-description.md": {
+      "sha256": "6ef8f20fd18c1663165dca220f5eb611b45c742987f706be57c53f4eb58c0ab0"
+    },
+    "claude/system-prompts/tool-description-enable-claude-in-chrome.md": {
+      "sha256": "0a7fc5a74534e8e69b50ae9ee03680b9848af64b28658acb48dfb96701fd329e"
+    },
+    "claude/system-prompts/tool-description-enable-computer-use-shared-description.md": {
+      "sha256": "6383b13e59f8775a03a9b0331b80c85b4f93421db931dc2f693b1291ea362e5e"
+    },
+    "claude/system-prompts/tool-description-enable-computer-use.md": {
+      "sha256": "7eadb1930f51161b94f54f7e6ae737650446bcc91414f85e77b823464abf5f75"
+    },
+    "claude/system-prompts/tool-description-endconversation.md": {
+      "sha256": "6ecd7aa63d1356c940d9596ff268e8d65dfd5c9ba0c37094b67435f0e0b65667"
+    },
+    "claude/system-prompts/tool-description-enterplanmode-ambiguous-tasks.md": {
+      "sha256": "1793e958fb8547c2e949f36c16669ce9baeb319ed6d5d358cf54323118505f60"
+    },
+    "claude/system-prompts/tool-description-enterplanmode.md": {
+      "sha256": "65d96a12dba8fb198831c72a0a6ebc4be8d84e652e8fefab9054ad9c345a911e"
+    },
+    "claude/system-prompts/tool-description-enterworktree.md": {
+      "sha256": "bdadbc649dc4cf4ce0dca25bd7d98113a551b18f56affccaf32bc10899b9782e"
+    },
+    "claude/system-prompts/tool-description-exitplanmode-diskless-session.md": {
+      "sha256": "6454fcb18cba0d437a3ed97b6c4063004e09bfe390324f8fa80bb3f0b0055292"
+    },
+    "claude/system-prompts/tool-description-exitplanmode.md": {
+      "sha256": "fd953c514a17652cf0543b47a2e6551c5864cf72100023be74f369a94fd50c2e"
+    },
+    "claude/system-prompts/tool-description-exitworktree.md": {
+      "sha256": "32e27d38078e2ec867fcc7fe347198708b0bd550703bd74f49598c5ce06e37b1"
+    },
+    "claude/system-prompts/tool-description-fetchinboxmessage-project-thread-wake-envelope.md": {
+      "sha256": "b0958afaf6d837dc9798bff774d77fb106b0660698fd4243d573bc3f4821f0a7"
+    },
+    "claude/system-prompts/tool-description-fetchinboxmessage.md": {
+      "sha256": "135258bcdd42022370c2cad6c52e306b97b68f1cd23266897ccdc6826a2a5f78"
+    },
+    "claude/system-prompts/tool-description-gettask.md": {
+      "sha256": "311ff16f74f57a444be7b999bcc7abb70154078b32304f5c18a8785d3095bf27"
+    },
+    "claude/system-prompts/tool-description-glob-compact.md": {
+      "sha256": "326dfb5a2ec743887cd7c8f44a04d38900118c486e750b780e4bc53aac2c210d"
+    },
+    "claude/system-prompts/tool-description-glob.md": {
+      "sha256": "2e5fec601ce3e842d86acaa9fe2c6c85727bdfaafe8c2688b8e3b4da1db2fea2"
+    },
+    "claude/system-prompts/tool-description-grep-compact-lean-rewrite.md": {
+      "sha256": "fa5e688ffbee1bdb292f6512cef91938c3644ae92d0988c81182db52ca456e82"
+    },
+    "claude/system-prompts/tool-description-grep-compact.md": {
+      "sha256": "26a1b7494cfbf5ecbfed4e26ff9c3f3200903e8958d4ed6ab26358d08ee194de"
+    },
+    "claude/system-prompts/tool-description-grep.md": {
+      "sha256": "ac1a2bff268ed4bc6aa51ba5035b12d0ad494167e06ff36fac070adae592db72"
+    },
+    "claude/system-prompts/tool-description-invoke-skill-lean-rewrite.md": {
+      "sha256": "e8dd9efa1e0c6e4bb395ae2f330d649f50800ab00f408ffbca015483a413d912"
+    },
+    "claude/system-prompts/tool-description-invoke-skill.md": {
+      "sha256": "7bc210fe31b457c4209adb25ca863ef76d978417a2058a4178fe370308f42517"
+    },
+    "claude/system-prompts/tool-description-list-connected-browsers-browser-picker-guidance.md": {
+      "sha256": "61ddc4f9dec7512ed26815dfe9835f8016789d2e828c966e7c17d0e7f6215205"
+    },
+    "claude/system-prompts/tool-description-listagents-no-sendmessage-tool.md": {
+      "sha256": "e4d64f682590f0354f0198b2e5a37de28c864065eb3aca52c511fe4a9751e9c8"
+    },
+    "claude/system-prompts/tool-description-listagents.md": {
+      "sha256": "67f419562a97b4d3be280bf8d943417db62ebdf7221994d905702ffe64ccbfb2"
+    },
+    "claude/system-prompts/tool-description-listconnectors.md": {
+      "sha256": "950425bfb315ec102e275c94055f78d3a90126fb3c29ccbae8a62fa9bc2374d6"
+    },
+    "claude/system-prompts/tool-description-listmcpresourcestool-prompt.md": {
+      "sha256": "5e59c08657f57dac68ffa707ea37cef376caef0afbcc18fa70591b8a25c0dae6"
+    },
+    "claude/system-prompts/tool-description-listmcpresourcestool.md": {
+      "sha256": "8f3a4f2ed54dced9e8851ad57db2aadcbb3a88075c6d31b506dc195c164ad8df"
+    },
+    "claude/system-prompts/tool-description-live-artifact-watch-guidance-app-wording.md": {
+      "sha256": "841e7b002a5e4e6a89d8a9c93ae6ef941152aa3645ec17a122554ffa71b6ade9"
+    },
+    "claude/system-prompts/tool-description-lsp.md": {
+      "sha256": "250ecba733f4d8950bd9e8f855d4e338296245a6a22bf461ffdd43c9bf68b2cc"
+    },
+    "claude/system-prompts/tool-description-mcp-connector-sign-in-recheck.md": {
+      "sha256": "85e2389ab4345c8e7fc31b2372e0398c0afac7a31c1f0098b422b13773794f25"
+    },
+    "claude/system-prompts/tool-description-memory-list-prompt.md": {
+      "sha256": "7a382d68bbf0b33fea7ae1f7d0e45777afdc7729331ff356722c29616e43ebc6"
+    },
+    "claude/system-prompts/tool-description-memory-write-prompt.md": {
+      "sha256": "6dc03bb51fb2854667a118149d4233d8418a4f277e0ad2a63775829ee8d6c013"
+    },
+    "claude/system-prompts/tool-description-memory-write-update-triggers-and-timing.md": {
+      "sha256": "b5283e2b406815b028c5ecce3cb33615b9cf9800fbbb1ed7456e697b9b41dd48"
+    },
+    "claude/system-prompts/tool-description-navigate-tab-cleanup-guidance.md": {
+      "sha256": "11ee4580bd4c5a79da035a91e4c972df0ca9a824d54607d528f714392b26aacc"
+    },
+    "claude/system-prompts/tool-description-navigate.md": {
+      "sha256": "0fab11a6f6bc460662ca511233eaf0a2f066b65fc3026fcd5196ce40880c9ab0"
+    },
+    "claude/system-prompts/tool-description-new-file-backed-artifact-type-content-guidance.md": {
+      "sha256": "00569ab5c099b868c60c096f35ceaaa640b458491d62da6f99852307d1e9bf7e"
+    },
+    "claude/system-prompts/tool-description-notebookedit.md": {
+      "sha256": "bf30141ab13b01da618c99508b94cf50f9d82a1f03ff36d4d6df6e3bdd51ed28"
+    },
+    "claude/system-prompts/tool-description-offer-claude-in-chrome-setup.md": {
+      "sha256": "179c0f7c4242f223ad69a38f767bfe12d3dc009ff45167a7752857138388264d"
+    },
+    "claude/system-prompts/tool-description-plugin-organization-submission-and-replacement.md": {
+      "sha256": "22217f5c52b624d178adba7c46ea67e352de8c51b2563d155612009d20a01202"
+    },
+    "claude/system-prompts/tool-description-poll.md": {
+      "sha256": "e862c99ce0356d844602b425e6e57138c5c40905cb9c21e5e82c35be30fc2643"
+    },
+    "claude/system-prompts/tool-description-powershell-git-guidance.md": {
+      "sha256": "114af876e893371182aec1b5643b3e89eab76c028e54a27d0dabd3e5e7bdb5df"
+    },
+    "claude/system-prompts/tool-description-powershell.md": {
+      "sha256": "3662e4fc413438db5bb322792b85a88d9b6f7d0ee1c2ee8bd1968a5b215c9e6e"
+    },
+    "claude/system-prompts/tool-description-prohibited-artifact-publishing-app-wording.md": {
+      "sha256": "e4dde01b10dedec42946b7fef44947e090ea6cd31e3bf0cf2640898901233669"
+    },
+    "claude/system-prompts/tool-description-project-local-file-read-only-workflow.md": {
+      "sha256": "9a4cf34336fefb9515cc23390df9472363427ba04159e99f1f4b246bf5ee734e"
+    },
+    "claude/system-prompts/tool-description-proposegoal.md": {
+      "sha256": "97341d6b7e17f770a07a7435ac4224422afe97c6c7fb043744aa476747a39516"
+    },
+    "claude/system-prompts/tool-description-publish-audience-facing-deliverables-app-wording.md": {
+      "sha256": "ed6cd9523b0bb37cde2a213133b2f623fa352acd186ba5f3e1dcb4a6ac97bb99"
+    },
+    "claude/system-prompts/tool-description-publishplugin-file-listing-and-consent-flow.md": {
+      "sha256": "b983b105fc30cb7c6902678c73d39bc49ab5423bb0c99b15c6449bc74d8762b3"
+    },
+    "claude/system-prompts/tool-description-pushnotification.md": {
+      "sha256": "002a7315f8b7ba0c9ae4e714ef7a9318ae508549dfd7cde5ffe1d55163bb2763"
+    },
+    "claude/system-prompts/tool-description-readfile-compact.md": {
+      "sha256": "f7a8a996690d728cf07d757f17dab3754d0da09ab849c483ace82df08e101f90"
+    },
+    "claude/system-prompts/tool-description-readfile.md": {
+      "sha256": "ada12d2c826a899fad66d5fe63e7a72d27879e9510c553e1286f1770e3b8636e"
+    },
+    "claude/system-prompts/tool-description-readmcpresourcedirtool-prompt.md": {
+      "sha256": "333d07cce3cedc443bf3bd1df567c949617de3af1f4024c8507e59055a13964b"
+    },
+    "claude/system-prompts/tool-description-readnotifications.md": {
+      "sha256": "51ca043573d46485e5b106492a86cfa70da47e3769cefbd1c778391b41cadf31"
+    },
+    "claude/system-prompts/tool-description-refreshmcptools-prompt.md": {
+      "sha256": "df129cc5e7e6f09b0cb6edcce5df388833af1594f6981af290abdd74d4452431"
+    },
+    "claude/system-prompts/tool-description-refreshmcptools.md": {
+      "sha256": "ae8e0ff3cde73c22ab4516564360579b09d1a37334efff1f8c3145098850d74d"
+    },
+    "claude/system-prompts/tool-description-remote-artifact-watch-guidance.md": {
+      "sha256": "5848daa107dbf7752602cad5bc9519127f5f192601257ec1fa48b13dd063812e"
+    },
+    "claude/system-prompts/tool-description-remotetrigger-prompt.md": {
+      "sha256": "98c5e6dcc4e25cef1934716387a69767aa5f9a9026fe6f43eac67b129a5cfe73"
+    },
+    "claude/system-prompts/tool-description-report-code-review-findings.md": {
+      "sha256": "279a8d31cb843c54299d96779a6c1d3f649d0cc1952b9ca9d268dc8a4649c3a2"
+    },
+    "claude/system-prompts/tool-description-schedulewakeup-delay-guidance-1-hour-cache-ttl.md": {
+      "sha256": "82f6db017382dcd06c59b89950d31d758ba6c5888f0eee97ff61e97143eb20d3"
+    },
+    "claude/system-prompts/tool-description-schedulewakeup-delay-guidance-5-minute-cache-ttl.md": {
+      "sha256": "b4330173540c79e598af4d1290dfbd5a564cda7c08b8f6af022cdf1a972fb2bb"
+    },
+    "claude/system-prompts/tool-description-schedulewakeup-delay-guidance-unknown-cache-ttl.md": {
+      "sha256": "9dc2a72acb3fb467d7fa2f7b82a24320420ff1e4ddae606db2db478a9943dbb5"
+    },
+    "claude/system-prompts/tool-description-schedulewakeup-noop-state-guidance.md": {
+      "sha256": "de4175d8da91ef7fb0c61a380b9b578282e2013790a66d332d01ac4e69bee75e"
+    },
+    "claude/system-prompts/tool-description-schedulewakeup-reason-field-guidance.md": {
+      "sha256": "216ed44d9d574dde80fdde0debb84e9795dc2e24bd3529417608ee4c882b7dd4"
+    },
+    "claude/system-prompts/tool-description-schedulewakeup.md": {
+      "sha256": "cad41e946d49c3affa56a960e610e260c6f4365454f63ea13546dfe4e37eafa8"
+    },
+    "claude/system-prompts/tool-description-searchmcpregistry.md": {
+      "sha256": "9ded1d2941aa6a03b1b3b9b1e6eba61e5488dd55b3f1868a60680bbcb6645882"
+    },
+    "claude/system-prompts/tool-description-searchplugins-examples.md": {
+      "sha256": "c49c30d715b0fafaaed3a5e33b5c3f4037e00140cf49ec3bb6572b934af6e442"
+    },
+    "claude/system-prompts/tool-description-searchplugins-purpose.md": {
+      "sha256": "675ca0e94be77b75ac6174959c2ef17c03ebe5c0fdd94257056d78402c6c4d12"
+    },
+    "claude/system-prompts/tool-description-searchplugins-result-handling.md": {
+      "sha256": "16bd87c0a1b40b94a65835c6310d64317cf57970665455a31a3b5e5f6938c848"
+    },
+    "claude/system-prompts/tool-description-searchplugins-up-front-guidance.md": {
+      "sha256": "0efe373ccc156b82f6c4ee22133bcfbc51fca008f6c592fc1ccdf154920fc27a"
+    },
+    "claude/system-prompts/tool-description-searchskills.md": {
+      "sha256": "b68dd3d64ab1ab73ac65397c7529e3714986d535843dd2ff3515e4f99191773f"
+    },
+    "claude/system-prompts/tool-description-self-hosted-runner-requeue-session.md": {
+      "sha256": "fbb92592c81a4d3b7ca399241d1b1e7d4ae4f8012b0b160a04db00837adc2d6b"
+    },
+    "claude/system-prompts/tool-description-sendfeedback-drafting-guidance.md": {
+      "sha256": "206d2fd6923699d645de4fc3592b952d65af35408ef3d29ff176e64417417342"
+    },
+    "claude/system-prompts/tool-description-sendfile.md": {
+      "sha256": "23bb7729c12febdc7d26b505d272919f86fc4264b124a447681ce13ec5c65b2f"
+    },
+    "claude/system-prompts/tool-description-sendmessage-cross-session-guidance.md": {
+      "sha256": "59b84fda2df42a000f98c214b3e7b1f9be4ffe9ff5f7a0686d13b6f6c3c05738"
+    },
+    "claude/system-prompts/tool-description-sendmessage.md": {
+      "sha256": "ed99a640b06b44e13d9e2b0afe9b527be1f2212b7085a51946a283fa4fede23f"
+    },
+    "claude/system-prompts/tool-description-senduserfile.md": {
+      "sha256": "ad70614550a3e1fa329be2f4c0a0e0fe5c66283a59e655bf7256714b43740bfd"
+    },
+    "claude/system-prompts/tool-description-sendusermessage-verbatim.md": {
+      "sha256": "46d1c163a8a220b86f025a8e0ce09e07385d943ddacc91a02cbe98166cb32028"
+    },
+    "claude/system-prompts/tool-description-sendusermessage.md": {
+      "sha256": "c99027b37dfe9ad21b2850194885a41688a30bfeea9b486b06558e872d39ec85"
+    },
+    "claude/system-prompts/tool-description-session-artifact-watch-lifecycle.md": {
+      "sha256": "0876421881405a977686b27f685e719a6d4b761db889a2f4a052de1e097da51b"
+    },
+    "claude/system-prompts/tool-description-showonboardingrolepicker.md": {
+      "sha256": "d9a1280356f10c372773866bd7f7b6693ee08f77b7dff490d1c0ae011d0d8a84"
+    },
+    "claude/system-prompts/tool-description-skill-proposal-rendering.md": {
+      "sha256": "175f6b6f543f2e497b6836aab0cd86d7054b0509ca993da89bfa7e97dc0ec44e"
+    },
+    "claude/system-prompts/tool-description-skill-scoped-git-push-refusal.md": {
+      "sha256": "773fcdb337bb0646e2a060e618799e16ad6810db582244bd39af785fdba21618"
+    },
+    "claude/system-prompts/tool-description-subagenthandback.md": {
+      "sha256": "803f0bcf03a48aced8fd48afd0994f9a0b0f5f82e607c84db74768164f9af0f9"
+    },
+    "claude/system-prompts/tool-description-subscribepr.md": {
+      "sha256": "f4db7a8e83862640334ce2d69f25e43a5be00c50156599fb681dfc26b7f458c4"
+    },
+    "claude/system-prompts/tool-description-suggestconnectors.md": {
+      "sha256": "b21c2387eddbc2025bb5a970b5bdd05734d8042e5e53de7b87bc284060c49263"
+    },
+    "claude/system-prompts/tool-description-suggestplugininstall.md": {
+      "sha256": "42a863d51c607041ed3cbcf1e75ff57850954878e3f18421a3cef4bdb3cfb712"
+    },
+    "claude/system-prompts/tool-description-suggestskills-proactive-guidance.md": {
+      "sha256": "d940b5d7314c6a20b84c6e70ae68ad41d90cccc8c3812f8960a2e85d340b68af"
+    },
+    "claude/system-prompts/tool-description-task-get.md": {
+      "sha256": "0b870c84a1299ea9f46a2dab616d348050b4c7b22ee7be83029049295ec63cef"
+    },
+    "claude/system-prompts/tool-description-taskcreate.md": {
+      "sha256": "1b960bcf35fcdc268cc89ce3132187559ef44610c670d40aaab2f513aca3c5b5"
+    },
+    "claude/system-prompts/tool-description-tasklist-teammate-workflow.md": {
+      "sha256": "f480bc8831d1f299b56444950d4384c3a395a08e6e5e17247c873723c28e8491"
+    },
+    "claude/system-prompts/tool-description-tasklist.md": {
+      "sha256": "f20d5e472407cce58fc026f3371985eaf1984479d6c7ea6114113d91e1b67c68"
+    },
+    "claude/system-prompts/tool-description-taskupdate.md": {
+      "sha256": "43e3be77d4ec00eea6d78167f7b28b4c2ed09cb344129b1fb8718cd6cd4d21b1"
+    },
+    "claude/system-prompts/tool-description-todowrite-compact.md": {
+      "sha256": "2c4c3a3c8974328c4f2dd7152e3cc2dc8a8d0068a491189670c24e2db53e9273"
+    },
+    "claude/system-prompts/tool-description-todowrite-proactive-update-guidance.md": {
+      "sha256": "30a81ce3381ae5978ac7afdd44f485100f8c690abdb070f3d03f4981dab65885"
+    },
+    "claude/system-prompts/tool-description-todowrite.md": {
+      "sha256": "b3a15f04b45b9ac59846656a0ac0e59186df6e34b7b40e893d0d3e01c5828fdc"
+    },
+    "claude/system-prompts/tool-description-toolsearch-input-validation-note.md": {
+      "sha256": "df9f7b30891951f96662ea391d8b241188c4dce5569a1e9dd753f447d4e61932"
+    },
+    "claude/system-prompts/tool-description-toolsearch-lean-rewrite.md": {
+      "sha256": "8dfbf6d317f3c0b1b3b7beeb687717749846e181a3ac6783bcc6dea44620c948"
+    },
+    "claude/system-prompts/tool-description-toolsearch-opening.md": {
+      "sha256": "fdbb29e10538571d8ec0873d3ccf8254d752ad619b73359b32bff980a431f898"
+    },
+    "claude/system-prompts/tool-description-toolsearch-second-part.md": {
+      "sha256": "66994b03b45339dce89a12f729b13dec0186d506ac93525adb855867e4f6fbbd"
+    },
+    "claude/system-prompts/tool-description-toolsearch-unfetched-tool-note.md": {
+      "sha256": "84c7b14ad5d30d2e32155a1324aa9fa53aa822b1acd8bcde7945956e6982f75b"
+    },
+    "claude/system-prompts/tool-description-updating-existing-artifacts-app-wording.md": {
+      "sha256": "43324bebfffae4e38e09c2af7f81116b8996e2689c97535845ebe6ba31ce30f3"
+    },
+    "claude/system-prompts/tool-description-upload-image.md": {
+      "sha256": "d23640260618fed09e8ceeaf1dda29115312c2be2b4b2a11d1808e12eefa7894"
+    },
+    "claude/system-prompts/tool-description-webfetch-concise.md": {
+      "sha256": "8405c65cedeb421b498c020c683ae546c9f4e590a722bacbc715fd9423e3ace9"
+    },
+    "claude/system-prompts/tool-description-webfetch-private-url-warning.md": {
+      "sha256": "3838b51c85f901c7fa2f608c5fc335da7a6ebcb96cbe13868f33d79115b4a38b"
+    },
+    "claude/system-prompts/tool-description-webfetch.md": {
+      "sha256": "4868760d7c8bed189aa5a1a17f468179afdc13c4253b5398f832b0444b840fb4"
+    },
+    "claude/system-prompts/tool-description-websearch-concise.md": {
+      "sha256": "b20b99073bd762785b961b9edecbc359eab3561a9aa60e9a23a2397166310211"
+    },
+    "claude/system-prompts/tool-description-websearch.md": {
+      "sha256": "2cd417ac0b10e79ed540f3b8b28ae921f7ede6b3f9d4b75084b37b8689c36198"
+    },
+    "claude/system-prompts/tool-description-workflow-lean-rewrite.md": {
+      "sha256": "9bf6b0ec73e6840c77d8b16016c4b7e898a762da990c2ebf64016550fec00ab7"
+    },
+    "claude/system-prompts/tool-description-workflow.md": {
+      "sha256": "4b276758674e4a1dfe566eb0276ac3b32f92530924ab2127dcb8a60a539e0aad"
+    },
+    "claude/system-prompts/tool-description-write-read-existing-file-first.md": {
+      "sha256": "798a9df0e1a55250ebf06105bcbe7f0dd92ffd205f2a11cba2a14a27aa36e182"
+    },
+    "claude/system-prompts/tool-description-write.md": {
+      "sha256": "903c1593ec27777e5969b296f7d881d7d2a0e1875855fee295b2677ada3740eb"
+    },
+    "claude/system-prompts/tool-parameter-artifact-auto-open-timing-app-wording.md": {
+      "sha256": "95e721cbe37bb8bd1e30ba8e4453600fb74ac02b59c86a77234d4733c9fd9fb2"
+    },
+    "claude/system-prompts/tool-parameter-artifact-auto-open-timing.md": {
+      "sha256": "8da3d6e94cc8dfc0571bc9523955a6730bc9956c98ae7320060d89f437774c5b"
+    },
+    "claude/system-prompts/tool-parameter-artifact-comment-actions-guidance.md": {
+      "sha256": "4e5b1db58467a263d3a8dfcbe62610683d86a6abacb2c8c457d30c6b325350b8"
+    },
+    "claude/system-prompts/tool-parameter-artifact-database-access-level.md": {
+      "sha256": "ee3b20f436e603dcc1eab6ffcee0142554a4a78c5e6e5375a06638927cc88552"
+    },
+    "claude/system-prompts/tool-parameter-artifact-database-batch-writes.md": {
+      "sha256": "ff6b148c6477c021b1e611eeb88a257781d7129a5fb43ee8300c38fc6876a54f"
+    },
+    "claude/system-prompts/tool-parameter-artifact-database-version-precondition.md": {
+      "sha256": "7e8252cefc97f25f07dcb85c8a42faa1b7b4094d9f6bffc47987efcbb77c73f1"
+    },
+    "claude/system-prompts/tool-parameter-artifact-force-overwrite-guidance.md": {
+      "sha256": "3bbeb870291558c82d934fe95818d95c47b3135bfb3c8f007fb4325f2feaecf1"
+    },
+    "claude/system-prompts/tool-parameter-artifact-force-page-overwrite-warning.md": {
+      "sha256": "3d9e939ab059862d282cb0fccfc516be37ba0dc9049570f98d29dc5e289108dd"
+    },
+    "claude/system-prompts/tool-parameter-artifact-force-supporting-files-preservation.md": {
+      "sha256": "824838901203e223652d5bec55978249d60f0073b609cd0a07b6ce79d18a612d"
+    },
+    "claude/system-prompts/tool-parameter-artifact-preview-action.md": {
+      "sha256": "46a0ed6dd2da7a12c8d1161f72d0cdfa0ae0d0aff1c090ccde43122673c918c2"
+    },
+    "claude/system-prompts/tool-parameter-artifact-root-directory.md": {
+      "sha256": "02a2214072a2ef93e08c4e7568cc2612292eaed6a1035ff06bdc2d79a0ba51f0"
+    },
+    "claude/system-prompts/tool-parameter-artifact-supporting-files-with-cross-artifact-sources-app-wording.md": {
+      "sha256": "57fa894f36bf37596cf83ddb08996a400d0b874246f7aab676b42c5521412fdf"
+    },
+    "claude/system-prompts/tool-parameter-artifact-supporting-files-with-cross-artifact-sources.md": {
+      "sha256": "5ab67470f6afe85d8d46e553b891a130043cab2231f373b2e3d07c3bb1b3b5cb"
+    },
+    "claude/system-prompts/tool-parameter-artifact-title.md": {
+      "sha256": "fa393d2a8b9f4df69f2cda683ce15a362d922f39860d8cb96009be38f633e96f"
+    },
+    "claude/system-prompts/tool-parameter-artifact-unread-path-overwrite-acknowledgement.md": {
+      "sha256": "054cbc4f05f440ad39c41710ebba2d9c327f5cf60d72d9b38de809716f75ef78"
+    },
+    "claude/system-prompts/tool-parameter-artifact-url-guidance-app-wording.md": {
+      "sha256": "3b0b45f110fce4e77dea3ed9533aa4f83b8a3701001209ee12100c084ed5b793"
+    },
+    "claude/system-prompts/tool-parameter-artifact-url-guidance.md": {
+      "sha256": "6a23a088540f17b678f3e20a7d553cc403d4f5a8278d6eb7647f0bc4916bbcbc"
+    },
+    "claude/system-prompts/tool-parameter-artifact-watch-actions-guidance.md": {
+      "sha256": "0b0e8d27e84dd69d83708ff7071781a3da308a746a1c8a1fe7b70fec64105115"
+    },
+    "claude/system-prompts/tool-parameter-bash-command-description.md": {
+      "sha256": "bcf5fe6da3597a765572f00cd4b4efd59a174f118ce7f9b0f3b27f27d0f0d0ba"
+    },
+    "claude/system-prompts/tool-parameter-bash-run-in-background-guidance-completion-notices-disabled.md": {
+      "sha256": "ed8e997fe56a366d62edd8d92bc04470e306f28e543125986af316963708b374"
+    },
+    "claude/system-prompts/tool-parameter-bash-run-in-background-guidance.md": {
+      "sha256": "2ff91d1c5889071ba1e4f8634d9484707dfb29f1c591b1ba8ac8700ec8548a4c"
+    },
+    "claude/system-prompts/tool-parameter-claude-in-chrome-javascript-code.md": {
+      "sha256": "305e5688a7529c8441ddbbf55d2f589a29bf63f1c87fbf24a5a559c8806993c5"
+    },
+    "claude/system-prompts/tool-parameter-computer-action.md": {
+      "sha256": "f5e723998fb6a2ce4fe3c83b7dadfa32498f42b05e50e5698733ed30c8fdf115"
+    },
+    "claude/system-prompts/tool-parameter-matched-ask-rule.md": {
+      "sha256": "bd83d25e033a28e885b2139f082ce53e2e4bb3ccf2572adf90c996dcb36bb761"
+    },
+    "claude/system-prompts/tool-parameter-powershell-run-in-background-note-completion-notices-disabled.md": {
+      "sha256": "5cfc919ca5ba72c3cc45f9b9bfeefb6c7603bdd240494e73811cc7c85a33897d"
+    },
+    "claude/system-prompts/tool-parameter-powershell-run-in-background-note.md": {
+      "sha256": "d04be3b015311204a4423c19bd5e14570aaf35561e71dc5592b5d38e6e305000"
+    },
+    "claude/system-prompts/tool-parameter-sandboxed-command-allowed-domains.md": {
+      "sha256": "b97489839c0441db4c1bc717cd4aec10dc98f8fb008e8d38720b3ebf2722472c"
+    },
+    "claude/system-prompts/tool-parameter-sendusermessage-attachments.md": {
+      "sha256": "8e383061188137a7cb675492f0314c4987c187b7524deee17b0be7380660b195"
+    },
+    "claude/system-prompts/tool-parameter-set-cwd-needs-trust-directory.md": {
+      "sha256": "961ec3e493f0ea0fe68fd6f8d4a1009238fb98249b79cfe328698107d03d1000"
+    },
+    "generic/packages/opencode/src/session/prompt/anthropic.txt": {
+      "sha256": "8324e4cf58eb45d4d9d6fd120f5e8da59e0548de48e7e6aefcdfbf2923f40b4e"
+    },
+    "generic/packages/opencode/src/session/prompt/beast.txt": {
+      "sha256": "a384d7b485829c1fe43bd6deaae10466db2c16b8cba045764538974f737958ba"
+    },
+    "generic/packages/opencode/src/session/prompt/build-switch.txt": {
+      "sha256": "5e3db616a685a3dfaaf95fb86ae6e2acfbdf520bda60f7b27f727d2a88ba8a25"
+    },
+    "generic/packages/opencode/src/session/prompt/codex.txt": {
+      "sha256": "c30bca40693a47965e25ceac3f02d3709712af7abeab1278bba53a9efcffa928"
+    },
+    "generic/packages/opencode/src/session/prompt/copilot-gpt-5.txt": {
+      "sha256": "0ef5261daf7a4ae72b3e874cabc7b06cf34d991376d1dcfa1874734b13031828"
+    },
+    "generic/packages/opencode/src/session/prompt/default.txt": {
+      "sha256": "962fbf3cb3ec659c9a5244425ee2e7bb141ad4428f489a630a7738566880dc6a"
+    },
+    "generic/packages/opencode/src/session/prompt/gemini.txt": {
+      "sha256": "921750803b0314b88b8adc996e2afcf1a61fd7d9dd6dfcf812baeadac1468cf3"
+    },
+    "generic/packages/opencode/src/session/prompt/gpt.txt": {
+      "sha256": "83a66a46a5febbc21454161d5f053638b22d25d95e09d77b8f6da33debc848ad"
+    },
+    "generic/packages/opencode/src/session/prompt/kimi.txt": {
+      "sha256": "ade9199b00df5aa3b51bb02b8e8c711f3e0de224345aef7df9f31d3ea08a5bc7"
+    },
+    "generic/packages/opencode/src/session/prompt/meta.txt": {
+      "sha256": "9a23cf76db64366821b001a08f13d475626e093c45c72d997b573588d0d03bd1"
+    },
+    "generic/packages/opencode/src/session/prompt/plan-mode.txt": {
+      "sha256": "473381e8f20d054fa24ed3631a3b741a4fd432dadb8a0f0925f73d94a6e2866c"
+    },
+    "generic/packages/opencode/src/session/prompt/plan-reminder-anthropic.txt": {
+      "sha256": "8c4517ba847f753b2e25f7056ddc393f6728074fa6444d4070d121e75b1f91b5"
+    },
+    "generic/packages/opencode/src/session/prompt/plan.txt": {
+      "sha256": "455db97e0d21e8097c2afb539d167b4b2483e99b585dbc4fff23cafd4a3029b8"
+    },
+    "generic/packages/opencode/src/session/prompt/trinity.txt": {
+      "sha256": "0019dc1d018d08c1b5a065d10896e22d2615d33580088f44aefc3a042a46ebe2"
+    },
+    "generic/packages/opencode/src/agent/prompt/compaction.txt": {
+      "sha256": "0b2ab9522c33a70412b2049916a9496a116030c84dbfb09d6e835ba6ac77a6e6"
+    },
+    "generic/packages/opencode/src/agent/prompt/explore.txt": {
+      "sha256": "97c4780dea390f347fed0879fb30aaa08c0fc65c8cad0f6c1aec02ca6fd91e13"
+    },
+    "generic/packages/opencode/src/agent/prompt/summary.txt": {
+      "sha256": "307314eb41cc38a90881ae9f26e0402ceeed04e71046014486a9908ad4520233"
+    },
+    "generic/packages/opencode/src/agent/prompt/title.txt": {
+      "sha256": "e7a6848eba328f28c7e870874cf0591e4edbaf90d7602ad8fdfe90601c6e656f"
+    },
+    "generic/packages/opencode/src/session/system.ts": {
+      "sha256": "3d190119fafac513049fc3bbf97e7bc0291cd345bfc1a03650ec1ddab8713717"
+    }
+  },
+  "active_models": [
+    "claude/default",
+    "generic/default",
+    "generic/gemini",
+    "generic/kimi",
+    "generic/meta",
+    "generic/trinity",
+    "gpt/codex-auto-review",
+    "gpt/default",
+    "gpt/gpt-5.2-codex",
+    "gpt/gpt-5.5",
+    "gpt/gpt-5.6-luna",
+    "gpt/gpt-5.6-sol",
+    "gpt/gpt-5.6-terra",
+    "gpt/gpt-6-astra",
+    "gpt/gpt-6-luna",
+    "gpt/gpt-6-sol",
+    "gpt/gpt-6.1-sol",
+    "gpt/gpt-6.1-terra",
+    "gpt/gpt-daybreak-blue-latest",
+    "gpt/gpt-daybreak-red-latest"
+  ],
+  "active_auxiliary": [
+    "claude/compact",
+    "claude/explore",
+    "claude/general",
+    "claude/review",
+    "generic/compact",
+    "generic/explore",
+    "generic/summary",
+    "generic/title",
+    "gpt/compact",
+    "gpt/review"
+  ],
+  "policy": "Conditional, alternative and unsupported upstream features are retained as reference; never concatenate the complete archive into a request."
+}

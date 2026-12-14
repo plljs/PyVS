@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_no_open_app">Nenhum app consegue abrir este arquivo</string>
+    <string name="viewer_no_share_app">Nenhum app consegue compartilhar este arquivo</string>
+    <string name="viewer_open_elsewhere">Abrir com outro app</string>
+    <string name="viewer_unsupported">Este arquivo não pode ser visualizado no Poem.</string>
+    <string name="viewer_read_error">Algo deu errado ao ler este arquivo.</string>
+    <string name="viewer_page">Página %1$d</string>
+    <string name="viewer_truncated">Este arquivo é grande; só o início é mostrado.</string>
+    <string name="viewer_find">Pesquisar no arquivo</string>
+    <string name="viewer_find_hint">Digite para pesquisar</string>
+    <string name="viewer_find_prev">Ocorrência anterior</string>
+    <string name="viewer_find_next">Próxima ocorrência</string>
+    <string name="viewer_find_close">Fechar pesquisa</string>
+    <string name="viewer_find_no_matches">Nenhuma ocorrência</string>
+    <string name="viewer_copy">Copiar tudo</string>
+    <string name="viewer_copied">Copiado</string>
+    <string name="viewer_copied_part">Copiado (só o início)</string>
+    <string name="viewer_copy_failed">Grande demais para copiar</string>
+</resources>

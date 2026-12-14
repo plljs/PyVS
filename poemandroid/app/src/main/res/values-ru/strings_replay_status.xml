@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">Обновить</string>
+    <string name="replay_loading">Загрузка записи задачи…</string>
+    <string name="replay_load_failed">Не удалось загрузить запись. Обновите и повторите попытку.</string>
+    <string name="replay_running">Задача выполняется. Новые кадры появятся автоматически.</string>
+    <string name="replay_waiting">Кадров пока нет. Запись появится после действия на экране.</string>
+    <string name="replay_no_frames">Снимки экрана не записаны. У задач только с текстом и у защищённых экранов воспроизведения может не быть.</string>
+    <string name="replay_decode_failed">Не удалось показать этот кадр. Обновите или перейдите к следующему.</string>
+</resources>

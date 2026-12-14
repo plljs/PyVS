@@ -1,0 +1,13 @@
+{
+  "name": "relay-loadtest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "socket.io connection-capacity load test for the Poem relay (/v1/updates)",
+  "scripts": {
+    "test": "node loadtest.mjs"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

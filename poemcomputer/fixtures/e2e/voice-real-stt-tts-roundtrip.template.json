@@ -1,0 +1,65 @@
+{
+  "template": true,
+  "evidence_runner": "xtask voice-real-roundtrip-probe or equivalent real voice runner",
+  "scenario": "voice_real_stt_tts_roundtrip",
+  "marker": "voice_roundtrip=ok",
+  "migration_audit_summary_token": "voice_roundtrip_evidence=ok",
+  "run_id": "fill-real-run-id",
+  "platform": "fill-real-platform",
+  "rust_binary_sha256": "fill-rust-cli-binary-sha256",
+  "provider_injection_verified": true,
+  "provider_injection_trace": "fill-real-provider-injection-trace",
+  "audio_input_captured": true,
+  "audio_input_device": "fill-real-microphone-or-audio-sample",
+  "audio_input_real": true,
+  "audio_input_sample_count": 16000,
+  "stt_provider_real": true,
+  "stt_provider_name": "fill-real-stt-provider-name",
+  "recognized_text_non_empty": true,
+  "recognized_text": "fill-real-recognized-text",
+  "stt_duration_ms": 1,
+  "tts_provider_real": true,
+  "tts_provider_name": "fill-real-tts-provider-name",
+  "tts_provider_injection_trace": "fill-real-tts-provider-injection-trace",
+  "tts_audio_generated": true,
+  "tts_audio_sample_count": 16000,
+  "audio_output_verified": true,
+  "audio_output_device": "fill-real-output-device-or-loopback-probe",
+  "audio_output_probe": "fill-real-output-probe",
+  "diagnostics": "fill-real-run-diagnostics",
+  "final_gate_wrapper": {
+    "script": "scripts/voice-real-roundtrip-final-gate.ps1",
+    "POEM_E2E_VOICE_REAL_STT_TTS_ROUNDTRIP": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/voice-real-roundtrip-final-gate.ps1",
+    "POEM_E2E_VOICE_REAL_STT_TTS_ROUNDTRIP_EVIDENCE_JSON": "target/voice-real-roundtrip.json",
+    "preflight_behavior": "缺真实音频/STT/TTS/output env 时写 voice_roundtrip=blocked JSON 并非零退出"
+  },
+  "probe_runner_env": {
+    "POEM_VOICE_REAL_ROUNDTRIP_AUDIO_INPUT_COMMAND": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/voice-real-roundtrip-probes/audio-input-observe.ps1",
+    "POEM_VOICE_REAL_ROUNDTRIP_STT_COMMAND": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/voice-real-roundtrip-probes/stt-provider-observe.ps1",
+    "POEM_VOICE_REAL_ROUNDTRIP_TTS_COMMAND": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/voice-real-roundtrip-probes/tts-provider-observe.ps1",
+    "POEM_VOICE_REAL_ROUNDTRIP_AUDIO_OUTPUT_COMMAND": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File fixtures/e2e/voice-real-roundtrip-probes/audio-output-probe.ps1"
+  },
+  "probe_env_aliases": {
+    "audio_input_sample_path": "POEM_VOICE_E2E_AUDIO_INPUT_SAMPLE_PATH or POEM_VOICE_AUDIO_INPUT_SAMPLE_PATH",
+    "audio_input_device": "POEM_VOICE_E2E_AUDIO_INPUT_DEVICE or POEM_VOICE_AUDIO_INPUT_DEVICE",
+    "stt_provider_name": "POEM_VOICE_E2E_STT_PROVIDER_NAME or POEM_VOICE_STT_PROVIDER_NAME",
+    "stt_observation": "POEM_VOICE_E2E_STT_TRANSCRIPT_JSON or POEM_VOICE_STT_TRANSCRIPT_JSON, otherwise endpoint+api_key",
+    "tts_provider_name": "POEM_VOICE_E2E_TTS_PROVIDER_NAME or POEM_VOICE_TTS_PROVIDER_NAME",
+    "tts_provider_injection_trace": "POEM_VOICE_E2E_TTS_PROVIDER_INJECTION_TRACE or POEM_VOICE_TTS_PROVIDER_INJECTION_TRACE",
+    "tts_observation": "POEM_VOICE_E2E_TTS_RESULT_JSON or POEM_VOICE_TTS_RESULT_JSON, otherwise endpoint+api_key+text+output_audio_path",
+    "audio_output_device": "POEM_VOICE_E2E_AUDIO_OUTPUT_DEVICE or POEM_VOICE_AUDIO_OUTPUT_DEVICE",
+    "audio_output_loopback_probe": "POEM_VOICE_E2E_AUDIO_OUTPUT_LOOPBACK_PROBE_PATH or POEM_VOICE_AUDIO_OUTPUT_LOOPBACK_PROBE_PATH"
+  },
+  "probe_contract": "fixtures/e2e/voice-real-stt-tts-roundtrip.probe-contract.json",
+  "probe_scripts": [
+    "fixtures/e2e/voice-real-roundtrip-probes/audio-input-observe.ps1",
+    "fixtures/e2e/voice-real-roundtrip-probes/stt-provider-observe.ps1",
+    "fixtures/e2e/voice-real-roundtrip-probes/tts-provider-observe.ps1",
+    "fixtures/e2e/voice-real-roundtrip-probes/audio-output-probe.ps1"
+  ],
+  "migration_jsonl_ok_requires": [
+    "voice_roundtrip=ok",
+    "evidence_json=ok",
+    "voice_roundtrip_evidence=ok"
+  ]
+}

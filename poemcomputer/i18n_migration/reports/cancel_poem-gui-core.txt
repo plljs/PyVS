@@ -1,0 +1,200 @@
+   Compiling ring v0.17.9
+   Compiling poem-i18n v2.6.0 (D:\poem\poemcomputer\crates\poem-i18n)
+   Compiling libsqlite3-sys v0.28.0
+   Compiling libz-sys v1.1.29
+   Compiling zstd-sys v2.1.1+zstd.1.5.7
+   Compiling onig_sys v69.9.3
+   Compiling wasmtime-fiber v27.0.0
+   Compiling wasmtime v27.0.0
+   Compiling tree-sitter v0.20.10
+   Compiling tree-sitter-bash v0.20.5
+   Compiling poem-cli v1.5.0 (D:\poem\poemcomputer\crates\poem-cli)
+   Compiling poem-protocol v2.8.0 (D:\poem\poemcomputer\crates\poem-protocol)
+   Compiling poem-word-slug v1.1.0 (D:\poem\poemcomputer\crates\poem-word-slug)
+   Compiling poem-task v2.9.0 (D:\poem\poemcomputer\crates\poem-task)
+   Compiling poem-build v2.1.0 (D:\poem\poemcomputer\crates\poem-build)
+   Compiling poem-archive v2.9.0 (D:\poem\poemcomputer\crates\poem-archive)
+   Compiling poem-doctor v1.1.0 (D:\poem\poemcomputer\crates\poem-doctor)
+   Compiling poem-release v1.3.0 (D:\poem\poemcomputer\crates\poem-release)
+   Compiling rustls v0.23.31
+   Compiling rustls v0.21.12
+   Compiling poem-config v2.7.0 (D:\poem\poemcomputer\crates\poem-config)
+   Compiling poem-permission v1.6.0 (D:\poem\poemcomputer\crates\poem-permission)
+   Compiling libssh2-sys v0.3.1
+   Compiling rustls-webpki v0.103.4
+   Compiling rustls-webpki v0.101.7
+   Compiling sct v0.7.1
+   Compiling jsonwebtoken v9.3.1
+   Compiling poem-security v2.0.0 (D:\poem\poemcomputer\crates\poem-security)
+   Compiling poem-search v1.5.0 (D:\poem\poemcomputer\crates\poem-search)
+   Compiling onig v6.5.3
+   Compiling zstd-safe v7.3.0
+   Compiling sqlx-core v0.8.0
+   Compiling libgit2-sys v0.17.0+1.8.1
+   Compiling tokenizers v0.22.2
+   Compiling syntect v3.0.0 (D:\poem\poemcomputer\crates\poem-syntect)
+   Compiling zstd v0.13.3
+   Compiling include-flate-compress v0.3.4
+   Compiling tokio-rustls v0.26.4
+   Compiling tungstenite v0.24.0
+   Compiling include-flate-codegen v0.3.4
+   Compiling hyper-rustls v0.27.9
+   Compiling tokio-tungstenite v0.24.0
+   Compiling reqwest v0.12.28
+   Compiling poem-session v1.1.0 (D:\poem\poemcomputer\crates\poem-session)
+   Compiling poem-highlight v2.6.0 (D:\poem\poemcomputer\crates\poem-highlight)
+   Compiling poem-maintenance v2.0.0 (D:\poem\poemcomputer\crates\poem-maintenance)
+   Compiling include-flate v0.3.4
+   Compiling sqlx-sqlite v0.8.0
+   Compiling sqlx-postgres v0.8.0 (D:\poem\poemcomputer\vendor\sqlx-postgres)
+   Compiling jieba-rs v0.11.0
+   Compiling wiggle v27.0.0
+   Compiling wasmtime-wasi v27.0.0
+   Compiling poem-telemetry v1.6.0 (D:\poem\poemcomputer\crates\poem-telemetry)
+   Compiling poem-file-tools v3.0.0 (D:\poem\poemcomputer\crates\poem-file-tools)
+   Compiling poem-migration v1.9.0 (D:\poem\poemcomputer\crates\poem-migration)
+   Compiling poem-sandbox v0.7.0 (D:\poem\poemcomputer\crates\poem-sandbox)
+   Compiling sqlx-macros-core v0.8.0
+   Compiling poem-shell v2.1.0 (D:\poem\poemcomputer\crates\poem-shell)
+   Compiling poem-lsp v1.5.0 (D:\poem\poemcomputer\crates\poem-lsp)
+   Compiling poem-web v3.0.0 (D:\poem\poemcomputer\crates\poem-web)
+   Compiling poem-upstreamproxy v0.5.0 (D:\poem\poemcomputer\crates\poem-upstreamproxy)
+   Compiling poem-hooks v2.2.0 (D:\poem\poemcomputer\crates\poem-hooks)
+   Compiling sqlx-macros v0.8.0
+   Compiling sqlx v0.8.0
+   Compiling poem-api v1.6.0 (D:\poem\poemcomputer\crates\poem-api)
+   Compiling poem-db v1.9.0 (D:\poem\poemcomputer\crates\poem-db)
+   Compiling poem-remote v0.6.0 (D:\poem\poemcomputer\crates\poem-remote)
+   Compiling git2 v0.19.0
+   Compiling poem-mcp v2.0.0 (D:\poem\poemcomputer\crates\poem-mcp)
+   Compiling poem-bridge v2.6.0 (D:\poem\poemcomputer\crates\poem-bridge)
+   Compiling poem-skills v0.5.0 (D:\poem\poemcomputer\crates\poem-skills)
+   Compiling poem-memory v0.9.0 (D:\poem\poemcomputer\crates\poem-memory)
+   Compiling poem-plugins v1.3.0 (D:\poem\poemcomputer\crates\poem-plugins)
+warning: function `resolve_trusted_app_path` is never used
+   --> crates\poem-mcp\src\computer_use_vdesk.rs:219:8
+    |
+219 | pub fn resolve_trusted_app_path(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling poem-agent v2.4.0 (D:\poem\poemcomputer\crates\poem-agent)
+   Compiling poem-tools v2.0.0 (D:\poem\poemcomputer\crates\poem-tools)
+warning: `poem-mcp` (lib) generated 1 warning
+   Compiling poem-core v1.9.0 (D:\poem\poemcomputer\crates\poem-core)
+   Compiling poem-apply-patch v0.1.0 (D:\poem\poemcomputer\crates\poem-apply-patch)
+   Compiling poem-utils v0.9.0 (D:\poem\poemcomputer\crates\poem-utils)
+   Compiling poem-vim v1.1.0 (D:\poem\poemcomputer\crates\poem-vim)
+   Compiling poem-buddy v2.6.0 (D:\poem\poemcomputer\crates\poem-buddy)
+   Compiling poem-voice v1.3.0 (D:\poem\poemcomputer\crates\poem-voice)
+   Compiling poem-services v2.7.0 (D:\poem\poemcomputer\crates\poem-services)
+   Compiling poem-slash v2.3.0 (D:\poem\poemcomputer\crates\poem-slash)
+   Compiling poem-tui v1.1.0 (D:\poem\poemcomputer\crates\poem-tui)
+   Compiling poem-gui-core v2.8.0 (D:\poem\poemcomputer\crates\poem-gui-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 55s
+     Running unittests src\lib.rs (target\debug\deps\poem_gui_core-316eba1efc459c0b.exe)
+
+running 99 tests
+test computer_use_settings::tests::computer_use_keys_match_cli_documented_names ... ok
+test permission::tests::permission_decision_labels_preserve_tui_allow_once_always_and_deny ... ok
+test query::addressed_mcp_tests::parses_mcp_mentions_without_treating_them_as_skills ... ok
+test query::tests::gui_allow_session_without_canonical_updates_does_not_create_broad_rule ... ok
+test query::tests::gui_permission_callback_receives_subagent_worker_name ... ok
+test query::tests::gui_permission_denial_feedback_reaches_core_response_message ... ok
+test query::tests::gui_file_session_permission_is_directory_scoped ... ok
+test query::tests::gui_permission_callback_reads_legacy_tool_input_suggestions_like_tui ... ok
+test query::tests::gui_permission_rules_recover_after_lock_poisoning ... ok
+test query::tests::gui_poem_scope_covers_only_project_poem_root ... ok
+test query::tests::gui_sandbox_callback_allow_once_does_not_persist_like_tui ... ok
+test query::tests::gui_sandbox_callback_always_allow_persists_like_tui ... ok
+test query::tests::gui_sandbox_callback_deny_does_not_persist ... ok
+test computer_use_settings::tests::missing_file_reads_defaults ... ok
+test query::tests::gui_sandbox_callback_preserves_real_request_id ... ok
+test query::tests::gui_sandbox_callback_session_allow_authorizes_current_request ... ok
+test computer_use_settings::tests::invalid_values_are_rejected_and_leave_file_untouched ... ok
+test query::tests::gui_saved_allow_rule_applies_even_when_fallback_is_ask ... ok
+test query::tests::gui_saved_ask_rule_forces_callback_when_fallback_is_allow ... ok
+test query::tests::gui_saved_deny_rule_applies_even_when_fallback_is_allow ... ok
+test query::tests::gui_session_permission_reuses_only_identical_canonical_rules ... ok
+test query::tests::gui_session_rules_survive_turn_resolvers_without_cross_session_leakage ... ok
+test model_context::tests::checkpoint_survives_reload_without_reintroducing_visible_tool_history ... ok
+test query::tests::persisted_permission_change_invalidates_existing_session_grant ... ok
+test query::tests::sandbox_path_allow_once_is_not_remembered ... ok
+test query::tests::sandbox_path_session_approval_is_remembered_per_directory_and_operation ... ok
+test query::tests::session_directory_rules_match_across_case_and_slash_styles_on_windows ... ok
+test cron::tests::native_cron_queue_keeps_pending_inputs_with_their_session_and_releases_owner_lock ... ok
+test computer_use_settings::tests::gui_writes_are_read_back_by_runtime_config ... ok
+test runtime::tests::query_slot_is_atomic_and_lease_owned ... ok
+test query::tests::preset_path_does_not_reprompt_after_session_approval ... ok
+test session::display::tests::cli_tool_round_restores_thinking_inputs_results_without_empty_bubbles ... ok
+test session::display::tests::orphan_error_result_is_visible_and_does_not_attach_across_user_turns ... ok
+test session::display::tests::same_message_call_result_preserves_identity_and_is_idempotent ... ok
+test session::projection::mixed_transcript_tests::gui_command_does_not_hide_cli_chat_or_tool_results ... ok
+test session::projection::mixed_transcript_tests::imported_images_retain_previewable_bytes_and_original_blocks ... ok
+test session::projection::skill_context_roundtrip_tests::display_projection_keeps_source_bound_rows_intact ... ok
+test session::projection::skill_context_roundtrip_tests::old_rows_default_empty_and_metadata_only_binding_is_not_discarded ... ok
+test session::projection::skill_context_roundtrip_tests::source_metadata_survives_message_data_canonical_and_legacy_roundtrips ... ok
+test computer_use_settings::tests::invalid_values_on_disk_fall_back_to_defaults ... ok
+test query::tests::explicit_overrides_are_applied_by_shared_cli_loader ... ok
+test session::recency::tests::missing_data_remains_unknown ... ok
+test session::recency::tests::only_message_times_are_used ... ok
+test session::recency::tests::message_time_precedes_file_fallback_but_does_not_override_valid_metadata ... ok
+test query::tests::ask_permission_mode_still_uses_gui_path_approval ... ok
+test query::tests::explicit_deny_rules_still_win_over_full_access_path_preset ... ok
+test session::recency::tests::file_fallback_is_stable_across_reads ... ok
+test query::tests::gui_sandbox_resolver_reloads_allowed_domains_and_ask_rules ... ok
+test query::tests::gui_permission_resolver_reloads_project_settings_and_fails_closed ... ok
+test session::tests::canonical_save_failure_does_not_publish_in_memory_index ... ok
+test session::child_archive_regression::deleting_parent_archives_owned_child_transcript ... ok
+test runtime::tests::query_sessions_share_the_management_mcp_owner ... ok
+test session::tests::clean_windows_verbatim_path_strips_drive_prefix ... ok
+test session::tests::clean_windows_verbatim_path_strips_unc_prefix ... ok
+test query::tests::full_access_permission_modes_skip_duplicate_gui_path_approval ... ok
+test session::tests::batch_upsert_failure_does_not_publish_partial_session_state ... ok
+test query::tests::gui_dont_ask_denies_without_invoking_callback_even_with_full_access_preset ... ok
+test session::tests::active_workspace_owns_duplicate_session_id_resolution ... ok
+test query::tests::gui_permission_presets_change_during_the_same_query_and_keep_denies ... ok
+test query::tests::gui_invalid_permission_config_revokes_session_grant_without_resurrection ... ok
+test query::tests::gui_sandbox_session_allow_is_reused_scoped_and_revoked_on_config_change ... ok
+test query::tests::gui_external_permission_edit_revokes_session_grant_before_next_request ... ok
+test session::tests::background_update_persists_to_original_workspace_after_switch ... ok
+test session::tests::cli_transcript_is_discovered_without_gui_workspace_registration ... ok
+test session::tests::batch_upsert_commits_user_and_assistant_in_one_transcript ... ok
+test session::tests::gui_consumes_shared_workflow_continuation_projection ... ok
+test session::tests::delete_current_session_does_not_deadlock ... ok
+test session::tests::canonical_session_persistence_writes_tui_restorable_transcript ... ok
+test session::tests::delete_session_removes_canonical_poemai_session ... ok
+test session::tests::historical_protocol_messages_keep_time_and_identity_across_restart ... ok
+test session::tests::canonical_transcript_round_trip_preserves_protocol_content_blocks ... ok
+test session::tests::search_matcher_plain_is_case_insensitive ... ok
+test session::tests::search_matcher_plain_returns_all_matches ... ok
+test session::tests::search_matcher_regex_returns_all_matches ... ok
+test session::tests::search_matcher_regex_supports_re_prefix ... ok
+test session::tests::search_matcher_regex_supports_slash_syntax ... ok
+test session::tests::search_matcher_wildcard_supports_star_and_question ... ok
+test session::tests::child_agent_transcript_is_retained_but_never_listed_as_a_top_level_session ... ok
+test session::tests::list_sessions_loads_canonical_transcript_for_message_count ... ok
+test session::tests::canonical_transcript_stores_session_metadata_and_messages ... ok
+test session::tests::load_session_reads_canonical_poemai_transcript ... ok
+test session::tests::list_sessions_removes_stale_in_memory_index_when_canonical_session_is_deleted ... ok
+test session::tests::partial_embedded_metadata_accepts_numeric_times_and_recovers_missing_fields ... ok
+test session::tests::malformed_sidecar_recovers_original_message_time_without_writing ... ok
+test session::tests::remembered_workspace_is_readable_after_restart_without_listing ... ok
+test session::tests::search_messages_loads_canonical_transcript_for_stub_sessions ... ok
+test session::tests::in_memory_session_list_stores_index_entries_without_messages ... ok
+test session::tests::session_stamp_is_stable_when_the_active_workspace_changes ... ok
+test session::tests::storage_workspace_survives_restart_without_explicit_cwd ... ok
+test runtime::tests::memory_worker_follows_session_enable_disable_and_removal ... ok
+test session::tests::concurrent_upserts_preserve_both_messages ... ok
+test session::tests::current_session_refreshes_from_canonical_transcript ... ok
+test session::tests::session_index_observes_external_metadata_updates ... ok
+test session::tests::workspace_switch_rebuilds_index_and_clears_current_session ... ok
+test session::tests::fork_preserves_prefix_and_source_after_restart ... ok
+test session::tests::summary_listing_matches_full_listing_and_tracks_changes ... ok
+test session::tests::stale_snapshot_cannot_remove_streaming_assistant ... ok
+test session::tests::portable_bundle_crosses_gui_handlers_and_shared_session_store ... ok
+test session::tests::repeated_draft_and_metadata_sync_preserve_activity_but_new_content_advances_it ... ok
+
+test result: ok. 99 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+

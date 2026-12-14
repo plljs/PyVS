@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">Permitir que Poem use sus propias pantallas</string>
+    <string name="settings_self_operate_sub">Sigue preguntando antes de abrir enlaces en tu navegador.</string>
+    <string name="settings_pip_operate">Operar la vista pequeña directamente</string>
+    <string name="settings_pip_operate_sub">Toca y desliza en la ventana pequeña para controlar la pantalla</string>
+    <string name="settings_external_schedule">Permitir que los scripts creen tareas programadas</string>
+    <string name="settings_external_schedule_sub">Otras apps pueden enviar tareas por broadcast, con límite de frecuencia y marcadas como script.</string>
+    <string name="self_notify_channel">Acciones de Poem</string>
+    <string name="self_notify_channel_desc">Lo que Poem abre o te pide ver</string>
+    <string name="self_notify_open">Ver</string>
+    <string name="self_screen_notice">Poem quiere mostrarte %1$s</string>
+    <string name="self_file_notice">Poem tiene un archivo para mostrarte</string>
+    <string name="self_file_failed">No se pudo abrir ese archivo</string>
+    <string name="self_consent_open">Poem quiere abrir esta página en tu navegador. ¿Permitirlo?\n%1$s</string>
+    <string name="self_consent_search">Poem quiere buscar «%1$s» en tu navegador. ¿Permitirlo?</string>
+    <string name="self_consent_login">Poem quiere abrir %1$s para que inicies sesión. ¿Permitirlo?</string>
+    <string name="self_consent_replace">Esto reemplazará la página que tienes abierta.</string>
+    <string name="self_consent_allow">Abrir</string>
+    <string name="self_consent_deny">No abrir</string>
+    <string name="self_browser_notice">Toca para abrir %1$s en tu navegador</string>
+    <string name="self_browser_failed">No se pudo abrir esa página</string>
+</resources>

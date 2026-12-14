@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">刷新</string>
+    <string name="replay_loading">正在读取任务记录…</string>
+    <string name="replay_load_failed">读取记录失败，请刷新重试。</string>
+    <string name="replay_running">任务仍在执行，新的画面会自动补入。</string>
+    <string name="replay_waiting">暂未采集到画面，执行界面操作后会自动显示。</string>
+    <string name="replay_no_frames">本次任务未采集到截图。纯文字任务或受保护页面可能没有回放。</string>
+    <string name="replay_decode_failed">这张截图无法显示，请刷新或切换下一帧。</string>
+</resources>

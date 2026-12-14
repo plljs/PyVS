@@ -1,0 +1,399 @@
+{
+  "source_sha256": "f44e65a3b04460fb9bb72f0d5152364a72a5db0f2e3914522936883d9534a8ba",
+  "stubs": "Metadata/Item data containers; deterministic embedder; original functions unchanged",
+  "chunks": [
+    {
+      "name": "inclusive_ranges",
+      "messages": [
+        {
+          "role": "user",
+          "content": "0",
+          "idx": 0
+        },
+        {
+          "role": "user",
+          "content": "1",
+          "idx": 1
+        },
+        {
+          "role": "user",
+          "content": "2",
+          "idx": 2
+        },
+        {
+          "role": "user",
+          "content": "3",
+          "idx": 3
+        },
+        {
+          "role": "user",
+          "content": "4",
+          "idx": 4
+        },
+        {
+          "role": "user",
+          "content": "5",
+          "idx": 5
+        }
+      ],
+      "response": [
+        {
+          "task_name": "a",
+          "message_indices": [
+            [
+              0,
+              2
+            ],
+            4,
+            [
+              5
+            ]
+          ]
+        },
+        {
+          "task_name": "a",
+          "message_indices": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "task_name": "b",
+          "message_indices": [
+            [
+              4,
+              2
+            ],
+            [],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        [
+          "a",
+          [
+            {
+              "role": "user",
+              "content": "0",
+              "idx": 0
+            },
+            {
+              "role": "user",
+              "content": "1",
+              "idx": 1
+            },
+            {
+              "role": "user",
+              "content": "2",
+              "idx": 2
+            },
+            {
+              "role": "user",
+              "content": "4",
+              "idx": 4
+            },
+            {
+              "role": "user",
+              "content": "5",
+              "idx": 5
+            },
+            {
+              "role": "user",
+              "content": "1",
+              "idx": 1
+            }
+          ]
+        ],
+        [
+          "b",
+          []
+        ]
+      ],
+      "prompts": [
+        "\n# Context (Conversation Records)\n0: user: 0\n1: user: 1\n2: user: 2\n3: user: 3\n4: user: 4\n5: user: 5\n\n# Role\nYou are an expert in natural language processing (NLP) and dialogue logic analysis. You excel at organizing logical threads from complex long conversations and accurately extracting users' core intentions to segment the dialogue into distinct tasks.\n\n# Task\nPlease analyze the provided conversation records, identify all independent \"tasks\" that the user has asked the AI to perform, and assign the corresponding dialogue message indices to each task.\n\n**Note**: Tasks should be high-level and general. Group similar activities under broad themes such as \"Travel Planning\", \"Project Engineering & Implementation\", \"Code Review\", \"Data Analysis\", etc. Avoid being overly specific or granular.\n\n# Rules & Constraints\n1. **Task Independence**: If multiple completely unrelated topics are discussed, identify them as different tasks.\n2. **Main Task and Subtasks**: Carefully identify whether a subtask serves a primary objective. If a specific request supports a larger goal (e.g., \"checking weather\" within a \"Travel Planning\" thread), do NOT separate it. Include all supporting conversations within the main task. **Only split tasks when they are truly independent and unrelated.**\n3. **Non-continuous Processing**: Identify \"jumping\" or \"interleaved\" conversations. For example, if the user works on Travel Planning in messages 8-11, switches topics in 12-22, and returns to Travel Planning in 23-24, assign both [8, 11] and [23, 24] to the same \"Travel Planning\" task. Conversely, if messages are continuous and belong to the same task, keep them as a single range.\n4. **Filter Chit-chat**: Only extract tasks with clear goals, instructions, or knowledge-based discussions. Ignore meaningless greetings (e.g., \"Hello\", \"Are you there?\") or polite closings unless they contain necessary context for the task.\n5. **Output Format**: Strictly follow the JSON format below for automated processing.\n6. **Language Consistency**: The language used in the `task_name` field must match the primary language used in the conversation records.\n7. **Generic Task Names**: Use broad, reusable task categories. For example, use \"Travel Planning\" instead of \"Planning a 5-day trip to Chengdu\".\n\n```json\n[\n  {\n    \"task_id\": 1,\n    \"task_name\": \"Generic task name (e.g., Travel Planning, Code Review)\",\n    \"message_indices\": [[0, 5], [16, 17]],\n    \"reasoning\": \"Briefly explain the logic behind grouping these indices and how they relate to the core intent.\"\n  },\n  ...\n]\n```\n"
+      ]
+    },
+    {
+      "name": "python_negative_slices",
+      "messages": [
+        {
+          "role": "user",
+          "content": "0",
+          "idx": 0
+        },
+        {
+          "role": "user",
+          "content": "1",
+          "idx": 1
+        },
+        {
+          "role": "user",
+          "content": "2",
+          "idx": 2
+        },
+        {
+          "role": "user",
+          "content": "3",
+          "idx": 3
+        },
+        {
+          "role": "user",
+          "content": "4",
+          "idx": 4
+        },
+        {
+          "role": "user",
+          "content": "5",
+          "idx": 5
+        }
+      ],
+      "response": [
+        {
+          "task_name": "a",
+          "message_indices": [
+            [
+              -3,
+              -2
+            ],
+            -1,
+            [
+              -9,
+              99
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        [
+          "a",
+          [
+            {
+              "role": "user",
+              "content": "3",
+              "idx": 3
+            },
+            {
+              "role": "user",
+              "content": "4",
+              "idx": 4
+            },
+            {
+              "role": "user",
+              "content": "0",
+              "idx": 0
+            },
+            {
+              "role": "user",
+              "content": "1",
+              "idx": 1
+            },
+            {
+              "role": "user",
+              "content": "2",
+              "idx": 2
+            },
+            {
+              "role": "user",
+              "content": "3",
+              "idx": 3
+            },
+            {
+              "role": "user",
+              "content": "4",
+              "idx": 4
+            },
+            {
+              "role": "user",
+              "content": "5",
+              "idx": 5
+            }
+          ]
+        ]
+      ],
+      "prompts": [
+        "\n# Context (Conversation Records)\n0: user: 0\n1: user: 1\n2: user: 2\n3: user: 3\n4: user: 4\n5: user: 5\n\n# Role\nYou are an expert in natural language processing (NLP) and dialogue logic analysis. You excel at organizing logical threads from complex long conversations and accurately extracting users' core intentions to segment the dialogue into distinct tasks.\n\n# Task\nPlease analyze the provided conversation records, identify all independent \"tasks\" that the user has asked the AI to perform, and assign the corresponding dialogue message indices to each task.\n\n**Note**: Tasks should be high-level and general. Group similar activities under broad themes such as \"Travel Planning\", \"Project Engineering & Implementation\", \"Code Review\", \"Data Analysis\", etc. Avoid being overly specific or granular.\n\n# Rules & Constraints\n1. **Task Independence**: If multiple completely unrelated topics are discussed, identify them as different tasks.\n2. **Main Task and Subtasks**: Carefully identify whether a subtask serves a primary objective. If a specific request supports a larger goal (e.g., \"checking weather\" within a \"Travel Planning\" thread), do NOT separate it. Include all supporting conversations within the main task. **Only split tasks when they are truly independent and unrelated.**\n3. **Non-continuous Processing**: Identify \"jumping\" or \"interleaved\" conversations. For example, if the user works on Travel Planning in messages 8-11, switches topics in 12-22, and returns to Travel Planning in 23-24, assign both [8, 11] and [23, 24] to the same \"Travel Planning\" task. Conversely, if messages are continuous and belong to the same task, keep them as a single range.\n4. **Filter Chit-chat**: Only extract tasks with clear goals, instructions, or knowledge-based discussions. Ignore meaningless greetings (e.g., \"Hello\", \"Are you there?\") or polite closings unless they contain necessary context for the task.\n5. **Output Format**: Strictly follow the JSON format below for automated processing.\n6. **Language Consistency**: The language used in the `task_name` field must match the primary language used in the conversation records.\n7. **Generic Task Names**: Use broad, reusable task categories. For example, use \"Travel Planning\" instead of \"Planning a 5-day trip to Chengdu\".\n\n```json\n[\n  {\n    \"task_id\": 1,\n    \"task_name\": \"Generic task name (e.g., Travel Planning, Code Review)\",\n    \"message_indices\": [[0, 5], [16, 17]],\n    \"reasoning\": \"Briefly explain the logic behind grouping these indices and how they relate to the core intent.\"\n  },\n  ...\n]\n```\n"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "skill": {
+        "name": "Read",
+        "description": "read report",
+        "trigger": [
+          "read"
+        ],
+        "procedure": "steps"
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "fixture"
+      },
+      "expected": {
+        "memory": "read report",
+        "metadata": {
+          "user_id": "u",
+          "session_id": "s",
+          "memory_type": "SkillMemory",
+          "status": "activated",
+          "tags": [
+            "read"
+          ],
+          "key": "Read",
+          "sources": [],
+          "usage": [],
+          "background": "",
+          "confidence": 0.99,
+          "type": "skills",
+          "info": {
+            "origin": "fixture"
+          },
+          "embedding": [
+            11.0,
+            1.0
+          ],
+          "name": "Read",
+          "description": "read report",
+          "procedure": "steps",
+          "experience": [],
+          "preference": [],
+          "examples": [],
+          "scripts": null,
+          "others": null,
+          "url": "",
+          "skill_source": null,
+          "manager_user_id": "manager",
+          "project_id": "project"
+        }
+      },
+      "id": null
+    },
+    {
+      "skill": {
+        "name": "Update",
+        "description": "updated",
+        "tags": [
+          "x"
+        ],
+        "update": true,
+        "old_memory_id": "old-1",
+        "experience": [
+          "learn"
+        ],
+        "scripts": {
+          "a.py": "print(1)"
+        },
+        "skill_source": "auto_create"
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "fixture"
+      },
+      "expected": {
+        "memory": "updated",
+        "metadata": {
+          "user_id": "u",
+          "session_id": "s",
+          "memory_type": "SkillMemory",
+          "status": "activated",
+          "tags": [
+            "x"
+          ],
+          "key": "Update",
+          "sources": [],
+          "usage": [],
+          "background": "",
+          "confidence": 0.99,
+          "type": "skills",
+          "info": {
+            "origin": "fixture"
+          },
+          "embedding": [
+            7.0,
+            1.0
+          ],
+          "name": "Update",
+          "description": "updated",
+          "procedure": "",
+          "experience": [
+            "learn"
+          ],
+          "preference": [],
+          "examples": [],
+          "scripts": {
+            "a.py": "print(1)"
+          },
+          "others": null,
+          "url": "",
+          "skill_source": "auto_create",
+          "manager_user_id": "manager",
+          "project_id": "project"
+        }
+      },
+      "id": "old-1"
+    },
+    {
+      "skill": {
+        "description": "",
+        "tags": [],
+        "trigger": [
+          "fallback"
+        ],
+        "update": true,
+        "old_memory_id": ""
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "fixture"
+      },
+      "expected": {
+        "memory": "",
+        "metadata": {
+          "user_id": "u",
+          "session_id": "s",
+          "memory_type": "SkillMemory",
+          "status": "activated",
+          "tags": [
+            "fallback"
+          ],
+          "key": "",
+          "sources": [],
+          "usage": [],
+          "background": "",
+          "confidence": 0.99,
+          "type": "skills",
+          "info": {
+            "origin": "fixture"
+          },
+          "embedding": [
+            0.0,
+            1.0
+          ],
+          "name": "",
+          "description": "",
+          "procedure": "",
+          "experience": [],
+          "preference": [],
+          "examples": [],
+          "scripts": null,
+          "others": null,
+          "url": "",
+          "skill_source": null,
+          "manager_user_id": "manager",
+          "project_id": "project"
+        }
+      },
+      "id": null
+    }
+  ]
+}

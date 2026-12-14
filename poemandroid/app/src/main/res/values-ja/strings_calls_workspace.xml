@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_default_sim_settings">発信時の既定 SIM</string>
+    <string name="calls_device_and_permissions">端末と権限</string>
+    <string name="calls_edit_rule">編集</string>
+    <string name="calls_nav_receive">着信</string>
+    <string name="calls_nav_task">発信</string>
+    <string name="calls_pause_enable_first">自動応答を有効にすると一時停止できます。</string>
+    <string name="calls_rule_delay_summary">応答までの待機時間：%1$d 秒</string>
+    <string name="calls_rule_pause">一時停止</string>
+    <string name="calls_rule_scope">AI が応答する相手</string>
+    <string name="calls_sim_ask_each_time">優先 SIM を指定しない</string>
+    <string name="calls_task_back_to_edit">編集に戻る</string>
+    <string name="calls_task_confirm_dial">確認して発信</string>
+    <string name="calls_task_confirm_note">Poem はこの通話に限りタスクを使用します。選んだ SIM から発信し、通信会社やリアルタイム音声の料金が発生する場合があります。</string>
+    <string name="calls_task_constraints">約束してはいけないこと</string>
+    <string name="calls_task_context">補足情報</string>
+    <string name="calls_task_filled">入力済み</string>
+    <string name="calls_task_goal">この電話で何を達成するか（必須）</string>
+    <string name="calls_task_goal_example">例：金曜日の空きを確認し、料金を聞く。</string>
+    <string name="calls_task_limit">%1$d / %2$d 文字</string>
+    <string name="calls_task_number_hint">7～15 桁の通常の電話番号を入力してください。</string>
+    <string name="calls_task_one_off">タスクはこの通話だけに適用されます。通話とタスクは履歴で確認できます。</string>
+    <string name="calls_task_optional">任意</string>
+    <string name="calls_task_pick_sim">この通話で使う SIM を選ぶ</string>
+    <string name="calls_task_questions">確認したい質問</string>
+    <string name="calls_task_questions_hint">1 行に 1 問</string>
+    <string name="calls_task_questions_limit">最大 %1$d 問、各 %2$d 文字まで。</string>
+    <string name="calls_task_replace_action">下書きを置き換える</string>
+    <string name="calls_task_replace_note">現在の下書きを履歴のタスクで置き換えます。発信はしません。</string>
+    <string name="calls_task_replace_title">この下書きを置き換えますか？</string>
+    <string name="calls_task_review">電話タスクを確認</string>
+    <string name="calls_task_review_blocked">発信するには端末の準備を済ませ、通話中でないことを確認し、SIM を選んでください。</string>
+    <string name="calls_task_sim_override_summary">今回：%1$s · 優先：%2$s</string>
+    <string name="calls_voice_settings">音声</string>
+    <string name="calls_contacts_tab">連絡先</string>
+    <string name="calls_manual_tab">手入力</string>
+    <string name="calls_contacts_search">名前または番号で検索</string>
+    <string name="calls_contacts_permission">Poem に連絡先へのアクセスを許可すると、電話番号を選べます。手入力もできます。</string>
+    <string name="calls_contacts_empty">選択できる電話番号が登録されていません。</string>
+    <string name="calls_contacts_failed">連絡先を読み込めませんでした。</string>
+</resources>

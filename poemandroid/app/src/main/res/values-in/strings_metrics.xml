@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metrics_model">Model berpikir</string>
+    <string name="metrics_observe">Membaca layar</string>
+    <string name="metrics_act">Tindakan</string>
+    <string name="metrics_other">Lainnya (menunggu, mencoba ulang)</string>
+    <string name="metrics_title">Statistik eksekusi</string>
+    <string name="metrics_sub">Waktu, bolak-balik model, dan token dari eksekusi terbaru</string>
+    <string name="metrics_empty">Belum ada statistik eksekusi. Minta Poem mengerjakan sesuatu dan akan dicatat di sini.</string>
+    <string name="metrics_note">Hanya %1$d eksekusi terakhir di ponsel ini yang dihitung. Waktu mulai saat Poem mulai bekerja; umpan balik pertama adalah saat Anda pertama kali melihat apa yang sedang dikerjakannya.</string>
+    <string name="metrics_copy">Salin JSON</string>
+    <string name="metrics_share">Bagikan JSON</string>
+    <string name="metrics_last_10">10 terakhir</string>
+    <plurals name="metrics_runs">
+        <item quantity="other">%1$d</item>
+    </plurals>
+    <string name="duration_h_m">%1$d jam %2$d mnt</string>
+    <string name="metrics_total">Total %1$s</string>
+    <plurals name="metrics_round_trips">
+        <item quantity="other">%1$d kali bolak-balik model</item>
+    </plurals>
+    <string name="metrics_first_feedback_at">umpan balik pertama %1$s</string>
+    <string name="metrics_retry_wait">Di antaranya menunggu untuk mencoba ulang</string>
+    <string name="metrics_input_tokens">Token masukan</string>
+    <string name="metrics_output_tokens">Token keluaran</string>
+    <string name="usage_cached">Cache terpakai</string>
+    <string name="metrics_no_usage">Tidak ada penggunaan yang dilaporkan</string>
+    <string name="metrics_all_calls">Semua panggilan model logis</string>
+    <string name="metrics_all_http_calls">Semua permintaan HTTP</string>
+    <plurals name="metrics_all_calls_value">
+        <item quantity="other">%1$d (termasuk panggilan sampingan dan percobaan ulang)</item>
+    </plurals>
+    <string name="metrics_steps">Langkah</string>
+    <string name="metrics_observe_act">Pembacaan / tindakan</string>
+    <string name="metrics_observe_act_value">%1$d / %2$d</string>
+    <string name="metrics_counted">Dihitung</string>
+    <plurals name="metrics_n_runs">
+        <item quantity="other">%1$d eksekusi</item>
+    </plurals>
+    <string name="metrics_success_rate">Tingkat keberhasilan</string>
+    <string name="metrics_success_value">%1$s (%2$d/%3$d)</string>
+    <string name="metrics_median_time">Waktu median</string>
+    <string name="metrics_median_feedback">Umpan balik pertama median</string>
+    <string name="metrics_avg_round_trips">Rata-rata bolak-balik model</string>
+    <string name="metrics_avg_round_trips_value">%1$s</string>
+    <string name="metrics_avg_tokens">Rata-rata token</string>
+    <plurals name="metrics_copied">
+        <item quantity="other">Ringkasan %1$d eksekusi disalin</item>
+    </plurals>
+    <string name="metrics_export_failed">Gagal mengekspor; datanya mungkin terlalu besar. Coba rentang yang lebih kecil.</string>
+    <string name="metrics_where_time">Lihat ke mana waktu terpakai</string>
+    <string name="metrics_overview">Ikhtisar</string>
+    <string name="metrics_time_split">Ke mana waktu terpakai</string>
+    <string name="metrics_export">Ekspor</string>
+    <plurals name="metrics_summary_of">
+        <item quantity="other">Ringkasan %1$d eksekusi ini</item>
+    </plurals>
+    <string name="metrics_summary_sub">Satu entri per eksekusi, untuk analisis Anda sendiri</string>
+    <plurals name="chat_steps_n">
+        <item quantity="other">%1$d langkah</item>
+    </plurals>
+</resources>

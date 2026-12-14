@@ -1,0 +1,96 @@
+{
+  "blocked_checks": [
+    "模板不是真实浏览器运行证据"
+  ],
+  "browser_name": "填入真实浏览器名称",
+  "browser_process": true,
+  "browser_version": "填入真实浏览器版本",
+  "contract_version": 1,
+  "diagnostics": [
+    "填入真实 Chrome/native-host/MCP bridge 诊断摘要"
+  ],
+  "extension_connected": true,
+  "extension_id": "填入真实扩展 ID",
+  "final_gate_wrapper": {
+    "POEM_E2E_CHROME_NATIVE_HOST_BROWSER_LOOP": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/chrome-browser-loop-final-gate.ps1",
+    "POEM_E2E_CHROME_NATIVE_HOST_BROWSER_LOOP_EVIDENCE_JSON": "target/chrome-browser-loop-real.json",
+    "preflight_behavior": "缺真实 Chrome/扩展/trace env 时写 browser_loop=blocked JSON 并非零退出",
+    "script": "scripts/chrome-browser-loop-final-gate.ps1"
+  },
+  "manifest_allowed_origins_count": 1,
+  "manifest_sha256": "填入实际 native host manifest sha256",
+  "marker": "browser_loop=ok",
+  "mcp_connected_event": true,
+  "mcp_disconnected_event": true,
+  "migration_audit_summary_token": "chrome_browser_loop_evidence=ok",
+  "native_host_connected": true,
+  "native_host_id": "com.poemai.poem_code_browser_extension",
+  "notification_method": "填入真实 notification method",
+  "notification_received": true,
+  "observer_name": "scripts/chrome-browser-loop-observer.mjs",
+  "platform": "填入真实平台",
+  "process_output_contract": {
+    "blocked": "browser_loop=blocked with template:true evidence and non-zero exit",
+    "ok": "browser_loop=ok with contract_version=1, runner_kind=real_chrome_extension_native_host_trace, real_chrome_process=true, verifier pass, and chrome_browser_loop_evidence=ok in migration JSONL actual"
+  },
+  "real_chrome_process": true,
+  "required_trace_events_observed": true,
+  "run_id": "填入真实运行 ID",
+  "runner_contract": {
+    "command_env": "POEM_CHROME_BROWSER_LOOP_RUNNER_COMMAND",
+    "final_gate_wrapper": "scripts/chrome-browser-loop-final-gate.ps1",
+    "observed_events_env": "POEM_CHROME_BROWSER_LOOP_OBSERVED_EVENTS_JSON",
+    "observer_contract": "fixtures/e2e/chrome-native-host-browser-loop.observer-contract.json",
+    "observer_required_env": [
+      "POEM_CHROME_BROWSER_BINARY",
+      "POEM_CHROME_EXTENSION_DIR",
+      "POEM_CHROME_BROWSER_LOOP_TRACE_JSONL",
+      "POEM_CHROME_BROWSER_LOOP_OBSERVED_EVENTS_JSON"
+    ],
+    "observer_required_trace_events": [
+      "browser_process",
+      "extension_connected",
+      "native_host_connected",
+      "mcp_connected",
+      "tabs_context",
+      "tool_request",
+      "tool_response",
+      "notification",
+      "mcp_disconnected"
+    ],
+    "observer_script": "scripts/chrome-browser-loop-observer.mjs",
+    "required_behavior": [
+      "启动或连接真实 Chrome/Chromium",
+      "加载或使用已安装的 Poem in Chrome 扩展",
+      "通过真实 native messaging 连接 Rust native host",
+      "通过 extension/native-host instrumentation 写出 JSONL trace",
+      "observer 将 trace 归一化为 observed-events JSON 后再由 Rust verifier 合成证据"
+    ],
+    "required_observed_event_fields": [
+      "contract_version",
+      "runner_kind",
+      "real_chrome_process",
+      "verifier_command",
+      "observer_name",
+      "trace_path",
+      "trace_event_count",
+      "required_trace_events_observed"
+    ],
+    "runbook": "fixtures/e2e/chrome-native-host-browser-loop.runbook.md",
+    "verifier_command": "cargo run -p xtask -- external-migration-verify-evidence chrome_native_host_browser_loop <evidence.json>"
+  },
+  "runner_kind": "real_chrome_extension_native_host_trace",
+  "rust_binary_sha256": "填入 Rust CLI 二进制 sha256",
+  "scenario": "chrome_native_host_browser_loop",
+  "tabs_context_count": 1,
+  "tabs_context_received": true,
+  "template": true,
+  "tool_request_id": "填入真实 tool request id",
+  "tool_request_method": "tabs_context_mcp",
+  "tool_request_sent": true,
+  "tool_response_id": "填入同一个 tool request id",
+  "tool_response_received": true,
+  "trace_event_count": 9,
+  "trace_path": "填入真实 Chrome extension/native-host trace JSONL 路径",
+  "verifier_command": "cargo run -p xtask -- external-migration-verify-evidence chrome_native_host_browser_loop <evidence.json>"
+}

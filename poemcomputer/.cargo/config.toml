@@ -1,0 +1,4 @@
+# Rust ships rust-lld with the Windows toolchain. It links MSVC inputs while
+# avoiding localized link.exe progress that rustc misclassifies as warnings.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"

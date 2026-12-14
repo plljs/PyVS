@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem chat management contracts",
+  "description": "Business wire shapes only. Native workspace ownership, authority, UTF-8 limits and whitespace checks remain authoritative. Tool input/result JSON is dynamic; timestamps are native i64 and may exceed JavaScript safe integer precision. No permission is granted.",
+  "$defs": {
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "agent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "message_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "working_directory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "created_at",
+        "updated_at",
+        "agent",
+        "status",
+        "message_count",
+        "working_directory"
+      ]
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool_use_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "result": {},
+        "success": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input": {},
+        "progress": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "tool_use_id",
+        "tool_name",
+        "result",
+        "success",
+        "error",
+        "status",
+        "input",
+        "progress",
+        "images"
+      ]
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "thinking": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "process_items": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "const": "text"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "const": "tool"
+                  },
+                  "tool": {
+                    "$ref": "#/$defs/tool"
+                  }
+                },
+                "required": [
+                  "type",
+                  "tool"
+                ]
+              }
+            ]
+          }
+        },
+        "tool_use": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/tool"
+            }
+          ]
+        },
+        "tool_uses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool"
+          }
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "content",
+        "timestamp",
+        "status",
+        "thinking",
+        "process_items",
+        "tool_use",
+        "tool_uses"
+      ]
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "create": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Native validation additionally rejects whitespace-only titles."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": []
+    },
+    "rename": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Native validation additionally rejects whitespace-only titles."
+        }
+      },
+      "required": [
+        "sessionId",
+        "title"
+      ]
+    },
+    "send": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        },
+        "apiProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId",
+        "prompt"
+      ]
+    },
+    "current": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "open": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "listResult": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/session"
+      }
+    },
+    "createResult": {
+      "$ref": "#/$defs/session"
+    },
+    "getResult": {
+      "$ref": "#/$defs/session"
+    },
+    "messagesResult": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/message"
+      }
+    },
+    "sendResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "completed"
+        }
+      },
+      "required": [
+        "content",
+        "sessionId",
+        "status"
+      ]
+    },
+    "currentResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "directory": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "directory",
+        "sessionId"
+      ]
+    },
+    "openResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "get": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "delete": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "exportMarkdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000000,
+          "x-poem-maxUtf8Bytes": 1000000,
+          "description": "Native validation rejects whitespace-only text and enforces UTF-8 bytes; exact input is preserved."
+        }
+      },
+      "required": [
+        "sessionId"
+      ]
+    },
+    "renameResult": {
+      "type": "null"
+    },
+    "cancelResult": {
+      "type": "null"
+    },
+    "deleteResult": {
+      "type": "null"
+    },
+    "copyResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "markdown"
+      ]
+    },
+    "exportMarkdownResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "markdown"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.list"
+        },
+        "params": {
+          "$ref": "#/$defs/list"
+        }
+      },
+      "required": [
+        "method"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.create"
+        },
+        "params": {
+          "$ref": "#/$defs/create"
+        }
+      },
+      "required": [
+        "method"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.get"
+        },
+        "params": {
+          "$ref": "#/$defs/get"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.rename"
+        },
+        "params": {
+          "$ref": "#/$defs/rename"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.messages"
+        },
+        "params": {
+          "$ref": "#/$defs/messages"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.send"
+        },
+        "params": {
+          "$ref": "#/$defs/send"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.cancel"
+        },
+        "params": {
+          "$ref": "#/$defs/cancel"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.delete"
+        },
+        "params": {
+          "$ref": "#/$defs/delete"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.copy"
+        },
+        "params": {
+          "$ref": "#/$defs/copy"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "chat.exportMarkdown"
+        },
+        "params": {
+          "$ref": "#/$defs/exportMarkdown"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "workspace.current"
+        },
+        "params": {
+          "$ref": "#/$defs/current"
+        }
+      },
+      "required": [
+        "method"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "workspace.open"
+        },
+        "params": {
+          "$ref": "#/$defs/open"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    }
+  ]
+}

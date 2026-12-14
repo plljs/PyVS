@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Poem 帳號</string>
+    <string name="poem_account_sign_in">登入 Poem</string>
+    <string name="poem_account_sign_in_hint">登入或註冊，同步模型與電腦對話</string>
+    <string name="poem_account_mine">我的 Poem 帳號</string>
+    <string name="poem_account_signed_in_hint">已登入 · 管理帳號與裝置</string>
+    <string name="poem_account_settings_subtitle">登入、個人資料、密碼與裝置</string>
+    <string name="poem_account_subtitle">登入或註冊 Poem 帳號，在手機與電腦使用同一帳號，即可存取雲端模型和電腦對話。</string>
+</resources>

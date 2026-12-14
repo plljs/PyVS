@@ -1,0 +1,1 @@
+Save a workspace video to the phone's movie library at Movies/Poem. Each save requires the user's approval. Use only when the user wants a local copy; report the savedAs path only after success. The optional name is a file name, without a directory. Never work around a declined approval.

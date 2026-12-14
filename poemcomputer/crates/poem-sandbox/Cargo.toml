@@ -1,0 +1,71 @@
+[package]
+name = "poem-sandbox"
+version = "0.7.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "PoemAI multi-backend sandbox — unified interface for Seatbelt/Landlock/bwrap/Windows JOB"
+
+[features]
+default = ["landlock"]
+landlock = ["dep:landlock"]
+# WFP 内核网络过滤（Windows，需管理员权限，使用 windows-sys 直接调用）
+wfp = ["dep:windows-sys"]
+
+[dependencies]
+poem-i18n = { path = "../poem-i18n" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+tracing = "0.1"
+tokio = { version = "1", features = ["rt", "sync", "process", "time"] }
+async-trait = "0.1"
+parking_lot = "0.12"
+url = "2.5"
+poem-telemetry = { path = "../poem-telemetry" }
+wait-timeout = "0.2"
+encoding_rs = "0.8.35"
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+landlock = { version = "0.4", optional = true }
+# `executor.rs` 用它在 Linux 上探测 bwrap 是否存在。
+which = "4"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+tempfile = "3"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Environment",
+    "Win32_System_Com",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_System_StationsAndDesktops",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Security_Authorization",
+    "Win32_Security_Isolation",
+    "Win32_Storage_FileSystem",
+] }
+# WFP 用 windows-sys 直接调用（与 Codex 一致，避免 windows 0.58 的 Wdk 路径问题）
+windows-sys = { version = "0.52", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_NetworkManagement_WindowsFilteringPlatform",
+    "Win32_Networking_WinSock",
+    "Win32_System_Rpc",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+insta = { version = "1", features = ["filters"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+getrandom = "0.2"

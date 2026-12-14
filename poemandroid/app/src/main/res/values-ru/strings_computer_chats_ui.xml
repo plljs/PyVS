@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">Чаты на компьютере</string>
+    <string name="computer_chats_online">В сети</string>
+    <string name="computer_chats_refreshing">Обновление…</string>
+    <string name="computer_chats_loaded_count">Загружено чатов: %1$d</string>
+</resources>

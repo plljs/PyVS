@@ -1,0 +1,20 @@
+{
+  "en": {
+    "cli.memosCubeWorker.invalidDispatchLimit": "invalid registered Cube dispatch lease or limit",
+    "cli.memosCubeWorker.exitedBeforeStartup": "Cube worker exited before startup completed",
+    "cli.memosCubeWorker.stopped": "Cube worker is stopped",
+    "cli.memosCubeWorker.exited": "Cube worker exited",
+    "cli.memosCubeWorker.panicked": "Cube worker panicked",
+    "cli.memosCubeWorker.invalidWorkerOptions": "invalid Cube worker lease, batch size or idle interval",
+    "cli.memosCubeWorker.requiresNonActivation": "Cube worker requires enabled non-activation settings"
+  },
+  "zh": {
+    "cli.memosCubeWorker.invalidDispatchLimit": "已注册 Cube 调度的租约或数量上限无效",
+    "cli.memosCubeWorker.exitedBeforeStartup": "Cube 工作线程在启动完成前已退出",
+    "cli.memosCubeWorker.stopped": "Cube 工作线程已停止",
+    "cli.memosCubeWorker.exited": "Cube 工作线程已退出",
+    "cli.memosCubeWorker.panicked": "Cube 工作线程发生 panic",
+    "cli.memosCubeWorker.invalidWorkerOptions": "Cube 工作线程的租约、批次大小或空闲间隔无效",
+    "cli.memosCubeWorker.requiresNonActivation": "Cube 工作线程要求启用非激活设置"
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "source_sha256": "f44e65a3b04460fb9bb72f0d5152364a72a5db0f2e3914522936883d9534a8ba",
+  "stubs": "unchanged functions; deterministic model responses and synchronous controlled executor; data containers",
+  "schema": [
+    {
+      "markdown": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read report {chat_history} literally"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [],
+      "responses": [
+        "{\"name\":\"new\",\"description\":\"new skill\"}"
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n"
+      ],
+      "expected": {
+        "name": "new",
+        "description": "new skill"
+      }
+    },
+    {
+      "markdown": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read report {chat_history} literally"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [
+        {
+          "id": "old",
+          "memory": "old memory",
+          "metadata": {
+            "memory_type": "SkillMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        }
+      ],
+      "responses": [
+        "bad",
+        null,
+        "{\"update\":true,\"old_memory_id\":\"old\"}"
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[\n  {\n    \"id\": \"old\",\n    \"name\": \"old skill\",\n    \"description\": \"old description\",\n    \"procedure\": \"steps\",\n    \"experience\": [\n      \"x\"\n    ],\n    \"preference\": [],\n    \"examples\": [],\n    \"tags\": [\n      \"old\"\n    ],\n    \"scripts\": {\n      \"old.py\": \"pass\"\n    },\n    \"others\": {\n      \"old.md\": \"docs\"\n    }\n  }\n]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n",
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[\n  {\n    \"id\": \"old\",\n    \"name\": \"old skill\",\n    \"description\": \"old description\",\n    \"procedure\": \"steps\",\n    \"experience\": [\n      \"x\"\n    ],\n    \"preference\": [],\n    \"examples\": [],\n    \"tags\": [\n      \"old\"\n    ],\n    \"scripts\": {\n      \"old.py\": \"pass\"\n    },\n    \"others\": {\n      \"old.md\": \"docs\"\n    }\n  }\n]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n",
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[\n  {\n    \"id\": \"old\",\n    \"name\": \"old skill\",\n    \"description\": \"old description\",\n    \"procedure\": \"steps\",\n    \"experience\": [\n      \"x\"\n    ],\n    \"preference\": [],\n    \"examples\": [],\n    \"tags\": [\n      \"old\"\n    ],\n    \"scripts\": {\n      \"old.py\": \"pass\"\n    },\n    \"others\": {\n      \"old.md\": \"docs\"\n    }\n  }\n]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n"
+      ],
+      "expected": {
+        "update": true,
+        "old_memory_id": "old"
+      }
+    },
+    {
+      "markdown": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read report {chat_history} literally"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [],
+      "responses": [
+        "{\"update\":true,\"old_memory_id\":\"hallucinated\"}"
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies and executable workflows from specific conversations to enable direct application in future similar scenarios.\n\n# Task\nAnalyze the current messages and chat history to extract a universal, effective skill template. Compare the extracted methodology with existing skill memories (checking descriptions and triggers) to determine if this should be a new entry or an update to an existing one.\n\n# Prerequisites\n## Long Term Relevant Memories\nRelevant Context:\n\n\n## Short Term Conversation\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n## Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Skill Extraction Principles\nTo define the content of a skill, comprehensively analyze the dialogue content to create a list of reusable resources, including scripts, reference materials, and resources. Please generate the skill according to the following principles:\n1. **Generalization**: Extract abstract methodologies that can be applied across scenarios. Avoid specific details (e.g., 'travel planning' rather than 'Beijing travel planning').  Moreover, the skills acquired should be durable and effective, rather than tied to a specific time.\n2. **Similarity Check**: If the skill list in 'existing skill memory' is not empty and there are skills with the **same topic**, you need to set \"update\": true and \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n3. **Language Consistency**: Keep consistent with the language of the dialogue.\n4. **Historical Usage Constraint**: Use 'historically related dialogues' as auxiliary context. If the current historical messages are insufficient to form a complete skill, and the historically related dialogue can provide missing information in the messages that is related to the current task objectives, execution methods, or constraints, it may be considered.\nNote: If the similarity check result shows that an existing **skill** description covers the same topic, be sure to use the update operation and set old_memory_id to the ID of the existing skill. Do not create a new methodology; make sure to reasonably add it to the existing skill memory, ensuring smoothness while preserving the information of the existing methodology.\n\n# Output Format and Field Specifications\n## Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes and its scope\",\n  \"trigger\": [\"keyword1\", \"keyword2\"],\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principles or lessons learned\", \"Error handling strategies\", \"Best practices...\"],\n  \"preference\": [\"User's general preference patterns\", \"Preferred approaches or constraints...\"],\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"content_of_current_message\": \"Summary of core content from current messages\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\",\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\"],\n  \"scripts\": a TODO list of code and requirements. Use null if no specific code are required.\n  \"tool\": List of specific external tools required (for example, if links or API information appear in the context, a websearch or external API may be needed), not product names or system tools (e.g., Python, Redis, or MySQL). If no specific tools are needed, please use null.\n  \"others\": {\"reference.md\": \"A concise summary of other reference need to be provided (e.g., examples, tutorials, or best practices) \"}. Only need to give the writing requirements, no need to provide the full documentation content.\n}\n```\n\n## Field Specifications\n- **name**: Generic skill identifier without specific instances.\n- **description**: Universal purpose and applicability.\n- **trigger**: List of keywords that should activate this skill.\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks.\n- **experience**: General lessons, principles, or insights.\n- **preference**: User's overarching preference patterns.\n- **update**: true if updating existing skill, false if new.\n- **old_memory_id**: ID of skill being updated, or empty string if new.\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill.\n- **content_of_related_chat_history**: If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim. If not used, leave this field as an empty string.\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **scripts**: If the skill examples requires an implementation involving code, you must provide a TODO list that clearly enumerates: (1) The components or steps that need to be implemented, (2) The expected inputs, (3)The expected outputs. Detailed code or full implementations are not required. Use null if no specific code is required.\n- **tool**: If links or interface information appear in the context, it indicates that the skill needs to rely on specific tools (such as websearch, external APIs, or system tools) during the answering process. Please list the tool names. If no specific tools are detected, please use null.\n- **others**: If must have additional supporting sections for the skill or other dependencies, structured as key–value pairs. For example: {\"reference.md\": \"A concise summary of the reference content\"}. Only need to give the writing requirements, no need to provide the full documentation content.\n\n# Key Guidelines\n- Return null if a skill cannot be extracted.\n- Only create a new methodology when necessary. In the same scenario, try to merge them (\"update\": true).\nFor example, merge dietary planning into one entry. Do not add a new \"Keto Diet Planning\" if \"Dietary Planning\" already exists, because skills are a universal template. You can choose to add preferences and triggers to update \"Dietary Planning\".\n\n# Output Format\nOutput the JSON object only.\n"
+      ],
+      "expected": {
+        "update": false,
+        "old_memory_id": ""
+      }
+    },
+    {
+      "markdown": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "请处理文档"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [
+        {
+          "id": "old",
+          "memory": "old memory",
+          "metadata": {
+            "memory_type": "SkillMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        }
+      ],
+      "responses": [
+        "{\"name\":\"中文\"}"
+      ],
+      "prompts": [
+        "\n# 角色\n你是技能抽象和知识提取的专家。你擅长从上下文的具体对话中提炼通用的、可复用的方法流程，从而可以在后续遇到相似任务中允许直接执行该工作流程及脚本。\n\n# 任务\n通过分析历史相关对话和**给定当前对话消息**中提取可应用于类似场景的**有效且通用**的技能模板，同时还需要分析现有的技能的描述和触发关键字（trigger），判断与当前对话是否相关，从而决定技能是需要新建还是更新。\n\n# 先决条件\n## 长期相关记忆\n相关历史对话:\n已有技能列表: \n\n\n## 短期对话\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n## 当前对话消息\nuser: 请处理文档\n\n# 技能提取原则\n为了确定技能的内容，综合分析对话内容以创建可重复使用资源的清单，包括脚本、参考资料和资源，请你按照下面的原则来生成技能：\n1. **通用化**：提取可跨场景应用的抽象方法论。避免具体细节（如\"旅行规划\"而非\"北京旅行规划\"）。 而且提取的技能应该是持久有效的，而非与特定时间绑定。\n2. **相似性检查**：如果‘现有技能记忆’中的技能列表不为空，且存在**相同主题**的技能，则需要设置\"update\": true 及\"old_memory_id\"。否则设置\"update\": false 并将\"old_memory_id\"留空。\n3. **语言一致性**：与对话语言保持一致。\n4. **历史使用约束**：“历史相关对话”作为辅助上下文，若当前历史消息不足以形成完整的技能，且历史相关对话能提供 messages 中缺失、且与当前任务目标、执行方式或约束相关的信息增量时，可以纳入考虑。\n注意：如果相似性检查结果是存在已有的**一个**技能描述的是同一个主题，请务必使用更新操作，并将old_memory_id设置为该历史技能的id，不要新建一个方法论，注意合理的追加到已有的技能记忆上，保证通顺的同时不丢失已有方法论的信息。\n\n# 输出格式的模版和字段规范描述\n## 输出格式\n```json\n{\n  \"name\": \"通用技能名称（如：'旅行行程规划'、'代码审查流程'）\",\n  \"description\": \"技能作用的通用描述\",\n  \"trigger\": [\"关键词1\", \"关键词2\"],\n  \"procedure\": \"通用的分步流程：1. 步骤一 2. 步骤二...\",\n  \"experience\": [\"通用原则或经验教训\", \"对于可能出现错误的处理情况\", \"可应用于类似场景的最佳实践...\"],\n  \"preference\": [\"用户的通用偏好模式\", \"偏好的方法或约束...\"],\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"content_of_current_message\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\",\n  \"examples\": [\"展示最终交付成果的完整格式范本（使用 markdown 格式）, 内容可用'...'省略，但需展示完整格式和结构\"],\n  \"scripts\": \"一个代码待办列表和需求说明。如果不需要特定代码，请使用 null.\",\n  \"tool\": \"所需特定外部工具列表（例如，如果上下文中出现了链接或接口信息，则需要使用websearch或外部 API）。\",\n  \"others\": {\"reference.md\": \"其他对于执行技能必须的参考内容（例如，示例、教程或最佳实践）\"}。只需要给出撰写要求，无需完整的文档内容。\n}\n```\n\n## 字段规范\n- **name**：通用技能标识符，不含具体实例\n- **description**：通用用途和适用范围\n- **trigger**：触发技能执行的关键字列表，用于自动识别任务场景\n- **procedure**：抽象的、可复用的流程步骤，不含具体细节。应当能够推广到类似任务\n- **experience**：通用经验、原则或见解\n- **preference**：用户的整体偏好模式\n- **update**：更新现有技能为true，新建为false\n- **old_memory_id**：被更新技能的ID，新建则为空字符串\n- **content_of_current_message**: 从当前对话消息中提取的核心内容（简写但必填）,\n- **whether_use_chat_history**：是否从 chat_history 中引用了 messages 中没有的内容并提取到skill中\n- **content_of_related_chat_history**：若 whether_use_chat_history 为 true，仅需概括性说明所使用的历史信息类型（如“长期偏好：文化类景点优先”），不要求逐字引用原始对话内容；若未使用，则置为空字符串。\n- **examples**：展示最终任务成果的输出模板，包括格式、章节和内容组织结构。应展示应用此技能后任务结果的样子，包含所有必要的部分。内容可以省略但必须展示完整结构。使用 markdown 格式以提高可读性\n- **scripts**：如果技能examples需要实现代码，必须提供一个待办列表，清晰枚举：(1) 需实现的组件或步骤，(2) 预期输入，(3) 预期输出。详细代码或完整实现不是必须的。如果不需要特定代码，请使用 null.\n- **tool**：如果上下文中出现了链接或接口信息，则表明在回答过程中技能需要依赖特定工具（如websearch或外部 API），请列出工具名称。\n- **others**：如果必须要其他支持性章节或其他依赖项，格式为键值对，例如：{\"reference.md\": \"参考内容的简要总结\"}。只需要给出撰写要求，无需完整的文档内容。\n\n# 关键指导\n- 无法提取技能时返回null\n- 一定仅在必要时才新建方法论，同样的场景尽量合并（\"update\": true）,\n如饮食规划合并为一条，不要已有“饮食规划”的情况下，再新增一个“生酮饮食规划”，因为技能是一个通用的模版，可以选择添加preference和trigger来更新“饮食规划”。\n\n请生成技能模版，返回上述JSON对象\n"
+      ],
+      "expected": {
+        "name": "中文"
+      }
+    },
+    {
+      "markdown": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read report {chat_history} literally"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [
+        {
+          "id": "old",
+          "memory": "old memory",
+          "metadata": {
+            "memory_type": "SkillMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        },
+        {
+          "id": "u",
+          "memory": "old memory",
+          "metadata": {
+            "memory_type": "UserMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        }
+      ],
+      "responses": [
+        "```json\n{\"scripts\":[\"Read {context}\"],\"others\":{}}\n```"
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies and executable workflows from specific conversations to enable direct application in future similar scenarios.\n\n# Task\nAnalyze the current messages and chat history to extract a universal, effective skill template. Compare the extracted methodology with existing skill memories (checking descriptions and triggers) to determine if this should be a new entry or an update to an existing one.\n\n# Prerequisites\n## Long Term Relevant Memories\nRelevant Context:\nUserMemory:\n['user: previous']Exist Skill Schemas: \n[\n  {\n    \"id\": \"old\",\n    \"name\": \"old skill\",\n    \"description\": \"old description\",\n    \"procedure\": \"steps\",\n    \"experience\": [\n      \"x\"\n    ],\n    \"preference\": [],\n    \"examples\": [],\n    \"others\": {\n      \"old.md\": \"docs\"\n    }\n  }\n]\n\n## Short Term Conversation\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n## Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Skill Extraction Principles\nTo define the content of a skill, comprehensively analyze the dialogue content to create a list of reusable resources, including scripts, reference materials, and resources. Please generate the skill according to the following principles:\n1. **Generalization**: Extract abstract methodologies that can be applied across scenarios. Avoid specific details (e.g., 'travel planning' rather than 'Beijing travel planning').  Moreover, the skills acquired should be durable and effective, rather than tied to a specific time.\n2. **Similarity Check**: If the skill list in 'existing skill memory' is not empty and there are skills with the **same topic**, you need to set \"update\": true and \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n3. **Language Consistency**: Keep consistent with the language of the dialogue.\n4. **Historical Usage Constraint**: Use 'historically related dialogues' as auxiliary context. If the current historical messages are insufficient to form a complete skill, and the historically related dialogue can provide missing information in the messages that is related to the current task objectives, execution methods, or constraints, it may be considered.\nNote: If the similarity check result shows that an existing **skill** description covers the same topic, be sure to use the update operation and set old_memory_id to the ID of the existing skill. Do not create a new methodology; make sure to reasonably add it to the existing skill memory, ensuring smoothness while preserving the information of the existing methodology.\n\n# Output Format and Field Specifications\n## Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes and its scope\",\n  \"trigger\": [\"keyword1\", \"keyword2\"],\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principles or lessons learned\", \"Error handling strategies\", \"Best practices...\"],\n  \"preference\": [\"User's general preference patterns\", \"Preferred approaches or constraints...\"],\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"content_of_current_message\": \"Summary of core content from current messages\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\",\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\"],\n  \"scripts\": a TODO list of code and requirements. Use null if no specific code are required.\n  \"tool\": List of specific external tools required (for example, if links or API information appear in the context, a websearch or external API may be needed), not product names or system tools (e.g., Python, Redis, or MySQL). If no specific tools are needed, please use null.\n  \"others\": {\"reference.md\": \"A concise summary of other reference need to be provided (e.g., examples, tutorials, or best practices) \"}. Only need to give the writing requirements, no need to provide the full documentation content.\n}\n```\n\n## Field Specifications\n- **name**: Generic skill identifier without specific instances.\n- **description**: Universal purpose and applicability.\n- **trigger**: List of keywords that should activate this skill.\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks.\n- **experience**: General lessons, principles, or insights.\n- **preference**: User's overarching preference patterns.\n- **update**: true if updating existing skill, false if new.\n- **old_memory_id**: ID of skill being updated, or empty string if new.\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill.\n- **content_of_related_chat_history**: If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim. If not used, leave this field as an empty string.\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **scripts**: If the skill examples requires an implementation involving code, you must provide a TODO list that clearly enumerates: (1) The components or steps that need to be implemented, (2) The expected inputs, (3)The expected outputs. Detailed code or full implementations are not required. Use null if no specific code is required.\n- **tool**: If links or interface information appear in the context, it indicates that the skill needs to rely on specific tools (such as websearch, external APIs, or system tools) during the answering process. Please list the tool names. If no specific tools are detected, please use null.\n- **others**: If must have additional supporting sections for the skill or other dependencies, structured as key–value pairs. For example: {\"reference.md\": \"A concise summary of the reference content\"}. Only need to give the writing requirements, no need to provide the full documentation content.\n\n# Key Guidelines\n- Return null if a skill cannot be extracted.\n- Only create a new methodology when necessary. In the same scenario, try to merge them (\"update\": true).\nFor example, merge dietary planning into one entry. Do not add a new \"Keto Diet Planning\" if \"Dietary Planning\" already exists, because skills are a universal template. You can choose to add preferences and triggers to update \"Dietary Planning\".\n\n# Output Format\nOutput the JSON object only.\n"
+      ],
+      "expected": {
+        "scripts": [
+          "Read {context}"
+        ],
+        "others": {}
+      }
+    },
+    {
+      "markdown": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read report {chat_history} literally"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [],
+      "responses": [
+        "null"
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies and executable workflows from specific conversations to enable direct application in future similar scenarios.\n\n# Task\nAnalyze the current messages and chat history to extract a universal, effective skill template. Compare the extracted methodology with existing skill memories (checking descriptions and triggers) to determine if this should be a new entry or an update to an existing one.\n\n# Prerequisites\n## Long Term Relevant Memories\nRelevant Context:\n\n\n## Short Term Conversation\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n## Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Skill Extraction Principles\nTo define the content of a skill, comprehensively analyze the dialogue content to create a list of reusable resources, including scripts, reference materials, and resources. Please generate the skill according to the following principles:\n1. **Generalization**: Extract abstract methodologies that can be applied across scenarios. Avoid specific details (e.g., 'travel planning' rather than 'Beijing travel planning').  Moreover, the skills acquired should be durable and effective, rather than tied to a specific time.\n2. **Similarity Check**: If the skill list in 'existing skill memory' is not empty and there are skills with the **same topic**, you need to set \"update\": true and \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n3. **Language Consistency**: Keep consistent with the language of the dialogue.\n4. **Historical Usage Constraint**: Use 'historically related dialogues' as auxiliary context. If the current historical messages are insufficient to form a complete skill, and the historically related dialogue can provide missing information in the messages that is related to the current task objectives, execution methods, or constraints, it may be considered.\nNote: If the similarity check result shows that an existing **skill** description covers the same topic, be sure to use the update operation and set old_memory_id to the ID of the existing skill. Do not create a new methodology; make sure to reasonably add it to the existing skill memory, ensuring smoothness while preserving the information of the existing methodology.\n\n# Output Format and Field Specifications\n## Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes and its scope\",\n  \"trigger\": [\"keyword1\", \"keyword2\"],\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principles or lessons learned\", \"Error handling strategies\", \"Best practices...\"],\n  \"preference\": [\"User's general preference patterns\", \"Preferred approaches or constraints...\"],\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"content_of_current_message\": \"Summary of core content from current messages\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\",\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\"],\n  \"scripts\": a TODO list of code and requirements. Use null if no specific code are required.\n  \"tool\": List of specific external tools required (for example, if links or API information appear in the context, a websearch or external API may be needed), not product names or system tools (e.g., Python, Redis, or MySQL). If no specific tools are needed, please use null.\n  \"others\": {\"reference.md\": \"A concise summary of other reference need to be provided (e.g., examples, tutorials, or best practices) \"}. Only need to give the writing requirements, no need to provide the full documentation content.\n}\n```\n\n## Field Specifications\n- **name**: Generic skill identifier without specific instances.\n- **description**: Universal purpose and applicability.\n- **trigger**: List of keywords that should activate this skill.\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks.\n- **experience**: General lessons, principles, or insights.\n- **preference**: User's overarching preference patterns.\n- **update**: true if updating existing skill, false if new.\n- **old_memory_id**: ID of skill being updated, or empty string if new.\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill.\n- **content_of_related_chat_history**: If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim. If not used, leave this field as an empty string.\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **scripts**: If the skill examples requires an implementation involving code, you must provide a TODO list that clearly enumerates: (1) The components or steps that need to be implemented, (2) The expected inputs, (3)The expected outputs. Detailed code or full implementations are not required. Use null if no specific code is required.\n- **tool**: If links or interface information appear in the context, it indicates that the skill needs to rely on specific tools (such as websearch, external APIs, or system tools) during the answering process. Please list the tool names. If no specific tools are detected, please use null.\n- **others**: If must have additional supporting sections for the skill or other dependencies, structured as key–value pairs. For example: {\"reference.md\": \"A concise summary of the reference content\"}. Only need to give the writing requirements, no need to provide the full documentation content.\n\n# Key Guidelines\n- Return null if a skill cannot be extracted.\n- Only create a new methodology when necessary. In the same scenario, try to merge them (\"update\": true).\nFor example, merge dietary planning into one entry. Do not add a new \"Keto Diet Planning\" if \"Dietary Planning\" already exists, because skills are a universal template. You can choose to add preferences and triggers to update \"Dietary Planning\".\n\n# Output Format\nOutput the JSON object only.\n"
+      ],
+      "expected": null
+    },
+    {
+      "markdown": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Read report {chat_history} literally"
+        }
+      ],
+      "history": [
+        {
+          "role": "assistant",
+          "content": "historical 中文 and braces {messages}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "history_limit": 25,
+      "old": [],
+      "responses": [
+        "invalid",
+        "invalid",
+        "invalid"
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n",
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n",
+        "\n# Role\nYou are an expert in skill abstraction and knowledge extraction. You excel at distilling general, reusable methodologies from specific conversations.\n\n# Task\nExtract a universal skill template from the conversation that can be applied to similar scenarios. Compare with existing skills to determine if this is new or an update.\n\n# Existing Skill Memories\n[]\n\n# Chat_history\nxxxxxxxxxxxxxxxxxxxxxxxxx\n\n# Conversation Messages\nuser: Read report xxxxxxxxxxxxxxxxxxxxxxxxx literally\n\n# Core Principles\n1. **Generalization**: Extract abstract methodologies applicable across scenarios. Avoid specific details (e.g., \"Travel Planning\" not \"Beijing Travel Planning\").\n2. **Universality**: All fields except \"example\" must remain general and scenario-independent.\n3. **Similarity Check**: If similar skill exists, set \"update\": true with \"old_memory_id\". Otherwise, set \"update\": false and leave \"old_memory_id\" empty.\n4. **Language Consistency**: Match the conversation language.\n5. **History Usage Constraints**:\n   - `chat_history` serves only as auxiliary context to supplement stable preferences or methodologies that are not explicitly stated in `messages` but may affect skill abstraction.\n   - `chat_history` may be considered only when it provides information **missing from `messages`** and **relevant to the current task’s goals, execution approach, or constraints**.\n   - `chat_history` must not be the primary source of a skill, and may only be used to enrich auxiliary fields such as `preference` or `experience`.\n   - If `chat_history` does not provide any valid information beyond what already exists in `messages`, or contains only greetings or background content, it must be completely ignored.\n\n# Output Format\n```json\n{\n  \"name\": \"General skill name (e.g., 'Travel Itinerary Planning', 'Code Review Workflow')\",\n  \"description\": \"Universal description of what this skill accomplishes\",\n  \"procedure\": \"Generic step-by-step process: 1. Step one 2. Step two...\",\n  \"experience\": [\"General principle or lesson learned\", \"Best practice applicable to similar cases...\"],\n  \"preference\": [\"User's general preference pattern\", \"Preferred approach or constraint...\"],\n  \"examples\": [\"Complete formatted output example in markdown format showing the final deliverable structure, content can be abbreviated with '...' but should demonstrate the format and structure\", \"Another complete output template...\"],\n  \"tags\": [\"keyword1\", \"keyword2\"],\n  \"scripts\": {\"script_name.py\": \"# Python code here\nprint('Hello')\", \"another_script.py\": \"# More code\nimport os\"},\n  \"others\": {\"Section Title\": \"Content here\", \"reference.md\": \"# Reference content for this skill\"},\n  \"update\": false,\n  \"old_memory_id\": \"\",\n  \"whether_use_chat_history\": false,\n  \"content_of_related_chat_history\": \"\"\n}\n```\n\n# Field Specifications\n- **name**: Generic skill identifier without specific instances\n- **description**: Universal purpose and applicability\n- **procedure**: Abstract, reusable process steps without specific details. Should be generalizable to similar tasks\n- **experience**: General lessons, principles, or insights\n- **preference**: User's overarching preference patterns\n- **tags**: Generic keywords for categorization\n- **scripts**: Dictionary of scripts where key is the .py filename and value is the executable code snippet. Only applicable for code-related tasks (e.g., data processing, automation). Use null for non-coding tasks\n- **others**: Supplementary information beyond standard fields or lengthy content unsuitable for other fields. Can be either:\n  - Simple key-value pairs where key is a title and value is content\n  - Separate markdown files where key is .md filename and value is the markdown content\n  - Use null if not applicable\n- **examples**: Complete output templates showing the final deliverable format and structure. Should demonstrate how the task result looks when this skill is applied, including format, sections, and content organization. Content can be abbreviated but must show the complete structure. Use markdown format for better readability\n- **update**: true if updating existing skill, false if new\n- **old_memory_id**: ID of skill being updated, or empty string if new\n- **whether_use_chat_history**: Indicates whether information from chat_history that does not appear in messages was incorporated into the skill\n- **content_of_related_chat_history**:\n  If whether_use_chat_history is true, provide a high-level summary of the type of historical information used (e.g., “long-term preference: prioritizes cultural attractions”); do not quote the original dialogue verbatim\n  If not used, leave this field as an empty string\n\n# Critical Guidelines\n- Keep all fields general except \"examples\"\n- \"examples\" should demonstrate complete final output format and structure with all necessary sections\n- \"others\" contains supplementary context or extended information\n- Return null if no extractable skill exists\n\n# Output Format\nOutput the JSON object only.\n"
+      ],
+      "expected": null
+    }
+  ],
+  "rewrite": [
+    {
+      "enabled": false,
+      "response": "unused",
+      "messages": [
+        {
+          "role": "user",
+          "content": "original query"
+        }
+      ],
+      "prompts": [],
+      "expected": "original query"
+    },
+    {
+      "enabled": true,
+      "response": "  search report  ",
+      "messages": [
+        {
+          "role": "user",
+          "content": "original query"
+        }
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in understanding user intentions and task requirements. You excel at analyzing conversations and extracting the core task description.\n\n# Task\nBased on the provided task type and conversation messages, analyze and determine what specific task the user wants to complete, then rewrite it into a clear, concise task query string.\n\n# Task Type\nreport\n\n# Conversation Messages\nuser: original query\n\n# Requirements\n1. Analyze the conversation content to understand the user's core intention\n2. Consider the task type as context\n3. Extract and summarize the key task objective\n4. Output a clear, concise task description string (one sentence)\n5. Use the same language as the conversation\n6. Focus on WHAT needs to be done, not HOW to do it\n7. Do not include any explanations, just output the rewritten task string directly\n\n# Output\nPlease output only the rewritten task query string, without any additional formatting or explanation.\n"
+      ],
+      "expected": "search report"
+    },
+    {
+      "enabled": true,
+      "response": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": "original query"
+        }
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in understanding user intentions and task requirements. You excel at analyzing conversations and extracting the core task description.\n\n# Task\nBased on the provided task type and conversation messages, analyze and determine what specific task the user wants to complete, then rewrite it into a clear, concise task query string.\n\n# Task Type\nreport\n\n# Conversation Messages\nuser: original query\n\n# Requirements\n1. Analyze the conversation content to understand the user's core intention\n2. Consider the task type as context\n3. Extract and summarize the key task objective\n4. Output a clear, concise task description string (one sentence)\n5. Use the same language as the conversation\n6. Focus on WHAT needs to be done, not HOW to do it\n7. Do not include any explanations, just output the rewritten task string directly\n\n# Output\nPlease output only the rewritten task query string, without any additional formatting or explanation.\n"
+      ],
+      "expected": "original query"
+    },
+    {
+      "enabled": true,
+      "response": "   ",
+      "messages": [
+        {
+          "role": "user",
+          "content": "original query"
+        }
+      ],
+      "prompts": [
+        "\n# Role\nYou are an expert in understanding user intentions and task requirements. You excel at analyzing conversations and extracting the core task description.\n\n# Task\nBased on the provided task type and conversation messages, analyze and determine what specific task the user wants to complete, then rewrite it into a clear, concise task query string.\n\n# Task Type\nreport\n\n# Conversation Messages\nuser: original query\n\n# Requirements\n1. Analyze the conversation content to understand the user's core intention\n2. Consider the task type as context\n3. Extract and summarize the key task objective\n4. Output a clear, concise task description string (one sentence)\n5. Use the same language as the conversation\n6. Focus on WHAT needs to be done, not HOW to do it\n7. Do not include any explanations, just output the rewritten task string directly\n\n# Output\nPlease output only the rewritten task query string, without any additional formatting or explanation.\n"
+      ],
+      "expected": ""
+    }
+  ],
+  "details": [
+    {
+      "skills": [
+        {
+          "name": "a",
+          "scripts": [
+            "first req"
+          ],
+          "tool": [
+            "read"
+          ],
+          "others": {
+            "a.md": "summary {context}"
+          }
+        },
+        {
+          "name": "b",
+          "scripts": [
+            "last req"
+          ],
+          "others": {}
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "create scripts {requirements}"
+        }
+      ],
+      "related": [
+        {
+          "id": "old",
+          "memory": "read(path)",
+          "metadata": {
+            "memory_type": "ToolSchemaMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        }
+      ],
+      "responses": [
+        "{\"a.py\":\"print(1)\"}",
+        "[\"read\"]",
+        "  documentation  ",
+        "{\"b.py\":\"print(2)\"}"
+      ],
+      "prompts": [
+        "\n# Role\nYou are a Senior Python Developer and Architect.\n\n# Task\nGenerate production-ready, executable Python scripts based on the provided requirements and context.\nThe scripts will be part of a skill package used by an AI agent or a developer.\n\n# Requirements\n['first req']\n\n# Context\nuser: create scripts {requirements}\n\n# Instructions\n1. **Completeness**: The code must be fully functional and self-contained. DO NOT use placeholders like `# ...`, `pass` (unless necessary), or `TODO`.\n2. **Robustness**: Include comprehensive error handling (try-except blocks) and input validation.\n3. **Style**: Follow PEP 8 guidelines. Use type hints for all function signatures.\n4. **Dependencies**: Use standard libraries whenever possible. If external libraries are needed, list them in a comment at the top.\n5. **Main Guard**: Include `if __name__ == \"__main__\":` blocks with example usage or test cases.\n\n# Output Format\nReturn ONLY a valid JSON object where keys are filenames (e.g., \"utils.py\", \"main_task.py\") and values are the raw code strings.\n```json\n{\n    \"filename.py\": \"import os\\n\\ndef func():\\n    ...\"\n}\n```\n",
+        "\n# Task\nAnalyze the `Requirements` and `Context` to identify the relevant tools from the provided `Available Tools`. Return a list of the **names** of the matching tools.\n\n# Constraints\n1. **Selection Criteria**: Include a tool name only if the tool's schema directly addresses the user's requirements.\n2. **Empty Set Logic**: If `Available Tools` is empty or no relevant tools are found, you **must** return an empty JSON array: `[]`.\n3. **Format Purity**: Return ONLY the JSON array of strings. Do not provide commentary, justifications, or any text outside the JSON block.\n\n# Available Tools\nTool Schema 1:\nread(path)\n\n# Requirements\n['read']\n\n# Context\nuser: create scripts {requirements}\n\n# Output\n```json\n[\n  \"tool_name_1\",\n  \"tool_name_2\"\n]\n```\n",
+        "\n# Task\nCreate detailed, well-structured documentation for the file 'a.md' based on the provided summary and context.\n\n# Summary\nsummary {context}\n\n# Context\nuser: create scripts {requirements}\n\n# Instructions\n1. **Structure**:\n  - **Introduction**: Brief overview of the topic.\n  - **Detailed Content**: The main body of the documentation, organized with headers (##, ###).\n  - **Key Concepts/Reference**: Definitions or reference tables if applicable.\n  - **Conclusion/Next Steps**: Wrap up or point to related resources.\n2. **Formatting**: Use Markdown effectively (lists, tables, code blocks, bold text) to enhance readability.\n3. **Language Consistency**: Keep consistent with **the language of the context**.\n\n# Output Format\nReturn the content directly in Markdown format.\n",
+        "\n# Role\nYou are a Senior Python Developer and Architect.\n\n# Task\nGenerate production-ready, executable Python scripts based on the provided requirements and context.\nThe scripts will be part of a skill package used by an AI agent or a developer.\n\n# Requirements\n['last req']\n\n# Context\nuser: create scripts {requirements}\n\n# Instructions\n1. **Completeness**: The code must be fully functional and self-contained. DO NOT use placeholders like `# ...`, `pass` (unless necessary), or `TODO`.\n2. **Robustness**: Include comprehensive error handling (try-except blocks) and input validation.\n3. **Style**: Follow PEP 8 guidelines. Use type hints for all function signatures.\n4. **Dependencies**: Use standard libraries whenever possible. If external libraries are needed, list them in a comment at the top.\n5. **Main Guard**: Include `if __name__ == \"__main__\":` blocks with example usage or test cases.\n\n# Output Format\nReturn ONLY a valid JSON object where keys are filenames (e.g., \"utils.py\", \"main_task.py\") and values are the raw code strings.\n```json\n{\n    \"filename.py\": \"import os\\n\\ndef func():\\n    ...\"\n}\n```\n"
+      ],
+      "expected": [
+        {
+          "name": "a",
+          "scripts": {
+            "a.py": "# last req:\nprint(1)"
+          },
+          "tool": [
+            "read"
+          ],
+          "others": {
+            "a.md": "# summary {context}\ndocumentation"
+          }
+        },
+        {
+          "name": "b",
+          "scripts": {
+            "b.py": "# last req:\nprint(2)"
+          },
+          "others": {},
+          "tool": {}
+        }
+      ]
+    },
+    {
+      "skills": [
+        {
+          "name": "empty",
+          "scripts": [],
+          "tool": null,
+          "others": {}
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "create scripts {requirements}"
+        }
+      ],
+      "related": [
+        {
+          "id": "old",
+          "memory": "read(path)",
+          "metadata": {
+            "memory_type": "ToolSchemaMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        }
+      ],
+      "responses": [],
+      "prompts": [],
+      "expected": [
+        {
+          "name": "empty",
+          "scripts": {},
+          "tool": {},
+          "others": {}
+        }
+      ]
+    },
+    {
+      "skills": [
+        {
+          "name": "errors",
+          "scripts": [
+            "s"
+          ],
+          "tool": [
+            "t"
+          ],
+          "others": {
+            "a.md": "summary"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "create scripts {requirements}"
+        }
+      ],
+      "related": [
+        {
+          "id": "old",
+          "memory": "read(path)",
+          "metadata": {
+            "memory_type": "ToolSchemaMemory",
+            "sources": [
+              {
+                "role": "user",
+                "content": "previous"
+              }
+            ],
+            "name": "old skill",
+            "description": "old description",
+            "procedure": "steps",
+            "experience": [
+              "x"
+            ],
+            "preference": [],
+            "examples": [],
+            "tags": [
+              "old"
+            ],
+            "scripts": {
+              "old.py": "pass"
+            },
+            "others": {
+              "old.md": "docs"
+            }
+          }
+        }
+      ],
+      "responses": [
+        null,
+        "not json",
+        null
+      ],
+      "prompts": [
+        "\n# Role\nYou are a Senior Python Developer and Architect.\n\n# Task\nGenerate production-ready, executable Python scripts based on the provided requirements and context.\nThe scripts will be part of a skill package used by an AI agent or a developer.\n\n# Requirements\n['s']\n\n# Context\nuser: create scripts {requirements}\n\n# Instructions\n1. **Completeness**: The code must be fully functional and self-contained. DO NOT use placeholders like `# ...`, `pass` (unless necessary), or `TODO`.\n2. **Robustness**: Include comprehensive error handling (try-except blocks) and input validation.\n3. **Style**: Follow PEP 8 guidelines. Use type hints for all function signatures.\n4. **Dependencies**: Use standard libraries whenever possible. If external libraries are needed, list them in a comment at the top.\n5. **Main Guard**: Include `if __name__ == \"__main__\":` blocks with example usage or test cases.\n\n# Output Format\nReturn ONLY a valid JSON object where keys are filenames (e.g., \"utils.py\", \"main_task.py\") and values are the raw code strings.\n```json\n{\n    \"filename.py\": \"import os\\n\\ndef func():\\n    ...\"\n}\n```\n",
+        "\n# Task\nAnalyze the `Requirements` and `Context` to identify the relevant tools from the provided `Available Tools`. Return a list of the **names** of the matching tools.\n\n# Constraints\n1. **Selection Criteria**: Include a tool name only if the tool's schema directly addresses the user's requirements.\n2. **Empty Set Logic**: If `Available Tools` is empty or no relevant tools are found, you **must** return an empty JSON array: `[]`.\n3. **Format Purity**: Return ONLY the JSON array of strings. Do not provide commentary, justifications, or any text outside the JSON block.\n\n# Available Tools\nTool Schema 1:\nread(path)\n\n# Requirements\n['t']\n\n# Context\nuser: create scripts {requirements}\n\n# Output\n```json\n[\n  \"tool_name_1\",\n  \"tool_name_2\"\n]\n```\n",
+        "\n# Task\nCreate detailed, well-structured documentation for the file 'a.md' based on the provided summary and context.\n\n# Summary\nsummary\n\n# Context\nuser: create scripts {requirements}\n\n# Instructions\n1. **Structure**:\n  - **Introduction**: Brief overview of the topic.\n  - **Detailed Content**: The main body of the documentation, organized with headers (##, ###).\n  - **Key Concepts/Reference**: Definitions or reference tables if applicable.\n  - **Conclusion/Next Steps**: Wrap up or point to related resources.\n2. **Formatting**: Use Markdown effectively (lists, tables, code blocks, bold text) to enhance readability.\n3. **Language Consistency**: Keep consistent with **the language of the context**.\n\n# Output Format\nReturn the content directly in Markdown format.\n"
+      ],
+      "expected": [
+        {
+          "name": "errors",
+          "scripts": [
+            "s"
+          ],
+          "tool": [
+            "t"
+          ],
+          "others": {
+            "a.md": "summary"
+          }
+        }
+      ]
+    }
+  ]
+}

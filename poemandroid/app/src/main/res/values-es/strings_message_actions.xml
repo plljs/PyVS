@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">Regenerar</string>
+    <string name="chat_regenerate_failed">No se pudo regenerar. Inténtalo de nuevo.</string>
+    <string name="chat_regenerate_reattach">Vuelve a añadir los adjuntos o la captura que faltan y envía el mensaje restaurado.</string>
+    <string name="chat_regenerate_not_sent">El mensaje está listo. Revisa los requisitos y envíalo de nuevo.</string>
+    <string name="chat_action_failed">Error en la operación: %1$s</string>
+    <string name="message_select_all">Seleccionar todo</string>
+    <string name="message_copy_selection">Copiar selección</string>
+    <string name="message_selection_close">Cerrar la selección de texto</string>
+    <string name="message_selection_hint">Arrastra los controles de selección para elegir el texto. Los mensajes largos se pueden desplazar.</string>
+</resources>

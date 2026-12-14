@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">إعدادات الكمبيوتر</string>
+    <string name="cs_entry_sub">مجلد العمل والأذونات وخوادم MCP والإضافات على الكمبيوتر</string>
+    <string name="cs_lead">تُحفظ هذه الإعدادات على الكمبيوتر وتُطبّق التغييرات عليه فورًا.</string>
+    <string name="cs_loading">جارٍ القراءة من الكمبيوتر…</string>
+    <string name="cs_offline">تعذر الاتصال بالكمبيوتر. افتح Poem عليه وسجّل الدخول.</string>
+    <string name="cs_retry">إعادة المحاولة</string>
+    <string name="cs_group_basic">الأساسيات</string>
+    <string name="cs_workdir">مجلد العمل</string>
+    <string name="cs_workdir_sub">لآخر محادثة فتحتها على الكمبيوتر</string>
+    <string name="cs_model">النموذج</string>
+    <string name="cs_memory">وضع الذاكرة</string>
+    <string name="cs_group_perm">وضع الأذونات</string>
+    <string name="cs_perm_full">وصول كامل</string>
+    <string name="cs_perm_full_sub">تشغيل الأدوات دون سؤال</string>
+    <string name="cs_perm_ask">السؤال عن الوصول الخارجي</string>
+    <string name="cs_perm_ask_sub">السؤال قبل الوصول إلى أي شيء خارج مساحة العمل</string>
+    <string name="cs_perm_risk">السؤال عن الإجراءات الخطرة</string>
+    <string name="cs_perm_risk_sub">السؤال عن الإجراءات الخطرة فقط</string>
+    <string name="cs_perm_unset">إعداد الكمبيوتر الافتراضي</string>
+    <string name="cs_group_mcp">خوادم MCP</string>
+    <string name="cs_mcp_none">لم يتم إعداد خوادم MCP على الكمبيوتر.</string>
+    <string name="cs_group_plugins">الإضافات</string>
+    <string name="cs_plugins_none">لا توجد إضافات على الكمبيوتر.</string>
+    <string name="cs_on">مفعّل</string>
+    <string name="cs_off">معطّل</string>
+    <string name="cs_workdir_title">مجلد العمل</string>
+    <string name="cs_workdir_hint">مسار مطلق على الكمبيوتر</string>
+    <string name="cs_save">حفظ</string>
+    <string name="cs_cancel">إلغاء</string>
+    <string name="cs_pick_chat">افتح محادثة على الكمبيوتر أولًا</string>
+    <string name="cs_done">تم التطبيق على الكمبيوتر</string>
+    <string name="cs_failed">فشل: %1$s</string>
+</resources>

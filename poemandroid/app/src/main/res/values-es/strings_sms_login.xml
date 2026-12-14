@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sms_login_title">Inicio por SMS (experimental)</string>
+    <string name="sms_login_enable">Permitir inicio por SMS</string>
+    <string name="sms_login_default_off">Desactivado por defecto · perfiles locales</string>
+    <string name="sms_login_limits">Login automático en apps nativas configuradas, con firma, remitente, servicio y cuenta exactos; sin confirmación cada vez. Si faltan permisos o pruebas, continúe manualmente. Tras verificar se reanuda la lectura de texto; las imágenes quedan locales.</string>
+    <string name="sms_login_permission">Permiso SMS de Android</string>
+    <string name="sms_login_error">Error de permiso o guardado. Inicie sesión manualmente y revise los permisos.</string>
+    <string name="sms_login_disclosure">Autorice solo apps firmadas y cuentas configuradas aquí. Poem puede solicitar, introducir y enviar el login sin volver a preguntar y verificar la cuenta localmente. Sin pagos, recuperación ni registro. No guarda ni envía SMS o códigos al modelo. Desactive o elimine el perfil para revocar.</string>
+    <string name="sms_login_sender">Remitente exacto del SMS</string>
+    <string name="sms_login_signature">Servicio entre corchetes</string>
+    <string name="sms_login_account">Dígitos de cuenta comunes (4–11)</string>
+    <string name="sms_login_listening">Solicitando, introduciendo y verificando automáticamente la cuenta configurada. Puede cancelar.</string>
+    <string name="sms_login_tool">Inicio por SMS</string>
+    <string name="sms_profile_title">Servicios y cuentas de confianza</string>
+    <string name="sms_profile_help">Configure una vez. Guardar autoriza solicitar el código, introducir cuenta y código, pulsar el inicio final y verificar la cuenta en esta app firmada. Requiere IDs nativos revisados e indicadores claros de cuenta conectada. Una cuenta por app; editar o eliminar revoca. Cifrado local con Android Keystore.</string>
+    <string name="sms_profile_accountvalue">Número de cuenta (solo en este dispositivo)</string>
+    <string name="sms_profile_package">Paquete de la app instalada</string>
+    <string name="sms_profile_accountfield">ID del campo de cuenta</string>
+    <string name="sms_profile_codefield">ID del campo de código</string>
+    <string name="sms_profile_sendbutton">ID del botón de solicitar código</string>
+    <string name="sms_profile_loginbutton">ID del botón final de inicio</string>
+    <string name="sms_profile_successview">ID del indicador de sesión iniciada</string>
+    <string name="sms_profile_successtext">Texto exacto del indicador de sesión</string>
+    <string name="sms_profile_successaccount">ID de la vista de cuenta conectada</string>
+</resources>

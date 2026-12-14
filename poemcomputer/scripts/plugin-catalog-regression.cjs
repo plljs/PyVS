@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),ui=path.join(root,'crates/poem-gui/ui'),ts=require(path.join(ui,'node_modules/typescript'));
+const calls=[],events=[];let failNative=false;const moduleObject={exports:{}};
+const source=fs.readFileSync(path.join(ui,'src/utils/pluginCatalog.ts'),'utf8');
+vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:moduleObject,exports:moduleObject.exports,require:()=>({invoke:async (...args)=>{calls.push(args);if(failNative)throw new Error("native failure");}}),window:{dispatchEvent:event=>events.push(event)},Event:class Event{}});
+const {filterExtensions,toggleExtension}=moduleObject.exports;
+const item=(id,kind,extra={})=>({id,runtimeId:id,name:id,description:'',kind,origin:'third_party',enabled:true,toggleSupported:true,categories:[kind],tags:[],children:[],...extra});
+const items=[item('package','plugin',{categories:['plugin','skill','mcp'],children:[item('nested','skill',{description:'visual CAD'})]}),item('offline','mcp',{status:'connection_error'}),item('builtin','skill',{origin:'builtin',toggleSupported:false}),item('disabled','skill',{enabled:false})];
+assert.equal(filterExtensions(items,'','skill','all','all').length,3);
+assert.equal(filterExtensions(items,'visual CAD','all','all','all')[0].id,'package');
+assert.equal(filterExtensions(items,'','all','builtin','all')[0].id,'builtin');
+assert.equal(filterExtensions(items,'','all','all','disabled')[0].id,'disabled');
+assert.equal(filterExtensions(items,'offline','mcp','all','enabled')[0].id,'offline');
+(async()=>{await toggleExtension(items[1]);assert.equal(calls[0][0],'set_plugin_enabled');assert.deepEqual(JSON.parse(JSON.stringify(calls[0][1])),{kind:'mcp',id:'offline',enabled:false});await assert.rejects(toggleExtension(items[2]));assert.equal(events.length,1);failNative=true;await assert.rejects(toggleExtension(items[1]),/native failure/);assert.equal(events.length,2,'uncertain host failure must refresh catalog without swallowing failure');console.log('Plugin catalog search, mixed categories, origin, desired-state toggle and protected components: passed');})().catch(e=>{console.error(e);process.exitCode=1});

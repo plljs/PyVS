@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">휴대폰 채팅</string>
+    <string name="phone_chats_open">채팅 목록</string>
+    <string name="phone_chats_more">더 많은 기능</string>
+    <string name="phone_chats_reload">채팅 새로 고침</string>
+    <string name="phone_chats_count">채팅 %1$d개</string>
+    <string name="phone_chats_loading">채팅을 불러오는 중…</string>
+    <string name="phone_chats_empty">아직 채팅이 없습니다. 위의 새 채팅 버튼을 눌러 시작하세요.</string>
+    <string name="phone_chats_load_failed">채팅을 불러오지 못했습니다. 탭하여 다시 시도하세요.</string>
+    <string name="phone_chats_create_failed">채팅을 만들지 못했습니다. 기존 채팅은 그대로입니다.</string>
+</resources>

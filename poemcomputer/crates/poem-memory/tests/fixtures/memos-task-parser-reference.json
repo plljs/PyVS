@@ -1,0 +1,95 @@
+{
+  "upstream_sha256": "adc48a2c7277296974f6bbf2a4846a6b8c60b209b6c18a8633b9b0c0bdc54c2a",
+  "cases": [
+    {
+      "response": "{\"keys\":[\"flowers\"],\"memories\":[\"orchid\"],\"rephrased_instruction\":\"rewrite\",\"internet_search\":true}",
+      "expected": {
+        "memories": [
+          "orchid"
+        ],
+        "keys": [
+          "flowers"
+        ],
+        "tags": [],
+        "rephrased_query": "rewrite",
+        "internet_search": true,
+        "goal_type": "default",
+        "context": "context $task"
+      },
+      "prompt": "\nYou are a task parsing expert. Given a user task instruction, optional former conversation and optional related memory context,extract the following structured information:\n1. Keys: the high-level keywords directly relevant to the user’s task.\n2. Tags: thematic tags to help categorize and retrieve related memories.\n3. Goal Type: retrieval | qa | generation\n4. Rephrased instruction: Give a rephrased task instruction based on the former conversation to make it less confusing to look alone. Make full use of information related to the query, including user's personal information, such as user's name, location, preferences, etc. If you think the task instruction is enough for search, or there is no former conversation, set \"rephrased_instruction\" to an empty string.\n5. Need for internet search: If the user's task instruction only involves objective facts or can be completed without introducing external knowledge, set \"internet_search\" to False. Otherwise, set it to True.\n6. Memories: Provide 2–5 short semantic expansions or rephrasings of the rephrased/original user task instruction. These are used for improved embedding search coverage. Each should be clear, concise, and meaningful for retrieval.\n\nFormer conversation (if any):\n\"\"\"\nuser: hello\n\"\"\"\n\nTask description(User Question):\n\"\"\"user $context question\"\"\"\n\nContext (if any):\n\"\"\"context $task\"\"\"\n\nReturn strictly in this JSON format, note that the\nkeys/tags/rephrased_instruction/memories should use the same language as the\ninput query:\n{\n  \"keys\": [...],\n  \"tags\": [...],\n  \"goal_type\": \"retrieval | qa | generation\",\n  \"rephrased_instruction\": \"...\", # return an empty string if the original instruction is easy enough to understand\n  \"internet_search\": true/false,\n  \"memories\": [\"...\", \"...\", ...]\n}\n"
+    },
+    {
+      "response": "```json\n{\"tags\":[\"中文\"],\"goal_type\":\"qa\"}\n```",
+      "expected": {
+        "memories": [],
+        "keys": [],
+        "tags": [
+          "中文"
+        ],
+        "rephrased_query": null,
+        "internet_search": false,
+        "goal_type": "qa",
+        "context": "context $task"
+      },
+      "prompt": "\nYou are a task parsing expert. Given a user task instruction, optional former conversation and optional related memory context,extract the following structured information:\n1. Keys: the high-level keywords directly relevant to the user’s task.\n2. Tags: thematic tags to help categorize and retrieve related memories.\n3. Goal Type: retrieval | qa | generation\n4. Rephrased instruction: Give a rephrased task instruction based on the former conversation to make it less confusing to look alone. Make full use of information related to the query, including user's personal information, such as user's name, location, preferences, etc. If you think the task instruction is enough for search, or there is no former conversation, set \"rephrased_instruction\" to an empty string.\n5. Need for internet search: If the user's task instruction only involves objective facts or can be completed without introducing external knowledge, set \"internet_search\" to False. Otherwise, set it to True.\n6. Memories: Provide 2–5 short semantic expansions or rephrasings of the rephrased/original user task instruction. These are used for improved embedding search coverage. Each should be clear, concise, and meaningful for retrieval.\n\nFormer conversation (if any):\n\"\"\"\nuser: hello\n\"\"\"\n\nTask description(User Question):\n\"\"\"user $context question\"\"\"\n\nContext (if any):\n\"\"\"context $task\"\"\"\n\nReturn strictly in this JSON format, note that the\nkeys/tags/rephrased_instruction/memories should use the same language as the\ninput query:\n{\n  \"keys\": [...],\n  \"tags\": [...],\n  \"goal_type\": \"retrieval | qa | generation\",\n  \"rephrased_instruction\": \"...\", # return an empty string if the original instruction is easy enough to understand\n  \"internet_search\": true/false,\n  \"memories\": [\"...\", \"...\", ...]\n}\n"
+    },
+    {
+      "response": "prefix {\"keys\":[\"a\"]",
+      "expected": {
+        "memories": [],
+        "keys": [
+          "a"
+        ],
+        "tags": [],
+        "rephrased_query": null,
+        "internet_search": false,
+        "goal_type": "default",
+        "context": "context $task"
+      },
+      "prompt": "\nYou are a task parsing expert. Given a user task instruction, optional former conversation and optional related memory context,extract the following structured information:\n1. Keys: the high-level keywords directly relevant to the user’s task.\n2. Tags: thematic tags to help categorize and retrieve related memories.\n3. Goal Type: retrieval | qa | generation\n4. Rephrased instruction: Give a rephrased task instruction based on the former conversation to make it less confusing to look alone. Make full use of information related to the query, including user's personal information, such as user's name, location, preferences, etc. If you think the task instruction is enough for search, or there is no former conversation, set \"rephrased_instruction\" to an empty string.\n5. Need for internet search: If the user's task instruction only involves objective facts or can be completed without introducing external knowledge, set \"internet_search\" to False. Otherwise, set it to True.\n6. Memories: Provide 2–5 short semantic expansions or rephrasings of the rephrased/original user task instruction. These are used for improved embedding search coverage. Each should be clear, concise, and meaningful for retrieval.\n\nFormer conversation (if any):\n\"\"\"\nuser: hello\n\"\"\"\n\nTask description(User Question):\n\"\"\"user $context question\"\"\"\n\nContext (if any):\n\"\"\"context $task\"\"\"\n\nReturn strictly in this JSON format, note that the\nkeys/tags/rephrased_instruction/memories should use the same language as the\ninput query:\n{\n  \"keys\": [...],\n  \"tags\": [...],\n  \"goal_type\": \"retrieval | qa | generation\",\n  \"rephrased_instruction\": \"...\", # return an empty string if the original instruction is easy enough to understand\n  \"internet_search\": true/false,\n  \"memories\": [\"...\", \"...\", ...]\n}\n"
+    },
+    {
+      "response": "{}",
+      "expected": {
+        "memories": [
+          "  user $context question  "
+        ],
+        "keys": [],
+        "tags": [],
+        "goal_type": "default",
+        "rephrased_query": "  user $context question  ",
+        "internet_search": false,
+        "context": "context $task"
+      },
+      "prompt": "\nYou are a task parsing expert. Given a user task instruction, optional former conversation and optional related memory context,extract the following structured information:\n1. Keys: the high-level keywords directly relevant to the user’s task.\n2. Tags: thematic tags to help categorize and retrieve related memories.\n3. Goal Type: retrieval | qa | generation\n4. Rephrased instruction: Give a rephrased task instruction based on the former conversation to make it less confusing to look alone. Make full use of information related to the query, including user's personal information, such as user's name, location, preferences, etc. If you think the task instruction is enough for search, or there is no former conversation, set \"rephrased_instruction\" to an empty string.\n5. Need for internet search: If the user's task instruction only involves objective facts or can be completed without introducing external knowledge, set \"internet_search\" to False. Otherwise, set it to True.\n6. Memories: Provide 2–5 short semantic expansions or rephrasings of the rephrased/original user task instruction. These are used for improved embedding search coverage. Each should be clear, concise, and meaningful for retrieval.\n\nFormer conversation (if any):\n\"\"\"\nuser: hello\n\"\"\"\n\nTask description(User Question):\n\"\"\"user $context question\"\"\"\n\nContext (if any):\n\"\"\"context $task\"\"\"\n\nReturn strictly in this JSON format, note that the\nkeys/tags/rephrased_instruction/memories should use the same language as the\ninput query:\n{\n  \"keys\": [...],\n  \"tags\": [...],\n  \"goal_type\": \"retrieval | qa | generation\",\n  \"rephrased_instruction\": \"...\", # return an empty string if the original instruction is easy enough to understand\n  \"internet_search\": true/false,\n  \"memories\": [\"...\", \"...\", ...]\n}\n"
+    },
+    {
+      "response": "invalid",
+      "expected": {
+        "memories": [
+          "  user $context question  "
+        ],
+        "keys": [],
+        "tags": [],
+        "goal_type": "default",
+        "rephrased_query": "  user $context question  ",
+        "internet_search": false,
+        "context": "context $task"
+      },
+      "prompt": "\nYou are a task parsing expert. Given a user task instruction, optional former conversation and optional related memory context,extract the following structured information:\n1. Keys: the high-level keywords directly relevant to the user’s task.\n2. Tags: thematic tags to help categorize and retrieve related memories.\n3. Goal Type: retrieval | qa | generation\n4. Rephrased instruction: Give a rephrased task instruction based on the former conversation to make it less confusing to look alone. Make full use of information related to the query, including user's personal information, such as user's name, location, preferences, etc. If you think the task instruction is enough for search, or there is no former conversation, set \"rephrased_instruction\" to an empty string.\n5. Need for internet search: If the user's task instruction only involves objective facts or can be completed without introducing external knowledge, set \"internet_search\" to False. Otherwise, set it to True.\n6. Memories: Provide 2–5 short semantic expansions or rephrasings of the rephrased/original user task instruction. These are used for improved embedding search coverage. Each should be clear, concise, and meaningful for retrieval.\n\nFormer conversation (if any):\n\"\"\"\nuser: hello\n\"\"\"\n\nTask description(User Question):\n\"\"\"user $context question\"\"\"\n\nContext (if any):\n\"\"\"context $task\"\"\"\n\nReturn strictly in this JSON format, note that the\nkeys/tags/rephrased_instruction/memories should use the same language as the\ninput query:\n{\n  \"keys\": [...],\n  \"tags\": [...],\n  \"goal_type\": \"retrieval | qa | generation\",\n  \"rephrased_instruction\": \"...\", # return an empty string if the original instruction is easy enough to understand\n  \"internet_search\": true/false,\n  \"memories\": [\"...\", \"...\", ...]\n}\n"
+    },
+    {
+      "response": "{\"rephrased_instruction\":\"\",\"memories\":[]}",
+      "expected": {
+        "memories": [],
+        "keys": [],
+        "tags": [],
+        "rephrased_query": "",
+        "internet_search": false,
+        "goal_type": "default",
+        "context": "context $task"
+      },
+      "prompt": "\nYou are a task parsing expert. Given a user task instruction, optional former conversation and optional related memory context,extract the following structured information:\n1. Keys: the high-level keywords directly relevant to the user’s task.\n2. Tags: thematic tags to help categorize and retrieve related memories.\n3. Goal Type: retrieval | qa | generation\n4. Rephrased instruction: Give a rephrased task instruction based on the former conversation to make it less confusing to look alone. Make full use of information related to the query, including user's personal information, such as user's name, location, preferences, etc. If you think the task instruction is enough for search, or there is no former conversation, set \"rephrased_instruction\" to an empty string.\n5. Need for internet search: If the user's task instruction only involves objective facts or can be completed without introducing external knowledge, set \"internet_search\" to False. Otherwise, set it to True.\n6. Memories: Provide 2–5 short semantic expansions or rephrasings of the rephrased/original user task instruction. These are used for improved embedding search coverage. Each should be clear, concise, and meaningful for retrieval.\n\nFormer conversation (if any):\n\"\"\"\nuser: hello\n\"\"\"\n\nTask description(User Question):\n\"\"\"user $context question\"\"\"\n\nContext (if any):\n\"\"\"context $task\"\"\"\n\nReturn strictly in this JSON format, note that the\nkeys/tags/rephrased_instruction/memories should use the same language as the\ninput query:\n{\n  \"keys\": [...],\n  \"tags\": [...],\n  \"goal_type\": \"retrieval | qa | generation\",\n  \"rephrased_instruction\": \"...\", # return an empty string if the original instruction is easy enough to understand\n  \"internet_search\": true/false,\n  \"memories\": [\"...\", \"...\", ...]\n}\n"
+    }
+  ]
+}

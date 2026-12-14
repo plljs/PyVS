@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_chats_title">Obrolan ponsel</string>
+    <string name="phone_chats_open">Daftar obrolan</string>
+    <string name="phone_chats_more">Fitur lainnya</string>
+    <string name="phone_chats_reload">Segarkan obrolan</string>
+    <string name="phone_chats_count">%1$d obrolan</string>
+    <string name="phone_chats_loading">Memuat obrolan…</string>
+    <string name="phone_chats_empty">Belum ada obrolan. Ketuk tombol obrolan baru di atas untuk memulai.</string>
+    <string name="phone_chats_load_failed">Obrolan tidak dapat dimuat. Ketuk untuk mencoba lagi.</string>
+    <string name="phone_chats_create_failed">Obrolan tidak dapat dibuat. Obrolan yang ada tidak berubah.</string>
+</resources>

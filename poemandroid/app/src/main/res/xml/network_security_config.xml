@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  默认只走 https,只信任系统证书:不再信任用户安装的 CA,也不再全局放行明文 http。
+  明文 http 只放行本机回环和模拟器宿主(开发、本机跑的模型服务)。
+  局域网里的 http 模型服务(如 http://192.168.1.10:11434/v1)在这里放行不了:
+  Android 的 domain-config 不支持网段,只能按域名/IP 逐个列出。需要时请给该服务配 https,
+  或在下方 domain-config 里加上那台机器的具体 IP。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

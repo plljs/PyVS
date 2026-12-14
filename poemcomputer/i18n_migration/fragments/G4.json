@@ -1,0 +1,20 @@
+{
+  "en": {
+    "cli.memosDreamInference.toolCalls": "Dream model returned tool calls instead of text",
+    "cli.memosDreamInference.invalidJson": "Dream model returned invalid JSON: {error}",
+    "cli.memosDreamInference.missingSummary": "Dream model response is missing summary",
+    "cli.memosDreamInference.missingEnrichment": "Dream model response is missing enrichment",
+    "cli.memosEmbeddingRuntime.notConfigured": "memoryEmbedding is not configured",
+    "cli.memosCubeRuntime.addPartiallyCompleted": "cube add partially completed; committed memories remain saved: {output}",
+    "cli.context.noResumableMessages": "context: no resumable session messages; TS /context analyzes model-visible messages after compact boundary/context collapse/microcompact, so Rust CLI cannot produce a context usage table without a loaded transcript (set POEM_CONFIG_DIR / CLAUDE_CONFIG_DIR and currentSessionId, resume a session, or use TUI history)"
+  },
+  "zh": {
+    "cli.memosDreamInference.toolCalls": "Dream 模型返回了工具调用，而不是文本",
+    "cli.memosDreamInference.invalidJson": "Dream 模型返回了无效的 JSON：{error}",
+    "cli.memosDreamInference.missingSummary": "Dream 模型的响应缺少 summary",
+    "cli.memosDreamInference.missingEnrichment": "Dream 模型的响应缺少 enrichment",
+    "cli.memosEmbeddingRuntime.notConfigured": "未配置 memoryEmbedding",
+    "cli.memosCubeRuntime.addPartiallyCompleted": "cube 添加部分完成；已提交的记忆仍已保存：{output}",
+    "cli.context.noResumableMessages": "context: no resumable session messages；TS 版 /context 会分析压缩边界、上下文折叠和微压缩之后模型可见的消息，因此在没有加载会话记录时，Rust CLI 无法生成上下文用量表（请设置 POEM_CONFIG_DIR / CLAUDE_CONFIG_DIR 与 currentSessionId、恢复一个会话，或使用 TUI 历史）"
+  }
+}

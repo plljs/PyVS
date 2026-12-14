@@ -1,0 +1,30 @@
+[package]
+name = "chat-recency-regression"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Compile the production session manager without the unrelated agent DLL.
+[workspace]
+
+[dependencies]
+dirs = "5"
+poem-config = { path = "../../crates/poem-config" }
+poem-session = { path = "../../crates/poem-session" }
+poem-protocol = { path = "../../crates/poem-protocol" }
+poem-i18n = { path = "../../crates/poem-i18n" }
+poem-db = { path = "../../crates/poem-db" }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.12"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+regex = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+poem-web = { path = "../../crates/poem-web" }
+ureq = { version = "=3.3.0", default-features = false }
+tempfile = "3"

@@ -1,0 +1,37 @@
+[package]
+name = "poem-lsp"
+version = "1.5.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# 国际化
+poem-i18n = { path = "../poem-i18n" }
+# 异步运行时（用于进程 spawn 和 IO）
+tokio = { version = "1", features = ["process", "io-util", "rt", "sync", "time", "macros", "fs"] }
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 日志
+tracing = "0.1"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+poem-sandbox = { path = "../poem-sandbox" }
+
+[lib]
+name = "poem_lsp"
+path = "src/lib.rs"
+
+# Unix 上用进程组终止 LSP 服务器及其子进程。
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "server_recovery"
+path = "tests/server_recovery.rs"
+harness = false

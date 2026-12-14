@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_a11y">접근성 자동으로 켜기</string>
+    <string name="rec_default_on">기본적으로 켜짐</string>
+    <string name="rec_learn_what">이 항목들은 무엇을 하나요?</string>
+    <string name="rec_a11y_body">Poem는 접근성을 이용해 화면의 글자와 버튼을 읽어요. 이 기능을 켜면 Poem가 시스템 설정에서 자체 접근성 서비스를 대신 켜 줘요. 이미 켜 둔 다른 접근성 서비스에는 영향이 없어요. 이 기능을 끄면 Poem가 자체 서비스도 꺼요.</string>
+    <string name="rec_battery">배터리 제한 없음</string>
+    <string name="rec_battery_body">이 기능을 켜면 Poem가 시스템의 배터리 최적화 예외 목록에 추가돼요. 전력 절약을 이유로 백그라운드에서 종료되지 않아 휴대전화 제어가 덜 끊겨요. 배터리를 조금 더 쓸 수 있어요. 끄면 시스템 기본값으로 돌아가요.</string>
+    <string name="rec_boot">재부팅 후 복원</string>
+    <string name="rec_boot_body">“무선 디버깅”은 재부팅하면 저절로 꺼져요. 이 기능을 켜면 Poem가 시작할 때 무선 디버깅을 다시 켜고 다시 연결해요. “시스템 설정 수정” 권한이 필요하며, 무선 디버깅을 켜는 데만 사용해요. 신뢰한 Wi-Fi에서만 동작해요. 이 기능을 끄거나 페어링을 해제하면 권한을 반환해요.</string>
+    <string name="rec_auto_wireless">무선 디버깅 자동으로 켜기</string>
+    <string name="rec_auto_wireless_body">Wi-Fi가 끊기거나 휴대전화를 재부팅하면 시스템이 “무선 디버깅”을 꺼요. 휴대전화 제어는 보통 무선 디버깅이 필요 없고, Poem 업데이트 후처럼 다시 시작할 때만 필요해요. 이 기능을 켜면 그런 때 Wi-Fi에 연결되어 있으면 Poem가 무선 디버깅을 켜고 다시 연결해요. 대신 꺼 주지는 않아요. “재부팅 후 복원”과 같은 “시스템 설정 수정” 권한을 쓰며, 허용한 Wi-Fi에서만 동작해요. 끄면 Poem가 이 동작을 멈춰요.</string>
+    <string name="rec_need_setup">먼저 휴대전화 제어 설정을 마치세요</string>
+    <string name="rec_failed">완료하지 못했어요. 휴대전화 제어가 준비됐는지 확인하고 다시 시도하세요.</string>
+    <string name="rec_working">처리 중…</string>
+    <string name="rec_restarted_at">%1$s에 접근성 서비스가 자동으로 다시 시작됐어요.</string>
+    <string name="rec_not_allowed_here">이 Wi-Fi에서는 아직 무선 디버깅이 허용되지 않아 Poem가 켤 수 없어요. 한 번 직접 켜고, 물어볼 때 “이 네트워크에서 항상 허용”을 선택하세요. 그다음부터는 Poem가 알아서 켤 수 있어요.</string>
+    <string name="rec_refused">이 휴대전화에서는 Poem가 무선 디버깅을 켤 수 없어요. 필요할 때 직접 켜면 Poem가 연결해요.</string>
+    <string name="rec_gave_up">Poem가 무선 디버깅을 여러 번 켰지만 휴대전화 제어가 시작되지 않아 중단했어요. Wi-Fi를 바꾸거나 휴대전화 제어에서 다시 시도를 누르면 Poem가 다시 시도해요.</string>
+    <string name="rec_permission_missing">지난 시작 때 권한이 없어져서 복원하지 못했어요. 이 스위치를 껐다가 다시 켜세요.</string>
+    <string name="rec_setting_unavailable">이 휴대전화에서는 Poem가 시작할 때 무선 디버깅을 켤 수 없어요. 재부팅한 뒤 직접 켜면 Poem가 연결해요.</string>
+    <string name="rec_not_recovered">지난 시작 때 자동으로 다시 연결하지 못했어요. 신뢰한 Wi-Fi에 연결되어 있고 무선 디버깅이 켜져 있는지 확인하면 Poem가 연결해요.</string>
+    <string name="rec_needs_pairing">무선 디버깅을 페어링한 뒤에만 쓸 수 있어요. 도우미를 USB 명령으로 시작했다면 휴대전화를 재부팅한 뒤 그 명령을 다시 실행하세요.</string>
+    <string name="rec_shizuku_no_wireless">Shizuku가 선택된 동안에는 무선 디버깅을 사용하지 않습니다. Shizuku가 실행되면 Poem는 Shizuku를 통해 다시 연결됩니다.</string>
+</resources>

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "computer-use",
+  "version": "1.3.2",
+  "description": "Let the agent see and operate desktop applications, with a private hidden desktop, per-window approval and a settings page.",
+  "author": {
+    "name": "JensenLi"
+  },
+  "keywords": [
+    "computer-use",
+    "desktop",
+    "automation",
+    "mcp"
+  ],
+  "extensions": {
+    "com.poem": {
+      "apiVersion": "1",
+      "minHostVersion": "1.1.0",
+      "runtime": {
+        "kind": "native",
+        "protocol": "mcp",
+        "entries": {
+          "windows-x86_64": "bin/poem-computer-use.exe"
+        }
+      },
+      "capabilities": [
+        "mcp",
+        "page"
+      ],
+      "permissions": [
+        "host.plugin.settings"
+      ],
+      "ui": {
+        "entry": "web/index.html",
+        "title": "Computer Use",
+        "navigation": "settings-only",
+        "settingsTab": {
+          "id": "computerUse",
+          "group": "system",
+          "title": "Computer Use",
+          "keywords": [
+            "computer use",
+            "desktop",
+            "isolation",
+            "hidden desktop",
+            "window",
+            "agent",
+            "high risk",
+            "智能体",
+            "操控",
+            "桌面",
+            "隔离",
+            "隐藏桌面",
+            "高风险",
+            "启用"
+          ]
+        },
+        "dialog": {
+          "title": "Computer Use",
+          "marker": "poemai://settings/computerUse"
+        }
+      },
+      "i18n": {
+        "zh-CN": {
+          "name": "电脑操控",
+          "description": "让智能体查看并操作桌面应用，带私有隐藏桌面、按窗口授权和设置页。"
+        },
+        "en-US": {
+          "name": "Computer Use",
+          "description": "Let the agent see and operate desktop applications, with a private hidden desktop, per-window approval and a settings page."
+        }
+      }
+    }
+  }
+}

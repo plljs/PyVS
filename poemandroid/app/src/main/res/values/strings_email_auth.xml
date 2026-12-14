@@ -1,0 +1,24 @@
+<resources>
+    <string name="email_auth_code">Email verification code</string>
+    <string name="email_auth_old_code">Current email verification code</string>
+    <string name="email_auth_send">Send verification code</string>
+    <string name="email_auth_sending">Sending…</string>
+    <string name="email_auth_resend">Resend in %1$d s</string>
+    <string name="email_auth_forgot">Forgot password?</string>
+    <string name="email_auth_reset">Reset password</string>
+    <string name="email_auth_reset_hint">Use your verified email to reset your password. Your conversations and settings are preserved. Use 8–64 characters including letters and numbers.</string>
+    <string name="email_auth_reset_done">Password reset. Sign in with your new password.</string>
+    <string name="email_auth_bind">Verify and bind email</string>
+    <string name="email_auth_verified">Verified</string>
+    <string name="email_auth_unverified">Verify your email before changing security settings.</string>
+    <string name="email_auth_hint">Check your inbox and spam folder. Do not share the code.</string>
+    <string name="email_auth_password_rules">Use 8–64 characters including letters and numbers, without spaces.</string>
+    <string name="email_auth_sent">If the address is eligible, a code will arrive. Check your inbox and spam folder.</string>
+    <string name="email_auth_expired">The code has expired. Request a new one.</string>
+    <string name="email_auth_invalid_email">Enter a valid email address.</string>
+    <string name="email_auth_invalid_code">The email code is incorrect or expired. Request a new one.</string>
+    <string name="email_auth_email_taken">This email belongs to another account. Use a different email.</string>
+    <string name="email_auth_unavailable">Email service is not configured. Contact your administrator.</string>
+    <string name="email_auth_send_failed">The code could not be sent. Try again later.</string>
+    <string name="email_auth_rate_limited">Too many code requests. Try again later.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_regenerate">Yeniden oluştur</string>
+    <string name="chat_regenerate_failed">Yeniden oluşturulamadı. Lütfen tekrar deneyin.</string>
+    <string name="chat_regenerate_reattach">Eksik ekleri veya ekran görüntüsünü yeniden ekleyin, sonra geri yüklenen mesajı gönderin.</string>
+    <string name="chat_regenerate_not_sent">Mesaj hazır. Gereksinimleri kontrol edip yeniden gönderin.</string>
+    <string name="chat_action_failed">İşlem başarısız: %1$s</string>
+    <string name="message_select_all">Tümünü seç</string>
+    <string name="message_copy_selection">Seçimi kopyala</string>
+    <string name="message_selection_close">Metin seçimini kapat</string>
+    <string name="message_selection_hint">Metin seçmek için seçim tutamaçlarını sürükleyin. Uzun mesajlar kaydırılabilir.</string>
+</resources>

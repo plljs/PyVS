@@ -1,0 +1,748 @@
+{
+  "source_sha256": {
+    "image_parser.py": "0f2bd9e23926bf1306c504a293f09785f26b5bc990928f6b699a21103b5ad3c8",
+    "file_content_parser.py": "8f429a0fa273064c6f5c4a7b4fb09ccb266a77057048c5f38f70042b98b9d626"
+  },
+  "cases": [
+    {
+      "name": "image_normalize_skip",
+      "kind": "image",
+      "response": "{\"memory list\": [{\"value\": \" fact \", \"memory_type\": \"用户记忆\", \"tags\": [\"IMAGE\"]}, {\"value\": \"bad\", \"tags\": [3]}, {\"value\": \"  \"}, {\"value\": \"second\", \"memory_type\": \"strange\"}], \"summary\": \"background\"}",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "UserMemory",
+          "tags": [
+            "IMAGE",
+            "visual"
+          ],
+          "key": "fact",
+          "background": "background",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "fact",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "en"
+        },
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "image",
+            "visual"
+          ],
+          "key": "second",
+          "background": "background",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "second",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "en"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": [
+        "fact",
+        "second"
+      ]
+    },
+    {
+      "name": "image_summary",
+      "kind": "image",
+      "response": "{\"summary\":\"actual summary\"}",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "image",
+            "visual"
+          ],
+          "key": "actual summary",
+          "background": "actual summary",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "actual summary",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "en"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": [
+        "actual summary"
+      ]
+    },
+    {
+      "name": "image_default_summary",
+      "kind": "image",
+      "response": "{\"unused\":true}",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "image",
+            "visual"
+          ],
+          "key": "Image analyzed but no specific memories extracted.",
+          "background": "Image analyzed but no specific memories extracted.",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "Image analyzed but no specific memories extracted.",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "en"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": [
+        "Image analyzed but no specific memories extracted."
+      ]
+    },
+    {
+      "name": "image_invalid",
+      "kind": "image",
+      "response": "invalid",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": []
+    },
+    {
+      "name": "image_empty",
+      "kind": "image",
+      "response": "",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": []
+    },
+    {
+      "name": "image_exception",
+      "kind": "image",
+      "response": null,
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "image",
+            "visual"
+          ],
+          "key": "Image analyzed: https://example.test/image.png",
+          "background": "Image processing encountered an error.",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "Image analyzed: https://example.test/image.png",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "en"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": [
+        "Image analyzed: https://example.test/image.png"
+      ]
+    },
+    {
+      "name": "image_embedding_partial",
+      "kind": "image",
+      "response": "{\"memory list\":[{\"value\":\"bad\"},{\"value\":\"good\"}]}",
+      "embed_fail": "bad",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "image",
+            "visual"
+          ],
+          "key": "good",
+          "background": "",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "good",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "en"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": [
+        "bad",
+        "good"
+      ]
+    },
+    {
+      "name": "image_wrong_list_string",
+      "kind": "image",
+      "response": "{\"memory list\":\"not an array\",\"summary\":\"must not become fallback\"}",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an intelligent memory assistant. Please analyze the provided image based on the contextual information (if any) and extract meaningful information that should be remembered.\n\nPlease extract:\n1. **Visual Content**: What objects, people, scenes, or text are visible in the image?\n2. **Key Information**: What important details, facts, or information can be extracted?\n3. **User Relevance**: What aspects of this image might be relevant to the user's memory?\n\nReturn a valid JSON object with the following structure:\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a unique and concise memory title>,\n      \"memory_type\": <string, \"LongTermMemory\" or \"UserMemory\">,\n      \"value\": <a detailed, self-contained description of what should be remembered from the image>,\n      \"tags\": <a list of relevant keywords (e.g., [\"image\", \"visual\", \"scene\", \"object\"])>\n    },\n    ...\n  ],\n  \"summary\": <a natural paragraph summarizing the image content, 120–200 words>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` and `memory_type` fields should match the language of the user's context if available, otherwise use English.\n- Keep `memory_type` in English.\n\nExample:\nReference context:\nrole-user: I plan to carry this for hiking at Mount Siguniang\nrole-Bob: Me too\n\nImage URL to be analyzed: https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"Cylindrical Carry-On Item Attached to Hiking Backpack\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"An outdoor hiking backpack has a black cylindrical carry-on item secured to its side with webbing straps. The cylinder is positioned vertically, with a length close to the height of the backpack’s side pocket. The exterior is dark-colored with a textured or perforated surface, clearly designed for outdoor use and convenient access while walking.\",\n      \"tags\": [\"outdoor\", \"hiking\", \"backpack\", \"side-mounted\", \"carry-on item\"]\n    },\n    {\n      \"key\": \"Mount Siguniang Hiking Equipment Plan\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"Both the user and Bob explicitly plan to carry this outdoor backpack during their hiking trip to Mount Siguniang, indicating that this carrying setup has been included in their preparation for a high-altitude hiking journey.\",\n      \"tags\": [\"user plan\", \"Mount Siguniang\", \"hiking\", \"trekking trip\"]\n    }\n  ],\n  \"summary\": \"The image presents a typical hiking setup in an outdoor context. A hiking or travel backpack has a black cylindrical carry-on item attached to its side, suggesting a lightweight and practical configuration for long-distance walking. The overall visual tone emphasizes mobility and convenience. The accompanying text highlights ease of travel, no installation required, and suitability for carrying while on the move. Clear specifications for the cylindrical item are also shown, including its width (approximately 2.56 inches), height (approximately 9.76 inches), and net weight (about 1.45 pounds), underscoring its compact size and manageable weight. Combined with the provided context, this setup is planned for a hiking trip to Mount Siguniang, giving the image a clear personal usage scenario and long-term memory relevance.\"\n}\n\nIf context is provided, incorporate it into the extraction. If no context is given, extract only the key information from the image.\n\nReference context:\n\n\nFocus on extracting factual, observable information from the image. Avoid speculation unless clearly relevant to user memory."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": []
+    },
+    {
+      "name": "image_chinese_context",
+      "kind": "image",
+      "response": "{\"summary\":\"中文描述\"}",
+      "contexts": [
+        "用户喜欢中国画"
+      ],
+      "language": "en",
+      "message": {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://example.test/image.png",
+          "detail": "high"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "image",
+            "visual"
+          ],
+          "key": "中文描述",
+          "background": "中文描述",
+          "info": {
+            "origin": "trusted"
+          },
+          "memory": "中文描述",
+          "source_type": "image",
+          "source_content": "https://example.test/image.png",
+          "source_lang": "zh"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "您是一个智能记忆助手。请根据上下文信息（如有）分析提供的图像并提取应该被记住的有意义信息。\n\n请提取：\n1. **视觉内容**：图像中可见的物体、人物、场景或文字是什么？\n2. **关键信息**：可以提取哪些重要的细节、事实或信息？\n3. **用户相关性**：图像的哪些方面可能与用户的记忆相关？\n\n返回一个有效的 JSON 对象，格式如下：\n{\n  \"memory list\": [\n    {\n      \"key\": <字符串，一个唯一且简洁的记忆标题>,\n      \"memory_type\": <字符串，\"LongTermMemory\" 或 \"UserMemory\">,\n      \"value\": <一个详细、自包含的描述，说明应该从图像中记住什么>,\n      \"tags\": <相关关键词列表（例如：[\"图像\", \"视觉\", \"场景\", \"物体\"]）>\n    },\n    ...\n  ],\n  \"summary\": <一个自然段落，总结图像内容，120-200字>\n}\n\n语言规则：\n- `key`、`value`、`tags`、`summary` 和 `memory_type` 字段应该与用户上下文的语言匹配（如果可用），否则使用中文。\n- `memory_type` 保持英文。\n\n例子：\n参考的上下文：\nrole-user: 我打算背这个去四姑娘山徒步\nrole-bob: 我也是\n\n待解析的url：https://xxxxxx.jpg\n{\n  \"memory list\": [\n    {\n      \"key\": \"徒步背包侧挂圆柱形随行物品\",\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": \"一只户外徒步背包侧面通过织带固定了一件黑色圆柱形随行物品。圆柱体纵向放置，长度接近背包侧袋高度，外壳为深色并带有防滑或透气纹理，整体外观明显为户外使用设计，方便在行走过程中快速取放。\",\n      \"tags\": [\"户外\", \"徒步\", \"背包\", \"侧挂\", \"随行物品\"]\n    },\n    {\n      \"key\": \"四姑娘山徒步随身装备计划\",\n      \"memory_type\": \"UserMemory\",\n      \"value\": \"用户和Bob明确计划在四姑娘山徒步行程中背负该款户外背包，说明这套背负方式已被纳入他们高海拔徒步行程的装备准备中。\",\n      \"tags\": [\"用户计划\", \"四姑娘山\", \"徒步\", \"登山行程\"]\n    }\n  ],\n  \"summary\": \"画面展示了一种典型的徒步出行配置：一只登山或旅行背包侧边固定着一件黑色圆柱形随行物品，整体氛围明显指向户外行走和轻量化携带场景。画面中的文字强调轻便、无需安装、适合随身携带的使用理念，并直接给出了随行物品的尺寸与重量信息（宽度约2.56英寸、高度约9.76英寸、净重约1.45磅），突出了便于背负和长时间携行的特点。结合用户给出的背景，这套装备被计划用于四姑娘山徒步，具备清晰的个人使用情境和长期记忆价值。\"\n}\n\n如果给定了上下文，就结合上下文信息进行提取，如果没有给定上下文，请直接提取图片的关键信息。\n参考的上下文：\n用户喜欢中国画\n\n专注于从图像中提取事实性、可观察的信息。除非与用户记忆明显相关，否则避免推测。\n"
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "https://example.test/image.png",
+                  "detail": "high"
+                }
+              }
+            ]
+          }
+        ]
+      ],
+      "embeddings": [
+        "中文描述"
+      ]
+    },
+    {
+      "name": "file_normal",
+      "kind": "file",
+      "chunks": [
+        "document chunk"
+      ],
+      "response": "{\"memory list\":[{\"value\":\" fact \",\"key\":\"heading\",\"tags\":[\"doc\"],\"memory_type\":\"UserMemory\"}]}",
+      "message": {
+        "type": "file",
+        "file": {
+          "file_data": "https://example.test/file.txt",
+          "filename": "file.txt",
+          "file_id": "f1"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "UserMemory",
+          "tags": [
+            "doc",
+            "mode:fine",
+            "multimodal:file"
+          ],
+          "key": "heading",
+          "background": "",
+          "info": {
+            "origin": "trusted",
+            "file_id": "f1"
+          },
+          "memory": "fact",
+          "source_type": "file",
+          "source_content": "document chunk"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "You are an expert text analyst for a search and retrieval system.\nYour task is to process a document chunk and generate a single, structured JSON object.\n\nPlease perform:\n1. Organize the document chunk into useful retrieval memories using the smallest complete record as the unit. The memories should be minimally redundant and collectively cover the important source information.\n   - A memory should answer one natural question on its own. Keep attributes, qualifiers, values, and relationships that belong to the same record together.\n   - Split content when it contains distinct subjects, rules, conditions, decisions, events, or data records that are independently useful for retrieval.\n   - But do not split one fact, rule, record, or short list into fragments merely because it contains multiple fields or peer items.\n2. Treat tables, lists, statistics, measurements, prices, dates, percentages, rankings, identifiers, and other structured or numerical content as high-priority information.\n   - Preserve every row and the relationship between its row label and column values, including units, currencies, signs, ranges, and original category or rank names.\n   - For a data table, normally create one memory per complete row and include the row label plus all related column values in that memory. Do not split one row into separate memories for individual cells or columns.\n   - Keep a simple list of peer items together when the items share one subject and have no item-specific conditions, values, or explanations. Split list entries only when they carry independently meaningful details.\n   - Never replace exact values or lower rows with vague summaries such as \"and so on\", \"decreasing progressively\", or \"other entries are similar\".\n   - Do not calculate, normalize, rename, reorder, or \"correct\" values and labels unless the source explicitly provides the correction.\n3. Identify key information that reflects factual content, insights, decisions, or implications from the documents — including any notable themes, conclusions, or data points. Allow a reader to fully understand the essence of the chunk without reading the original text.\n4. Resolve all time, person, location, and event references clearly:\n   - Convert relative time expressions (e.g., “last year,” “next quarter”) into absolute dates if context allows.\n   - Clearly distinguish between event time and document time.\n   - If uncertainty exists, state it explicitly (e.g., “around 2024,” “exact date unclear”).\n   - Never invent a missing year or date. Use document-level context only when it unambiguously identifies the same event or subject.\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate entities with the same name if applicable.\n5. Always write from a third-person perspective, referring to the subject or content clearly rather than using first-person (\"I\", \"me\", \"my\").\n6. Do not omit any information that is likely to be important or memorable from the document summaries.\n   - Include all key facts, insights, emotional tones, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be contextually meaningful.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a concise title of the `value` field>,\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": <A clear, accurate, and self-contained smallest complete record, preserving closely related fields, exact structured values, and their relationships — written in English if the input memory items are in English, or in Chinese if the input is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    }\n    ...\n  ],\n  \"summary\": <a concise summary of the document chunk>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input document summaries.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nUse the reference context only to disambiguate the current chunk, such as identifying the document, event, subject, or year. Do not create a memory solely from the reference context unless the same fact is supported by the current document chunk. If no context is given, directly process the document information.\nReference context:\n\n\nDocument chunk:\ndocument chunk\n\nYour Output:"
+          }
+        ]
+      ],
+      "embeddings": [
+        "fact",
+        "document chunk"
+      ]
+    },
+    {
+      "name": "file_invalid",
+      "kind": "file",
+      "chunks": [
+        "document chunk"
+      ],
+      "response": "invalid",
+      "message": {
+        "type": "file",
+        "file": {
+          "file_data": "https://example.test/file.txt",
+          "filename": "file.txt",
+          "file_id": "f1"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "mode:fine",
+            "multimodal:file",
+            "fallback:raw",
+            "chunk:1/1",
+            "document",
+            "chunk"
+          ],
+          "key": "document chunk",
+          "background": "",
+          "info": {
+            "origin": "trusted",
+            "file_id": "f1"
+          },
+          "memory": "document chunk",
+          "source_type": "file",
+          "source_content": "document chunk"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "You are an expert text analyst for a search and retrieval system.\nYour task is to process a document chunk and generate a single, structured JSON object.\n\nPlease perform:\n1. Organize the document chunk into useful retrieval memories using the smallest complete record as the unit. The memories should be minimally redundant and collectively cover the important source information.\n   - A memory should answer one natural question on its own. Keep attributes, qualifiers, values, and relationships that belong to the same record together.\n   - Split content when it contains distinct subjects, rules, conditions, decisions, events, or data records that are independently useful for retrieval.\n   - But do not split one fact, rule, record, or short list into fragments merely because it contains multiple fields or peer items.\n2. Treat tables, lists, statistics, measurements, prices, dates, percentages, rankings, identifiers, and other structured or numerical content as high-priority information.\n   - Preserve every row and the relationship between its row label and column values, including units, currencies, signs, ranges, and original category or rank names.\n   - For a data table, normally create one memory per complete row and include the row label plus all related column values in that memory. Do not split one row into separate memories for individual cells or columns.\n   - Keep a simple list of peer items together when the items share one subject and have no item-specific conditions, values, or explanations. Split list entries only when they carry independently meaningful details.\n   - Never replace exact values or lower rows with vague summaries such as \"and so on\", \"decreasing progressively\", or \"other entries are similar\".\n   - Do not calculate, normalize, rename, reorder, or \"correct\" values and labels unless the source explicitly provides the correction.\n3. Identify key information that reflects factual content, insights, decisions, or implications from the documents — including any notable themes, conclusions, or data points. Allow a reader to fully understand the essence of the chunk without reading the original text.\n4. Resolve all time, person, location, and event references clearly:\n   - Convert relative time expressions (e.g., “last year,” “next quarter”) into absolute dates if context allows.\n   - Clearly distinguish between event time and document time.\n   - If uncertainty exists, state it explicitly (e.g., “around 2024,” “exact date unclear”).\n   - Never invent a missing year or date. Use document-level context only when it unambiguously identifies the same event or subject.\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate entities with the same name if applicable.\n5. Always write from a third-person perspective, referring to the subject or content clearly rather than using first-person (\"I\", \"me\", \"my\").\n6. Do not omit any information that is likely to be important or memorable from the document summaries.\n   - Include all key facts, insights, emotional tones, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be contextually meaningful.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a concise title of the `value` field>,\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": <A clear, accurate, and self-contained smallest complete record, preserving closely related fields, exact structured values, and their relationships — written in English if the input memory items are in English, or in Chinese if the input is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    }\n    ...\n  ],\n  \"summary\": <a concise summary of the document chunk>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input document summaries.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nUse the reference context only to disambiguate the current chunk, such as identifying the document, event, subject, or year. Do not create a memory solely from the reference context unless the same fact is supported by the current document chunk. If no context is given, directly process the document information.\nReference context:\n\n\nDocument chunk:\ndocument chunk\n\nYour Output:"
+          }
+        ]
+      ],
+      "embeddings": [
+        "document chunk"
+      ]
+    },
+    {
+      "name": "file_no_llm",
+      "kind": "file",
+      "chunks": [
+        "document chunk"
+      ],
+      "response": "unused",
+      "no_llm": true,
+      "message": {
+        "type": "file",
+        "file": {
+          "file_data": "https://example.test/file.txt",
+          "filename": "file.txt",
+          "file_id": "f1"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "mode:fine",
+            "multimodal:file",
+            "fallback:no_llm",
+            "chunk:1/1",
+            "document",
+            "chunk"
+          ],
+          "key": "document chunk",
+          "background": "",
+          "info": {
+            "origin": "trusted",
+            "file_id": "f1"
+          },
+          "memory": "document chunk",
+          "source_type": "file",
+          "source_content": "document chunk"
+        }
+      ],
+      "calls": [],
+      "embeddings": [
+        "document chunk"
+      ]
+    },
+    {
+      "name": "file_partial_then_failure",
+      "kind": "file",
+      "chunks": [
+        "document chunk"
+      ],
+      "response": "{\"memory list\":[{\"value\":\"first\"},{\"value\":3}]}",
+      "message": {
+        "type": "file",
+        "file": {
+          "file_data": "https://example.test/file.txt",
+          "filename": "file.txt",
+          "file_id": "f1"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "mode:fine",
+            "multimodal:file",
+            "fallback:raw",
+            "chunk:1/1",
+            "document",
+            "chunk"
+          ],
+          "key": "document chunk",
+          "background": "",
+          "info": {
+            "origin": "trusted",
+            "file_id": "f1"
+          },
+          "memory": "document chunk",
+          "source_type": "file",
+          "source_content": "document chunk"
+        }
+      ],
+      "calls": [
+        [
+          {
+            "role": "user",
+            "content": "You are an expert text analyst for a search and retrieval system.\nYour task is to process a document chunk and generate a single, structured JSON object.\n\nPlease perform:\n1. Organize the document chunk into useful retrieval memories using the smallest complete record as the unit. The memories should be minimally redundant and collectively cover the important source information.\n   - A memory should answer one natural question on its own. Keep attributes, qualifiers, values, and relationships that belong to the same record together.\n   - Split content when it contains distinct subjects, rules, conditions, decisions, events, or data records that are independently useful for retrieval.\n   - But do not split one fact, rule, record, or short list into fragments merely because it contains multiple fields or peer items.\n2. Treat tables, lists, statistics, measurements, prices, dates, percentages, rankings, identifiers, and other structured or numerical content as high-priority information.\n   - Preserve every row and the relationship between its row label and column values, including units, currencies, signs, ranges, and original category or rank names.\n   - For a data table, normally create one memory per complete row and include the row label plus all related column values in that memory. Do not split one row into separate memories for individual cells or columns.\n   - Keep a simple list of peer items together when the items share one subject and have no item-specific conditions, values, or explanations. Split list entries only when they carry independently meaningful details.\n   - Never replace exact values or lower rows with vague summaries such as \"and so on\", \"decreasing progressively\", or \"other entries are similar\".\n   - Do not calculate, normalize, rename, reorder, or \"correct\" values and labels unless the source explicitly provides the correction.\n3. Identify key information that reflects factual content, insights, decisions, or implications from the documents — including any notable themes, conclusions, or data points. Allow a reader to fully understand the essence of the chunk without reading the original text.\n4. Resolve all time, person, location, and event references clearly:\n   - Convert relative time expressions (e.g., “last year,” “next quarter”) into absolute dates if context allows.\n   - Clearly distinguish between event time and document time.\n   - If uncertainty exists, state it explicitly (e.g., “around 2024,” “exact date unclear”).\n   - Never invent a missing year or date. Use document-level context only when it unambiguously identifies the same event or subject.\n   - Include specific locations if mentioned.\n   - Resolve all pronouns, aliases, and ambiguous references into full names or identities.\n   - Disambiguate entities with the same name if applicable.\n5. Always write from a third-person perspective, referring to the subject or content clearly rather than using first-person (\"I\", \"me\", \"my\").\n6. Do not omit any information that is likely to be important or memorable from the document summaries.\n   - Include all key facts, insights, emotional tones, and plans — even if they seem minor.\n   - Prioritize completeness and fidelity over conciseness.\n   - Do not generalize or skip details that could be contextually meaningful.\n\nReturn a single valid JSON object with the following structure:\n\n{\n  \"memory list\": [\n    {\n      \"key\": <string, a concise title of the `value` field>,\n      \"memory_type\": \"LongTermMemory\",\n      \"value\": <A clear, accurate, and self-contained smallest complete record, preserving closely related fields, exact structured values, and their relationships — written in English if the input memory items are in English, or in Chinese if the input is in Chinese>,\n      \"tags\": <A list of relevant thematic keywords (e.g., [\"deadline\", \"team\", \"planning\"])>\n    }\n    ...\n  ],\n  \"summary\": <a concise summary of the document chunk>\n}\n\nLanguage rules:\n- The `key`, `value`, `tags`, `summary` fields must match the mostly used language of the input document summaries.  **如果输入是中文，请输出中文**\n- Keep `memory_type` in English.\n\n\n\nUse the reference context only to disambiguate the current chunk, such as identifying the document, event, subject, or year. Do not create a memory solely from the reference context unless the same fact is supported by the current document chunk. If no context is given, directly process the document information.\nReference context:\n\n\nDocument chunk:\ndocument chunk\n\nYour Output:"
+          }
+        ]
+      ],
+      "embeddings": [
+        "first",
+        "document chunk"
+      ]
+    },
+    {
+      "name": "file_whitespace",
+      "kind": "file",
+      "chunks": [
+        " \n"
+      ],
+      "response": "unused",
+      "message": {
+        "type": "file",
+        "file": {
+          "file_data": "https://example.test/file.txt",
+          "filename": "file.txt",
+          "file_id": "f1"
+        }
+      },
+      "info": {
+        "user_id": "u",
+        "session_id": "s",
+        "origin": "trusted"
+      },
+      "expected": [
+        {
+          "memory_type": "LongTermMemory",
+          "tags": [
+            "mode:fine",
+            "multimodal:file"
+          ],
+          "key": "",
+          "background": "",
+          "info": {
+            "origin": "trusted",
+            "file_id": "f1"
+          },
+          "memory": " \n",
+          "source_type": "file",
+          "source_content": "https://example.test/file.txt"
+        }
+      ],
+      "calls": [],
+      "embeddings": [
+        " \n"
+      ]
+    }
+  ]
+}

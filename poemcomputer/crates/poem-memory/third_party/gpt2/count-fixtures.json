@@ -1,0 +1,199 @@
+[
+  {
+    "text": "",
+    "count": 0,
+    "ids": [],
+    "decoded": ""
+  },
+  {
+    "text": "hello",
+    "count": 1,
+    "ids": [
+      31373
+    ],
+    "decoded": "hello"
+  },
+  {
+    "text": "Hello world!",
+    "count": 3,
+    "ids": [
+      15496,
+      995,
+      0
+    ],
+    "decoded": "Hello world!"
+  },
+  {
+    "text": "I'm a student.",
+    "count": 5,
+    "ids": [
+      40,
+      1101,
+      257,
+      3710,
+      13
+    ],
+    "decoded": "I'm a student."
+  },
+  {
+    "text": "😀",
+    "count": 2,
+    "ids": [
+      47249,
+      222
+    ],
+    "decoded": "😀"
+  },
+  {
+    "text": "用户喜欢绿茶。下一句是测试。",
+    "count": 28,
+    "ids": [
+      18796,
+      101,
+      22755,
+      115,
+      161,
+      244,
+      250,
+      162,
+      105,
+      95,
+      163,
+      119,
+      123,
+      164,
+      234,
+      114,
+      16764,
+      10310,
+      233,
+      31660,
+      20998,
+      98,
+      42468,
+      38184,
+      233,
+      46237,
+      243,
+      16764
+    ],
+    "decoded": "用户喜欢绿茶。下一句是测试。"
+  },
+  {
+    "text": " \n\t  hello  ",
+    "count": 7,
+    "ids": [
+      220,
+      198,
+      197,
+      220,
+      23748,
+      220,
+      220
+    ],
+    "decoded": " \n\t  hello  "
+  },
+  {
+    "text": "1234567890",
+    "count": 4,
+    "ids": [
+      10163,
+      2231,
+      30924,
+      3829
+    ],
+    "decoded": "1234567890"
+  },
+  {
+    "text": "It's I'M isn't don't",
+    "count": 9,
+    "ids": [
+      1026,
+      338,
+      314,
+      6,
+      44,
+      2125,
+      470,
+      836,
+      470
+    ],
+    "decoded": "It's I'M isn't don't"
+  },
+  {
+    "text": "https://example.test/path?q=1",
+    "count": 11,
+    "ids": [
+      5450,
+      1378,
+      20688,
+      13,
+      9288,
+      14,
+      6978,
+      30,
+      80,
+      28,
+      16
+    ],
+    "decoded": "https://example.test/path?q=1"
+  },
+  {
+    "text": "<|endoftext|>",
+    "count": 1,
+    "ids": [
+      50256
+    ],
+    "decoded": "<|endoftext|>"
+  },
+  {
+    "text": "before<|endoftext|>after",
+    "count": 3,
+    "ids": [
+      19052,
+      50256,
+      8499
+    ],
+    "decoded": "before<|endoftext|>after"
+  },
+  {
+    "text": "a\r\nb\n",
+    "count": 5,
+    "ids": [
+      64,
+      201,
+      198,
+      65,
+      198
+    ],
+    "decoded": "a\r\nb\n"
+  },
+  {
+    "text": "café naïve résumé",
+    "count": 7,
+    "ids": [
+      66,
+      1878,
+      2634,
+      41492,
+      40560,
+      16345,
+      2634
+    ],
+    "decoded": "café naïve résumé"
+  },
+  {
+    "text": "你好😀 world",
+    "count": 7,
+    "ids": [
+      19526,
+      254,
+      25001,
+      121,
+      47249,
+      222,
+      995
+    ],
+    "decoded": "你好😀 world"
+  }
+]

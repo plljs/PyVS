@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>PoemAI</title>
+    <style>
+      /* 启动页：覆盖在应用之上，应用就绪且动画播完后淡出并移除。 */
+      #poem-splash{--s-bg:#000;--s-ink:#f2f1fa;--s-edge:#e1e9ff;
+        --symbol-width:clamp(108px,min(30vw,26vh),188px);--wordmark-size:clamp(31px,min(8vw,5.5vh),47px);--brand-gap:clamp(19px,2.8vh,29px);
+        position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+        background:var(--s-bg);color:var(--s-ink);transition:opacity .28s ease;
+        font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      #poem-splash[data-appearance="light"]{--s-bg:#fafafe;--s-ink:#1b1b30;--s-edge:#f4f5ff}
+      #poem-splash.splash-leaving{opacity:0;pointer-events:none}
+      #poem-splash *{box-sizing:border-box}
+      #splash-effects{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+      .splash-brand{position:relative;display:grid;justify-items:center;gap:var(--brand-gap);transform:translateY(-3vh)}
+      .splash-symbol{display:block;width:var(--symbol-width);height:auto;overflow:visible}
+      .splash-wordmark{display:flex;align-items:baseline;margin:0;padding-inline:.035em;
+        font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+        font-size:var(--wordmark-size);line-height:1.04;font-kerning:normal;white-space:nowrap;opacity:0}
+      .splash-wordmark-poem{font-weight:550;letter-spacing:-.035em}
+      .splash-wordmark-ai{margin-inline-start:.035em;font-weight:650;letter-spacing:-.025em}
+      .splash-edge{fill:none;stroke:var(--s-edge);stroke-width:1.8;stroke-linecap:round}
+      @media (max-height:400px){#poem-splash{--symbol-width:clamp(64px,26vh,100px);--wordmark-size:clamp(23px,8vh,30px);--brand-gap:10px}
+        .splash-brand{transform:translateY(-18px)}}
+    </style>
+  </head>
+  <body>
+    <div id="poem-splash" aria-label="PoemAI" role="status">
+      <canvas id="splash-effects" aria-hidden="true"></canvas>
+      <div class="splash-brand">
+        <svg id="splash-symbol" class="splash-symbol" viewBox="-5 -5 249 266"
+           width="249" height="266" aria-hidden="true">
+        <defs>
+          <linearGradient id="splash-brand-gradient" gradientUnits="userSpaceOnUse"
+                          x1="0" y1="135" x2="239" y2="112">
+            <stop offset="0" stop-color="#725de2"/>
+            <stop offset=".52" stop-color="#6879e9"/>
+            <stop offset="1" stop-color="#5996f1"/>
+          </linearGradient>
+          <clipPath id="splash-upper-clip"><use href="#splash-upper-shape"/></clipPath>
+          <clipPath id="splash-lower-clip"><use href="#splash-lower-shape"/></clipPath>
+        </defs>
+
+        <g id="splash-symbol-motion">
+          <path id="splash-upper-shape" fill="url(#splash-brand-gradient)"/>
+          <path id="splash-upper-edge" class="splash-edge" clip-path="url(#splash-upper-clip)"/>
+          <path id="splash-lower-shape" fill="url(#splash-brand-gradient)"/>
+          <path id="splash-lower-edge" class="splash-edge" clip-path="url(#splash-lower-clip)"/>
+        </g>
+      </svg>
+        <h1 class="splash-wordmark" id="splash-wordmark" aria-label="PoemAI">
+          <span class="splash-wordmark-poem" aria-hidden="true">Poem</span><span class="splash-wordmark-ai" aria-hidden="true">AI</span>
+        </h1>
+      </div>
+    </div>
+    <div id="root"></div>
+    <!-- 启动页脚本不经过打包：独立的小文件，在主包下载解析之前就开始播放（CSP 只允许 self 脚本，故不内联）。 -->
+    <script src="/startup-splash.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

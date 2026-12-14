@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">پس از این درخواست، %1$d مورد دیگر در انتظار است</string>
+    <string name="perm_allow_once">اجازه برای یک بار</string>
+    <string name="perm_allow_session">اجازه برای این نشست</string>
+    <string name="perm_allow_global_session">اجازه برای همه نشست‌ها</string>
+    <string name="perm_apply_suggestions">اعمال قوانین پیشنهادی</string>
+    <string name="perm_always_allow">همیشه اجازه بده</string>
+    <string name="perm_title">مجوزها</string>
+    <string name="perm_loading">در حال خواندن از رایانه…</string>
+    <string name="perm_offline">ارتباط با رایانه ممکن نیست.</string>
+    <string name="perm_ask_external">پرسش برای دسترسی بیرونی</string>
+    <string name="perm_ask_external_sub">پرسش پیش از دسترسی به خارج از فضای کاری یا شبکه</string>
+    <string name="perm_risk_only">پرسش برای کارهای پرخطر</string>
+    <string name="perm_risk_only_sub">پرسش فقط برای کارهای پرخطر</string>
+    <string name="perm_full_access">دسترسی کامل</string>
+    <string name="perm_full_access_sub">همه کارها بدون پرسش اجرا می‌شوند. با احتیاط استفاده کنید.</string>
+    <string name="perm_unset">پیش‌فرض رایانه</string>
+    <string name="perm_changed">مجوز در رایانه تغییر کرد</string>
+    <string name="perm_confirm_full">به دسترسی کامل تغییر دهید؟ رایانه پیش از اجرای ابزارها دیگر تأیید نمی‌خواهد.</string>
+    <string name="perm_confirm">تغییر</string>
+    <string name="perm_cancel">لغو</string>
+    <string name="perm_btn">مجوزها</string>
+    <string name="model_btn">مدل</string>
+    <string name="computer_refresh">تازه‌سازی گفتگوها</string>
+</resources>

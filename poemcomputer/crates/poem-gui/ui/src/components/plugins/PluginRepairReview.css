@@ -1,0 +1,7 @@
+.plugin-repair-overlay{position:fixed;inset:0;z-index:9040;display:flex;align-items:center;justify-content:center;padding:20px;background:#0008}
+.plugin-repair-review{width:min(640px,100%);max-height:85vh;overflow:auto;border:1px solid var(--color-border);border-radius:16px;padding:24px;background:var(--color-bg-canvas);color:var(--color-text-primary);box-shadow:0 20px 60px #0005}
+.plugin-repair-review h2{font-size:20px;font-weight:650;margin:0 0 14px}.plugin-repair-review p{font-size:14px;line-height:1.7;margin:10px 0;color:var(--color-text-secondary)}
+.plugin-repair-confirm{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7;margin:18px 0}.plugin-repair-confirm input{margin-top:6px;flex-shrink:0}
+.plugin-repair-review details{font-size:12px;margin:16px 0}.plugin-repair-review pre{max-height:210px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid var(--color-border);border-radius:8px}
+.plugin-repair-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}.plugin-repair-actions button{border:1px solid var(--color-border);border-radius:8px;padding:8px 14px;background:var(--color-bg-canvas);color:var(--color-text-primary)}
+.plugin-repair-actions button:disabled{opacity:.45;cursor:not-allowed}.plugin-repair-actions button:last-child:enabled{background:#28734d;border-color:#28734d;color:white}

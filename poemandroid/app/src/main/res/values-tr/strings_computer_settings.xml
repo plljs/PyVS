@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Bilgisayar ayarları</string>
+    <string name="cs_entry_sub">Bilgisayardaki çalışma dizini, izinler, MCP ve eklentiler</string>
+    <string name="cs_lead">Bu ayarlar bilgisayarda saklanır. Buradaki değişiklikler bilgisayara hemen uygulanır.</string>
+    <string name="cs_loading">Bilgisayardan okunuyor…</string>
+    <string name="cs_offline">Bilgisayara ulaşılamıyor. Bilgisayarda Poem uygulamasını açıp giriş yapın.</string>
+    <string name="cs_retry">Yeniden dene</string>
+    <string name="cs_group_basic">Temel ayarlar</string>
+    <string name="cs_workdir">Çalışma dizini</string>
+    <string name="cs_workdir_sub">Son açtığınız bilgisayar sohbetinin dizini</string>
+    <string name="cs_model">Model</string>
+    <string name="cs_memory">Bellek modu</string>
+    <string name="cs_group_perm">İzin modu</string>
+    <string name="cs_perm_full">Tam erişim</string>
+    <string name="cs_perm_full_sub">Araçları sormadan çalıştır</string>
+    <string name="cs_perm_ask">Dış erişimde sor</string>
+    <string name="cs_perm_ask_sub">Çalışma alanı dışındaki işlemlerden önce sor</string>
+    <string name="cs_perm_risk">Riskli işlemlerde sor</string>
+    <string name="cs_perm_risk_sub">Yalnızca riskli işlemlerden önce sor</string>
+    <string name="cs_perm_unset">Bilgisayar varsayılanı</string>
+    <string name="cs_group_mcp">MCP sunucuları</string>
+    <string name="cs_mcp_none">Bilgisayarda yapılandırılmış MCP sunucusu yok.</string>
+    <string name="cs_group_plugins">Eklentiler</string>
+    <string name="cs_plugins_none">Bilgisayarda eklenti yok.</string>
+    <string name="cs_on">Açık</string>
+    <string name="cs_off">Kapalı</string>
+    <string name="cs_workdir_title">Çalışma dizini</string>
+    <string name="cs_workdir_hint">Bilgisayardaki mutlak yol</string>
+    <string name="cs_save">Kaydet</string>
+    <string name="cs_cancel">İptal</string>
+    <string name="cs_pick_chat">Önce bir bilgisayar sohbeti açın</string>
+    <string name="cs_done">Bilgisayara uygulandı</string>
+    <string name="cs_failed">Başarısız: %1$s</string>
+</resources>

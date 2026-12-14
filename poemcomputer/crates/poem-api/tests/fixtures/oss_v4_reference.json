@@ -1,0 +1,54 @@
+{
+  "source_url": "https://raw.githubusercontent.com/aliyun/alibabacloud-oss-python-sdk-v2/df3759a0bf98c679e637116157338b5ca94b0906/alibabacloud_oss_v2/signer/v4.py",
+  "source_sha256": "6baa961eb65ee8566732b1aac4a7e69574879f321cba3e39a72fb965021ed4e4",
+  "cases": [
+    {
+      "method": "PUT",
+      "key": "skills/u/demo.zip",
+      "token": null,
+      "headers": {
+        "content-type": "application/zip",
+        "x-oss-date": "20261016T102030Z",
+        "date": "Fri, 16 Oct 2026 10:20:30 GMT",
+        "x-oss-content-sha256": "UNSIGNED-PAYLOAD",
+        "authorization": "OSS4-HMAC-SHA256 Credential=test-id/20261016/cn-hangzhou/oss/aliyun_v4_request,Signature=e9b309ce216d9647e81b1e9c75e9a4c0c21b95da9976f501ce62ddb8c2b85729"
+      }
+    },
+    {
+      "method": "PUT",
+      "key": "skills/中文 空格+#%/demo.zip",
+      "token": "sts-token+/=",
+      "headers": {
+        "content-type": "application/zip",
+        "x-oss-date": "20261016T102030Z",
+        "date": "Fri, 16 Oct 2026 10:20:30 GMT",
+        "x-oss-security-token": "sts-token+/=",
+        "x-oss-content-sha256": "UNSIGNED-PAYLOAD",
+        "authorization": "OSS4-HMAC-SHA256 Credential=test-id/20261016/cn-hangzhou/oss/aliyun_v4_request,Signature=9dab7f245f1c22a9871fb13d0444caa7b68d978f45dac95089a5bd529d26b412"
+      }
+    },
+    {
+      "method": "DELETE",
+      "key": "skills/u/demo.zip",
+      "token": null,
+      "headers": {
+        "x-oss-date": "20261016T102030Z",
+        "date": "Fri, 16 Oct 2026 10:20:30 GMT",
+        "x-oss-content-sha256": "UNSIGNED-PAYLOAD",
+        "authorization": "OSS4-HMAC-SHA256 Credential=test-id/20261016/cn-hangzhou/oss/aliyun_v4_request,Signature=8a808ffd0f6feb6f9bf0f8e3183840e536aa1f409b6066967d83513384b50f06"
+      }
+    },
+    {
+      "method": "DELETE",
+      "key": "skills/u/file %name.zip",
+      "token": "temporary-token",
+      "headers": {
+        "x-oss-date": "20261016T102030Z",
+        "date": "Fri, 16 Oct 2026 10:20:30 GMT",
+        "x-oss-security-token": "temporary-token",
+        "x-oss-content-sha256": "UNSIGNED-PAYLOAD",
+        "authorization": "OSS4-HMAC-SHA256 Credential=test-id/20261016/cn-hangzhou/oss/aliyun_v4_request,Signature=64a6f1be71092c147dbdc6c6adbcfe21053ae110830659b1e849ca1e5ae1d2b4"
+      }
+    }
+  ]
+}

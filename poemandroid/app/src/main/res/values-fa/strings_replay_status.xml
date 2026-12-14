@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">به‌روزرسانی</string>
+    <string name="replay_loading">در حال بارگیری سابقهٔ وظیفه…</string>
+    <string name="replay_load_failed">سابقه بارگیری نشد. برای تلاش دوباره به‌روزرسانی کنید.</string>
+    <string name="replay_running">وظیفه در حال اجراست. فریم‌های جدید به‌طور خودکار اضافه می‌شوند.</string>
+    <string name="replay_waiting">هنوز فریمی نیست. ضبط پس از یک عملیات روی صفحه نمایش داده می‌شود.</string>
+    <string name="replay_no_frames">هیچ تصویر صفحه‌ای ضبط نشد. وظیفه‌های فقط متنی و صفحه‌های محافظت‌شده ممکن است بازپخش نداشته باشند.</string>
+    <string name="replay_decode_failed">این فریم نمایش داده نشد. به‌روزرسانی کنید یا به فریم بعدی بروید.</string>
+</resources>

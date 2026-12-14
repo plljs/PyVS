@@ -1,0 +1,30 @@
+// Focused async ownership checks; no browser, frontend build or host mutation.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+const root = path.resolve(__dirname, '..');
+const ui = path.join(root, 'crates/poem-gui/ui');
+const ts = require(path.join(ui, 'node_modules/typescript'));
+const file = path.join(ui, 'src/utils/pluginWorkspaceScope.ts');
+const compiled = ts.transpileModule(fs.readFileSync(file, 'utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const fixture = new Module(file, module); fixture.filename = file; fixture._compile(compiled, file);
+const {PluginWorkspaceScope,releaseOwnedPluginRequest} = fixture.exports;
+const key = (workspace, market) => JSON.stringify([workspace,market]);
+const a = key('workspace-a','https://one.example');
+const b = key('workspace-b','https://one.example');
+const changedMarket = key('workspace-a','https://two.example');
+const scope = new PluginWorkspaceScope(a);
+const first = scope.capture(); assert(scope.isCurrent(first,a));
+// A live store change is rejected even before React renders the new scope.
+assert(!scope.isCurrent(first,b)); scope.sync(b); assert(!scope.isCurrent(first,b));
+scope.sync(a); const second = scope.capture(); assert(!scope.isCurrent(first,a));
+scope.sync(changedMarket); assert(!scope.isCurrent(second,changedMarket));
+const current = scope.capture(); scope.unmount(); assert(!scope.isCurrent(current,changedMarket));
+scope.mount(); assert(!scope.isCurrent(current,changedMarket)); assert(scope.isCurrent(scope.capture(),changedMarket));
+const requests = new Map([['same-plugin','replacement-installation']]);
+assert(!releaseOwnedPluginRequest(requests,'same-plugin','older-installation'));
+assert.equal(requests.get('same-plugin'),'replacement-installation');
+assert(releaseOwnedPluginRequest(requests,'same-plugin','replacement-installation'));
+assert.equal(requests.size,0);
+console.log('Marketplace scope: workspace/source changes, unmount/remount and request ownership passed.');

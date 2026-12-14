@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">حساب Poem</string>
+    <string name="poem_account_sign_in">تسجيل الدخول إلى Poem</string>
+    <string name="poem_account_sign_in_hint">سجّل الدخول أو أنشئ حسابًا لمزامنة النماذج ومحادثات الكمبيوتر</string>
+    <string name="poem_account_mine">حسابي في Poem</string>
+    <string name="poem_account_signed_in_hint">تم الدخول · إدارة الحساب والأجهزة</string>
+    <string name="poem_account_settings_subtitle">الدخول والملف الشخصي وكلمة المرور والأجهزة</string>
+    <string name="poem_account_subtitle">سجّل الدخول إلى Poem أو أنشئ حسابًا. استخدم الحساب نفسه على الهاتف والكمبيوتر للوصول إلى النماذج السحابية ومحادثات الكمبيوتر.</string>
+</resources>

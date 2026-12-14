@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">外掛</string>
+    <string name="plugins_install">安裝外掛</string>
+    <string name="plugins_installing">正在安裝…</string>
+    <string name="plugins_empty">還沒有外掛</string>
+    <string name="plugins_empty_sub">安裝外掛 zip 可以給 Poem 增加它能讀的技能。外掛不能改 App 設定，也不能讀你的其他資料。</string>
+    <string name="plugins_enabled">已啟用</string>
+    <string name="plugins_disabled">已停用</string>
+    <string name="plugins_skills">技能</string>
+    <string name="plugins_no_skills">沒有技能</string>
+    <string name="plugins_permissions">權限</string>
+    <string name="plugins_none">無</string>
+    <string name="plugins_version">版本 %1$s</string>
+    <string name="plugins_uninstall">解除安裝</string>
+    <string name="plugins_uninstall_body">解除安裝這個外掛和它的技能？對話和記憶不受影響。</string>
+    <string name="plugins_install_failed">安裝失敗：%1$s</string>
+    <string name="plugins_unsupported_in_version">這個版本只支援技能外掛。</string>
+    <string name="plugins_error_too_new">這個外掛需要更新版本的 Poem。</string>
+    <string name="plugins_error_unsafe">安裝包裡有不安全的路徑，已拒絕安裝。</string>
+    <string name="plugins_error_too_large">安裝包太大。</string>
+    <string name="plugins_error_missing_manifest">安裝包根目錄沒有 manifest.json。</string>
+    <string name="plugins_error_invalid">這個安裝包不是有效的外掛。</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="other">%1$d 個技能</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="other">%1$d 個外掛</item>
+    </plurals>
+    <string name="env_vars_title">環境變數</string>
+    <string name="env_vars_add">新增變數</string>
+    <string name="env_vars_name">名稱</string>
+    <string name="env_vars_value">值</string>
+    <string name="env_vars_empty">還沒有環境變數</string>
+    <string name="plugins_disclosure_title">這個外掛能做什麼</string>
+    <string name="plugins_disclosure_prompt">改寫系統提示詞</string>
+    <string name="plugins_disclosure_reads">能讀到對話、記憶和模型金鑰</string>
+    <string name="plugins_rules">提示詞規則</string>
+    <string name="plugins_rules_view">查看</string>
+    <string name="plugins_rules_restore">還原預設</string>
+</resources>

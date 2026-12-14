@@ -1,0 +1,49 @@
+[package]
+name = "poem-api"
+version = "1.6.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+test-utils = []
+
+[dependencies]
+uuid = "1"
+poem-protocol = { path = "../poem-protocol" }
+poem-sandbox = { path = "../poem-sandbox" }
+poem-telemetry = { path = "../poem-telemetry" }
+# 孤岛 crate 接入：语义缓存 / 客户端限频 / 事件分发 / 密钥脱敏
+poem-cache = { path = "../poem-cache" }
+poem-rate-limit = { path = "../poem-rate-limit" }
+poem-event-bus = { path = "../poem-event-bus" }
+poem-secrets = { path = "../poem-secrets" }
+poem-i18n = { path = "../poem-i18n" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls", "blocking"], default-features = false }
+bytes = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+futures = "0.3"
+tracing = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+percent-encoding = "2"
+sha2 = "0.10"
+base64 = "0.22"
+hex = "0.4"
+hmac = "0.12"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "json", "chrono"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+jsonwebtoken = { version = "9", features = ["use_pem"] }
+
+[dev-dependencies]
+tempfile = "3"
+rcgen = "0.13"
+wiremock = "0.6"
+tokio = { version = "1", features = ["test-util"] }
+
+[lib]
+name = "poem_api"
+path = "src/lib.rs"

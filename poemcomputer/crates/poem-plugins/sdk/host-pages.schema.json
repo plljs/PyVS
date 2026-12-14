@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem plugin page requests and result stages",
+  "description": "Public results are projected after trusted rendering/UI application. Native results and retained task payloads may contain HTML. Native UTF-8/combined encoded storage budgets, current revision and permissions remain authoritative. No access is granted.",
+  "$defs": {
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "create": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "html"
+      ]
+    },
+    "open": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "remove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "listResult": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "not": {
+              "pattern": "[^A-Za-z0-9_-]"
+            }
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      }
+    },
+    "createResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "openResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "removeResult": {
+      "type": "null"
+    },
+    "listNativeResult": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "not": {
+              "pattern": "[^A-Za-z0-9_-]"
+            }
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+            "maxLength": 100
+          },
+          "html": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+            "maxLength": 524288,
+            "x-poem-maxUtf8Bytes": 524288
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "html"
+        ]
+      }
+    },
+    "createNativeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "html"
+      ]
+    },
+    "openNativeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "html"
+      ]
+    },
+    "removeNativeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 100
+        },
+        "html": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000D \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+          "maxLength": 524288,
+          "x-poem-maxUtf8Bytes": 524288
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "html"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "pages.list"
+        },
+        "params": {
+          "$ref": "#/$defs/list"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "pages.create"
+        },
+        "params": {
+          "$ref": "#/$defs/create"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "pages.open"
+        },
+        "params": {
+          "$ref": "#/$defs/open"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "pages.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/remove"
+        }
+      }
+    }
+  ]
+}

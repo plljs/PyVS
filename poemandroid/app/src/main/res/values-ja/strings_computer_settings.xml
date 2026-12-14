@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">パソコンの設定</string>
+    <string name="cs_entry_sub">パソコンの作業ディレクトリ、権限、MCP、プラグイン</string>
+    <string name="cs_lead">これらの設定はパソコンに保存されます。変更はパソコンにすぐ反映されます。</string>
+    <string name="cs_loading">パソコンから読み込み中…</string>
+    <string name="cs_offline">パソコンに接続できません。パソコンで Poem を開き、ログインしてください。</string>
+    <string name="cs_retry">再試行</string>
+    <string name="cs_group_basic">基本設定</string>
+    <string name="cs_workdir">作業ディレクトリ</string>
+    <string name="cs_workdir_sub">最後に開いたパソコンのチャットの設定</string>
+    <string name="cs_model">モデル</string>
+    <string name="cs_memory">メモリーモード</string>
+    <string name="cs_group_perm">権限モード</string>
+    <string name="cs_perm_full">フルアクセス</string>
+    <string name="cs_perm_full_sub">確認せずにツールを実行</string>
+    <string name="cs_perm_ask">ワークスペース外では確認</string>
+    <string name="cs_perm_ask_sub">ワークスペース外にアクセスする前に確認</string>
+    <string name="cs_perm_risk">危険な操作は確認</string>
+    <string name="cs_perm_risk_sub">危険な操作のみ確認</string>
+    <string name="cs_perm_unset">パソコンの既定値</string>
+    <string name="cs_group_mcp">MCP サーバー</string>
+    <string name="cs_mcp_none">パソコンに MCP サーバーが設定されていません。</string>
+    <string name="cs_group_plugins">プラグイン</string>
+    <string name="cs_plugins_none">パソコンにプラグインはありません。</string>
+    <string name="cs_on">オン</string>
+    <string name="cs_off">オフ</string>
+    <string name="cs_workdir_title">作業ディレクトリ</string>
+    <string name="cs_workdir_hint">パソコン上の絶対パス</string>
+    <string name="cs_save">保存</string>
+    <string name="cs_cancel">キャンセル</string>
+    <string name="cs_pick_chat">先にパソコンのチャットを開いてください</string>
+    <string name="cs_done">パソコンに適用しました</string>
+    <string name="cs_failed">失敗：%1$s</string>
+</resources>

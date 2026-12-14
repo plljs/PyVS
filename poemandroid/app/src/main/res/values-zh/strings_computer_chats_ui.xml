@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">电脑聊天</string>
+    <string name="computer_chats_online">已在线</string>
+    <string name="computer_chats_refreshing">刷新中…</string>
+    <string name="computer_chats_loaded_count">已加载 %1$d 个聊天</string>
+</resources>

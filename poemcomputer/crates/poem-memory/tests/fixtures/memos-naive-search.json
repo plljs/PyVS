@@ -1,0 +1,54 @@
+{
+  "memories": [
+    {
+      "id": "6fc88118-b030-5293-ac7a-5b13e17e1d32",
+      "memory": "Rust native memory",
+      "metadata": {}
+    },
+    {
+      "id": "70612fe4-67f9-51fa-8257-799cae336963",
+      "memory": "memory graph scheduler",
+      "metadata": {}
+    },
+    {
+      "id": "b73cf719-a014-5caf-be04-9d2c0599e1d6",
+      "memory": "中文记忆 持久化",
+      "metadata": {}
+    }
+  ],
+  "cases": [
+    {
+      "query": "Rust memory",
+      "top_k": 2,
+      "expected": [
+        "6fc88118-b030-5293-ac7a-5b13e17e1d32",
+        "70612fe4-67f9-51fa-8257-799cae336963"
+      ]
+    },
+    {
+      "query": "MEMORY",
+      "top_k": 2,
+      "expected": [
+        "6fc88118-b030-5293-ac7a-5b13e17e1d32",
+        "70612fe4-67f9-51fa-8257-799cae336963"
+      ]
+    },
+    {
+      "query": "中文记忆",
+      "top_k": 2,
+      "expected": [
+        "b73cf719-a014-5caf-be04-9d2c0599e1d6",
+        "6fc88118-b030-5293-ac7a-5b13e17e1d32"
+      ]
+    },
+    {
+      "query": "",
+      "top_k": 3,
+      "expected": [
+        "6fc88118-b030-5293-ac7a-5b13e17e1d32",
+        "70612fe4-67f9-51fa-8257-799cae336963",
+        "b73cf719-a014-5caf-be04-9d2c0599e1d6"
+      ]
+    }
+  ]
+}

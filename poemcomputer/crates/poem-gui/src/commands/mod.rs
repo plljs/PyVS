@@ -1,0 +1,63 @@
+//! Tauri 命令模块
+
+pub mod account;
+pub mod agent;
+pub mod ask_user_question;
+pub mod attachment;
+pub mod cache;
+pub mod clipboard;
+pub mod config;
+pub mod core; // 核心集成命令
+pub mod file_actions;
+pub mod helunox;
+pub mod i18n;
+pub mod ide_diff;
+pub mod mcp_runtime;
+pub mod memory;
+pub mod message;
+pub mod permission;
+pub mod permission_presets_store;
+pub mod permissions_config;
+pub mod plugin_marketplace;
+pub mod prompts;
+pub(crate) mod query_watchdog;
+pub mod sandbox_config;
+pub mod screenshots;
+pub mod session;
+pub mod slash_command;
+pub mod task;
+
+pub use agent::*;
+pub use ask_user_question::*;
+pub use cache::*;
+pub use clipboard::*;
+pub use config::*;
+pub use core::*;
+pub use environment::*;
+pub use i18n::*;
+pub use ide_diff::*;
+pub use mcp_runtime::*;
+pub use memory::*;
+pub use message::*;
+pub use permission::*;
+pub use permissions_config::*;
+pub use plugin_marketplace::*;
+pub use prompts::*;
+pub use sandbox_config::*;
+pub use session::*;
+pub use slash_command::*;
+pub use task::*;
+
+pub mod diagnostics;
+pub mod environment;
+pub mod plugin_catalog;
+
+pub mod plugin_chat_events;
+pub mod plugin_chat_takeover;
+pub mod plugin_embed;
+pub mod plugin_host;
+pub mod plugin_host_mailbox;
+pub mod plugin_icons;
+pub mod plugin_page_assets;
+pub mod plugin_resources;
+pub mod plugin_source_policy;

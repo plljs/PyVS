@@ -1,0 +1,39 @@
+[package]
+name = "poem-agent-bridge"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Migration adapters for DSH, Codex App Server and OpenClaw Gateway"
+
+[dependencies]
+poem-config = { path = "../poem-config" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+futures = "0.3"
+uuid = { version = "1", features = ["v4"] }
+url = "2"
+sha2 = "0.10"
+base64 = "0.22"
+ed25519-dalek = "2"
+poem-protocol = { path = "../poem-protocol" }
+poem-hardening = { path = "../poem-hardening" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "poem-engine-host"
+path = "src/main.rs"
+required-features = ["standalone-services"]
+
+[features]
+default = []
+standalone-services = []
+
+[target.'cfg(windows)'.dependencies]
+poem-sandbox = { path = "../poem-sandbox" }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">الكمبيوتر غير متصل</string>
+    <string name="computer_presence_note">شغّل Poem على الكمبيوتر وسجّل الدخول بالحساب نفسه. الإجراءات عن بُعد متوقفة مؤقتًا، وتظل المحادثات المحفوظة متاحة. تتم فحوصات الاتصال بوتيرة أقل أثناء عدم الاتصال.</string>
+    <string name="computer_presence_checking">جارٍ التحقق من توفر الكمبيوتر…</string>
+    <string name="computer_presence_retry">تحقق مرة أخرى</string>
+</resources>

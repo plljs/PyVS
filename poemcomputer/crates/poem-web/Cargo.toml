@@ -1,0 +1,19 @@
+[package]
+name = "poem-web"
+version = "3.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+poem-i18n = { path = "../poem-i18n" }
+poem-protocol = { path = "../poem-protocol" }
+poem-sandbox = { path = "../poem-sandbox" }
+ureq = { version = "3.3.0", default-features = false, features = ["native-tls", "json"] }
+serde_json = "1.0"
+quick-xml = { version = "0.39", features = ["serialize"] }
+serde = { version = "1.0", features = ["derive"] }
+
+[lib]
+name = "poem_web"
+path = "src/lib.rs"

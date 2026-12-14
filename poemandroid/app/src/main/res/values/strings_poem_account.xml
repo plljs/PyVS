@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Poem account</string>
+    <string name="poem_account_sign_in">Sign in to Poem</string>
+    <string name="poem_account_sign_in_hint">Sign in or register to sync models and computer sessions</string>
+    <string name="poem_account_mine">My Poem account</string>
+    <string name="poem_account_signed_in_hint">Signed in · Manage account and devices</string>
+    <string name="poem_account_settings_subtitle">Sign in, profile, password and devices</string>
+    <string name="poem_account_subtitle">Sign in or register with your Poem account. Use the same account on your phone and computer to access cloud models and computer sessions.</string>
+</resources>

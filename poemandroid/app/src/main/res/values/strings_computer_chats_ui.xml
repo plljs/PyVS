@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_chats_title">Computer chats</string>
+    <string name="computer_chats_online">Online</string>
+    <string name="computer_chats_refreshing">Refreshing…</string>
+    <string name="computer_chats_loaded_count">%1$d loaded chats</string>
+</resources>

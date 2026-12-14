@@ -1,0 +1,17 @@
+[package]
+name = "poem-testkit"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+poem-core = { path = "../poem-core" }
+poem-i18n = { path = "../poem-i18n" }
+poem-protocol = { path = "../poem-protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lib]
+name = "poem_testkit"
+path = "src/lib.rs"

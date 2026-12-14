@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">Разрешить Poem управлять своими экранами</string>
+    <string name="settings_self_operate_sub">По-прежнему спрашивает перед открытием ссылок в браузере.</string>
+    <string name="settings_pip_operate">Управлять маленьким окном напрямую</string>
+    <string name="settings_pip_operate_sub">Нажимайте и проводите в маленьком окне, чтобы управлять экраном</string>
+    <string name="settings_external_schedule">Разрешить скриптам создавать запланированные задачи</string>
+    <string name="settings_external_schedule_sub">Другие приложения могут отправлять задачи через broadcast, с ограничением частоты и пометкой как созданные скриптом.</string>
+    <string name="self_notify_channel">Действия Poem</string>
+    <string name="self_notify_channel_desc">Что Poem открывает или просит посмотреть</string>
+    <string name="self_notify_open">Открыть</string>
+    <string name="self_screen_notice">Poem хочет показать %1$s</string>
+    <string name="self_file_notice">У Poem есть файл для вас</string>
+    <string name="self_file_failed">Не удалось открыть этот файл</string>
+    <string name="self_consent_open">Poem хочет открыть эту страницу в вашем браузере. Разрешить?\n%1$s</string>
+    <string name="self_consent_search">Poem хочет найти «%1$s» в вашем браузере. Разрешить?</string>
+    <string name="self_consent_login">Poem хочет открыть %1$s для входа. Разрешить?</string>
+    <string name="self_consent_replace">Текущая открытая страница будет заменена.</string>
+    <string name="self_consent_allow">Открыть</string>
+    <string name="self_consent_deny">Не открывать</string>
+    <string name="self_browser_notice">Нажмите, чтобы открыть %1$s в браузере</string>
+    <string name="self_browser_failed">Не удалось открыть эту страницу</string>
+</resources>

@@ -1,0 +1,43 @@
+[package]
+name = "poem-mcp"
+version = "2.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+poem-config = { path = "../poem-config" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+sha2 = "0.10"
+reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls", "blocking"], default-features = false }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tokio-stream = "0.1"
+futures = "0.3"
+tracing = "0.1"
+url = "2"
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots", "connect"], default-features = false }
+arc-swap = "1.7"
+lru = "0.12"
+parking_lot = "0.12"
+regex = "1"
+poem-sandbox = { path = "../poem-sandbox" }
+poem-api = { path = "../poem-api" }
+poem-protocol = { path = "../poem-protocol" }
+poem-telemetry = { path = "../poem-telemetry" }
+poem-shell = { path = "../poem-shell" }
+poem-i18n = { path = "../poem-i18n" }
+
+[lib]
+name = "poem_mcp"
+path = "src/lib.rs"
+
+# Unix 上用进程组终止 stdio server 及其子进程。
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_System_Threading"] }

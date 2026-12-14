@@ -1,0 +1,29 @@
+[package]
+name = "poem-execpolicy"
+version = "1.4.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "PoemAI execution policy engine — multi-tier command/network approval fusing Codex execpolicy with PoemAI permission engine"
+
+[features]
+default = []
+# 桥接 poem-permission，实现 PermissionRule → ExecPolicy 的互操作
+permission-bridge = ["poem-permission"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+tracing = "0.1"
+tokio = { version = "1", features = ["sync", "time"] }
+chrono = "0.4"
+parking_lot = "0.12"
+toml = "0.8"
+
+# 可选依赖：permission 桥接
+poem-permission = { path = "../poem-permission", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

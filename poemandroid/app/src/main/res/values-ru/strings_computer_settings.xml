@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Настройки компьютера</string>
+    <string name="cs_entry_sub">Рабочий каталог, разрешения, MCP и плагины компьютера</string>
+    <string name="cs_lead">Эти настройки хранятся на компьютере. Изменения сразу применяются на нём.</string>
+    <string name="cs_loading">Чтение с компьютера…</string>
+    <string name="cs_offline">Нет связи с компьютером. Откройте Poem на компьютере и войдите.</string>
+    <string name="cs_retry">Повторить</string>
+    <string name="cs_group_basic">Основное</string>
+    <string name="cs_workdir">Рабочий каталог</string>
+    <string name="cs_workdir_sub">Для последнего открытого чата компьютера</string>
+    <string name="cs_model">Модель</string>
+    <string name="cs_memory">Режим памяти</string>
+    <string name="cs_group_perm">Режим разрешений</string>
+    <string name="cs_perm_full">Полный доступ</string>
+    <string name="cs_perm_full_sub">Запускать инструменты без запроса</string>
+    <string name="cs_perm_ask">Спрашивать о внешнем доступе</string>
+    <string name="cs_perm_ask_sub">Спрашивать перед доступом за пределы рабочей области</string>
+    <string name="cs_perm_risk">Спрашивать о рисках</string>
+    <string name="cs_perm_risk_sub">Спрашивать только об опасных действиях</string>
+    <string name="cs_perm_unset">По умолчанию на компьютере</string>
+    <string name="cs_group_mcp">Серверы MCP</string>
+    <string name="cs_mcp_none">На компьютере не настроены серверы MCP.</string>
+    <string name="cs_group_plugins">Плагины</string>
+    <string name="cs_plugins_none">На компьютере нет плагинов.</string>
+    <string name="cs_on">Включено</string>
+    <string name="cs_off">Выключено</string>
+    <string name="cs_workdir_title">Рабочий каталог</string>
+    <string name="cs_workdir_hint">Абсолютный путь на компьютере</string>
+    <string name="cs_save">Сохранить</string>
+    <string name="cs_cancel">Отмена</string>
+    <string name="cs_pick_chat">Сначала откройте чат компьютера</string>
+    <string name="cs_done">Применено на компьютере</string>
+    <string name="cs_failed">Ошибка: %1$s</string>
+</resources>

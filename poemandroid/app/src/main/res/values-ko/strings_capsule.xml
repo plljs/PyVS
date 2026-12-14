@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_approve_once">이번 한 번만 승인</string>
+    <string name="card_see_process">Poem로 돌아가 전체 과정 보기</string>
+    <string name="card_back_to_poem">Poem로 돌아가기</string>
+    <string name="card_continue_last">지난 채팅 이어가기</string>
+    <string name="card_screen">백그라운드 화면, 눌러서 확대</string>
+    <string name="card_screen_label">백그라운드</string>
+    <string name="card_zoomed">확대된 백그라운드 화면, 눌러서 닫기</string>
+    <string name="card_zoom_hint">Poem가 백그라운드에서 작업 중이에요 · 눌러서 닫기</string>
+    <string name="card_continuing">“%1$s” 이어가기</string>
+    <string name="card_queued_ahead">다른 직접 처리를 먼저 끝낸 다음 이 작업을 진행하세요</string>
+    <string name="card_hint_answer">Poem에게 답하기…</string>
+    <string name="card_hint_continue">이어서 말하기…</string>
+    <plurals name="capsule_behind">
+        <item quantity="other">이 작업 다음으로 %1$d건이 더 기다리고 있어요</item>
+    </plurals>
+    <string name="capsule_hold">대기 중</string>
+    <string name="capsule_handed_over">직접 처리 중</string>
+    <string name="capsule_running">작업 중</string>
+    <string name="capsule_done">완료</string>
+    <string name="capsule_failed">실패했어요</string>
+    <string name="capsule_stopped">중지됨</string>
+    <string name="capsule_stop">이 작업 중지</string>
+    <string name="capsule_expand">이 작업 펼치기</string>
+    <string name="capsule_talk">Poem에게 말하기</string>
+    <string name="capsule_swap_side">반대쪽으로 이동</string>
+    <string name="capsule_desc_needs">%1$s, 눌러서 처리</string>
+    <string name="capsule_desc_running">Poem가 작업 중: %1$s, 눌러서 자세히 보기</string>
+    <string name="capsule_desc_other">Poem: %1$s, 눌러서 자세히 보기</string>
+    <string name="capsule_then_tap_right">끝나면 오른쪽을 누르세요</string>
+    <string name="capsule_need_of_total">%1$d건 확인 필요 · 총 %2$d건</string>
+    <string name="capsule_of_total">%1$s · 총 %2$d건</string>
+    <string name="capsule_done_tap">완료 · 눌러서 결과 보기</string>
+    <string name="capsule_failed_tap">실패 · 눌러서 이유 보기</string>
+    <string name="capsule_needs_you">확인이 필요해요: %1$s</string>
+    <string name="capsule_handle_it">확인해 보세요</string>
+    <string name="capsule_needs_ok">승인이 필요해요: %1$s</string>
+    <string name="capsule_asks">Poem의 질문: %1$s</string>
+    <string name="capsule_hold_why">대기 중: %1$s</string>
+    <string name="capsule_you_handle">내 차례</string>
+    <string name="capsule_thinking">다음 단계를 생각하는 중</string>
+    <string name="capsule_continuing">이어서 진행 중</string>
+    <string name="capsule_replay">경로를 따라 진행 중 %1$d/%2$d</string>
+    <plurals name="capsule_batch">
+        <item quantity="other">%1$d단계 한 번에</item>
+    </plurals>
+    <string name="and_more">" 외"</string>
+    <string name="capsule_hide">캡슐 끄기</string>
+    <string name="capsule_hidden_hint">플로팅 캡슐을 껐어요. %1$s › %2$s에서 다시 켤 수 있어요</string>
+</resources>

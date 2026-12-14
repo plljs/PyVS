@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_title">Computer settings</string>
+    <string name="cs_entry_sub">Working directory, permissions, MCP and plugins on the computer</string>
+    <string name="cs_lead">These settings live on the computer. Changes here are applied on the computer right away.</string>
+    <string name="cs_loading">Reading from the computer…</string>
+    <string name="cs_offline">Cannot reach the computer. Open Poem on the computer and sign in.</string>
+    <string name="cs_retry">Retry</string>
+    <string name="cs_group_basic">Basics</string>
+    <string name="cs_workdir">Working directory</string>
+    <string name="cs_workdir_sub">Of the computer chat you last opened</string>
+    <string name="cs_model">Model</string>
+    <string name="cs_memory">Memory mode</string>
+    <string name="cs_group_perm">Permission mode</string>
+    <string name="cs_perm_full">Full access</string>
+    <string name="cs_perm_full_sub">Run tools without asking</string>
+    <string name="cs_perm_ask">Ask for external</string>
+    <string name="cs_perm_ask_sub">Ask before touching anything outside the workspace</string>
+    <string name="cs_perm_risk">Ask for risky</string>
+    <string name="cs_perm_risk_sub">Ask only for risky actions</string>
+    <string name="cs_perm_unset">Computer default</string>
+    <string name="cs_group_mcp">MCP servers</string>
+    <string name="cs_mcp_none">No MCP servers configured on the computer.</string>
+    <string name="cs_group_plugins">Plugins</string>
+    <string name="cs_plugins_none">No plugins on the computer.</string>
+    <string name="cs_on">On</string>
+    <string name="cs_off">Off</string>
+    <string name="cs_workdir_title">Working directory</string>
+    <string name="cs_workdir_hint">Absolute path on the computer</string>
+    <string name="cs_save">Save</string>
+    <string name="cs_cancel">Cancel</string>
+    <string name="cs_pick_chat">Open a computer chat first</string>
+    <string name="cs_done">Applied on the computer</string>
+    <string name="cs_failed">Failed: %1$s</string>
+</resources>

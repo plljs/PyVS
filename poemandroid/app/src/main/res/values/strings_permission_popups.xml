@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_more_waiting">%1$d more waiting after this one</string>
+    <string name="perm_allow_once">Allow once</string>
+    <string name="perm_allow_session">Allow for this session</string>
+    <string name="perm_allow_global_session">Allow for all sessions</string>
+    <string name="perm_apply_suggestions">Apply suggested rules</string>
+    <string name="perm_always_allow">Always allow</string>
+    <string name="perm_title">Permissions</string>
+    <string name="perm_loading">Reading from the computer…</string>
+    <string name="perm_offline">Cannot reach the computer.</string>
+    <string name="perm_ask_external">Ask for external</string>
+    <string name="perm_ask_external_sub">Ask before touching anything outside the workspace or the network</string>
+    <string name="perm_risk_only">Ask for risky</string>
+    <string name="perm_risk_only_sub">Ask only for risky actions</string>
+    <string name="perm_full_access">Full access</string>
+    <string name="perm_full_access_sub">Run everything without asking. Use with care.</string>
+    <string name="perm_unset">Computer default</string>
+    <string name="perm_changed">Permission changed on the computer</string>
+    <string name="perm_confirm_full">Switch to full access? The computer will stop asking before running tools.</string>
+    <string name="perm_confirm">Switch</string>
+    <string name="perm_cancel">Cancel</string>
+    <string name="perm_btn">Permissions</string>
+    <string name="model_btn">Model</string>
+    <string name="computer_refresh">Refresh chats</string>
+</resources>

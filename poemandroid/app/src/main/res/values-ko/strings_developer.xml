@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_adaptive">요소를 먼저 읽고, 필요할 때만 이미지 사용</string>
+    <string name="dev_adaptive_sub">UI 트리로 충분하면 이미지를 보내지 않고, 부족하면 하나 추가해요</string>
+    <string name="dev_inline">동작 후 화면 변화 함께 반환</string>
+    <string name="dev_inline_sub">동작할 때마다 화면을 살펴봐서 따로 읽는 과정을 줄여요</string>
+    <string name="dev_batch">확실할 때 여러 단계 한 번에 실행</string>
+    <string name="dev_batch_sub">확실한 단계는 모델에 묻지 않고 한 번에 처리해요</string>
+    <string name="dev_deep_links">목표 페이지 바로 열기</string>
+    <string name="dev_deep_links_sub">앱 안의 페이지를 일일이 누르지 않고 링크로 바로 이동해요</string>
+    <string name="dev_light">쉬운 단계는 경량 모델이 처리</string>
+    <string name="dev_light_sub">더 빠른 경량 모델이 쉬운 단계를 처리하고, 어려운 단계는 메인 모델이 맡아요</string>
+    <string name="dev_replay">지난번에 통했던 방법 반복</string>
+    <string name="dev_replay_sub">전에 해 본 일은 저장한 경로로 재생하고, 맞지 않으면 모델에 다시 넘겨요</string>
+    <string name="dev_parallel">채팅 동시에 실행</string>
+    <string name="dev_parallel_sub">서로 다른 채팅의 작업이 각각 가상 화면을 받아 함께 실행돼요</string>
+    <string name="dev_compaction">긴 작업을 구조화해 요약</string>
+    <string name="dev_compaction_sub">단계가 많아 압축해야 할 때 목표, 사실, 진행 상황, 다음 단계를 정리해요</string>
+    <string name="dev_group">Poem가 일하는 방식</string>
+    <string name="dev_autonomy">자율 모드</string>
+    <string name="dev_autonomy_sub">켜면 결제 전에도 묻지 않고 그냥 끝내요. 끄면 결제 전에만 물어봐요</string>
+    <string name="dev_note">이 스위치들은 Poem가 일하는 방식과 속도에 영향을 줘요. 보통은 기본값 그대로 두세요.</string>
+    <string name="dev_grounding">비전 위치 인식 검증됨</string>
+    <string name="dev_grounding_sub">비전 모델 %1$s이(가) 위치를 정확히 찾는지 테스트했다면 켜세요. 끄면 모델이 표시한 위치를 누르기 전에 Poem가 다른 근거를 더 확인해요.</string>
+    <string name="dev_speed">속도</string>
+    <string name="dev_experiments">실험</string>
+    <string name="dev_run_log">실행 기록</string>
+    <string name="dev_screen_tables">새 화면 요소를 표로 표시</string>
+    <string name="dev_screen_tables_sub">화면을 처음 읽을 때 반복 필드를 표로 보냅니다. 요소 참조와 전체 트리는 유지됩니다.</string>
+    <string name="dev_device_files">기기 파일 가져오기</string>
+    <string name="dev_device_files_sub">Poem가 기기의 공유 저장소에서 작업 공간으로 파일을 복사할 수 있어요. 변경 사항은 새 작업부터 적용돼요.</string>
+    <string name="dev_group_capsule">캡슐</string>
+    <string name="dev_fullscreen_fallback">전체 화면 재확인</string>
+    <string name="dev_fullscreen_fallback_sub">일반적으로 창 변경으로 전체 화면을 감지합니다. 이 설정은 변경 알림 없이 전체 화면이 되는 앱도 주기적으로 확인합니다. 끄면 배터리가 조금 절약되지만 일부 앱을 놓칠 수 있습니다.</string>
+    <string name="dev_fullscreen_fallback_interval">재확인 간격</string>
+    <string name="dev_fullscreen_fallback_interval_sub">간격이 길수록 배터리를 절약하지만 전체 화면 감지가 늦어집니다. 기본값은 3초입니다.</string>
+    <string name="dev_fullscreen_fallback_value">%1$d초</string>
+    <string name="dev_fullscreen_fallback_range">초 단위(1~60)</string>
+</resources>

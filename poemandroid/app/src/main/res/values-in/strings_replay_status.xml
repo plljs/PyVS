@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">Segarkan</string>
+    <string name="replay_loading">Memuat catatan tugas…</string>
+    <string name="replay_load_failed">Catatan tidak dapat dimuat. Segarkan untuk mencoba lagi.</string>
+    <string name="replay_running">Tugas sedang berjalan. Bingkai baru akan muncul otomatis.</string>
+    <string name="replay_waiting">Belum ada bingkai. Rekaman akan muncul setelah ada tindakan di layar.</string>
+    <string name="replay_no_frames">Tidak ada tangkapan layar yang direkam. Tugas hanya teks dan layar yang dilindungi mungkin tidak memiliki pemutaran.</string>
+    <string name="replay_decode_failed">Bingkai ini tidak dapat ditampilkan. Segarkan atau pindah ke bingkai berikutnya.</string>
+</resources>

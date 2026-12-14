@@ -1,0 +1,1134 @@
+{
+  "source": "MemOS 2.0.33 mem_os/utils/default_config.py",
+  "sha256": "5feddbed20f0b65724b24e8f837235cfe5349fa3d6ca958083ce5f5041161e1f",
+  "boundary": "capture constructors; unchanged function bodies",
+  "cases": [
+    {
+      "name": "general_defaults",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "general_text",
+        "user_id": "default_user",
+        "overrides": {}
+      },
+      "mos": {
+        "user_id": "default_user",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": false,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "default_user",
+        "cube_id": "default_user_default_cube",
+        "text_mem": {
+          "backend": "general_text",
+          "config": {
+            "cube_id": "default_user_cube",
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "vector_db": {
+              "backend": "qdrant",
+              "config": {
+                "collection_name": "default_user_collection",
+                "vector_dimension": 3072,
+                "distance_metric": "cosine"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            }
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "general_overrides",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "general_text",
+        "user_id": "alice",
+        "overrides": {
+          "cube_id": "custom",
+          "model_name": "chat-model",
+          "embedder_model": "embed-model",
+          "temperature": 0.3,
+          "max_tokens": 2048,
+          "top_p": 0.7,
+          "top_k": 12,
+          "chunk_size": 256,
+          "chunk_overlap": 64,
+          "max_turns_window": 7,
+          "memory_filename": "custom.json",
+          "collection_name": "custom_collection",
+          "vector_dimension": 768
+        }
+      },
+      "mos": {
+        "user_id": "alice",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "chat-model",
+            "temperature": 0.3,
+            "max_tokens": 2048,
+            "top_p": 0.7,
+            "top_k": 12,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "chat-model",
+                "temperature": 0.3,
+                "max_tokens": 2048,
+                "top_p": 0.7,
+                "top_k": 12,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "embed-model",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 256,
+                "chunk_overlap": 64,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": false,
+        "top_k": 12,
+        "max_turns_window": 7,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice",
+        "cube_id": "custom",
+        "text_mem": {
+          "backend": "general_text",
+          "config": {
+            "cube_id": "custom",
+            "memory_filename": "custom.json",
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "chat-model",
+                "temperature": 0.3,
+                "max_tokens": 2048,
+                "top_p": 0.7,
+                "top_k": 12,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "vector_db": {
+              "backend": "qdrant",
+              "config": {
+                "collection_name": "custom_collection",
+                "vector_dimension": 768,
+                "distance_metric": "cosine"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "embed-model",
+                "base_url": "https://models.example.test/v1"
+              }
+            }
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "tree_single",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "tree_text",
+        "user_id": "alice-one_two",
+        "overrides": {
+          "neo4j_uri": "https://graph.example.test",
+          "neo4j_db_name": "shared",
+          "neo4j_user": "operator",
+          "neo4j_password": "fixture-password",
+          "neo4j_auto_create": false,
+          "embedding_dimension": 768,
+          "enable_reorganize": true
+        }
+      },
+      "mos": {
+        "user_id": "alice-one_two",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": false,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice-one_two",
+        "cube_id": "alice-one_two_default_cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "https://graph.example.test",
+                "user": "operator",
+                "db_name": "shared",
+                "password": "fixture-password",
+                "auto_create": false,
+                "use_multi_db": false,
+                "embedding_dimension": 768,
+                "user_name": "memosaliceonetwo"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "reorganize": true
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "tree_multi",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "tree_text",
+        "user_id": "alice-one_two",
+        "overrides": {
+          "use_multi_db": true,
+          "neo4j_db_name": "ignored-in-multi"
+        }
+      },
+      "mos": {
+        "user_id": "alice-one_two",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": false,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice-one_two",
+        "cube_id": "alice-one_two_default_cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://localhost:7687",
+                "user": "neo4j",
+                "db_name": "memosaliceonetwo",
+                "password": "12345678",
+                "auto_create": true,
+                "use_multi_db": true,
+                "embedding_dimension": 3072
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "reorganize": false
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "scheduler",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "general_text",
+        "user_id": "alice",
+        "overrides": {
+          "enable_mem_scheduler": true,
+          "scheduler_top_k": 13,
+          "scheduler_top_n": 4,
+          "scheduler_act_mem_update_interval": 42,
+          "scheduler_context_window_size": 3,
+          "scheduler_thread_pool_max_workers": 2,
+          "scheduler_consume_interval_seconds": 0.2,
+          "scheduler_enable_parallel_dispatch": false
+        }
+      },
+      "mos": {
+        "user_id": "alice",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": false,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": true,
+        "mem_scheduler": {
+          "backend": "general_scheduler",
+          "config": {
+            "top_k": 13,
+            "top_n": 4,
+            "act_mem_update_interval": 42,
+            "context_window_size": 3,
+            "thread_pool_max_workers": 2,
+            "consume_interval_seconds": 0.2,
+            "enable_parallel_dispatch": false,
+            "enable_activation_memory": true
+          }
+        }
+      },
+      "cube": {
+        "user_id": "alice",
+        "cube_id": "alice_default_cube",
+        "text_mem": {
+          "backend": "general_text",
+          "config": {
+            "cube_id": "alice_cube",
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "vector_db": {
+              "backend": "qdrant",
+              "config": {
+                "collection_name": "alice_collection",
+                "vector_dimension": 3072,
+                "distance_metric": "cosine"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            }
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "activation_no_model",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "general_text",
+        "user_id": "alice",
+        "overrides": {
+          "enable_activation_memory": true
+        }
+      },
+      "mos": {
+        "user_id": "alice",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": true,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice",
+        "cube_id": "alice_default_cube",
+        "text_mem": {
+          "backend": "general_text",
+          "config": {
+            "cube_id": "alice_cube",
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "vector_db": {
+              "backend": "qdrant",
+              "config": {
+                "collection_name": "alice_collection",
+                "vector_dimension": 3072,
+                "distance_metric": "cosine"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            }
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "activation_api_skipped",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "general_text",
+        "user_id": "alice",
+        "overrides": {
+          "enable_activation_memory": true,
+          "activation_memory_backend": "openai"
+        }
+      },
+      "mos": {
+        "user_id": "alice",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": true,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice",
+        "cube_id": "alice_default_cube",
+        "text_mem": {
+          "backend": "general_text",
+          "config": {
+            "cube_id": "alice_cube",
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "vector_db": {
+              "backend": "qdrant",
+              "config": {
+                "collection_name": "alice_collection",
+                "vector_dimension": 3072,
+                "distance_metric": "cosine"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            }
+          }
+        },
+        "act_mem": {},
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "activation_hf",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "general_text",
+        "user_id": "alice",
+        "overrides": {
+          "enable_activation_memory": true,
+          "activation_memory_backend": "huggingface_singleton",
+          "activation_memory_llm_config": {
+            "model_name_or_path": "tiny"
+          },
+          "activation_memory_filename": "custom.pickle"
+        }
+      },
+      "mos": {
+        "user_id": "alice",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": true,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice",
+        "cube_id": "alice_default_cube",
+        "text_mem": {
+          "backend": "general_text",
+          "config": {
+            "cube_id": "alice_cube",
+            "memory_filename": "textual_memory.json",
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "vector_db": {
+              "backend": "qdrant",
+              "config": {
+                "collection_name": "alice_collection",
+                "vector_dimension": 3072,
+                "distance_metric": "cosine"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            }
+          }
+        },
+        "act_mem": {
+          "backend": "kv_cache",
+          "config": {
+            "memory_filename": "custom.pickle",
+            "extractor_llm": {
+              "backend": "huggingface_singleton",
+              "config": {
+                "model_name_or_path": "tiny"
+              }
+            }
+          }
+        },
+        "para_mem": {}
+      }
+    },
+    {
+      "name": "activation_vllm",
+      "request": {
+        "api_key": "fixture-secret",
+        "api_base": "https://models.example.test/v1",
+        "text_mem_type": "tree_text",
+        "user_id": "alice",
+        "overrides": {
+          "enable_activation_memory": true,
+          "activation_memory_backend": "vllm",
+          "activation_memory_llm_config": {
+            "model_name_or_path": "tiny"
+          }
+        }
+      },
+      "mos": {
+        "user_id": "alice",
+        "chat_model": {
+          "backend": "openai",
+          "config": {
+            "model_name_or_path": "gpt-4o-mini",
+            "temperature": 0.8,
+            "max_tokens": 1024,
+            "top_p": 0.9,
+            "top_k": 50,
+            "remove_think_prefix": true,
+            "api_key": "fixture-secret",
+            "api_base": "https://models.example.test/v1"
+          }
+        },
+        "mem_reader": {
+          "backend": "simple_struct",
+          "config": {
+            "llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "chunker": {
+              "backend": "sentence",
+              "config": {
+                "tokenizer_or_token_counter": "gpt2",
+                "chunk_size": 512,
+                "chunk_overlap": 128,
+                "min_sentences_per_chunk": 1
+              }
+            }
+          }
+        },
+        "enable_textual_memory": true,
+        "enable_activation_memory": true,
+        "top_k": 5,
+        "max_turns_window": 20,
+        "enable_mem_scheduler": false
+      },
+      "cube": {
+        "user_id": "alice",
+        "cube_id": "alice_default_cube",
+        "text_mem": {
+          "backend": "tree_text",
+          "config": {
+            "extractor_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "dispatcher_llm": {
+              "backend": "openai",
+              "config": {
+                "model_name_or_path": "gpt-4o-mini",
+                "temperature": 0.8,
+                "max_tokens": 1024,
+                "top_p": 0.9,
+                "top_k": 50,
+                "remove_think_prefix": true,
+                "api_key": "fixture-secret",
+                "api_base": "https://models.example.test/v1"
+              }
+            },
+            "graph_db": {
+              "backend": "neo4j",
+              "config": {
+                "uri": "bolt://localhost:7687",
+                "user": "neo4j",
+                "db_name": "neo4j",
+                "password": "12345678",
+                "auto_create": true,
+                "use_multi_db": false,
+                "embedding_dimension": 3072,
+                "user_name": "memosalice"
+              }
+            },
+            "embedder": {
+              "backend": "universal_api",
+              "config": {
+                "provider": "openai",
+                "api_key": "fixture-secret",
+                "model_name_or_path": "text-embedding-3-large",
+                "base_url": "https://models.example.test/v1"
+              }
+            },
+            "reorganize": false
+          }
+        },
+        "act_mem": {
+          "backend": "kv_cache",
+          "config": {
+            "memory_filename": "activation_memory.pickle",
+            "extractor_llm": {
+              "backend": "vllm",
+              "config": {
+                "model_name_or_path": "tiny"
+              }
+            }
+          }
+        },
+        "para_mem": {}
+      }
+    }
+  ]
+}

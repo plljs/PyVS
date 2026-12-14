@@ -1,0 +1,18 @@
+// Actual contribution manager refresh/clear functions, deferred host calls.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ui=path.resolve(__dirname,'../crates/poem-gui/ui'),ts=require(path.join(ui,'node_modules/typescript'));
+const file=path.join(ui,'src/components/plugins/PluginContributionManager.tsx'),source=ts.createSourceFile(file,fs.readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),code={};
+function visit(n){if(ts.isVariableDeclaration(n)&&['refresh','clear'].includes(n.name.getText(source))){const name=n.name.getText(source);code[name]=(name==='refresh'?n.initializer.arguments[0]:n.initializer).getText(source);}ts.forEachChild(n,visit);}visit(source);assert(code.refresh&&code.clear);
+function fixture(){let epoch=0,message='';const jobs=[],events=[],busy=[],inventories=[];const ctx={exports:{},owner:'demo',inventory:{pluginId:'demo',snapshotToken:'token',enabled:false},inventoryOwner:{epoch:0},selected:['pages'],busy:false,request:{current:null},sequence:{current:0},labels:{pages:'pages'},scope:{current:{capture:()=>({epoch})}},current:token=>token.epoch===epoch,
+ setBusy:v=>busy.push(v),setMessage:v=>{message=typeof v==='function'?v(message):v;},setInventory:v=>inventories.push(v),setInventoryOwner:()=>{},setMessageOwner:()=>{},setSelected:()=>{},window:{dispatchEvent:e=>events.push(e)},CustomEvent:class{constructor(name,options){this.name=name;this.detail=options.detail;}},invoke:(command,args)=>new Promise((resolve,reject)=>jobs.push({command,args,resolve,reject}))};
+ vm.createContext(ctx);for(const [name,value]of Object.entries(code))vm.runInContext(ts.transpileModule('exports.'+name+'='+value,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,ctx);ctx.refresh=ctx.exports.refresh;return {ctx,jobs,events,busy,inventories,message:()=>message,change:()=>{epoch++;}};
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+(async()=>{
+ const f=fixture(),first=f.ctx.exports.clear(),duplicate=f.ctx.exports.clear();assert.equal(f.jobs.length,1);f.jobs[0].resolve({complete:true,removed:{pages:1},failures:[]});await flush();assert.equal(f.events.length,1,'committed clearing must notify before followup refresh completes');f.jobs[1].reject(new Error('refresh failed'));await Promise.all([first,duplicate]);assert(f.message().includes('1'));assert(f.message().includes('refresh failed'));assert.equal(f.events.length,1);assert.equal(f.busy.at(-1),false);
+ const stale=fixture();stale.change();await stale.ctx.exports.clear();assert.equal(stale.jobs.length,0,'stale inventory must not authorize clearing');
+ const old=fixture(),pending=old.ctx.exports.clear();old.change();const newer={};old.ctx.request.current=newer;old.jobs[0].resolve({complete:true,removed:{pages:1},failures:[]});await pending;assert.equal(old.ctx.request.current,newer);assert.equal(old.message(),'');assert.equal(old.events.length,1);
+ const read=fixture(),refresh=read.ctx.exports.refresh();read.change();read.jobs[0].resolve({pluginId:'demo'});await refresh;assert.equal(read.inventories.length,0);
+ const failed=fixture(),clearError=failed.ctx.exports.clear();failed.jobs[0].reject(new Error('uncertain failure'));await clearError;assert.equal(failed.events.length,1);assert.equal(failed.ctx.request.current,null);
+ console.log('PASS: actual contribution handlers reject stale/duplicate clears, preserve replacement ownership and committed messages, notify before refresh and discard old inventories. No native deletion/WebView verification.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

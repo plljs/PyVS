@@ -1,0 +1,6 @@
+{
+  "rule_type": "deny",
+  "tool_name": "bash",
+  "pattern": "rm -rf *",
+  "description": "禁止执行危险的删除命令"
+}

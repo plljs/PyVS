@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem dynamic workflow command contracts",
+  "description": "No permission is granted. Native authorization, package freshness, name collisions, workspace isolation, encoded registry quota, CAS and activation validation remain authoritative. Transport _requestId is excluded.",
+  "$defs": {
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.@-]+(?::[A-Za-z0-9_.@-]+)*$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_.@:-]"
+          }
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536,
+          "description": "Native validation rejects whitespace-only content and enforces 64 KiB UTF-8."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "activateMcp": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "not": {
+              "pattern": "[^A-Za-z0-9_.-]"
+            }
+          },
+          "description": "Plugin-local server names; native validation also rejects case-insensitive duplicates."
+        }
+      },
+      "required": [
+        "name",
+        "content",
+        "description",
+        "activateMcp"
+      ]
+    },
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.@-]+(?::[A-Za-z0-9_.@-]+)*$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_.@:-]"
+          }
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536,
+          "x-poem-maxUtf8Bytes": 65536,
+          "description": "Native validation rejects whitespace-only content and enforces 64 KiB UTF-8."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "activateMcp": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "not": {
+              "pattern": "[^A-Za-z0-9_.-]"
+            }
+          },
+          "description": "Plugin-local server names; native validation also rejects case-insensitive duplicates."
+        },
+        "expectedRevision": {
+          "type": "string",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "not": {
+            "pattern": "[^0-9a-fA-F-]"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "content"
+      ]
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "remove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.@-]+(?::[A-Za-z0-9_.@-]+)*$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_.@:-]"
+          }
+        },
+        "expectedRevision": {
+          "type": "string",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "not": {
+            "pattern": "[^0-9a-fA-F-]"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "expectedRevision"
+      ]
+    },
+    "registerResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/definition"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "not": {
+            "pattern": "[^0-9a-fA-F-]"
+          }
+        }
+      },
+      "required": [
+        "definition",
+        "revision"
+      ]
+    },
+    "listResult": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "$ref": "#/$defs/definition"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "not": {
+              "pattern": "[^0-9a-fA-F-]"
+            }
+          }
+        },
+        "required": [
+          "definition",
+          "revision"
+        ]
+      }
+    },
+    "removeResult": {
+      "type": "null"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "commands.register"
+        },
+        "params": {
+          "$ref": "#/$defs/register"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "commands.list"
+        },
+        "params": {
+          "$ref": "#/$defs/list"
+        }
+      },
+      "required": [
+        "method"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "commands.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/remove"
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ]
+    }
+  ]
+}

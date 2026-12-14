@@ -1,0 +1,2 @@
+{"jsonrpc":"2.0","id":"1","result":{"protocolVersion":"1","coreVersion":"0.1.0","backend":"rust_mock","capabilities":["core.hello","query.start.mock","backend.switch.ready"]}}
+

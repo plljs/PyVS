@@ -1,0 +1,44 @@
+{
+  "template": true,
+  "scenario": "buddy_desktop_notification_loop",
+  "marker": "notification_loop=ok",
+  "migration_audit_summary_token": "desktop_notification_evidence=ok",
+  "evidence_runner": "poem-buddy-desktop-notification-probe",
+  "evidence_runner_version": "1",
+  "evidence_runner_command": "cargo run -p xtask -- buddy-desktop-notification-probe <evidence.json>",
+  "final_gate_env_template": "fixtures/e2e/buddy-desktop-notification-final-gate.env.ps1",
+  "final_gate_preflight": "fixtures/e2e/buddy-desktop-notification-final-gate.preflight.ps1",
+  "run_id": "填入真实运行 ID",
+  "platform": "填入真实平台",
+  "rust_binary_sha256": "填入 Rust CLI 二进制 sha256",
+  "desktop_notification_backend": true,
+  "desktop_notification_backend_name": "填入真实通知后端",
+  "notification_delivered": true,
+  "notification_id": "填入真实通知 ID",
+  "callback_or_ack_received": true,
+  "state_restored": true,
+  "delivery_probe": "填入 delivery_probe=BurntToast:New-BurntToastNotification 等真实投递角色 token",
+  "callback_source": "填入 callback_source=activate|click|action|ack|timeout|event-log|toast-history|external-watcher 等真实回调角色 token",
+  "state_restored_notification_id": "填入与 notification_id 相同的真实通知 ID",
+  "delivered_event": {
+    "notification_id": "填入与 notification_id 相同的真实通知 ID",
+    "probe": "填入 delivery_probe=<真实 OS 通知后端> 摘要"
+  },
+  "callback_event": {
+    "notification_id": "填入与 notification_id 相同的真实通知 ID",
+    "probe": "填入 callback_source=<真实回调来源> 摘要"
+  },
+  "state_snapshot": {
+    "notification_id": "填入与 notification_id 相同的真实通知 ID",
+    "restored": true,
+    "probe": "填入 state_restore_source=<真实状态恢复检查器> 摘要"
+  },
+  "diagnostics": [
+    "填入投递探针、回调探针和状态恢复探针的真实运行摘要"
+  ],
+  "migration_jsonl_ok_requires": [
+    "notification_loop=ok",
+    "evidence_json=ok",
+    "desktop_notification_evidence=ok"
+  ]
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="email_auth_code">メール認証コード</string>
+    <string name="email_auth_old_code">現在のメールの認証コード</string>
+    <string name="email_auth_send">認証コードを送信</string>
+    <string name="email_auth_sending">送信中…</string>
+    <string name="email_auth_resend">%1$d 秒後に再送信</string>
+    <string name="email_auth_forgot">パスワードをお忘れですか？</string>
+    <string name="email_auth_reset">パスワードをリセット</string>
+    <string name="email_auth_reset_hint">認証済みのメールでパスワードをリセットします。チャット履歴と設定は保持されます。パスワードは英字と数字を含む 8～64 文字にしてください。</string>
+    <string name="email_auth_reset_done">パスワードをリセットしました。新しいパスワードでログインしてください。</string>
+    <string name="email_auth_bind">メールを認証して連携</string>
+    <string name="email_auth_verified">認証済み</string>
+    <string name="email_auth_unverified">セキュリティ設定を変更する前にメールを認証してください。</string>
+    <string name="email_auth_hint">受信トレイと迷惑メールフォルダを確認してください。認証コードは他人に教えないでください。</string>
+    <string name="email_auth_password_rules">英字と数字を含む 8～64 文字で、スペースは使えません。</string>
+    <string name="email_auth_sent">メールアドレスが条件を満たしている場合、認証コードが届きます。受信トレイと迷惑メールフォルダを確認してください。</string>
+    <string name="email_auth_expired">認証コードの有効期限が切れました。新しいコードを取得してください。</string>
+    <string name="email_auth_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="email_auth_invalid_code">メールの認証コードが正しくないか、期限切れです。新しいコードを取得してください。</string>
+    <string name="email_auth_email_taken">このメールアドレスは別のアカウントに登録されています。別のメールアドレスを使用してください。</string>
+    <string name="email_auth_unavailable">メールサービスが設定されていません。管理者にお問い合わせください。</string>
+    <string name="email_auth_send_failed">認証コードを送信できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="email_auth_rate_limited">認証コードのリクエストが多すぎます。しばらくしてからもう一度お試しください。</string>
+</resources>

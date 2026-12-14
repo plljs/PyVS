@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wake_paused">Ekran kapalıyken duraklatıldı</string>
+    <string name="wake_group_power">Pil tasarrufu</string>
+    <string name="wake_pause_screen_off">Ekran kapalıyken duraklat</string>
+    <string name="wake_pause_screen_off_note">Ekran kapalıyken mikrofonu serbest bırakır ve dinlemeyi durdurur; açıldığında sürdürür. En çok pil tasarrufunu sağlar ancak ekran kapalıyken sesle uyandırma çalışmaz.</string>
+    <string name="wake_group_speed">Uyandırma hızı</string>
+    <string name="wake_speed_fast">Hızlı (100 ms)</string>
+    <string name="wake_speed_medium">Orta (200 ms)</string>
+    <string name="wake_speed_slow">Yavaş (300 ms)</string>
+    <string name="wake_speed_note">Mikrofon sesi bu uzunlukta parçalar halinde işlenir. Hızlı ayar en erken yanıt verir ancak CPU\'yu en sık uyandırır; yavaş ayar en az pili kullanır ve 0,2 sn kadar geç yanıt verebilir.</string>
+    <string name="ui_action_failed">Bu işlem tamamlanamadı. Lütfen tekrar deneyin.</string>
+    <string name="login_connection_options">Bağlantı seçenekleri</string>
+    <string name="security_disable_totp_hint">İki adımlı doğrulamayı kapatmak için kimlik doğrulama uygulamanızdaki mevcut altı haneli kodu girin.</string>
+    <string name="settings_group_models">Modeller ve bilgisayar</string>
+    <string name="settings_group_devices">Cihazlar ve otomasyon</string>
+    <string name="settings_group_voice">Ses ve uyandırma</string>
+    <string name="settings_group_appearance">Görünüm ve bildirimler</string>
+    <string name="settings_group_data">Konuşmalar ve veriler</string>
+    <string name="settings_group_privacy">Gizlilik ve izinler</string>
+    <string name="settings_group_system">Sistem ve bakım</string>
+    <string name="models_api_setup">API yapılandırması</string>
+    <string name="models_official_login">Resmî hesapla giriş</string>
+    <string name="models_connection_method">Model bağlantısı</string>
+    <string name="models_api_method_note">Bir sağlayıcı ve API anahtarı yapılandırın. Bilgisayar API ayarlarının içe aktarılmasını destekler.</string>
+    <string name="models_official_local_note">Bu telefonda sağlayıcı hesabınızla giriş yapın. Masaüstü hesap girişi ve kimlik bilgisi eşitleme şu anda kullanılamıyor.</string>
+    <string name="models_api_sync">Bilgisayar API ayarları</string>
+    <string name="models_api_sync_note">Bilgisayar API ayarlarını yenileyin, ardından gerektiğinde bu telefona içe aktarın. Resmî hesap kimlik bilgileri dahil edilmez.</string>
+    <string name="wake_group_activation">Etkinleştirme</string>
+    <string name="wake_enable">Sesle uyandırma</string>
+    <string name="wake_local_privacy">Uyandırma sözcüğü bu cihazda algılanır. Mikrofon erişimi gerekir; sesli komutlar yapılandırdığınız konuşma hizmetini kullanır.</string>
+    <string name="wake_phrase_title">Uyandırma ifadesi</string>
+    <string name="wake_phrase_hint">2–12 Çince karakter kullanın. Yanlışlıkla etkinleştirmeyi azaltmak için 4–6 karakterlik bir ifade önerilir. Hemen uygulamak için kaydedin.</string>
+    <string name="wake_phrase_invalid">Bu ifade paketlenmiş model tarafından desteklenmiyor. Lütfen başka bir Çince ifade seçin.</string>
+    <string name="wake_group_display">Yüzen durum</string>
+    <string name="wake_show_waiting">Bekleme balonunu göster</string>
+    <string name="wake_show_waiting_note">Kapalıyken yalnızca boşta göstergesi gizlenir. Kayıt, görev ve hata göstergeleri görünmeye devam eder.</string>
+</resources>

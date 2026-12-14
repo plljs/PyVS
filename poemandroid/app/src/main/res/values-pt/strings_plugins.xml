@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">Plugins</string>
+    <string name="plugins_install">Instalar plugin</string>
+    <string name="plugins_installing">Instalando…</string>
+    <string name="plugins_empty">Ainda não há plugins</string>
+    <string name="plugins_empty_sub">Instale um zip de plugin para adicionar habilidades que o Poem possa ler. Um plugin não pode alterar as configurações do app nem ler seus outros dados.</string>
+    <string name="plugins_enabled">Ativado</string>
+    <string name="plugins_disabled">Desativado</string>
+    <string name="plugins_skills">Habilidades</string>
+    <string name="plugins_no_skills">Sem habilidades</string>
+    <string name="plugins_permissions">Permissões</string>
+    <string name="plugins_none">Nenhuma</string>
+    <string name="plugins_version">Versão %1$s</string>
+    <string name="plugins_uninstall">Desinstalar</string>
+    <string name="plugins_uninstall_body">Remover este plugin e suas habilidades? As conversas e as memórias não são afetadas.</string>
+    <string name="plugins_install_failed">Falha na instalação: %1$s</string>
+    <string name="plugins_unsupported_in_version">Esta versão só aceita plugins que contêm habilidades.</string>
+    <string name="plugins_error_too_new">Este plugin precisa de uma versão mais recente do Poem.</string>
+    <string name="plugins_error_unsafe">O pacote contém um caminho inseguro e foi rejeitado.</string>
+    <string name="plugins_error_too_large">O pacote é grande demais.</string>
+    <string name="plugins_error_missing_manifest">O pacote não tem manifest.json na raiz.</string>
+    <string name="plugins_error_invalid">O pacote não é um plugin válido.</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="one">%1$d habilidade</item>
+        <item quantity="many">%1$d habilidades</item>
+        <item quantity="other">%1$d habilidades</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="one">%1$d plugin</item>
+        <item quantity="many">%1$d plugins</item>
+        <item quantity="other">%1$d plugins</item>
+    </plurals>
+    <string name="env_vars_title">Variáveis de ambiente</string>
+    <string name="env_vars_add">Adicionar variável</string>
+    <string name="env_vars_name">Nome</string>
+    <string name="env_vars_value">Valor</string>
+    <string name="env_vars_empty">Ainda não há variáveis de ambiente</string>
+    <string name="plugins_disclosure_title">O que este complemento pode fazer</string>
+    <string name="plugins_disclosure_prompt">Reescreve a instrução do sistema</string>
+    <string name="plugins_disclosure_reads">Pode ler suas conversas, memória e chaves de modelo</string>
+    <string name="plugins_rules">Regras de instrução</string>
+    <string name="plugins_rules_view">Ver</string>
+    <string name="plugins_rules_restore">Restaurar padrão</string>
+</resources>

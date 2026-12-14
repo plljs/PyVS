@@ -1,0 +1,44 @@
+{
+  "scenario": "tui_rust_vs_legacy_diff",
+  "version": 1,
+  "purpose": "Define the machine-verifiable evidence format for proving a TUI gate by direct Rust-vs-legacy normalized output comparison.",
+  "legacy_snapshot_root": "target/tui-legacy-snapshots",
+  "rust_snapshot_root": "target/tui-rust-snapshots",
+  "diff_output_root": "target/tui-parity-diff",
+  "audit_table": "fixtures/tui/tui-1to1-audit.md",
+  "accepted_gate_state": "diff-passed",
+  "diff_evidence_prefixes": [
+    "rust-vs-legacy-diff:",
+    "tui-parity-diff:"
+  ],
+  "required_fields": [
+    "evidence_kind: rust-vs-legacy-diff",
+    "ui:",
+    "gate:",
+    "normalized_diff: passed",
+    "legacy_snapshot:",
+    "rust_snapshot:",
+    "legacy_normalized_sha256:",
+    "rust_normalized_sha256:",
+    "legacy_normalized_text:",
+    "rust_normalized_text:"
+  ],
+  "required_rules": [
+    "legacy_snapshot points at target/tui-legacy-snapshots and has legacy render provenance",
+    "rust_snapshot points at target/tui-rust-snapshots and is produced by a Rust renderer or scenario runner",
+    "legacy_normalized_text and rust_normalized_text are non-empty fenced text blocks",
+    "legacy_normalized_sha256 equals sha256(legacy_normalized_text)",
+    "rust_normalized_sha256 equals sha256(rust_normalized_text)",
+    "legacy_normalized_sha256 equals rust_normalized_sha256",
+    "legacy_normalized_text equals rust_normalized_text",
+    "audit MachineGates may use diff-passed only when GateEvidence points at this diff evidence"
+  ],
+  "forbidden_substitutes": [
+    "legacy snapshot marked passed without Rust output",
+    "captured legacy evidence treated as diff evidence",
+    "marker-only markdown without normalized bodies",
+    "manual-ok or human-accepted marker",
+    "template:true evidence",
+    "matching declared hashes that do not match the embedded normalized bodies"
+  ]
+}

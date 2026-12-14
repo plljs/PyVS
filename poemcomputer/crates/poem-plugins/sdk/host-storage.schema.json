@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poem public plugin storage envelopes",
+  "description": "Exact ASCII public keys, no reserved __host_ namespace. Missing value differs from JSON null. Native JSON encoding enforces the 1 MiB value budget. Migration methods are separate. No permission is granted.",
+  "$defs": {
+    "get": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "[^A-Za-z0-9_.-]"
+              },
+              {
+                "pattern": "^__host_"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "readVersioned": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "[^A-Za-z0-9_.-]"
+              },
+              {
+                "pattern": "^__host_"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "remove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "[^A-Za-z0-9_.-]"
+              },
+              {
+                "pattern": "^__host_"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "[^A-Za-z0-9_.-]"
+              },
+              {
+                "pattern": "^__host_"
+              }
+            ]
+          }
+        },
+        "value": {}
+      },
+      "required": [
+        "key",
+        "value"
+      ]
+    },
+    "compareAndSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "[^A-Za-z0-9_.-]"
+              },
+              {
+                "pattern": "^__host_"
+              }
+            ]
+          }
+        },
+        "expectedRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 45,
+          "description": "initial or a UUID accepted by the native revision parser; exact token comparison remains authoritative."
+        },
+        "value": {},
+        "remove": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "expectedRevision"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "remove"
+          ],
+          "properties": {
+            "remove": {
+              "const": true
+            }
+          },
+          "not": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "remove": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "getResult": {},
+    "setResult": {
+      "type": "null"
+    },
+    "removeResult": {
+      "type": "null"
+    },
+    "readVersionedResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {},
+        "exists": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 45,
+          "description": "initial or a UUID accepted by the native revision parser; exact token comparison remains authoritative."
+        }
+      },
+      "required": [
+        "value",
+        "exists",
+        "revision"
+      ]
+    },
+    "compareAndSetResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "exists": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 45,
+          "description": "initial or a UUID accepted by the native revision parser; exact token comparison remains authoritative."
+        }
+      },
+      "required": [
+        "applied",
+        "exists",
+        "revision"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.get"
+        },
+        "params": {
+          "$ref": "#/$defs/get"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.readVersioned"
+        },
+        "params": {
+          "$ref": "#/$defs/readVersioned"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.set"
+        },
+        "params": {
+          "$ref": "#/$defs/set"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.remove"
+        },
+        "params": {
+          "$ref": "#/$defs/remove"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "params"
+      ],
+      "properties": {
+        "method": {
+          "const": "storage.compareAndSet"
+        },
+        "params": {
+          "$ref": "#/$defs/compareAndSet"
+        }
+      }
+    }
+  ]
+}

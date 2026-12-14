@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computer_presence_offline">رایانه آفلاین است</string>
+    <string name="computer_presence_note">Poem را روی رایانه اجرا کنید و با همان حساب وارد شوید. عملیات از راه دور متوقف است و چت‌های ذخیره‌شده همچنان در دسترس‌اند. هنگام آفلاین بودن، بررسی اتصال کمتر انجام می‌شود.</string>
+    <string name="computer_presence_checking">در حال بررسی در دسترس بودن رایانه…</string>
+    <string name="computer_presence_retry">بررسی دوباره</string>
+</resources>

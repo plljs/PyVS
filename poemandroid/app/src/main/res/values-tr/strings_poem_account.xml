@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poem_account_title">Poem hesabı</string>
+    <string name="poem_account_sign_in">Poem hesabına giriş yap</string>
+    <string name="poem_account_sign_in_hint">Modelleri ve bilgisayar oturumlarını eşitlemek için giriş yapın veya kaydolun</string>
+    <string name="poem_account_mine">Poem hesabım</string>
+    <string name="poem_account_signed_in_hint">Giriş yapıldı · Hesabı ve cihazları yönet</string>
+    <string name="poem_account_settings_subtitle">Giriş, profil, parola ve cihazlar</string>
+    <string name="poem_account_subtitle">Poem hesabınızla giriş yapın veya kaydolun. Bulut modellerine ve bilgisayar oturumlarına erişmek için telefonunuzda ve bilgisayarınızda aynı hesabı kullanın.</string>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="email_auth_code">邮箱验证码</string>
+    <string name="email_auth_old_code">原邮箱验证码</string>
+    <string name="email_auth_send">获取邮箱验证码</string>
+    <string name="email_auth_sending">正在发送…</string>
+    <string name="email_auth_resend">%1$d 秒后重新发送</string>
+    <string name="email_auth_forgot">忘记密码？</string>
+    <string name="email_auth_reset">重置密码</string>
+    <string name="email_auth_reset_hint">通过已验证邮箱重置密码，聊天记录和设置均会保留。新密码须为 8–64 位，包含字母和数字。</string>
+    <string name="email_auth_reset_done">密码已重置，请使用新密码登录。</string>
+    <string name="email_auth_bind">验证并绑定邮箱</string>
+    <string name="email_auth_verified">已验证</string>
+    <string name="email_auth_unverified">请先验证邮箱，再修改安全设置。</string>
+    <string name="email_auth_hint">请查看收件箱或垃圾邮件，请勿将验证码提供给他人。</string>
+    <string name="email_auth_password_rules">新密码须为 8–64 位，包含字母和数字，不能有空格。</string>
+    <string name="email_auth_sent">如邮箱符合条件，验证码将发送至该邮箱，请检查收件箱和垃圾邮件。</string>
+    <string name="email_auth_expired">验证码已过期，请重新获取。</string>
+    <string name="email_auth_invalid_email">请填写有效的邮箱地址。</string>
+    <string name="email_auth_invalid_code">邮箱验证码错误或已过期，请重新获取。</string>
+    <string name="email_auth_email_taken">该邮箱已绑定其他账号，请使用其他邮箱。</string>
+    <string name="email_auth_unavailable">邮件服务尚未配置，请联系管理员。</string>
+    <string name="email_auth_send_failed">验证码发送失败，请稍后重试。</string>
+    <string name="email_auth_rate_limited">验证码发送过于频繁，请稍后重试。</string>
+</resources>

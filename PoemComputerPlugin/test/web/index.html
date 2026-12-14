@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test plugin</title>
+<style>
+  body { font: 13px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; color: var(--color-text-primary, #222); background: transparent; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p.hint { margin: 0 0 12px; opacity: .7; }
+  button { margin: 0 8px 8px 0; padding: 6px 10px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-all; padding: 8px; border: 1px solid rgba(128,128,128,.4); border-radius: 6px; min-height: 80px; }
+  .row { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<h1 id="title">Test plugin</h1>
+<p class="hint" id="hint"></p>
+<div class="row">
+  <button id="locale">Show locale / placement</button>
+  <button id="sessions">chat.list</button>
+  <button id="append">chat.append (current chat)</button>
+  <button id="extlink">navigation.external</button>
+</div>
+<pre id="out">…</pre>
+<script>
+// A page cannot call host methods until PoemHost exists; show a clear message if it is opened bare.
+const out = document.getElementById('out');
+const host = window.PoemHost;
+const show = value => { out.textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2); };
+const words = {
+  'zh-CN': { title: '测试插件', hint: '这个页面用来测试 open-page、open-dialog 和页面侧的聊天接口。' },
+  en: { title: 'Test plugin', hint: 'This page tests open-page, open-dialog and the page-side chat API.' },
+};
+const pick = tag => { const t = String(tag || 'en'); return words[t] || words[t.split('-')[0]] || words.en; };
+const apply = tag => { const w = pick(tag); document.getElementById('title').textContent = w.title; document.getElementById('hint').textContent = w.hint; };
+if (!host) {
+  show('PoemHost is not available: open this page from Poem.');
+} else {
+  apply(host.context && host.context.locale);
+  // Follow the app language when it changes (no reload).
+  host.on((event, data) => { if (event === 'locale' && data && data.locale) apply(data.locale); });
+  const run = fn => async () => { try { show(await fn()); } catch (e) { show(`${e.code || 'error'}: ${e.message}`); } };
+  document.getElementById('locale').onclick = run(async () => ({ context: host.context }));
+  document.getElementById('sessions').onclick = run(() => host.chat.list());
+  document.getElementById('append').onclick = run(async () => {
+    const current = await host.workspace.current();
+    if (!current.sessionId) throw new Error('No current chat');
+    return host.chat.append(current.sessionId, 'Message written by the test plugin page.');
+  });
+  document.getElementById('extlink').onclick = run(() => host.navigation.open('https://github.com/', 'external'));
+}
+</script>
+</body>
+</html>

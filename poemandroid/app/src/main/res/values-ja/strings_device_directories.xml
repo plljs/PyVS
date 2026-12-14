@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">端末のフォルダ</string>
+    <string name="device_dirs_explanation">フォルダの手がかりは Poem がファイルを見つけるのに役立ちます。手がかりの追加だけではアクセスは許可されません。保存したフォルダごとに許可してください。</string>
+    <string name="device_dirs_authorize">このフォルダの読み取りを許可</string>
+    <string name="device_dirs_recursive">サブフォルダを含める</string>
+    <string name="device_dirs_not_synced">許可は未同期です</string>
+    <string name="device_dirs_synced">許可は同期済みです</string>
+    <string name="device_dirs_retry_sync">同期を再試行</string>
+    <string name="device_dirs_edit_path">フォルダのパスを編集して、もう一度お試しください。</string>
+    <string name="device_dirs_not_authorized">未許可</string>
+    <string name="device_dirs_write_failed">フォルダ設定を保存できませんでした。アプリを再起動して、もう一度お試しください。</string>
+    <string name="device_dirs_add">フォルダの手がかりを追加</string>
+    <string name="device_dirs_edit">フォルダの手がかり</string>
+    <string name="device_dirs_name">名前</string>
+    <string name="device_dirs_path">端末のパス</string>
+    <string name="device_dirs_description">説明</string>
+    <string name="device_dirs_invalid">名前と、重複しない共有ストレージのパスを入力してください。</string>
+    <string name="device_dirs_delete">手がかりを削除</string>
+    <string name="device_dirs_save">保存</string>
+    <string name="device_dirs_cancel">キャンセル</string>
+    <string name="device_dirs_available">読み取り・インポートのみ</string>
+    <string name="device_dirs_missing">フォルダが見つかりません</string>
+    <string name="device_dirs_denied">アクセスが拒否されました</string>
+    <string name="device_dirs_unknown">状態を確認できません</string>
+    <string name="device_dirs_entry">フォルダの手がかり</string>
+    <string name="device_dirs_entry_sub">Poem がダウンロードしたファイルを見つけるのを助けます</string>
+    <string name="device_dirs_source_preset">プリセット</string>
+    <string name="device_dirs_source_user">あなたが編集</string>
+    <string name="device_dirs_source_poem">Poem が編集</string>
+</resources>

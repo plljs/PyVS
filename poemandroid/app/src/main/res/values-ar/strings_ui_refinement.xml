@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_action_failed">تعذر إكمال الإجراء. حاول مرة أخرى.</string>
+    <string name="login_connection_options">خيارات الاتصال</string>
+    <string name="security_disable_totp_hint">لإيقاف التحقق بخطوتين، أدخل الرمز الحالي المكوّن من ستة أرقام من تطبيق المصادقة.</string>
+    <string name="settings_group_models">النماذج والكمبيوتر</string>
+    <string name="settings_group_devices">الأجهزة والأتمتة</string>
+    <string name="settings_group_voice">الصوت والتنبيه</string>
+    <string name="settings_group_appearance">المظهر والإشعارات</string>
+    <string name="settings_group_data">المحادثات والبيانات</string>
+    <string name="settings_group_privacy">الخصوصية والأذونات</string>
+    <string name="settings_group_system">النظام والصيانة</string>
+    <string name="models_api_setup">إعداد API</string>
+    <string name="models_official_login">الدخول بالحساب الرسمي</string>
+    <string name="models_connection_method">اتصال النموذج</string>
+    <string name="models_api_method_note">اضبط المزوّد ومفتاح API. يمكنك استيراد إعدادات API من الكمبيوتر.</string>
+    <string name="models_official_local_note">الدخول بالحساب الرسمي خاص بهذا الهاتف. تسجيل الدخول على الكمبيوتر ومزامنة بيانات الاعتماد غير مدعومين حاليًا.</string>
+    <string name="models_api_sync">API الكمبيوتر</string>
+    <string name="models_api_sync_note">حدّث إعدادات API الكمبيوتر ثم استوردها إلى الهاتف عند الحاجة. تُستثنى بيانات اعتماد الحسابات الرسمية.</string>
+    <string name="wake_group_activation">التفعيل</string>
+    <string name="wake_enable">التنبيه الصوتي</string>
+    <string name="wake_local_privacy">تُكتشف عبارة التنبيه على الجهاز. يلزم إذن الميكروفون، وتستخدم الأوامر خدمة الصوت المضبوطة.</string>
+    <string name="wake_phrase_title">عبارة التنبيه</string>
+    <string name="wake_phrase_hint">استخدم من حرفين إلى 12 حرفًا صينيًا. يُنصح باستخدام 4 إلى 6 أحرف لتقليل التنبيهات العرضية. تُطبّق عند الحفظ.</string>
+    <string name="wake_phrase_invalid">العبارة غير مدعومة في النموذج المضمّن. اختر عبارة صينية أخرى.</string>
+    <string name="wake_group_display">الحالة العائمة</string>
+    <string name="wake_show_waiting">إظهار فقاعة الانتظار دائمًا</string>
+    <string name="wake_show_waiting_note">عند الإيقاف تُخفى حالة الانتظار فقط. تبقى حالات التسجيل والمهام والأخطاء ظاهرة.</string>
+    <string name="wake_paused">متوقف مؤقتًا أثناء إطفاء الشاشة</string>
+    <string name="wake_group_power">توفير البطارية</string>
+    <string name="wake_pause_screen_off">الإيقاف المؤقت عند إطفاء الشاشة</string>
+    <string name="wake_pause_screen_off_note">يحرر الميكروفون ويتوقف عن الاستماع عند إطفاء الشاشة، ويستأنف عند تشغيلها. يوفر أكبر قدر من البطارية، لكن التنبيه الصوتي لا يعمل والشاشة مطفأة.</string>
+    <string name="wake_group_speed">سرعة التنبيه الصوتي</string>
+    <string name="wake_speed_fast">سريع (100 مللي ثانية)</string>
+    <string name="wake_speed_medium">متوسط (200 مللي ثانية)</string>
+    <string name="wake_speed_slow">بطيء (300 مللي ثانية)</string>
+    <string name="wake_speed_note">يُعالج صوت الميكروفون في مقاطع بهذه المدة. الإعداد السريع يستجيب أسرع لكنه ينبه المعالج أكثر؛ والبطيء يوفر البطارية وقد يتأخر حتى 0.2 ثانية.</string>
+</resources>

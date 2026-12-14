@@ -1,0 +1,31 @@
+{
+  "source": "src/memos/memories/textual/item.py",
+  "timestamp": "2026-10-14T12:34:56.123456",
+  "defaults": {
+    "user_id": null,
+    "session_id": null,
+    "status": "activated",
+    "is_fast": null,
+    "evolve_to": [],
+    "version": 1,
+    "history": [],
+    "working_binding": null,
+    "type": null,
+    "key": null,
+    "confidence": null,
+    "source": null,
+    "tags": null,
+    "visibility": null,
+    "updated_at": "2026-10-14T12:34:56.123456",
+    "info": null,
+    "internal_info": null,
+    "covered_history": null,
+    "memory_type": "WorkingMemory",
+    "sources": null,
+    "embedding": null,
+    "created_at": "2026-10-14T12:34:56.123456",
+    "usage": [],
+    "background": "",
+    "file_ids": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "session_id": "session-test-001",
+  "created_at": "2026-05-30T10:00:00Z",
+  "updated_at": "2026-05-30T10:05:00Z",
+  "model": "claude-sonnet-4",
+  "provider": "anthropic",
+  "message_count": 5,
+  "total_input_tokens": 256,
+  "total_output_tokens": 512,
+  "workspace_root": "/home/user/project"
+}

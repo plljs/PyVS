@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poem-phone-cli"
+version = "0.1.0"
+description = "Command-line client for Poem's Android task API"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+poem = "poem_cli:main"
+
+[tool.setuptools]
+py-modules = ["poem_cli", "poem_notifications"]
+packages = ["poem_desk"]
+package-dir = {"" = "scripts"}
+
+[tool.setuptools.package-data]
+poem_desk = ["*.html", "*.css", "*.js", "poem-logo.png"]

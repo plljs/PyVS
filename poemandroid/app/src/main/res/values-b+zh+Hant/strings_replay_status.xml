@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">重新整理</string>
+    <string name="replay_loading">正在讀取任務記錄…</string>
+    <string name="replay_load_failed">讀取記錄失敗，請重新整理後重試。</string>
+    <string name="replay_running">任務仍在執行，新的畫面會自動補入。</string>
+    <string name="replay_waiting">尚未擷取到畫面，執行介面操作後會自動顯示。</string>
+    <string name="replay_no_frames">本次任務未擷取到截圖。純文字任務或受保護的頁面可能沒有回放。</string>
+    <string name="replay_decode_failed">這張截圖無法顯示，請重新整理或切換下一幀。</string>
+</resources>

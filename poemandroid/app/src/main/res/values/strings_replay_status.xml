@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_refresh">Refresh</string>
+    <string name="replay_loading">Loading task record…</string>
+    <string name="replay_load_failed">Could not load the record. Refresh to try again.</string>
+    <string name="replay_running">Task is running. New frames will appear automatically.</string>
+    <string name="replay_waiting">No frames yet. Recording will appear after a screen action.</string>
+    <string name="replay_no_frames">No screenshots were recorded. Text-only tasks and protected screens may have no playback.</string>
+    <string name="replay_decode_failed">Could not display this frame. Refresh or move to the next frame.</string>
+</resources>

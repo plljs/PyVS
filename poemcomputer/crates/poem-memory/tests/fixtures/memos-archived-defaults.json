@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-10-14T12:34:56.123456",
+  "defaults": {
+    "version": 1,
+    "is_fast": false,
+    "memory": "",
+    "update_type": "unrelated",
+    "archived_memory_id": null,
+    "created_at": "2026-10-14T12:34:56.123456",
+    "timespec": null,
+    "memory_form": null
+  }
+}
